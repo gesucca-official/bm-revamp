@@ -5298,6 +5298,8 @@ Edit only the arm and hand arrangement around the RIGHT-HAND patron in the singl
 | Tentativi scartati | Nessuno; tutte le precedenti versioni conservate. |
 | Controllo a 60 px | Figure, bicchiere e piede sulla seduta distinguibili; mano bassa al tavolo, mano sollevata assente; dita minute. |
 | Anomalie visive | Abito blu petrolio. Mano centrale e relativo raccordo assenti; avventore di spalle con avambraccio appoggiato al tavolo e una mano visibile, altro braccio coperto. Sergio conserva bicchiere, sigaretta e piede sulla seduta rossa senza spalliera; secondo braccio parzialmente coperto. Nessuna bandiera o scritta evidente. |
-| Giudizio del proprietario | In attesa. |
+| Giudizio del proprietario | ora va bene |
 
 Verifiche del giro 6: originale identico byte per byte al file restituito; anteprima WebP 512 × 512, qualità 80; vista a 60 px esaminata. `git diff --check`, `python scripts/check-rules.py` e controllo dei link nel registro verdi. Nessun rifiuto, rilancio o tentativo scartato. In attesa del giudizio sulla versione 8.
+
+Giudizio del proprietario sulla versione 8 di Tecnica Manipolatoria (27 novembre 2026): «ora va bene». Tutte le carte del lotto hanno un giudizio favorevole; chiusura e decisioni restano alla regia.
