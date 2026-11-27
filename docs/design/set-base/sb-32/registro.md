@@ -5262,6 +5262,19 @@ Edit only the patron on the RIGHT of the single attached Tecnica Manipolatoria i
 | Tentativi scartati | Nessuno; tutte le precedenti versioni conservate. |
 | Controllo a 60 px | Due figure, piede sulla seduta e bicchiere distinguibili; avventore di spalle, mani e dita minute. |
 | Anomalie visive | Abito blu petrolio. Sergio conserva posa, bicchiere, sigaretta e piede sulla seduta rossa senza spalliera. Avventore con giacca a spina di pesce, di spalle; mano bassa sul tavolo e mano di Sergio sulla spalla, raccordi e dita da giudicare ingranditi. Nessuna bandiera o scritta evidente. |
-| Giudizio del proprietario | In attesa. |
+| Giudizio del proprietario | l'avventore ancora non va bene, le braccia sono sbagliate. facciamogli le braccia come le aveva nelle verisoni in cui andava bene |
 
 Verifiche del giro 5: originale identico byte per byte al file restituito; anteprima WebP 512 × 512, qualità 80; vista a 60 px esaminata. `git diff --check`, `python scripts/check-rules.py` e controllo dei link nel registro verdi. Nessun rifiuto, rilancio o tentativo scartato. In attesa del giudizio sulla versione 7.
+
+
+### Giro di correzione 6 — 27 novembre 2026
+
+Il proprietario: «l'avventore ancora non va bene, le braccia sono sbagliate. facciamogli le braccia come le aveva nelle verisoni in cui andava bene». Si riprende la disposizione delle braccia delle versioni con avventore di spalle: una mano bassa al tavolo, altro braccio nascosto, senza la mano sollevata centrale e il suo raccordo ambiguo. Unica richiesta, unico allegato la versione 7; tutte le versioni conservate. Prompt committato prima della generazione.
+
+#### Tecnica Manipolatoria — versione 8
+
+Allegato unico: `originali/base.cesira.bound.Battutina-7.png`.
+
+~~~text
+Edit only the arm and hand arrangement around the RIGHT-HAND patron in the single attached Tecnica Manipolatoria illustration for Botte Micidiali. Restore the clear arrangement used in the earlier successful patron: ONE visible patron forearm resting naturally along the table edge, connected unambiguously to his near shoulder through a coherent upper arm and bent elbow, ending in ONE relaxed hand on the table. His other arm stays fully hidden behind his torso, with no visible extra hand. Remove completely the upright open hand in the middle of the image against the patron's shoulder/back, its white cuff and its ambiguous sleeve connection. Reconstruct the underlying jacket and dark space naturally; do not leave a detached wrist, stump or extra sleeve. The brown herringbone jacket must have two believable shoulder connections, not a hand emerging from its back. Keep the patron's rear three-quarter head and listening posture. Preserve Sergio's face, hair, torso, petrol-blue suit, hand holding the glass and cigarette, bent leg, shoe resting on the red backless stool, and the stool itself exactly as now. Preserve the bar, table, light, square opaque composition and hand-inked European comic style. No text, labels, symbols, extra arms or extra hands. Change only the defective arm/hand region and what is necessary to reconnect it naturally.
+~~~
