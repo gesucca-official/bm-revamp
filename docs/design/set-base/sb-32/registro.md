@@ -5278,3 +5278,26 @@ Allegato unico: `originali/base.cesira.bound.Battutina-7.png`.
 ~~~text
 Edit only the arm and hand arrangement around the RIGHT-HAND patron in the single attached Tecnica Manipolatoria illustration for Botte Micidiali. Restore the clear arrangement used in the earlier successful patron: ONE visible patron forearm resting naturally along the table edge, connected unambiguously to his near shoulder through a coherent upper arm and bent elbow, ending in ONE relaxed hand on the table. His other arm stays fully hidden behind his torso, with no visible extra hand. Remove completely the upright open hand in the middle of the image against the patron's shoulder/back, its white cuff and its ambiguous sleeve connection. Reconstruct the underlying jacket and dark space naturally; do not leave a detached wrist, stump or extra sleeve. The brown herringbone jacket must have two believable shoulder connections, not a hand emerging from its back. Keep the patron's rear three-quarter head and listening posture. Preserve Sergio's face, hair, torso, petrol-blue suit, hand holding the glass and cigarette, bent leg, shoe resting on the red backless stool, and the stool itself exactly as now. Preserve the bar, table, light, square opaque composition and hand-inked European comic style. No text, labels, symbols, extra arms or extra hands. Change only the defective arm/hand region and what is necessary to reconnect it naturally.
 ~~~
+
+
+#### Esito — Tecnica Manipolatoria — versione 8
+
+| Campo | Valore |
+|---|---|
+| bindingName | base.cesira.bound.Battutina |
+| promptSha256 | 13040eed5afec85c34126d789c49dfe551e9ba97fdcdc09768f9379cde595643 |
+| tool / model / date | image_gen.imagegen / non esposto / 2026-11-27 |
+| Allegati effettivi | unico: originali/base.cesira.bound.Battutina-7.png; SHA-256 9934001dee8fe409b88fa7b3b210ba9ade29f9741594c5f1ade7f8a8f0bebfe6 |
+| Prompt riscritto | non esposto |
+| source | originali/base.cesira.bound.Battutina-8.png |
+| File restituito | C:/Users/gesucca/.codex/generated_images/01a21c59-f0e5-7c11-b61d-fb1fa3d1fad8/exec-b48acaac-bf8b-4ada-a43d-fe10da8313f9.png |
+| sourceWidth / sourceHeight | 1254 / 1254 px |
+| sourceBytes / sourceSha256 | 2556946 / f226f4f961053e7ce4b8bafec03653a340087bc67711dded97b0af96c5f4f4d8 |
+| Anteprima | [WebP](anteprime/base.cesira.bound.Battutina-8.webp), 512 px, qualità 80 |
+| Associazione | unica risposta al prompt del giro 6, versione 8 |
+| Tentativi scartati | Nessuno; tutte le precedenti versioni conservate. |
+| Controllo a 60 px | Figure, bicchiere e piede sulla seduta distinguibili; mano bassa al tavolo, mano sollevata assente; dita minute. |
+| Anomalie visive | Abito blu petrolio. Mano centrale e relativo raccordo assenti; avventore di spalle con avambraccio appoggiato al tavolo e una mano visibile, altro braccio coperto. Sergio conserva bicchiere, sigaretta e piede sulla seduta rossa senza spalliera; secondo braccio parzialmente coperto. Nessuna bandiera o scritta evidente. |
+| Giudizio del proprietario | In attesa. |
+
+Verifiche del giro 6: originale identico byte per byte al file restituito; anteprima WebP 512 × 512, qualità 80; vista a 60 px esaminata. `git diff --check`, `python scripts/check-rules.py` e controllo dei link nel registro verdi. Nessun rifiuto, rilancio o tentativo scartato. In attesa del giudizio sulla versione 8.
