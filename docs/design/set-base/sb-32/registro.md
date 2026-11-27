@@ -5242,3 +5242,26 @@ Allegato unico: `originali/base.cesira.bound.Battutina-6.png`.
 ~~~text
 Edit only the patron on the RIGHT of the single attached Tecnica Manipolatoria illustration for Botte Micidiali. Replace the hunched patron whose face is buried against his shoulder with the newer patron design: an adult man seen in rear three-quarter view, with short dark curly hair, a clearly visible back of the head and nape, wearing a brown herringbone tweed jacket with a natural collar and coherent shoulders. He leans slightly toward Sergio to listen, his face turned away from the viewer and anonymous in shadow, not buried in his own jacket. His visible lower hand rests naturally near the table edge; his other hand stays out of sight, with no extra or detached limbs. Preserve Sergio EXACTLY as in the attached image: face, hair, body, petrol-blue suit, every arm and hand, cigarette, glass, bent leg and shoe resting on top of the round red backless stool. In particular keep Sergio's open hand resting against the patron's shoulder; redraw the patron underneath it without changing that hand. Preserve the stool, table, background, light, square opaque composition and hand-inked European comic style. Do not add a bench, crate, chair back, text, labels or new symbols. No extra arms or hands.
 ~~~
+
+
+#### Esito — Tecnica Manipolatoria — versione 7
+
+| Campo | Valore |
+|---|---|
+| bindingName | base.cesira.bound.Battutina |
+| promptSha256 | ad28156a0aee7790901c38c93ab913c80e7864fc296756cef1ce366fc494031e |
+| tool / model / date | image_gen.imagegen / non esposto / 2026-11-27 |
+| Allegati effettivi | unico: originali/base.cesira.bound.Battutina-6.png; SHA-256 ec24b696492abefa05a91097a48b90f95f614d72bc6f5be549543fe24dbd1407 |
+| Prompt riscritto | non esposto |
+| source | originali/base.cesira.bound.Battutina-7.png |
+| File restituito | C:/Users/gesucca/.codex/generated_images/01a21c59-f0e5-7c11-b61d-fb1fa3d1fad8/exec-5624546a-c6bb-41df-a61d-67ecc31af419.png |
+| sourceWidth / sourceHeight | 1254 / 1254 px |
+| sourceBytes / sourceSha256 | 2750633 / 9934001dee8fe409b88fa7b3b210ba9ade29f9741594c5f1ade7f8a8f0bebfe6 |
+| Anteprima | [WebP](anteprime/base.cesira.bound.Battutina-7.webp), 512 px, qualità 80 |
+| Associazione | unica risposta al prompt del giro 5, versione 7 |
+| Tentativi scartati | Nessuno; tutte le precedenti versioni conservate. |
+| Controllo a 60 px | Due figure, piede sulla seduta e bicchiere distinguibili; avventore di spalle, mani e dita minute. |
+| Anomalie visive | Abito blu petrolio. Sergio conserva posa, bicchiere, sigaretta e piede sulla seduta rossa senza spalliera. Avventore con giacca a spina di pesce, di spalle; mano bassa sul tavolo e mano di Sergio sulla spalla, raccordi e dita da giudicare ingranditi. Nessuna bandiera o scritta evidente. |
+| Giudizio del proprietario | In attesa. |
+
+Verifiche del giro 5: originale identico byte per byte al file restituito; anteprima WebP 512 × 512, qualità 80; vista a 60 px esaminata. `git diff --check`, `python scripts/check-rules.py` e controllo dei link nel registro verdi. Nessun rifiuto, rilancio o tentativo scartato. In attesa del giudizio sulla versione 7.
