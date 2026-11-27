@@ -5303,3 +5303,34 @@ Edit only the arm and hand arrangement around the RIGHT-HAND patron in the singl
 Verifiche del giro 6: originale identico byte per byte al file restituito; anteprima WebP 512 × 512, qualità 80; vista a 60 px esaminata. `git diff --check`, `python scripts/check-rules.py` e controllo dei link nel registro verdi. Nessun rifiuto, rilancio o tentativo scartato. In attesa del giudizio sulla versione 8.
 
 Giudizio del proprietario sulla versione 8 di Tecnica Manipolatoria (27 novembre 2026): «ora va bene». Tutte le carte del lotto hanno un giudizio favorevole; chiusura e decisioni restano alla regia.
+
+## Chiusura del lotto 6
+
+27 novembre 2026. Dopo sei giri di correzione tutte le 22 carte hanno il giudizio favorevole del proprietario; alla rassegna della regia: «Approvo, chiudi» ([D219](../../../set-base-decisioni.md#decisioni-del-proprietario)). Versioni scelte:
+
+| Carta | bindingName | Versione | Anteprima |
+|---|---|---:|---|
+| Messo in Conto | `base.cesira.LoMettoInConto` | 3 | [WebP](anteprime/base.cesira.LoMettoInConto-3.webp) |
+| Discutiamone in Privato | `base.cesira.bound.NeRiparliamoFuori` | 3 | [WebP](anteprime/base.cesira.bound.NeRiparliamoFuori-3.webp) |
+| Tecnica Manipolatoria | `base.cesira.bound.Battutina` | 8 | [WebP](anteprime/base.cesira.bound.Battutina-8.webp) |
+| Fare il Vago | `base.cesira.bound.FareIlVago` | 2 | [WebP](anteprime/base.cesira.bound.FareIlVago-2.webp) |
+| Opportuna Distrazione | `base.cesira.OhGuardaLa` | 3 | [WebP](anteprime/base.cesira.OhGuardaLa-3.webp) |
+| Buon Vecchio Ricatto | `base.cesira.Ricatto` | 1 | [WebP](anteprime/base.cesira.Ricatto.webp) |
+| Copione Già Visto | `base.cesira.LoSapevo` | 2 | [WebP](anteprime/base.cesira.LoSapevo-2.webp) |
+| Conto Salato | `base.cesira.ContoSalato` | 3 | [WebP](anteprime/base.cesira.ContoSalato-3.webp) |
+| Segreto di Pulcinella | `base.cesira.LoSannoTutti` | 3 | [WebP](anteprime/base.cesira.LoSannoTutti-3.webp) |
+| Scherzo Oltre il Limite | `base.cesira.Malelingue` | 2 | [WebP](anteprime/base.cesira.Malelingue-2.webp) |
+| Fiuto per gli Affari | `base.cesira.LoRivendo` | 1 | [WebP](anteprime/base.cesira.LoRivendo.webp) |
+| Prima gli Italiani | `base.rocco.PrimaIo` | 3 | [WebP](anteprime/base.rocco.PrimaIo-3.webp) |
+| Rinfrescata Arrogante | `base.rocco.bound.Colpetto` | 2 | [WebP](anteprime/base.rocco.bound.Colpetto-2.webp) |
+| Rialziamoci e Partite! | `base.rocco.bound.MiRialzo` | 4 | [WebP](anteprime/base.rocco.bound.MiRialzo-4.webp) |
+| (Dis)onore alla Bandiera | `base.rocco.bound.AlzoLaVoce` | 1 | [WebP](anteprime/base.rocco.bound.AlzoLaVoce.webp) |
+| Non Mi Hai Fatto Niente | `base.rocco.NeHoPreseDiPeggio` | 3 | [WebP](anteprime/base.rocco.NeHoPreseDiPeggio-3.webp) |
+| Nocche Sbucciate | `base.rocco.NoccheSbucciate` | 5 | [WebP](anteprime/base.rocco.NoccheSbucciate-5.webp) |
+| Stoico come un Busto di Bronzo | `base.rocco.Incassare` | 1 | [WebP](anteprime/base.rocco.Incassare.webp) |
+| E Allora...? | `base.rocco.EAllora` | 3 | [WebP](anteprime/base.rocco.EAllora-3.webp) |
+| Craniata Patriottica | `base.rocco.Capocciata` | 2 | [WebP](anteprime/base.rocco.Capocciata-2.webp) |
+| La Storia la Scrivono i Vincitori | `base.rocco.TeLoSpiegoIo` | 3 | [WebP](anteprime/base.rocco.TeLoSpiegoIo-3.webp) |
+| Testa Dura | `base.rocco.TestaDura` | 2 | [WebP](anteprime/base.rocco.TestaDura-2.webp) |
+
+Originali scelti verificati presenti in `originali/`, fuori da git; anteprime 512×512 WebP qualità 80. Note della regia per la passata di omogeneità (D206): il tatuaggio a punto interrogativo di Duccio cambia lato e verso del collo da una carta all’altra; Duccio ha spesso braccia muscolose, mentre la guida lo vuole molle; in (Dis)onore alla Bandiera 1 il tricolore si legge più di quanto chiedesse la nota, accettato dal proprietario con la versione. Nessuna integrazione nell’atlante in questo lotto. Nessun comportamento di gioco o atteso modificato.
