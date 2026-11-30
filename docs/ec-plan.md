@@ -9,9 +9,9 @@ dalla [tabella delle aree](aree-protette.md).
 >
 > - **In vigore:** confini di [E3](#decisioni): solo documenti e un simulatore indipendente, niente `server`, `client-web`,
 >   regolamento e documenti di set. Nomi delle valute: tappi e denti ([E2](#decisioni)).
-> - **In attesa:** revisione del [primo giro EC-0c](reports/ec/ec-0c.md), risultati E1 e domande 1–3.
-> - **Prossimo:** EC-0d con il proprietario, per la taratura e le consegne a CA-0f ed EC-1.
-> - **Decisioni da leggere:** E1, E5–E7.
+> - **In attesa:** nulla. EC-0c accettato dalla regia; le sue domande 1–3 hanno risposta in [E8](#decisioni).
+> - **Prossimo:** EC-0d, Fase A: proposta di taratura con l'obiettivo di [E8](#decisioni) e la prova di durata su set sintetici.
+> - **Decisioni da leggere:** E1, E4–E8.
 
 ## Obiettivo e chiusura
 
@@ -52,9 +52,9 @@ Non si riscrivono qui: si leggono.
 | Blocco | Cosa | Passo | Stato |
 |---|---|---|---|
 | EC-0a | Confronto dei sistemi di collezione dei giochi di carte digitali | diretto | fatto · [rapporto](reports/ec/ec-0a.md) |
-| EC-0b | Modello dell'economia 0.1 | a banco | in corso · [bozza](economia/modello.md) |
+| EC-0b | Modello dell'economia 0.1 | a banco | fatto · [bozza 0.1](economia/modello.md) |
 | EC-0c | Simulatore indipendente | diretto | fatto · [rapporto e misure](reports/ec/ec-0c.md) |
-| EC-0d | Taratura coi numeri, consegne a CA-0f ed EC-1, chiusura | con proposta | — |
+| EC-0d | Taratura coi numeri, consegne a CA-0f ed EC-1, chiusura | con proposta | prossimo |
 
 ### EC-0a — Confronto dei sistemi di collezione
 
@@ -96,7 +96,16 @@ Script Python in `tools/economia/`, senza dipendenze dal server ([E1](#decisioni
 
 ### EC-0d — Taratura e chiusura
 
-Titolo: numeri tarati col simulatore fino all'obiettivo di E1, modello 1.0, consegne a CA-0f ed EC-1, rapporto di chiusura.
+Con proposta, in due fasi. Obiettivo e punto di partenza di [E8](#decisioni).
+
+- **Fase A, proposta di taratura.** Il simulatore parte dal primo finale e misura ogni costruito come scelto dal giocatore fin dal
+  giorno 0 (non il più vicino). Poi prova le leve in quest'ordine: prima le regole che valgono per ogni set (contatore dei jolly,
+  jolly unico o per rarità, slot del personaggio, mercato), poi le ricompense in valuta, sempre coi numeri tondi. **Prova di durata**
+  ([E8](#decisioni), punto 3): gli stessi parametri su set sintetici, cioè il Set Base più un'espansione e un secondo set completo,
+  con mazzi-obiettivo sintetici dichiarati. Si mostra che cosa regge senza ritarare e che cosa va scelto per ogni set. Proposta breve,
+  STOP per il proprietario.
+- **Fase B, chiusura.** Il modello passa alla 1.0 coi numeri decisi; consegne a CA-0f (ricompense e tetti della carriera) ed EC-1
+  (che cosa il registro dei movimenti deve rappresentare); rapporto di chiusura.
 
 ## Decisioni
 
@@ -109,3 +118,4 @@ Titolo: numeri tarati col simulatore fino all'obiettivo di E1, modello 1.0, cons
 | E5 | 30 novembre 2026 | **Regole della variante D** ([E4](#decisioni)), alle proposte della regia. 1. Il mercato nero compra «solo le carte che eccedono la tua collezione»: le copie oltre la seconda (R02); P, Sergio e Duccio non si vendono. Nota a margine del proprietario: «completare il set base e le successive espansioni dovrà essere un achievement». 2. La vendita in denti ha un cambio molto peggiore di quella in tappi, con un tetto settimanale («sono d'accordo»). 3. Nessun giro che si ripaga da sé: busta comprata, carte rivendute, busta nuova perdono sempre valore («d'accordissimo»). 4. **Jolly unico o per rarità, da studiare:** «se uno utilizza un jolly per una comune, peggio per lui. i personaggi sono pochi, un jolly specifico per P non avrebbe tanto senso. potremmo fare che i personaggi non si possono ottenere con i jolly, e mantenere il jolly unico. va studiato». Il modello porta come ipotesi principale il jolly unico, che non dà personaggi; il simulatore lo confronta coi jolly per rarità. | proprietario, in sessione |
 | E6 | 30 novembre 2026 | **Che cos'è un «tier 2»** (questione 1 del [rapporto EC-0a](reports/ec/ec-0a.md#questioni-per-ec-0b)). Il proprietario: «diciamo che i mazzi tier2 sono quelli che abbiamo provato con le misure del set base: immagino che non siano i migliori in assoluto, e che il metagame si evolverà in modo diverso da quello trovato con le misure. sono però mazzi sicuramente più competitivi degli starter». Quindi: 1. i mazzi-obiettivo sono i sette costruiti di SB-21z ([guida di SB-22](reports/set-base/sb-22-prova.md)), riportati al Set Base in vigore; 2. l'assunzione è prudente: quei mazzi battono gli starter oltre il 70% coi bot, quindi se il simulatore li rende raggiungibili in una settimana lo è a maggior ragione un tier 2 vero; 3. i costruiti di Sergio e Duccio si misurano a parte, perché richiedono il personaggio dalle buste ([E5](#decisioni), punto 4); 4. nessun banco nuovo in EC-0: il simulatore conta solo le carte che mancano. | proprietario, in sessione, alla domanda della regia |
 | E7 | 30 novembre 2026 | **Correzioni alla bozza del modello 0.1** ([modello](economia/modello.md)). 1. Busta: «facciamo semmai 3 comuni, 2 non comuni e 1 rara». 2. Mercato nero: il proprietario ha letto il controllo del 40% come vendita di buste («vuoi far comporre al giocatore dei "pacchetti" sottobanco che sergio ti paga?»); le buste non si rivendono, ma il racconto resta: «molto bello come flavour di sergio che "ricicla" dei pacchetti e poi spaccia come nuovi a qualcun altro». 3. «Non sarebbe più coinvolgente far guadagnare abbastanza in un giorno da comprare almeno una busta? così la gente ha la soddisfazione di giocare»: il profilo normale guadagna una busta al giorno. 4. Personaggi nello slot alto solo se non posseduti: «sì. le buste personaggio se non hai altri personaggi da sbloccare non dovranno essere più acquistabili». 5. Alla registrazione gli starter base, gli avanzati dalla carriera: «sì». 6. Carta del nodo fra 3 di una rarità fissata dal nodo: «sì». 7. Cifre delle tappe e soglia dell'80% come primo tentativo: «boh credo di sì». 8. «Non possiamo fare numeri "brutti", tipo che una busta costa 731 tappi, dobbiamo fare delle cifre tonde e facilmente divisibili». | proprietario, in sessione |
+| E8 | 30 novembre 2026 | **Obiettivo free to play rivisto e durata nel tempo**, dopo il [primo giro EC-0c](reports/ec/ec-0c.md) (l'obiettivo «uno qualsiasi» era già raggiunto al giorno 0). Il proprietario: «sono d'accordo con le tue proposte, ma sulla 2 mi va bene un mazzo qualsiasi in due settimane». Quindi: 1. si parte dal **primo finale** della carriera principale, senza 100% né superboss; 2. l'obiettivo di E1 diventa: **il costruito che il giocatore sceglie**, uno qualsiasi dei cinque personaggi con starter, si completa entro **14 giorni** per l'80% del profilo normale (lettura della regia di «un mazzo qualsiasi»: ogni mazzo, non il più facile). 3. Il proprietario: «teniamo conto poi che noi stiamo facendo tutti questi ragionamenti sul solo set base, mentre in futuro aggiungeremo tante espansioni e forse nuovi set completi tipo un set base 2. facciamo in modo che non sia tutto da ritarare, e di prendere decisioni che consentano di funzionare anche in futuro». EC-0d quindi preferisce regole che valgono per ogni set a numeri tarati sul solo Set Base, e prova il modello anche con un'espansione e un secondo set sintetici. | proprietario, in sessione, alle proposte della regia |
