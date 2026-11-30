@@ -6615,3 +6615,13 @@ Prompt preventivi nel commit `57617f8`. Cinque generazioni, nessun rifiuto o ril
 | Tentativi scartati | Nessuno. |
 | Controllo a 60 px e anomalie | Battimano e avventore stordito leggibili; mani unite, spirali visibili e volto avventore riconoscibile. |
 | Giudizio del proprietario | In attesa. |
+
+### Furto con Destrezza — rimozione locale con maschera — 30 novembre 2026
+
+Giudizio del proprietario sulla versione 4: «Remove the area marked in the second image from the first image». Maschera fornita in chat: bianco sulla mano e sull’avambraccio appoggiati in basso a sinistra, nero sul resto. Un tentativo; versione 5.
+
+Allegati: originale `originali/com.Steal-4.png`, SHA-256 `5babff65dca533eadd72a6d498c7a45494b3e183d395bcf22ba666e525adb013`; maschera del proprietario in chat, file e impronta non esposti.
+
+~~~text
+Edit the colour illustration using the supplied black-and-white mask. Remove only Sergio's resting hand and the visible forearm at the bottom left, inside the white marked area. Reconstruct the counter surface and clothing naturally. The black area is protected: preserve Sergio's other arm and hand stealing the drink, the drink, the distracted patron, both faces, composition, lighting, colours and inked texture. Do not add any new hand or limb. Keep the square opaque full-bleed illustration.
+~~~
