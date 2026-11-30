@@ -6432,3 +6432,13 @@ Prompt preventivi nel commit `7d459a3`. Sei generazioni, nessun rifiuto o rilanc
 | Tentativi scartati | Nessuno. |
 | Controllo a 60 px e anomalie | Due teste e spinta leggibili; mani raccolte davanti al busto. |
 | Giudizio del proprietario | In attesa. |
+
+### Svegliaaah! — rimozione locale con maschera — 30 novembre 2026
+
+Giudizio del proprietario sulla versione 3: «Remove the area marked in the second image from the first image». Maschera fornita in chat: bianco sul braccio laterale di Mara, nero sul resto. Originale recuperato dal percorso Windows corretto e identico alla versione 3 conservata. Un solo tentativo; versione 4.
+
+Allegati effettivi: originale `originali/base.com.AcquaInFaccia-3.png` (SHA-256 `860b6427a18acbb9174b3d72524d0cbd1e95c12d473f4569e762f8ac8fc16580`), maschera del proprietario in chat (file e impronta non esposti).
+
+~~~text
+Edit the colour illustration using the supplied black-and-white mask: remove only the extra arm and hand hanging down along the left side of Mara, in the white marked region. Reconstruct the clothing and background naturally where that arm was. The black region is protected: preserve the rest of the illustration, including Mara's face, her arm holding the glass, the glass opening, the water stream and the recipient's face and pose. Keep the original square opaque composition, colours, ink lines and painted texture. Do not add any new limb, text or border.
+~~~
