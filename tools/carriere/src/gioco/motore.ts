@@ -1,9 +1,11 @@
 // CA-0a: stato del giro e dell'account, condizioni e avanzamento dentro i nodi. Funzioni pure, senza React né browser:
-// le stesse le usano l'interfaccia e le prove. Le regole sono quelle della proposta (prototipo-fase-a.md, «Il formato dei dati»),
+// le stesse le usano l'interfaccia e le prove. Dalla CA-0g (G0) il motore è dello strumento, condiviso col prototipo e col client;
+// le tracce di conformità (tools/carriere/tracce/) dicono che cosa deve fare chi lo riscrive.
+// Le regole sono quelle della proposta (prototipo-fase-a.md, «Il formato dei dati»),
 // con le risposte del proprietario P2 (battute di ritento a turno), P3 (la sconfitta che apre un ramo porta lì da sola) e P7 (finali).
 import {usciteDi, type Achievement, type Battuta, type Carriera, type Catena, type Condizione, type Destinazione, type Esito, type Nodo, type Opzione, type Partita,
-  type Passo, type Rif, type Scelta} from '../../../tools/carriere/src/formato.ts';
-import {idFinale, slug} from '../../../tools/carriere/src/converti.ts';
+  type Passo, type Rif, type Scelta} from '../formato.ts';
+import {idFinale} from '../nomi.ts';
 
 export type Scena = {sfondo?: string; variante?: string; sprite: Record<string, string>};  // sprite: id -> posa ('' = la prima)
 

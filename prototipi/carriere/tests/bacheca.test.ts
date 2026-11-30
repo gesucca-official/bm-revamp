@@ -57,7 +57,7 @@ test('puntine e spilli tutti diversi, scelti dai dati; «sei qui» è una puntin
 
 // Fase D: la mappa vera come bacheca.
 import {catenaria, disponi, pendenza, sporco, FORME, DI_PLASTICA} from '../src/bacheca.ts';
-import {entra, nuovoAccount, nuovoGiro, salta, scegli, vinci, type Stato} from '../src/motore.ts';
+import {entra, nuovoAccount, nuovoGiro, salta, scegli, vinci, type Stato} from '../../../tools/carriere/src/gioco/motore.ts';
 import {tutorial} from './aiuto.ts';
 import type {Carriera} from '../../../tools/carriere/src/formato.ts';
 

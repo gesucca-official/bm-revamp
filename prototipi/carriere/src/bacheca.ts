@@ -2,8 +2,8 @@
 // mappa e dal loro stato ai punti della bacheca (righe di lettere nelle scanalature, ciascuna con il suo spillo), alle cordicelle fra gli
 // spilli e ai finali in fondo, con le imperfezioni di ogni lettera decise dai dati (stesso nodo, stessa «e» storta).
 import type {Carriera} from '../../../tools/carriere/src/formato.ts';
-import {caselle, archi, disposizione, statiMappa, idCasellaFine, type StatoNodo} from './mappa.ts';
-import {entra, finali, nuovoAccount, nuovoGiro, perdi, salta, scegli, vinci, type Stato} from './motore.ts';
+import {caselle, archi, disposizione, statiMappa, idCasellaFine, type StatoNodo} from '../../../tools/carriere/src/gioco/mappa.ts';
+import {entra, finali, nuovoAccount, nuovoGiro, perdi, salta, scegli, vinci, type Stato} from '../../../tools/carriere/src/gioco/motore.ts';
 
 /** Una lettera di plastica: rotazione in gradi, spostamento verticale in frazioni dell'altezza, colore della plastica. */
 export type Lettera = {c: string; ruota: number; dy: number; colore: string; manca?: true};

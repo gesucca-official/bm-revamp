@@ -7,11 +7,11 @@ import fs from 'node:fs';
 import {converti} from '../../../tools/carriere/src/converti.ts';
 import {valida} from '../../../tools/carriere/src/valida.ts';
 import {controllaGrafo} from '../../../tools/carriere/src/grafo.ts';
-import {disposizione, statiMappa} from '../src/mappa.ts';
+import {disposizione, statiMappa} from '../../../tools/carriere/src/gioco/mappa.ts';
 import {componi, seiQui} from '../src/bacheca.ts';
-import {avanti, entra, nodo, nuovoAccount, nuovoGiro, perdi, salta, scegli, scegliCatena, scegliGiocatore, valuta, vinci, vista, type Stato} from '../src/motore.ts';
+import {avanti, entra, nodo, nuovoAccount, nuovoGiro, perdi, salta, scegli, scegliCatena, scegliGiocatore, valuta, vinci, vista, type Stato} from '../../../tools/carriere/src/gioco/motore.ts';
 import {numeri, percorsi} from '../src/percorsi.ts';
-import {ritenta as ritentaS} from '../src/motore.ts';
+import {ritenta as ritentaS} from '../../../tools/carriere/src/gioco/motore.ts';
 import {carriera, cast} from './aiuto.ts';
 import type {Carriera, Cast} from '../../../tools/carriere/src/formato.ts';
 

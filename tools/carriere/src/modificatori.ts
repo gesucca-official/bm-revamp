@@ -1,6 +1,6 @@
 // CA-0e: il catalogo dei modificatori di incontro (docs/carriere/modificatori.md, formato 0.2, F11 e F12) e i suoi controlli. Funzioni
 // pure: il file lo legge serbatoio.ts. La tabella di M3 è la fonte unica; i limiti dei parametri sono quelli di M2.
-import {slug} from './converti.ts';
+import {slug} from './nomi.ts';
 import type {Carriera, Cast, Catena, Partita, Rif} from './formato.ts';
 
 /** Le cinque primitive del regolamento 2.3 (R08a (4)); Mazzo non c'è (DC5 (5)). */

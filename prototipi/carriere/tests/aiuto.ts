@@ -4,7 +4,7 @@ import {converti} from '../../../tools/carriere/src/converti.ts';
 import type {Carriera, Cast} from '../../../tools/carriere/src/formato.ts';
 
 const leggi = (p: string) => fs.readFileSync(new URL(p, import.meta.url), 'utf8');
-export const cast = JSON.parse(leggi('../dati/cast.json')) as Cast;
+export const cast = JSON.parse(leggi('../../../tools/carriere/cast.json')) as Cast;
 export const mdTutorial = leggi('../../../docs/design/carriere/tutorial-dialoghi.md');
 export const mdProva = leggi('../storie/prova.md');
 

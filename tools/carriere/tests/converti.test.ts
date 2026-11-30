@@ -7,7 +7,7 @@ import {converti, leggiCondizione} from '../src/converti.ts';
 import type {Cast, Nodo, Passo} from '../src/formato.ts';
 
 const leggi = (p: string) => fs.readFileSync(new URL(p, import.meta.url), 'utf8');
-const cast = JSON.parse(leggi('../../../prototipi/carriere/dati/cast.json')) as Cast;
+const cast = JSON.parse(leggi('../cast.json')) as Cast;
 const tutorial = leggi('../../../docs/design/carriere/tutorial-dialoghi.md');
 const prova = leggi('../../../prototipi/carriere/storie/prova.md');
 const errori = (md: string) => converti(md, cast, 'prova').problemi.filter(p => p.livello === 'errore').map(p => p.messaggio);

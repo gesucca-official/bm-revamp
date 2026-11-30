@@ -6,14 +6,14 @@
 // Un orologio solo, che si ferma mentre si legge un cartoncino o la legenda; con il movimento ridotto del sistema niente si muove.
 import {useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode} from 'react';
 import type {Carriera} from '../../../../tools/carriere/src/formato.ts';
-import {avversari, entra, finali, nodo as trovaNodo, ottieniAchievement, risolvi, type Evento, type Stato} from '../motore.ts';
+import {avversari, entra, finali, nodo as trovaNodo, ottieniAchievement, risolvi, type Evento, type Stato} from '../../../../tools/carriere/src/gioco/motore.ts';
 import {caso, catenaria, CARATTERE_LETTERA, componi, disponi, latoPuntina, SCALA, seiQui as dovePuntina, sporco, spilloDi, LEGENDA, ROSSO_SEI_QUI, type Pt, type Punto} from '../bacheca.ts';
 import {cerchioEvidenziatore, inizioRisalto, TEMPI_RISALTO} from '../movimentiBacheca.ts';
 import {chiusiOra, filiDaRiprendere, soloLePiuCorte, filoPenzolante, strappi, tempiFilo, TEMPI_FILO, TEMPO_STRAPPI} from '../movimentiBacheca.ts';
 import {agitazione, alPosto, ampiezzaFilo, angoloPostit, cadutaLettera, DURATA_ANGOLO, durataMosca, filoMosso, letteraAllentata, mosca, oscillazioneDi,
   PASSO_CORDICELLE, pianoMosca, premioLettere, PREMIO_LETTERE, prossimoAngolo, toccataMosca, VOLO, type PianoMosca,
   ritmo, scoperti, siAllenta, staccoPostit, TEMPI, tremolio, trovaLettera, viaggio, type Allentata} from '../movimentiBacheca.ts';
-import {disposizione, type StatoNodo} from '../mappa.ts';
+import {disposizione, type StatoNodo} from '../../../../tools/carriere/src/gioco/mappa.ts';
 import {nomeDi, nomeSblocco} from './dati.ts';
 import {CorniceDisegnata, Cordicella, Definizioni, PenzolaCordicella, FELTRO, FETTA_CORNICE, Freccia, immagine, percorsiCordicella, Postit, Puntina, Riga, Sporco, Stella} from './disegno.tsx';
 import {useMovimentoRidotto} from './Ritratto.tsx';

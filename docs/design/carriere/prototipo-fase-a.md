@@ -8,7 +8,7 @@
 ## In breve
 
 - **Una carriera è un file JSON generato dal markdown,** con nodi, achievement e sblocchi obbligatori. I personaggi, le espressioni e gli
-  asset stanno in un **cast** condiviso, scritto dalla regia ([`dati/cast.json`](../../../prototipi/carriere/dati/cast.json)).
+  asset stanno in un **cast** condiviso, scritto dalla regia ([`dati/cast.json`](../../../tools/carriere/cast.json)).
 - **Un nodo è una tappa della mappa:** una sequenza di passi senza rami (battute, regia, partite, segni, sblocchi) che finisce con
   un'uscita. Gli archi sono l'uscita, le opzioni di una scelta e la sconfitta che apre un ramo.
 - **Il markdown resta quello di oggi** ([formato delle scene](README.md#come-si-scrivono-le-scene)), più comandi brevi fra parentesi
@@ -56,7 +56,7 @@ validità con messaggi per percorso (domanda T1).
 | **Condizione** | `{segno, uguale?}`, `{visto}`, `{vinto}`, `{perso}`, `{esplorato}`, `{achievement}`, `{giri}`, `{non}`, `{tutti}`, `{uno}` | `visto`, `vinto`, `perso` valgono nel giro; `esplorato`, `achievement`, `giri` sull'account |
 | **Achievement** | `id`, `titolo`, `descrizione`, `nascosto?`, `quando?`, `indizi` | lo dà un passo `[Achievement: …]` oppure la condizione `quando`; gli indizi sono progressivi: si mostra l'ultimo la cui condizione vale |
 
-**Il cast** ([`dati/cast.json`](../../../prototipi/carriere/dati/cast.json)) non fa parte della carriera: per ogni personaggio nome, alias,
+**Il cast** ([`dati/cast.json`](../../../tools/carriere/cast.json)) non fa parte della carriera: per ogni personaggio nome, alias,
 espressioni ammesse, velocità del testo e ritratto (`ritratti/mara-{espressione}.webp`); la combriccola è una figura in ombra con lo
 sprite delle sagome; gli sfondi con le varianti e gli sprite con le pose e la scala (la combriccola a due terzi, come dice la
 [specifica](specifica-asset.md#figure-in-ombra)). I percorsi sono relativi a `docs/design/carriere/asset/tutorial/`: gli asset non si copiano.

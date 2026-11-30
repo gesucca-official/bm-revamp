@@ -22,7 +22,7 @@ Una riga della tabella di M3 per modificatore, con cinque colonne:
 - **Parametri:** in `codice`, `nome: valore` separati da `;`; un valore con più posti li separa con `,`.
 
 Un **posto** è `giocatore` (chi gioca la carriera), `computer` (tutti i computer della partita) oppure l'identificativo di un
-avversario nel cast (`prototipi/carriere/dati/cast.json`), per esempio `sergio`.
+avversario nel cast (`tools/carriere/cast.json`), per esempio `sergio`.
 
 ## M2 — Parametri
 

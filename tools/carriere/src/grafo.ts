@@ -3,7 +3,7 @@
 // davvero. Gli atomi dell'account (esplorato, achievement, finale) dipendono da altri giri: valgono «forse», cioè tutte e due le
 // possibilità (decisione T6 della regia), con un tetto di 200 000 stati.
 import {usciteDi, type Carriera, type Condizione, type Destinazione, type Esito, type Passo} from './formato.ts';
-import {idFinale} from './converti.ts';
+import {idFinale} from './nomi.ts';
 import {assentiDalTavolo, type Catalogo} from './modificatori.ts';
 
 export const TETTO_STATI = 200_000;

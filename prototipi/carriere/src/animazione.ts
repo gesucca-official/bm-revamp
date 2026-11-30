@@ -92,7 +92,7 @@ export const trasformazione = (p: Posa, h: number, base = '') =>
 
 // ---------------------------------------------------------------------------------------------------------------------------------
 // Maglia: l'immagine si piega su una griglia di vertici. Pochi punti di controllo, in coordinate dell'immagine (0–1), scritti nel cast
-// per personaggio (dati/cast.json, «animazione.maglia»): il perno del collo, la zona della testa (che annuisce e si inclina) e quella del
+// per personaggio (tools/carriere/cast.json, «animazione.maglia»): il perno del collo, la zona della testa (che annuisce e si inclina) e quella del
 // busto (che respira). Valgono per tutte le espressioni del personaggio, che hanno la stessa inquadratura (specifica degli asset).
 
 const lisca = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };

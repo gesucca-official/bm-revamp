@@ -6,7 +6,7 @@ import {AMPIEZZE_TESTA, avvicina, CHI_REAGISCE, comparsa, DURATA_ENTRATA, gradiT
 import {componiPixel, erodi, pesoEllisse} from '../src/ui/maglia.ts';
 import {FERMA, LIVELLI, zonaCast, boccaAllineata, boccaAltra, cambiatiFuoriBocca, deforma, modo, movimento, trasformazione, zonaBocca} from '../src/animazione.ts';
 import type {Cast} from '../../../tools/carriere/src/formato.ts';
-import castJson from '../dati/cast.json' with {type: 'json'};
+import castJson from '../../../tools/carriere/cast.json' with {type: 'json'};
 
 const cast = castJson as unknown as Cast;
 // I ritratti di scena veri: i segnaposto del mockup della principale (cartoncini fermi, senza maglia) sono a parte.

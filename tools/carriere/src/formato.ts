@@ -171,7 +171,7 @@ export type ZonaBocca = {u: number; v: number; ru: number; rv: number};
 /** La bocca del cast: la zona del personaggio e, se un'espressione ha la bocca altrove, la sua zona (solo per quella). */
 export type BoccaCast = ZonaBocca & {espressioni?: Record<string, ZonaBocca>};
 
-/** Cast condiviso fra le carriere (dati/cast.json), scritto dalla regia: nomi, espressioni, velocità, asset. */
+/** Cast condiviso fra le carriere (tools/carriere/cast.json), scritto dalla regia: nomi, espressioni, velocità, asset. */
 export type Cast = {
   radiceAsset: string;
   // espressioniFuture: previste ma ancora senza ritratto (P8); il convertitore le rifiuta con un messaggio che lo dice.

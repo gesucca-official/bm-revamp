@@ -2,9 +2,8 @@
 // Con le risposte del proprietario: P2 (una battuta di ritento a turno), P3 (la sconfitta che apre un ramo porta lì da sola), P7 (finali).
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {avanti, completa, entra, finali, indizio, nuovoAccount, nuovoGiro, ottieniAchievement, perdi, ritenta, salta, scegli, vinci, vista, type Evento, type Stato} from '../src/motore.ts';
-import {fermate} from '../src/ui/testo.ts';
-import type {Carriera} from '../../../tools/carriere/src/formato.ts';
+import {avanti, completa, entra, finali, indizio, nuovoAccount, nuovoGiro, ottieniAchievement, perdi, ritenta, salta, scegli, vinci, vista, type Evento, type Stato} from '../src/gioco/motore.ts';
+import type {Carriera} from '../src/formato.ts';
 import {prova, tutorial} from './aiuto.ts';
 
 /** Una piccola partita scritta: ogni mossa è una funzione del motore; gli eventi si accumulano. */
@@ -160,12 +159,4 @@ test('l\'achievement della bacheca: una volta sola, senza toccare lo stato di pr
   assert.ok(r.stato.account.achievement.includes('al-suo-posto') && !s.account.achievement.includes('al-suo-posto'), 'senza toccare lo stato di prima');
   assert.deepEqual(r.eventi, [{tipo: 'achievement', achievement: 'al-suo-posto'}]);
   assert.deepEqual(ottieniAchievement(c, r.stato, 'al-suo-posto').eventi, [], 'una volta sola');
-});
-
-test('le frasi di Piera si dividono dopo i puntini solo se hanno stacchi', () => {
-  // Dalla Fase F i pezzi sono le fermate con lo stacco (testo.ts): dopo ogni «...» seguito da altro testo.
-  const testo = 'Ma chi è... che ce l\'ha... col mio Grappino...';
-  const stacchi = (con: boolean) => fermate(testo, con, [0]).filter(f => f.stacco).map(f => testo.slice(0, f.pos));
-  assert.deepEqual(stacchi(true), ['Ma chi è...', 'Ma chi è... che ce l\'ha...']);
-  assert.deepEqual(stacchi(false), []);
 });

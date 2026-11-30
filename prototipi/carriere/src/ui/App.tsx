@@ -2,7 +2,7 @@
 import {useCallback, useEffect, useRef, useState} from 'react';
 import {LIVELLI, type Livello} from '../animazione.ts';
 import type {Carriera} from '../../../../tools/carriere/src/formato.ts';
-import {nuovoAccount, nuovoGiro, vista, type Evento, type Stato} from '../motore.ts';
+import {nuovoAccount, nuovoGiro, vista, type Evento, type Stato} from '../../../../tools/carriere/src/gioco/motore.ts';
 import {carriere, nomeSblocco} from './dati.ts';
 import {Gioco} from './Gioco.tsx';
 import {Bacheca} from './Bacheca.tsx';

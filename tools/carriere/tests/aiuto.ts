@@ -1,11 +1,11 @@
-// Carriere convertite per le prove dello strumento: il tutorial e la mini-carriera di prova (cast del prototipo).
+// Carriere convertite per le prove dello strumento: il tutorial e la mini-carriera di prova (cast dello strumento).
 import fs from 'node:fs';
 import {converti} from '../src/converti.ts';
 import type {Carriera, Cast} from '../src/formato.ts';
 import {leggiCatalogo} from '../src/modificatori.ts';
 
 const leggi = (p: string) => fs.readFileSync(new URL(p, import.meta.url), 'utf8');
-export const cast = JSON.parse(leggi('../../../prototipi/carriere/dati/cast.json')) as Cast;
+export const cast = JSON.parse(leggi('../cast.json')) as Cast;
 export const mdTutorial = leggi('../../../docs/design/carriere/tutorial-dialoghi.md');
 export const mdProva = leggi('../../../prototipi/carriere/storie/prova.md');
 export const mdPrincipale = leggi('../../../docs/design/carriere/principale-dialoghi.md');

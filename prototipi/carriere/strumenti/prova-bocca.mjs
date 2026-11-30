@@ -6,8 +6,10 @@
 // Uso: node strumenti/prova-bocca.mjs <uscita.jpg> [ritratti, per esempio piera-offesa,mara-contenta; tutti se manca]
 import {chromium} from '@playwright/test';
 import fs from 'node:fs';
+import {fileURLToPath} from 'node:url';
 
 const [out, quali] = process.argv.slice(2);
+const CAST = '/@fs/' + fileURLToPath(new URL('../../../tools/carriere/cast.json', import.meta.url)).replaceAll('\\', '/');
 const porta = Number(process.env.BM_PORT ?? 4330);
 const R = 'C:/_simone/claude/bm-revamp-on-laptop/docs/design/carriere/asset/tutorial/ritratti/';
 const tutti = fs.readdirSync(R).filter(f => f.endsWith('.webp') && !f.endsWith('-bocca.webp') && !f.includes('esasperat')).map(f => f.replace('.webp', ''));
@@ -18,10 +20,10 @@ let rosso = false;
 try {
   const page = await browser.newPage({viewport: {width: 1300, height: 560}});
   await page.goto(`http://127.0.0.1:${porta}/`);
-  const esiti = await page.evaluate(async ([ritratti, R]) => {
+  const esiti = await page.evaluate(async ([ritratti, R, CAST]) => {
     const {boccaAllineata, cambiatiFuoriBocca, zonaBocca, zonaCast} = await import('/src/animazione.ts');
     const {componiBocca, differenza} = await import('/src/ui/maglia.ts');
-    const cast = (await import('/dati/cast.json')).default;
+    const cast = (await import(CAST)).default;
     const carica = src => { const i = new Image(); i.src = src; return i.decode().then(() => i); };
     const url = n => `/@fs/${R}${n}.webp`;
     const pixel = s => { const c = Object.assign(document.createElement('canvas'), {width: 1024, height: 1536}); const g = c.getContext('2d', {willReadFrequently: true}); g.drawImage(s, 0, 0, 1024, 1536); return g.getImageData(0, 0, 1024, 1536).data; };
@@ -73,7 +75,7 @@ try {
     const tutti = Object.assign(document.createElement('canvas'), {width: 1290, height: 330 * fogli.length}), tg = tutti.getContext('2d');
     for (let i = 0; i < fogli.length; i++) tg.drawImage(await carica(fogli[i]), 0, i * 330);
     return {righe, foglio: tutti.toDataURL('image/jpeg', 0.8)};
-  }, [ritratti, R]);
+  }, [ritratti, R, CAST]);
   fs.writeFileSync(out, Buffer.from(esiti.foglio.split(',')[1], 'base64'));
   for (const r of esiti.righe) {
     if (r.storta) { console.log(`${r.nome}: la versione «-bocca» non è allineata al ritratto (${(r.scarto * 100).toFixed(1)}% dei punti cambia fuori dalla bocca): il lettore non la usa`); continue; }

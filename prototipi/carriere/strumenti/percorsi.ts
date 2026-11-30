@@ -2,7 +2,7 @@
 // node --experimental-strip-types strumenti/percorsi.ts [--elenco]   (dalla cartella del prototipo)
 import {CARRIERE, convertiCarriera, leggiCast} from './carriere.ts';
 import {numeri, percorsi, type Percorso} from '../src/percorsi.ts';
-import {nuovoAccount} from '../src/motore.ts';
+import {nuovoAccount} from '../../../tools/carriere/src/gioco/motore.ts';
 
 const cast = leggiCast();
 const elenco = process.argv.includes('--elenco');

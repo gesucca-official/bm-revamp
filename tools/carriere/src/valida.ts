@@ -1,7 +1,7 @@
 // CA-0a: controllo di validità dei dati di una carriera, scritto a mano (decisione T1 della regia; il JSON Schema arriva in CA-0).
 // Controlla forma e riferimenti del JSON, anche se non viene dal convertitore: ogni errore dice il percorso del campo.
 import {FORMATO, type Carriera, type Cast} from './formato.ts';
-import {slug} from './converti.ts';
+import {slug} from './nomi.ts';
 
 type Oggetto = Record<string, unknown>;
 const ID = /^[a-z0-9]+(?:[-_][a-z0-9]+)*$/;

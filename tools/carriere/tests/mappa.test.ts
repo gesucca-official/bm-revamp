@@ -1,8 +1,8 @@
 // Disposizione e stati della mappa lungo due giri.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {disposizione, statiMappa} from '../src/mappa.ts';
-import {entra, nuovoAccount, nuovoGiro, salta, scegli} from '../src/motore.ts';
+import {disposizione, statiMappa} from '../src/gioco/mappa.ts';
+import {entra, nuovoAccount, nuovoGiro, salta, scegli} from '../src/gioco/motore.ts';
 import {prova} from './aiuto.ts';
 
 test('mappa: disposizione a colonne e stati dei nodi lungo due giri', () => {

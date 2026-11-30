@@ -2,8 +2,8 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {caso, catenaria, componi, type Composizione} from '../src/bacheca.ts';
-import {entra, nuovoAccount, nuovoGiro, perdi, ritenta, salta, scegli, vinci, vista, type Stato} from '../src/motore.ts';
-import {statiMappa} from '../src/mappa.ts';
+import {entra, nuovoAccount, nuovoGiro, perdi, ritenta, salta, scegli, vinci, vista, type Stato} from '../../../tools/carriere/src/gioco/motore.ts';
+import {statiMappa} from '../../../tools/carriere/src/gioco/mappa.ts';
 import {filiDaRiprendere, filoPenzolante, scoperti, tempiFilo, TEMPI, TEMPI_FILO} from '../src/movimentiBacheca.ts';
 import type {Carriera} from '../../../tools/carriere/src/formato.ts';
 import {prova, tutorial} from './aiuto.ts';

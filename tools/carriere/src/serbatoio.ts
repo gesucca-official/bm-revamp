@@ -17,7 +17,7 @@ export const leggiManifest = (): Manifest => JSON.parse(fs.readFileSync(new URL(
 // Le carriere (tutorial, prova del prototipo, campagna principale con i dialoghi veri): l'elenco è il manifest.
 export const CARRIERE: Voce[] = Object.entries(leggiManifest()).map(([id, m]) =>
   ({file: new URL(m.storia, radice), fonte: m.storia, id, versione: m.versione}));
-export const FILE_CAST = 'prototipi/carriere/dati/cast.json';
+export const FILE_CAST = 'tools/carriere/cast.json';
 
 export const leggiCast = (): Cast => JSON.parse(fs.readFileSync(new URL(FILE_CAST, radice), 'utf8')) as Cast;
 // CA-0e: il catalogo dei modificatori di incontro (formato 0.2, F11), normativo e condiviso fra le carriere.

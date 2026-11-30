@@ -4,17 +4,12 @@
 // Sintassi del markdown: docs/design/carriere/prototipo-fase-a.md, «Come si scrive nel markdown».
 import {FORMATO, usciteDi, type Achievement, type Battuta, type Carriera, type Catena, type Cast, type Condizione, type Destinazione, type Esito, type Nodo, type Opzione, type Partita,
   type Passo, type Problema, type Rif, type Scelta} from './formato.ts';
+import {slug} from './nomi.ts';
 
 export type Risultato = {carriera: Carriera; problemi: Problema[]};
 
 type Blocco = {testo: string; riga: number; elenco: boolean};
 type Rinvio = {grezzo: string; riga: number; applica: (d: Destinazione) => void};
-
-export const slug = (s: string): string => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
-  .replace(/['’]/g, ' ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-
-/** L'id di un finale: il titolo in minuscolo con trattini, o l'esito se non ha titolo. */
-export const idFinale = (d: {fine: Esito; finale?: string}) => d.finale ? slug(d.finale) : d.fine;
 
 /** L'espressione da mostrare al posto di una senza ritratto, se il cast la dichiara (mockup 0.3.7): prima la voce esatta, poi «*». */
 const ripiego = (p: Cast['personaggi'][string], e: string): string | undefined => {

@@ -1,5 +1,5 @@
 // Dati del prototipo nel browser: cast, carriere generate da `Convert` (dati/generati, ignorati da git), asset letti dal loro posto.
-import castJson from '../../dati/cast.json';
+import castJson from '../../../../tools/carriere/cast.json';
 import tutorialJson from '../../dati/generati/tutorial.json';
 import provaJson from '../../dati/generati/prova.json';
 import principaleJson from '../../dati/generati/principale.json';

@@ -96,3 +96,11 @@ test('una battuta vuota è subito completa', () => {
   assert.ok(s.completo);
   assert.deepEqual(tocca(s, fermate('', false, [0]), 0), {usato: false});
 });
+
+test('le frasi di Piera si dividono dopo i puntini solo se hanno stacchi', () => {
+  // Dalla Fase F i pezzi sono le fermate con lo stacco (testo.ts): dopo ogni «...» seguito da altro testo.
+  const testo = 'Ma chi è... che ce l\'ha... col mio Grappino...';
+  const stacchi = (con: boolean) => fermate(testo, con, [0]).filter(f => f.stacco).map(f => testo.slice(0, f.pos));
+  assert.deepEqual(stacchi(true), ['Ma chi è...', 'Ma chi è... che ce l\'ha...']);
+  assert.deepEqual(stacchi(false), []);
+});

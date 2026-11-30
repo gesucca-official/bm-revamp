@@ -570,14 +570,14 @@ come erano.
   `docs/design/carriere/principale-dialoghi.md`. La storia segnaposto
   [`storie/principale.md`](../../../prototipi/carriere/storie/principale.md) resta come storia, con una nota in testa, e non è più
   registrata.
-- **Il cast** ([`dati/cast.json`](../../../prototipi/carriere/dati/cast.json)): i ripieghi delle espressioni e degli sfondi (sotto) e
+- **Il cast** ([`dati/cast.json`](../../../tools/carriere/cast.json)): i ripieghi delle espressioni e degli sfondi (sotto) e
   l'alias «Un signore» di Sergio.
 - **Le prove della principale** ([`tests/principale.test.ts`](../../../prototipi/carriere/tests/principale.test.ts)) leggono i dialoghi:
   F1, F2 e F3 sono scene (nell'ordine del file); la sconfitta della catena va al nodo F3, che dà «Sedici euro» e chiude con il finale;
   la cordicella rossa visibile su una bacheca nuova è III5 → F3; le piste di II1 si scelgono con le etichette del testo; il rientro dopo
   lo sgombero si legge dai segni `chiave` e `via-atto-3` (il segnaposto aveva un segno `rientro` che il testo non usa).
 - **Il tutorial:** [`tests/converti.test.ts`](../../../prototipi/carriere/tests/converti.test.ts) conta 49 battute (erano 44: le cinque
-  della combriccola nell'epilogo); [`tests/motore.test.ts`](../../../prototipi/carriere/tests/motore.test.ts) legge le battute
+  della combriccola nell'epilogo); [`tests/motore.test.ts`](../../../tools/carriere/tests/motore.test.ts) legge le battute
   dell'epilogo prima dell'achievement. Attesi cambiati per il commit `1040bdc`.
 - **Le catture:** [`strumenti/catture-principale.mjs`](../../../prototipi/carriere/strumenti/catture-principale.mjs) usa le etichette del
   testo («con Beppe, a raccogliere…»), controlla F3 sulla bacheca nuova e giocata come scena, e scrive `p37d-*`.
