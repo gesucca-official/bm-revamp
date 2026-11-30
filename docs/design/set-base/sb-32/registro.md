@@ -7227,6 +7227,18 @@ Prompt preventivi nel commit `900e1a0`. Due richieste riuscite, nessun rifiuto n
 | Tentativi scartati | Nessuno; versione 1 conservata. |
 | Controllo a 60 px | Due aperture e due superfici del liquido visibili; forma incoerente. |
 | Anomalie visive | Il livello è sotto il bordo superiore, ma una seconda apertura con bordo e liquido compare nella parete anteriore: forma impossibile e liquido duplicato. Nessuna persona o mano, testo, etichetta o marca visibile; nessuna ripresa evidente di elementi di card.png (non allegato). |
-| Giudizio del proprietario | In attesa. |
+| Giudizio del proprietario | riprova l'amaro |
 
 Verifiche del giro: `git diff --check` verde; `python scripts/check-rules.py` verde; `python scripts/check-links.py docs/design/set-base/sb-32/registro.md` verde, nessun link rotto. Originali identici byte per byte ai file restituiti; entrambe le anteprime WebP 512 × 512, qualità 80; pagina con 17 carte e versioni precedenti conservate. Lotto aperto; nessun push.
+
+### Secondo giro di correzioni — Lotto 8 — 30 novembre 2026
+
+Giudizio del proprietario: «riprova l'amaro». Una richiesta per Amaro, versione 3; nessun nuovo giudizio su Mescolone 2. Si riparte dalla versione 1 per non trascinare la doppia apertura della versione 2. Correzione locale con il solo originale da correggere; versioni precedenti conservate, lotto aperto.
+
+#### base.items.AmaroNelBicchiereDiPlastica — versione 3
+
+Allegato unico: `originali/base.items.AmaroNelBicchiereDiPlastica.png`, SHA-256 `18937efa1730834690f38afe563b826bffc60ab3db2d260db0000c3fc7a7d9d7`.
+
+~~~text
+Edit attachment 1. Keep exactly one white disposable plastic cup with one continuous outer wall, one base and ONE opening at the top, bounded by ONE rolled rim. Reduce the amount of dark brown herbal liqueur so that it is clearly below the brim. Inside the existing top opening, paint a broad empty ivory inner wall descending from the back rim to ONE recessed dark oval liquid surface. The opaque front wall naturally hides the front portion of that liquid surface. The drink must only be visible THROUGH THE TOP OPENING. The entire exterior front wall must remain solid, opaque white plastic with its original ribs and crushed side: no cutaway, window, hole, second lip, second cup, stacked cup or second visible liquid surface. Preserve the cup's size, position and outer silhouette, the bar table, background, warm side light, cast shadow, palette, irregular ink contours and painted texture. Keep the square opaque full-bleed illustration. No people, hands, text, labels, logos, brands, frames or watermarks.
+~~~
