@@ -6646,3 +6646,37 @@ Prompt preventivo nel commit `7b4f913`. Una generazione, nessun rifiuto o rilanc
 | Tentativi scartati | Nessuno. |
 | Controllo a 60 px e anomalie | Mano appoggiata rimossa; Sergio, drink e avventore leggibili. Una mano di Sergio visibile sul bicchiere, altro braccio fuori vista; volti riconoscibili, nessun cappuccio evidente. |
 | Giudizio del proprietario | In attesa. |
+
+### Quarto giro di correzioni — Lotto 7 — 30 novembre 2026
+
+Tre giudizi del proprietario e prompt preventivi riportati sotto. Una richiesta per carta; versioni precedenti conservate. Nessuna approvazione implicita delle altre carte.
+
+#### base.com.AcquaInFaccia — versione 6
+
+Giudizio del proprietario: «sveglia: cambiamo il bicchiere con una bottiglietta d'acqua di plasica tutta strizzata nella mano di mara».
+
+Allegato unico: `docs/design/set-base/sb-32/originali/base.com.AcquaInFaccia-5.png`, SHA-256 `088207969d4d2fcf4a115078f2614eded42dec666d45cfcb6bf949493af115a1`.
+
+~~~text
+Edit attachment 1 locally. Replace the glass with a small transparent plastic water bottle, visibly crushed and squeezed tightly in Mara's hand. Water squirts exclusively from its open bottle mouth toward the recipient's face. Draw one coherent plastic bottle, compressed walls, a recognizable neck and open mouth, with a natural hand grip. Preserve Mara, her expression, the recipient, the removed extra arm, composition, lighting and bar. Keep the square opaque full-bleed hand-inked European comic style, restrained palette and painted texture. No hoods, text, labels, logos, frames or watermarks.
+~~~
+
+#### base.com.Spintone — versione 5
+
+Giudizio del proprietario: «spintone: non mi piace, facciamola diversa, più dinamica».
+
+Allegato unico: `docs/design/set-base/sb-32/originali/base.com.Spintone-4.png`, SHA-256 `6ae707ee62432cafd912770c717a6251cb7c08cbd791489d5440fabc92da165e`.
+
+~~~text
+Use attachment 1 only for style and bar continuity. Create a completely new dynamic scene: a low three-quarter view of one adult patron lunging forward from the left with a forceful two-handed shove into another adult patron's upper torso. The recipient is caught mid-stumble backward, body tilted, one foot sliding and the other lifted, arms reacting naturally to regain balance. Show clear physical contact and weight transfer, both complete heads and coherent necks and shoulders. Strong diagonal composition and expressive clothing folds convey motion, without comic motion lines. Exactly two arms, two hands and two legs for each person; correct left and right hand anatomy. Keep the scene uncluttered and the action readable at 60 pixels. Keep the square opaque full-bleed hand-inked European comic style, restrained palette and painted texture. No hoods, text, labels, logos, frames or watermarks.
+~~~
+
+#### bruiser.StunningBlow — versione 4
+
+Giudizio del proprietario: «stordiamoti: le mani di spazienzio sono un po' troppo grandi, e veorrei che fossero più vicine all'avventore che sta stordendo. toglierei poi tutti quei segni che indicano movimento e lo stordimento».
+
+Allegato unico: `docs/design/set-base/sb-32/originali/bruiser.StunningBlow-3.png`, SHA-256 `f4386bdb67145d3572647993036cbaf3937012403cea49162e555c881bd7f079`.
+
+~~~text
+Edit attachment 1. Reduce Spazienzio's two clapping hands to a believable size proportional to his forearms and body, and move the clap much closer beside the patron's head. Keep both hands naturally connected to their own wrists and arms. Remove every graphic motion line, radiating burst, star and dizziness spiral throughout the picture. Convey the patron's dazed state only through his facial expression and unsteady posture. Preserve Spazienzio's identity, body, tattoos, clothing, the patron and bar. Keep the square opaque full-bleed hand-inked European comic style, restrained palette and painted texture. No hoods, text, labels, logos, frames or watermarks.
+~~~
