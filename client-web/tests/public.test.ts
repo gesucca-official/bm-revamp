@@ -17,7 +17,7 @@ const tablesOf = (all: Block[]) => all.filter((b): b is Table => b.kind === 'tab
 test('rules: every heading, the version and the revisions of docs/game-rules.md', () => {
   const expected = [...source.matchAll(/^(#{1,6}) (.*)$/gm)].map(m => `${m[1].length} ${m[2]}`);
   assert.deepEqual(blocks.flatMap(b => b.kind === 'heading' ? [`${b.level} ${b.text}`] : []), expected);
-  assert.deepEqual(headings(2).map(h => h.split(' — ')[0]), ['R00', 'R01', 'R01a', 'R02', 'R02a', 'R03', 'R04', 'R05', 'R06', 'R07', 'R07a', 'R07b', 'R08', 'R09', 'Revisioni']); // SB-28, D184 (2): regulation 2.0 adds R02a (search) and R07b (keywords)
+  assert.deepEqual(headings(2).map(h => h.split(' — ')[0]), ['R00', 'R01', 'R01a', 'R02', 'R02a', 'R03', 'R04', 'R05', 'R06', 'R07', 'R07a', 'R07b', 'R08', 'R08a', 'R09', 'Revisioni']); // SB-28, D184 (2): regulation 2.0 adds R02a (search) and R07b (keywords); C5-2, D2 (1): regulation 2.3 (CA-0e) adds R08a
   assert.equal(rulesVersion(blocks), /Versione \*\*(\S+) —/.exec(source)![1]);
   const revisions = blocks.at(-1) as Extract<Block, {kind: 'list'}>;
   assert.equal(revisions.kind, 'list');

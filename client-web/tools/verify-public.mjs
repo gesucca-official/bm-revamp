@@ -133,7 +133,7 @@ try{
  step('rules',rulesCheck);
  assert.equal(rulesCheck.version,/Versione \*\*(\S+) —/.exec(rules)[1]);
  assert.ok(rulesCheck.headingsEqual,'headings equal to docs/game-rules.md');
- assert.deepEqual(dom.index,['R00','R01','R01a','R02','R02a','R03','R04','R05','R06','R07','R07a','R07b','R08','R09','Revisioni',setName]);
+ assert.deepEqual(dom.index,['R00','R01','R01a','R02','R02a','R03','R04','R05','R06','R07','R07a','R07b','R08','R08a','R09','Revisioni',setName]); // C5-2, D2 (1): regulation 2.3 (CA-0e) adds R08a
  assert.deepEqual(rulesCheck.revisions,sourceRevisions);
  assert.ok(rulesCheck.tablesEqual,'every table cell equal to the source');
  assert.equal(sheetsSource.length,125,'docs/sets/base.md has 125 #### headings today (Set Base 1.0)');

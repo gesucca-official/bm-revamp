@@ -6,6 +6,7 @@
 import {chromium} from '@playwright/test';
 import {mkdir,writeFile} from 'node:fs/promises';
 import assert from 'node:assert/strict';
+import {hitAt} from '../src/readability.ts';
 
 const url=process.env.BM_CLIENT??'http://127.0.0.1:4320';
 const user=process.env.BM_USER??'devAlice',password=process.env.BM_PASSWORD??'local-alice';
@@ -96,12 +97,16 @@ async function playTurn(game){
   assert.equal(chosen.selected,hand[0].key);assert.equal(after.selected,null,'deselected');assert.ok(card.h<resting.h,'back to rest');
   c2a.outsideDeselect={selectedBefore:true,selectedAfter:false,raisedH:Math.round(resting.h),restH:Math.round(card.h)};s=after;}
  // Statuses: chips on the character card; hover and tap open a short summary.
- const chip=s.hits.find(x=>x.kind==='status');
+ // C5-2, D3 (3): the first chip that the pointer reaches at its centre (hitAt over the hits, topmost drawn first, as scene.hit).
+ // None reachable is an error, except at 750x292, where it is the R1 limit (D2 (2)): noted per turn, tried again on the next ones.
+ const chips=s.hits.filter(x=>x.kind==='status'),drawnOrder=[...s.hits].sort((a,b)=>b.drawn.z-a.drawn.z);
+ const chipIndex=chips.findIndex(c=>hitAt(drawnOrder,c.x,c.y)?.id===c.id),chip=chips[chipIndex];
+ if(chips.length&&!chip&&!c2a.status){assert.ok(vw===750&&vh===292,`status chip: none reachable among ${chips.length}`);(c2a.statusUnreachable??=[]).push({turn:s.turn,chips:chips.length});}
  if(chip&&!c2a.status){await page.mouse.move(chip.x,chip.y);const tip=page.getByTestId('status-tip');await tip.waitFor({timeout:3000});const hoverText=await tip.innerText();await shot('08-c2a-status');
   await page.mouse.move(5,5);await tip.waitFor({state:'detached',timeout:3000});
   await page.mouse.click(chip.x,chip.y);await tip.waitFor({timeout:3000});const tapText=await tip.innerText();
   const free=emptySpot(s.hits);assert.ok(free,'an empty spot on the table');await page.mouse.click(free.x,free.y);await tip.waitFor({state:'detached',timeout:3000});
-  c2a.status={chip:chip.label,hoverText,tapOpens:tapText===hoverText,closedElsewhere:true};s=await state();}
+  c2a.status={chip:chip.label,chips:chips.length,index:chipIndex,hoverText,tapOpens:tapText===hoverText,closedElsewhere:true};s=await state();}
  const persons=s.hits.filter(h=>h.kind==='person'),items=s.hits.filter(h=>h.kind==='item');
  // Reorder once by dragging inside the fan: local only, no SEND.
  if(!want.reorder&&hand.length>=3){const before=s.order.map(c=>c.key),sent=moves.length,a=s.hits.find(h=>h.id===before[0]),b=s.hits.find(h=>h.id===before.at(-1));
@@ -212,6 +217,7 @@ for(let g=0;g<8&&(want.characters.size<2||!want.bound||!want.item||!want.periodi
  await page.waitForTimeout(300);
 }
 // Back to the hub without JSON: leave after the outcome.
+if(!c2a.status&&c2a.statusUnreachable)evidence.checks.statusLimit='R1: no reachable status chip at 750x292'; // C5-2, D3 (3)
 evidence.want={...want,characters:[...want.characters]};evidence.checks.c2a=c2a;delete evidence.c2aTable;delete evidence.c2aDimShot;
 assert.ok(c2a.turnsChecked>0&&c2a.hover?.raised,'C2a checks ran');
 const s=await wait(x=>x&&!x.over,20000,'last game view');

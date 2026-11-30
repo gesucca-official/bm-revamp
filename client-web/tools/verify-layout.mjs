@@ -26,6 +26,8 @@ import {briefLine} from '../src/resolution.ts';
 import {playerName} from '../src/presence.ts';
 // The grid on which the scene looks for the place of a close-up (`closeUp`, 8 px): at 24 px the check missed places the scene finds (1366×768 FFA, 144 object distributions out of 1024).
 const CLOSE_UP_STEP=8;
+// C5-2, D3 (2): matches tried by scenarioResize when the own seat is out after the first move.
+const RESIZE_MATCHES=3;
 
 const repo=resolvePath(import.meta.dirname,'../..');
 const url=process.env.BM_CLIENT??'http://127.0.0.1:4320';
@@ -266,8 +268,17 @@ async function scenarioResize(name,ffa){const scope=`${name}${tag}`,A=await open
   const row={what,size,commands:s.commands,target:s.target,resizes:s.stats.resizes,scale:L.scale,person:mine?R(mine.person):null,problems:layoutProblems(tableLayout(size.width,size.height,Object.keys(s.backs).concat(s.me),s.me,{}),size.width,size.height).length};rec.steps.push(row);
   if(s.target&&dom.card){const hit=s.hits.find(h=>(h.kind==='person'||h.kind==='item')&&h.target.owner===s.target.owner&&h.target.itemIndex===s.target.itemIndex);if(hit&&overlap(dom.card,hit)>0)bad(scope,`${what}: the card covers its target`);for(const b of dom.b){if(!b.reach)bad(scope,`${what}: control not reachable`);if(b.x<0||b.y<0||b.x>size.width||b.y>size.height)bad(scope,`${what}: control off the screen`);}}
   return s;};
- try{if(ffa){await joinFfa(A);await waitList(A,1);await addComputers(A,4);}else{await A.page.getByRole('radio',{name:'Contro il computer'}).click();await A.page.getByTestId('level-FACILE').click();await A.page.getByTestId('quick').click();}await table(A);
-  await playOne(A);let s=await A.wait(x=>x&&(x.over||x.eliminated||(x.phase==='choose'&&!x.sequence.running&&x.hits.some(h=>h.kind==='hand'))),60000,'turn');
+ // C5-2, D3 (2): a match where the own seat is out after the first move does not reach the resizing; it is recorded in
+ // rec.restarts and another match starts, up to RESIZE_MATCHES; out in all of them is a problem, never a silent skip.
+ const exitMatch=async()=>{const hub=A.page.getByRole('button',{name:'Torna all’hub'}).first();await hub.waitFor({timeout:15000}).catch(()=>{});if(await hub.count()){await hub.click();await A.page.getByTestId('quick').waitFor({timeout:15000});}else await leave(A);};
+ try{let s;
+  for(let match=1;;match++){
+   if(ffa){await joinFfa(A);await waitList(A,1);await addComputers(A,4);}else{await A.page.getByRole('radio',{name:'Contro il computer'}).click();await A.page.getByTestId('level-FACILE').click();await A.page.getByTestId('quick').click();}await table(A);
+   await playOne(A);s=await A.wait(x=>x&&(x.over||x.eliminated||(x.phase==='choose'&&!x.sequence.running&&x.hits.some(h=>h.kind==='hand'))),60000,'turn');
+   if(!(s.over||s.eliminated))break;
+   (rec.restarts??=[]).push({match,turn:s.turn,over:!!s.over,eliminated:!!s.eliminated});step(`${scope} restart`,rec.restarts.at(-1));await exitMatch();
+   if(match>=RESIZE_MATCHES){bad(scope,`own seat out after the first move in ${RESIZE_MATCHES} matches: resizing not exercised`);return;}
+  }
   if(!await aimAny(A))bad(scope,'no card admits a character');
   const before=await look('start',home);if(!before.target)bad(scope,'no target chosen at the start');
   await A.page.setViewportSize(other);await look('other measure',other);await A.shot(`${name}-other`);
