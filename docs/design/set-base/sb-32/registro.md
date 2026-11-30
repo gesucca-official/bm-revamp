@@ -5334,3 +5334,488 @@ Giudizio del proprietario sulla versione 8 di Tecnica Manipolatoria (27 novembre
 | Testa Dura | `base.rocco.TestaDura` | 2 | [WebP](anteprime/base.rocco.TestaDura-2.webp) |
 
 Originali scelti verificati presenti in `originali/`, fuori da git; anteprime 512×512 WebP qualità 80. Note della regia per la passata di omogeneità (D206): il tatuaggio a punto interrogativo di Duccio cambia lato e verso del collo da una carta all’altra; Duccio ha spesso braccia muscolose, mentre la guida lo vuole molle; in (Dis)onore alla Bandiera 1 il tricolore si legge più di quanto chiedesse la nota, accettato dal proprietario con la versione. Nessuna integrazione nell’atlante in questo lotto. Nessun comportamento di gioco o atteso modificato.
+
+
+## Lotto 7 — Azioni generiche
+
+[Prompt letterali](lotto-07-generiche.md), commit `ec76c12`, verificati invariati. Ventiquattro generazioni in ordine, una per prompt, con i due allegati indicati e impronte verificate; nessun rifiuto, rilancio o tentativo scartato. Modello e riscrittura non esposti. Prompt senza delimitatori né ritorno finale, SHA-256 su UTF-8 con ritorni LF. Originali copiati byte per byte fuori da git; anteprime WebP 512 × 512, qualità 80. [Pagina di giudizio](giudizio-lotto-07.html). Sandbox non inizializzabile: letture, copie e verifiche tramite escalation.
+
+### GABBIANO, DUNQUE VOLIAMOTI
+
+| Campo | Valore |
+|---|---|
+| bindingName | `bruiser.SeagullFly` |
+| promptSha256 | `ba1104fcddc62727d02ce637115b308d2fcb1e0d810fc2e6c39a25f89853d1b6` |
+| tool / model / date | `image_gen.imagegen` / non esposto / 2026-11-30 |
+| Allegati effettivi | 1. `docs/design/set-base/identikit/riferimenti/spazienzio.png`: `c4fae42acbb44d618731ae2d8b6c43dd810af9e52e64afd1c8bf199fde54f7d3`; 2. `docs/design/carriere/asset/tutorial/sfondi/s2-interno.webp`: `00c36da84d6927842194e488ef1b9892cf4d8f1abdb3229a0b0600b1bb7e50a0` |
+| Prompt riscritto | non esposto |
+| source | `originali/bruiser.SeagullFly.png` |
+| File restituito | `C:/Users/gesucca/.codex/generated_images/01a22bfe-7d88-7f21-8f9b-68ee35b02e75/exec-03430d38-7797-4437-8550-1eba333e1e20.png` |
+| sourceWidth / sourceHeight | 1254 / 1254 px |
+| sourceBytes / sourceSha256 | 3010982 / `89e410f7183aa8dc85ea4fc529fd2c0bd73eed6eca1edc2a38b2d6bf8ac6331f` |
+| Anteprima | [WebP](anteprime/bruiser.SeagullFly.webp), 512 px, qualità 80 |
+| Associazione | certa: unica risposta al prompt 1, nessuna selezione tra varianti |
+| Tentativi scartati | Nessuno. |
+| Controllo a 60 px | Spazienzio e figura lanciata leggibili; mani minute. |
+| Anomalie visive | Tre figure, volti avversari nascosti; possibile cappuccio abbassato sull'avversario in basso. Arti parzialmente coperti; mani visibili. |
+| Giudizio del proprietario | In attesa. |
+
+### ORMALE GUARIAMOTI
+
+| Campo | Valore |
+|---|---|
+| bindingName | `bruiser.HealingBlow` |
+| promptSha256 | `31ebf404af3b4b60d6e46b95eceb657e3f9039920ec8c6910a871b03b2f6ae28` |
+| tool / model / date | `image_gen.imagegen` / non esposto / 2026-11-30 |
+| Allegati effettivi | 1. `docs/design/set-base/identikit/riferimenti/spazienzio.png`: `c4fae42acbb44d618731ae2d8b6c43dd810af9e52e64afd1c8bf199fde54f7d3`; 2. `docs/design/carriere/asset/tutorial/sfondi/s2-interno.webp`: `00c36da84d6927842194e488ef1b9892cf4d8f1abdb3229a0b0600b1bb7e50a0` |
+| Prompt riscritto | non esposto |
+| source | `originali/bruiser.HealingBlow.png` |
+| File restituito | `C:/Users/gesucca/.codex/generated_images/01a22bfe-7d88-7f21-8f9b-68ee35b02e75/exec-9d635e49-897b-4556-8af1-388133b4c812.png` |
+| sourceWidth / sourceHeight | 1254 / 1254 px |
+| sourceBytes / sourceSha256 | 2998503 / `e883e9236499c89feea9783ff9a05ec97b498d91497576987dfd66098ee76213` |
+| Anteprima | [WebP](anteprime/bruiser.HealingBlow.webp), 512 px, qualità 80 |
+| Associazione | certa: unica risposta al prompt 2, nessuna selezione tra varianti |
+| Tentativi scartati | Nessuno. |
+| Controllo a 60 px | Pugno e rinculo leggibili; nuvola distinta, mani minute. |
+| Anomalie visive | Avversario di spalle, volto nascosto; possibile cappuccio abbassato. Due braccia per figura visibili in parte; nuvola presso la bocca. |
+| Giudizio del proprietario | In attesa. |
+
+### AMMALIAMOTI DI BOTTE
+
+| Campo | Valore |
+|---|---|
+| bindingName | `bruiser.SickeningBlow` |
+| promptSha256 | `fa5ee970b22086eca0d9fc167712bef04785f1f13a98c5071e388db8ad01090d` |
+| tool / model / date | `image_gen.imagegen` / non esposto / 2026-11-30 |
+| Allegati effettivi | 1. `docs/design/set-base/identikit/riferimenti/spazienzio.png`: `c4fae42acbb44d618731ae2d8b6c43dd810af9e52e64afd1c8bf199fde54f7d3`; 2. `docs/design/carriere/asset/tutorial/sfondi/s2-interno.webp`: `00c36da84d6927842194e488ef1b9892cf4d8f1abdb3229a0b0600b1bb7e50a0` |
+| Prompt riscritto | non esposto |
+| source | `originali/bruiser.SickeningBlow.png` |
+| File restituito | `C:/Users/gesucca/.codex/generated_images/01a22bfe-7d88-7f21-8f9b-68ee35b02e75/exec-0a12ccde-6eee-4815-86df-ddcf21c66737.png` |
+| sourceWidth / sourceHeight | 1254 / 1254 px |
+| sourceBytes / sourceSha256 | 2964296 / `ae974fa36f2540c53c986a21b47b815324731eca926955163d239abc1fcabe92` |
+| Anteprima | [WebP](anteprime/bruiser.SickeningBlow.webp), 512 px, qualità 80 |
+| Associazione | certa: unica risposta al prompt 3, nessuna selezione tra varianti |
+| Tentativi scartati | Nessuno. |
+| Controllo a 60 px | Pugno e corpo ripiegato leggibili; mano verde minuta. |
+| Anomalie visive | Avversario volto in ombra, possibile cappuccio abbassato; arti in parte coperti, pugno a contatto col ventre. |
+| Giudizio del proprietario | In attesa. |
+
+### STORDIAMOTI HO DETTO
+
+| Campo | Valore |
+|---|---|
+| bindingName | `bruiser.StunningBlow` |
+| promptSha256 | `35a9d0ca88029e79f304dd727368c156ea8b747e40a360c80721aee4a5d8dc76` |
+| tool / model / date | `image_gen.imagegen` / non esposto / 2026-11-30 |
+| Allegati effettivi | 1. `docs/design/set-base/identikit/riferimenti/spazienzio.png`: `c4fae42acbb44d618731ae2d8b6c43dd810af9e52e64afd1c8bf199fde54f7d3`; 2. `docs/design/carriere/asset/tutorial/sfondi/s2-interno.webp`: `00c36da84d6927842194e488ef1b9892cf4d8f1abdb3229a0b0600b1bb7e50a0` |
+| Prompt riscritto | non esposto |
+| source | `originali/bruiser.StunningBlow.png` |
+| File restituito | `C:/Users/gesucca/.codex/generated_images/01a22bfe-7d88-7f21-8f9b-68ee35b02e75/exec-ff7e9a82-90e2-425c-b8a6-6347883fe4e3.png` |
+| sourceWidth / sourceHeight | 1254 / 1254 px |
+| sourceBytes / sourceSha256 | 2971280 / `2d78a3111ab1031268f5bfbd4f2168c8ef5af5c137359f02b877f4c31daf87ab` |
+| Anteprima | [WebP](anteprime/bruiser.StunningBlow.webp), 512 px, qualità 80 |
+| Associazione | certa: unica risposta al prompt 4, nessuna selezione tra varianti |
+| Tentativi scartati | Nessuno. |
+| Controllo a 60 px | Schiaffo e rinculo leggibili; spirale minuta. |
+| Anomalie visive | Avversario di spalle senza volto riconoscibile; colletto visibile, mani e braccia distinguibili. |
+| Giudizio del proprietario | In attesa. |
+
+### PERMESSO SCUSA PUOI SMETTERLA
+
+| Campo | Valore |
+|---|---|
+| bindingName | `bruiser.BadEducation` |
+| promptSha256 | `2bf5242185093044bd4328f3dfe6cd87badf82b2a3ca44ad9d5d02075948b735` |
+| tool / model / date | `image_gen.imagegen` / non esposto / 2026-11-30 |
+| Allegati effettivi | 1. `docs/design/set-base/identikit/riferimenti/spazienzio.png`: `c4fae42acbb44d618731ae2d8b6c43dd810af9e52e64afd1c8bf199fde54f7d3`; 2. `docs/design/carriere/asset/tutorial/sfondi/s2-interno.webp`: `00c36da84d6927842194e488ef1b9892cf4d8f1abdb3229a0b0600b1bb7e50a0` |
+| Prompt riscritto | non esposto |
+| source | `originali/bruiser.BadEducation.png` |
+| File restituito | `C:/Users/gesucca/.codex/generated_images/01a22bfe-7d88-7f21-8f9b-68ee35b02e75/exec-b206be2c-d36a-4aec-a4ef-a266602fd11a.png` |
+| sourceWidth / sourceHeight | 1254 / 1254 px |
+| sourceBytes / sourceSha256 | 3034269 / `165789b8b4c403f02d314d297024c67c1449dca38bdb59129c634acedaaae7b0` |
+| Anteprima | [WebP](anteprime/bruiser.BadEducation.webp), 512 px, qualità 80 |
+| Associazione | certa: unica risposta al prompt 5, nessuna selezione tra varianti |
+| Tentativi scartati | Nessuno. |
+| Controllo a 60 px | Strappo e due figure leggibili; maniche minute. |
+| Anomalie visive | Volto avversario nascosto; giacca con due maniche rovesciate, braccia distinte; nessun cappuccio evidente. |
+| Giudizio del proprietario | In attesa. |
+
+### GENTILE IL TUO CAREZZO
+
+| Campo | Valore |
+|---|---|
+| bindingName | `bruiser.CantFeelAnything` |
+| promptSha256 | `a2a3f4e03129e39f170154832ea5a516f8c3dc1f3c4fd3ff08d7f6873aa98216` |
+| tool / model / date | `image_gen.imagegen` / non esposto / 2026-11-30 |
+| Allegati effettivi | 1. `docs/design/set-base/identikit/riferimenti/spazienzio.png`: `c4fae42acbb44d618731ae2d8b6c43dd810af9e52e64afd1c8bf199fde54f7d3`; 2. `docs/design/carriere/asset/tutorial/sfondi/s2-interno.webp`: `00c36da84d6927842194e488ef1b9892cf4d8f1abdb3229a0b0600b1bb7e50a0` |
+| Prompt riscritto | non esposto |
+| source | `originali/bruiser.CantFeelAnything.png` |
+| File restituito | `C:/Users/gesucca/.codex/generated_images/01a22bfe-7d88-7f21-8f9b-68ee35b02e75/exec-3935b92a-3023-4031-bff0-6a6032237cde.png` |
+| sourceWidth / sourceHeight | 1254 / 1254 px |
+| sourceBytes / sourceSha256 | 3212391 / `4dbff3b4f16637221a45c68a4167c3765f6684dc290344e1b0d39916f8fbbefd` |
+| Anteprima | [WebP](anteprime/bruiser.CantFeelAnything.webp), 512 px, qualità 80 |
+| Associazione | certa: unica risposta al prompt 6, nessuna selezione tra varianti |
+| Tentativi scartati | Nessuno. |
+| Controllo a 60 px | Pugno sul viso e figura seduta leggibili. |
+| Anomalie visive | Avversario di spalle con possibile cappuccio abbassato; sgabello piccolo rispetto a Spazienzio; arti parzialmente fuori campo. |
+| Giudizio del proprietario | In attesa. |
+
+### Svegliaaah!
+
+| Campo | Valore |
+|---|---|
+| bindingName | `base.com.AcquaInFaccia` |
+| promptSha256 | `6bb1e4e45c2c69f5d221b6d80a407d616881dca0ff0880ca9c1da7aaf82ba4b5` |
+| tool / model / date | `image_gen.imagegen` / non esposto / 2026-11-30 |
+| Allegati effettivi | 1. `docs/design/set-base/identikit/riferimenti/mara.png`: `0b4482a42b502249e7484506c79adfdc684dd582ab1e1e4971690cc84648923d`; 2. `docs/design/carriere/asset/tutorial/sfondi/s2-interno.webp`: `00c36da84d6927842194e488ef1b9892cf4d8f1abdb3229a0b0600b1bb7e50a0` |
+| Prompt riscritto | non esposto |
+| source | `originali/base.com.AcquaInFaccia.png` |
+| File restituito | `C:/Users/gesucca/.codex/generated_images/01a22bfe-7d88-7f21-8f9b-68ee35b02e75/exec-e9e59beb-1ede-41d6-9764-405be91683ff.png` |
+| sourceWidth / sourceHeight | 1254 / 1254 px |
+| sourceBytes / sourceSha256 | 3068573 / `1494e17ea9e1a91284f088119fa735df2f8e3591293602740b4e2082c1f3ec85` |
+| Anteprima | [WebP](anteprime/base.com.AcquaInFaccia.webp), 512 px, qualità 80 |
+| Associazione | certa: unica risposta al prompt 7, nessuna selezione tra varianti |
+| Tentativi scartati | Nessuno. |
+| Controllo a 60 px | Mara, bicchiere e spruzzo leggibili; dita minute. |
+| Anomalie visive | Cappuccio di Mara abbassato; viso dell'avventrice parzialmente visibile sotto lo spruzzo. Bicchiere coerente; mani visibili. |
+| Giudizio del proprietario | In attesa. |
+
+### Estasi da Coca Etilene
+
+| Campo | Valore |
+|---|---|
+| bindingName | `base.com.EstasiDaCocaEtilene` |
+| promptSha256 | `35a7a8061c47755f7906d26585bf6833f5c791b3fb8ddc21bca334b1bc34af25` |
+| tool / model / date | `image_gen.imagegen` / non esposto / 2026-11-30 |
+| Allegati effettivi | 1. `docs/design/set-base/identikit/riferimenti/celestina.png`: `5e0ff04816d65929762a3eb740ddeaa7a3d74d267423a47af13e37fff751d811`; 2. `docs/design/carriere/asset/tutorial/sfondi/s2-interno.webp`: `00c36da84d6927842194e488ef1b9892cf4d8f1abdb3229a0b0600b1bb7e50a0` |
+| Prompt riscritto | non esposto |
+| source | `originali/base.com.EstasiDaCocaEtilene.png` |
+| File restituito | `C:/Users/gesucca/.codex/generated_images/01a22bfe-7d88-7f21-8f9b-68ee35b02e75/exec-6693260f-b489-49f6-a817-1682b546d8dd.png` |
+| sourceWidth / sourceHeight | 1254 / 1254 px |
+| sourceBytes / sourceSha256 | 2854973 / `29acbf987cbf531951612a13f196d5ac12af3dc53e56db76e507f78800d8d0e0` |
+| Anteprima | [WebP](anteprime/base.com.EstasiDaCocaEtilene.webp), 512 px, qualità 80 |
+| Associazione | certa: unica risposta al prompt 8, nessuna selezione tra varianti |
+| Tentativi scartati | Nessuno. |
+| Controllo a 60 px | Celestina e pugno leggibili; bicchieri minuti. |
+| Anomalie visive | Avversario di spalle, volto nascosto; nessun cappuccio evidente. Arti visibili, bicchieri sul bancone. |
+| Giudizio del proprietario | In attesa. |
+
+### Ce l'Hai Due Spicci?
+
+| Campo | Valore |
+|---|---|
+| bindingName | `base.com.BeggingMoney` |
+| promptSha256 | `38eb69bed5a775ba79a88ab255e7ea758253469d9b6422b515039a6556689013` |
+| tool / model / date | `image_gen.imagegen` / non esposto / 2026-11-30 |
+| Allegati effettivi | 1. `docs/design/set-base/identikit/riferimenti/celestina.png`: `5e0ff04816d65929762a3eb740ddeaa7a3d74d267423a47af13e37fff751d811`; 2. `docs/design/carriere/asset/tutorial/sfondi/s2-interno.webp`: `00c36da84d6927842194e488ef1b9892cf4d8f1abdb3229a0b0600b1bb7e50a0` |
+| Prompt riscritto | non esposto |
+| source | `originali/base.com.BeggingMoney.png` |
+| File restituito | `C:/Users/gesucca/.codex/generated_images/01a22bfe-7d88-7f21-8f9b-68ee35b02e75/exec-4090caa7-a221-442e-8e68-18951a4f2188.png` |
+| sourceWidth / sourceHeight | 1254 / 1254 px |
+| sourceBytes / sourceSha256 | 2676644 / `5d761b66e5f2035b6b3ed0a35106734a9e52140f02cfb5e50ac1514e671e06a5` |
+| Anteprima | [WebP](anteprime/base.com.BeggingMoney.webp), 512 px, qualità 80 |
+| Associazione | certa: unica risposta al prompt 9, nessuna selezione tra varianti |
+| Tentativi scartati | Nessuno. |
+| Controllo a 60 px | Celestina e due bicchieri distinguibili; mani minute. |
+| Anomalie visive | Avventore in ombra con possibile cappuccio abbassato; bicchieri di forma simile, mani visibili. |
+| Giudizio del proprietario | In attesa. |
+
+### Due Dita in Gola
+
+| Campo | Valore |
+|---|---|
+| bindingName | `base.com.DueDitaInGola` |
+| promptSha256 | `54cd4ee95e38b36d4f94dcdcc7a0a630eff19629250fa725bd19a8c88c473aa3` |
+| tool / model / date | `image_gen.imagegen` / non esposto / 2026-11-30 |
+| Allegati effettivi | 1. `docs/design/set-base/identikit/riferimenti/piera.png`: `8106e214afb0fb1cb05fa6eeeb060af9548b354a99eaa1d14af35f86d170d24c`; 2. `docs/design/carriere/asset/tutorial/sfondi/s2-interno.webp`: `00c36da84d6927842194e488ef1b9892cf4d8f1abdb3229a0b0600b1bb7e50a0` |
+| Prompt riscritto | non esposto |
+| source | `originali/base.com.DueDitaInGola.png` |
+| File restituito | `C:/Users/gesucca/.codex/generated_images/01a22bfe-7d88-7f21-8f9b-68ee35b02e75/exec-2b154337-2a77-49cc-aeaf-918494c5fefa.png` |
+| sourceWidth / sourceHeight | 1254 / 1254 px |
+| sourceBytes / sourceSha256 | 3063990 / `d5af6b55177ecee05ff74859d872ff034381041d717ae34baedc92bfa662691d` |
+| Anteprima | [WebP](anteprime/base.com.DueDitaInGola.webp), 512 px, qualità 80 |
+| Associazione | certa: unica risposta al prompt 10, nessuna selezione tra varianti |
+| Tentativi scartati | Nessuno. |
+| Controllo a 60 px | Piera e lavandino leggibili; espressione minuta. |
+| Anomalie visive | Due braccia e mani appoggiate al lavandino; oggetto riconoscibile, nessun cappuccio o altro volto. |
+| Giudizio del proprietario | In attesa. |
+
+### Riprendere Fiato
+
+| Campo | Valore |
+|---|---|
+| bindingName | `base.com.SecondoFiato` |
+| promptSha256 | `f3f85667f82c37b4803d8779018f0647064148b2e3fd09e73458016facf479f0` |
+| tool / model / date | `image_gen.imagegen` / non esposto / 2026-11-30 |
+| Allegati effettivi | 1. `docs/design/set-base/identikit/riferimenti/beppe.png`: `238b9f7aba48483a9e572ca12d130ebcf8e1e9faa26b8b5761619fd1943b2d67`; 2. `docs/design/carriere/asset/tutorial/sfondi/s2-interno.webp`: `00c36da84d6927842194e488ef1b9892cf4d8f1abdb3229a0b0600b1bb7e50a0` |
+| Prompt riscritto | non esposto |
+| source | `originali/base.com.SecondoFiato.png` |
+| File restituito | `C:/Users/gesucca/.codex/generated_images/01a22bfe-7d88-7f21-8f9b-68ee35b02e75/exec-f3f39c8f-5f02-47ab-b3de-d58a7785bca3.png` |
+| sourceWidth / sourceHeight | 1254 / 1254 px |
+| sourceBytes / sourceSha256 | 2851586 / `825da41e3582b533fd8cf1aa7237c38dde83647ce7f85d346ae526a594747c40` |
+| Anteprima | [WebP](anteprime/base.com.SecondoFiato.webp), 512 px, qualità 80 |
+| Associazione | certa: unica risposta al prompt 11, nessuna selezione tra varianti |
+| Tentativi scartati | Nessuno. |
+| Controllo a 60 px | Beppe inginocchiato leggibile; mani minute. |
+| Anomalie visive | Due braccia aperte; maglietta con disegno e segni simili a scritte. Nessun altro volto o cappuccio visibile. |
+| Giudizio del proprietario | In attesa. |
+
+### Fasciatura d'Emergenza
+
+| Campo | Valore |
+|---|---|
+| bindingName | `base.com.FasciaturaColFazzolettaccio` |
+| promptSha256 | `523cd6a92d228bc6d328bcda042b4b4fb29d956fa7d6614453d669b3a24a832b` |
+| tool / model / date | `image_gen.imagegen` / non esposto / 2026-11-30 |
+| Allegati effettivi | 1. `docs/design/set-base/identikit/riferimenti/duccio.png`: `07a0170824c935625c3af8fd491a196cf6ce5efe61b12c3ffc5a9fe94ab80779`; 2. `docs/design/carriere/asset/tutorial/sfondi/s2-interno.webp`: `00c36da84d6927842194e488ef1b9892cf4d8f1abdb3229a0b0600b1bb7e50a0` |
+| Prompt riscritto | non esposto |
+| source | `originali/base.com.FasciaturaColFazzolettaccio.png` |
+| File restituito | `C:/Users/gesucca/.codex/generated_images/01a22bfe-7d88-7f21-8f9b-68ee35b02e75/exec-8c23cc22-fc03-4dfb-8d86-2643c11e2f33.png` |
+| sourceWidth / sourceHeight | 1254 / 1254 px |
+| sourceBytes / sourceSha256 | 2862632 / `8e0a2657daaba08d8afcbc2144b948be350a1af3a84c5b40fc8a4e363162f600` |
+| Anteprima | [WebP](anteprime/base.com.FasciaturaColFazzolettaccio.webp), 512 px, qualità 80 |
+| Associazione | certa: unica risposta al prompt 12, nessuna selezione tra varianti |
+| Tentativi scartati | Nessuno. |
+| Controllo a 60 px | Duccio e fasciatura leggibili; nodo minuto. |
+| Anomalie visive | Il braccio fasciato termina senza mano visibile; altra mano tira il tessuto. Cocktail riconoscibile; nessun cappuccio. |
+| Giudizio del proprietario | In attesa. |
+
+### Sgambetto
+
+| Campo | Valore |
+|---|---|
+| bindingName | `base.com.Sgambetto` |
+| promptSha256 | `0ec2df3ed64877fee0c9fc0430d59433ecb2ef477140cebe8d708dba6801cf64` |
+| tool / model / date | `image_gen.imagegen` / non esposto / 2026-11-30 |
+| Allegati effettivi | 1. `docs/design/set-base/identikit/riferimenti/sergio.png`: `27ceebba2f27067cdcd10f2e6c2d96f50f73c7d0db7afdd962cf0c2f0c7e6cbe`; 2. `docs/design/carriere/asset/tutorial/sfondi/s2-interno.webp`: `00c36da84d6927842194e488ef1b9892cf4d8f1abdb3229a0b0600b1bb7e50a0` |
+| Prompt riscritto | non esposto |
+| source | `originali/base.com.Sgambetto.png` |
+| File restituito | `C:/Users/gesucca/.codex/generated_images/01a22bfe-7d88-7f21-8f9b-68ee35b02e75/exec-bb630b81-7732-4dc3-93d5-fec67150d881.png` |
+| sourceWidth / sourceHeight | 1254 / 1254 px |
+| sourceBytes / sourceSha256 | 2862899 / `4ff10d3997dfd3b79672f5b068319d0eb7700c09e1d5e5af3ecd10bf37a4eae2` |
+| Anteprima | [WebP](anteprime/base.com.Sgambetto.webp), 512 px, qualità 80 |
+| Associazione | certa: unica risposta al prompt 13, nessuna selezione tra varianti |
+| Tentativi scartati | Nessuno. |
+| Controllo a 60 px | Sergio e figura che cade leggibili; piede minuto. |
+| Anomalie visive | Avventore di spalle, mani protese; due braccia di Sergio, sigaretta e bicchiere riconoscibili. Nessun cappuccio evidente. |
+| Giudizio del proprietario | In attesa. |
+
+### Mano Lesta
+
+| Campo | Valore |
+|---|---|
+| bindingName | `base.com.ManoLesta` |
+| promptSha256 | `a3533abc19db94f2375bada3c6fc42e2a034d80535acaa3d176788a1d010efea` |
+| tool / model / date | `image_gen.imagegen` / non esposto / 2026-11-30 |
+| Allegati effettivi | 1. `docs/design/set-base/identikit/riferimenti/sergio.png`: `27ceebba2f27067cdcd10f2e6c2d96f50f73c7d0db7afdd962cf0c2f0c7e6cbe`; 2. `docs/design/carriere/asset/tutorial/sfondi/s2-interno.webp`: `00c36da84d6927842194e488ef1b9892cf4d8f1abdb3229a0b0600b1bb7e50a0` |
+| Prompt riscritto | non esposto |
+| source | `originali/base.com.ManoLesta.png` |
+| File restituito | `C:/Users/gesucca/.codex/generated_images/01a22bfe-7d88-7f21-8f9b-68ee35b02e75/exec-24e2e0bb-9099-466d-a7c1-551d47b8620b.png` |
+| sourceWidth / sourceHeight | 1254 / 1254 px |
+| sourceBytes / sourceSha256 | 2946662 / `044cc5295274be07bd07754e075f7c11b8d83f7bcbcadea1d4924db452b1e021` |
+| Anteprima | [WebP](anteprime/base.com.ManoLesta.webp), 512 px, qualità 80 |
+| Associazione | certa: unica risposta al prompt 14, nessuna selezione tra varianti |
+| Tentativi scartati | Nessuno. |
+| Controllo a 60 px | Due figure e stretta leggibili; dita minute. |
+| Anomalie visive | Sergio con mano sulla spalla; mani sovrapposte nella stretta, volto avventore nascosto; nessun cappuccio evidente. |
+| Giudizio del proprietario | In attesa. |
+
+### Afferrare
+
+| Campo | Valore |
+|---|---|
+| bindingName | `com.Grab` |
+| promptSha256 | `0ffea50286dc31c5f4784775ff3804bc9c2111ff9447d63e6471f01278245337` |
+| tool / model / date | `image_gen.imagegen` / non esposto / 2026-11-30 |
+| Allegati effettivi | 1. `docs/design/carriere/asset/tutorial/sfondi/s2-interno.webp`: `00c36da84d6927842194e488ef1b9892cf4d8f1abdb3229a0b0600b1bb7e50a0`; 2. `docs/design/client-c0/r1/card.png`: `4e575d0d7dc9ca43e410ccf7e94b9e16adffd32bafbd6fa7039b6aa5302f259a` |
+| Prompt riscritto | non esposto |
+| source | `originali/com.Grab.png` |
+| File restituito | `C:/Users/gesucca/.codex/generated_images/01a22bfe-7d88-7f21-8f9b-68ee35b02e75/exec-5be65f83-86ab-4280-a6e6-e4703371247f.png` |
+| sourceWidth / sourceHeight | 1254 / 1254 px |
+| sourceBytes / sourceSha256 | 2722426 / `df167cbadf670897ec0f25fc5cb85137e20be03aeea2629c08d71bddec250c81` |
+| Anteprima | [WebP](anteprime/com.Grab.webp), 512 px, qualità 80 |
+| Associazione | certa: unica risposta al prompt 15, nessuna selezione tra varianti |
+| Tentativi scartati | Nessuno. |
+| Controllo a 60 px | Mano e bottiglietta leggibili; bicchieri minuti. |
+| Anomalie visive | Una mano in primo piano; bottiglietta con piccolo rettangolo bianco, bicchieri riconoscibili. Nessun volto o cappuccio; nessuna copia evidente di card.png. |
+| Giudizio del proprietario | In attesa. |
+
+### Furto con Destrezza
+
+| Campo | Valore |
+|---|---|
+| bindingName | `com.Steal` |
+| promptSha256 | `7ebb7cd0e1321e750485006949e298f96252ef6043c1b235c937ecc0883716a0` |
+| tool / model / date | `image_gen.imagegen` / non esposto / 2026-11-30 |
+| Allegati effettivi | 1. `docs/design/carriere/asset/tutorial/sfondi/s2-interno.webp`: `00c36da84d6927842194e488ef1b9892cf4d8f1abdb3229a0b0600b1bb7e50a0`; 2. `docs/design/client-c0/r1/card.png`: `4e575d0d7dc9ca43e410ccf7e94b9e16adffd32bafbd6fa7039b6aa5302f259a` |
+| Prompt riscritto | non esposto |
+| source | `originali/com.Steal.png` |
+| File restituito | `C:/Users/gesucca/.codex/generated_images/01a22bfe-7d88-7f21-8f9b-68ee35b02e75/exec-4bf1a3ff-3f4f-462e-9bd6-d0822d3619fc.png` |
+| sourceWidth / sourceHeight | 1254 / 1254 px |
+| sourceBytes / sourceSha256 | 2912388 / `6fe6b1aef87df7031423cf025dbe4d4b1786a3d4eabfc9fd64c73a42bd7344f1` |
+| Anteprima | [WebP](anteprime/com.Steal.webp), 512 px, qualità 80 |
+| Associazione | certa: unica risposta al prompt 16, nessuna selezione tra varianti |
+| Tentativi scartati | Nessuno. |
+| Controllo a 60 px | Mano e bicchierino distinguibili; gesto minuto. |
+| Anomalie visive | Una mano verso il bicchierino, figura di spalle senza volto; nessun cappuccio evidente. Non si notano somiglianze ai sette né copie evidenti di card.png. |
+| Giudizio del proprietario | In attesa. |
+
+### Scatto Repentino
+
+| Campo | Valore |
+|---|---|
+| bindingName | `base.com.ShuffleFeet` |
+| promptSha256 | `bed66311718f9109c0a6e54568b35daaf4066e393700d9b3ba9d60137ae9ecc9` |
+| tool / model / date | `image_gen.imagegen` / non esposto / 2026-11-30 |
+| Allegati effettivi | 1. `docs/design/carriere/asset/tutorial/sfondi/s2-interno.webp`: `00c36da84d6927842194e488ef1b9892cf4d8f1abdb3229a0b0600b1bb7e50a0`; 2. `docs/design/client-c0/r1/card.png`: `4e575d0d7dc9ca43e410ccf7e94b9e16adffd32bafbd6fa7039b6aa5302f259a` |
+| Prompt riscritto | non esposto |
+| source | `originali/base.com.ShuffleFeet.png` |
+| File restituito | `C:/Users/gesucca/.codex/generated_images/01a22bfe-7d88-7f21-8f9b-68ee35b02e75/exec-ecece15e-9835-4f9e-9345-c7f059412804.png` |
+| sourceWidth / sourceHeight | 1254 / 1254 px |
+| sourceBytes / sourceSha256 | 3020634 / `b46fbccfea2fe7f522a47fad1a4517ff803b45e7605998af7c9e6ab08dd640ff` |
+| Anteprima | [WebP](anteprime/base.com.ShuffleFeet.webp), 512 px, qualità 80 |
+| Associazione | certa: unica risposta al prompt 17, nessuna selezione tra varianti |
+| Tentativi scartati | Nessuno. |
+| Controllo a 60 px | Due figure basse distinguibili; azione poco chiara. |
+| Anomalie visive | Due mani per figura visibili, una tiene un cappello, l'altra un bicchiere; volti nascosti. Nessun cappuccio evidente o somiglianza ai sette; nessuna copia evidente di card.png. |
+| Giudizio del proprietario | In attesa. |
+
+### Foratone da 28
+
+| Campo | Valore |
+|---|---|
+| bindingName | `base.com.MattoneDelCantiere` |
+| promptSha256 | `ae1474c418dc0705c5237f772fbf7473988d042ec27d543c8eca6bb6011c4374` |
+| tool / model / date | `image_gen.imagegen` / non esposto / 2026-11-30 |
+| Allegati effettivi | 1. `docs/design/carriere/asset/tutorial/sfondi/s2-interno.webp`: `00c36da84d6927842194e488ef1b9892cf4d8f1abdb3229a0b0600b1bb7e50a0`; 2. `docs/design/client-c0/r1/card.png`: `4e575d0d7dc9ca43e410ccf7e94b9e16adffd32bafbd6fa7039b6aa5302f259a` |
+| Prompt riscritto | non esposto |
+| source | `originali/base.com.MattoneDelCantiere.png` |
+| File restituito | `C:/Users/gesucca/.codex/generated_images/01a22bfe-7d88-7f21-8f9b-68ee35b02e75/exec-df51d7ef-c599-41bc-80b3-4b8051d14cf4.png` |
+| sourceWidth / sourceHeight | 1254 / 1254 px |
+| sourceBytes / sourceSha256 | 2946992 / `7b62b4019d83ed7d2df1c7cb9cd11e51a87384c8080756b59f90cf7aa95de5cd` |
+| Anteprima | [WebP](anteprime/base.com.MattoneDelCantiere.webp), 512 px, qualità 80 |
+| Associazione | certa: unica risposta al prompt 18, nessuna selezione tra varianti |
+| Tentativi scartati | Nessuno. |
+| Controllo a 60 px | Mattone e figura che si ripara leggibili; dita minute. |
+| Anomalie visive | Mattone forato riconoscibile; volti nascosti, braccia parzialmente sovrapposte. Nessun cappuccio evidente o somiglianza ai sette; nessuna copia evidente di card.png. |
+| Giudizio del proprietario | In attesa. |
+
+### Estrema Fretta di Alcolizzarsi
+
+| Campo | Valore |
+|---|---|
+| bindingName | `base.com.RincorsaDalMarciapiede` |
+| promptSha256 | `6be8c5f85058b278ce4259a78ddcb97005df523505252db97b274dd96f8741ea` |
+| tool / model / date | `image_gen.imagegen` / non esposto / 2026-11-30 |
+| Allegati effettivi | 1. `docs/design/carriere/asset/tutorial/sfondi/s2-interno.webp`: `00c36da84d6927842194e488ef1b9892cf4d8f1abdb3229a0b0600b1bb7e50a0`; 2. `docs/design/client-c0/r1/card.png`: `4e575d0d7dc9ca43e410ccf7e94b9e16adffd32bafbd6fa7039b6aa5302f259a` |
+| Prompt riscritto | non esposto |
+| source | `originali/base.com.RincorsaDalMarciapiede.png` |
+| File restituito | `C:/Users/gesucca/.codex/generated_images/01a22bfe-7d88-7f21-8f9b-68ee35b02e75/exec-774f3db5-ee28-446a-9c12-7b90a23dfe63.png` |
+| sourceWidth / sourceHeight | 1254 / 1254 px |
+| sourceBytes / sourceSha256 | 3045476 / `93a0dedff64cd7e47568e6f259283b802dc29e3a1a91e9eee2c45ca868728430` |
+| Anteprima | [WebP](anteprime/base.com.RincorsaDalMarciapiede.webp), 512 px, qualità 80 |
+| Associazione | certa: unica risposta al prompt 19, nessuna selezione tra varianti |
+| Tentativi scartati | Nessuno. |
+| Controllo a 60 px | Due figure e porta leggibili; direzione del movimento ambigua. |
+| Anomalie visive | Volti nascosti, arti parzialmente sovrapposti; porta riconoscibile. Nessun cappuccio evidente o somiglianza ai sette; nessuna copia evidente di card.png. |
+| Giudizio del proprietario | In attesa. |
+
+### Tecnica del Carapace Mentale
+
+| Campo | Valore |
+|---|---|
+| bindingName | `base.com.TartarugaSulMarciapiede` |
+| promptSha256 | `a52e40d7055826df63442df460036c7c22a92153d372f7a0ca35ef71015eefee` |
+| tool / model / date | `image_gen.imagegen` / non esposto / 2026-11-30 |
+| Allegati effettivi | 1. `docs/design/carriere/asset/tutorial/sfondi/s1-esterno.webp`: `19f020fe6689b2de7261dfe7c1bcff9608a6509539c7fb5ab18363a85687a1d6`; 2. `docs/design/client-c0/r1/card.png`: `4e575d0d7dc9ca43e410ccf7e94b9e16adffd32bafbd6fa7039b6aa5302f259a` |
+| Prompt riscritto | non esposto |
+| source | `originali/base.com.TartarugaSulMarciapiede.png` |
+| File restituito | `C:/Users/gesucca/.codex/generated_images/01a22bfe-7d88-7f21-8f9b-68ee35b02e75/exec-54b738fc-f1fd-4ccc-a367-ac972ced533d.png` |
+| sourceWidth / sourceHeight | 1254 / 1254 px |
+| sourceBytes / sourceSha256 | 2866619 / `913d591753627d4b1634e7a711d1e3465d0a81ea580987a60d46b09efc64f4f5` |
+| Anteprima | [WebP](anteprime/base.com.TartarugaSulMarciapiede.webp), 512 px, qualità 80 |
+| Associazione | certa: unica risposta al prompt 20, nessuna selezione tra varianti |
+| Tentativi scartati | Nessuno. |
+| Controllo a 60 px | Figura raccolta e scarpa leggibili; mani minute. |
+| Anomalie visive | Due braccia sul capo, avversario tagliato ai bordi; volti nascosti. Nessun cappuccio evidente o somiglianza ai sette; nessuna copia evidente di card.png. |
+| Giudizio del proprietario | In attesa. |
+
+### Denti Stretti
+
+| Campo | Valore |
+|---|---|
+| bindingName | `base.com.DentiStretti` |
+| promptSha256 | `369572377f8d80ef782a48d6e792334138e979bdc5ce562b4c514c22f3c66ece` |
+| tool / model / date | `image_gen.imagegen` / non esposto / 2026-11-30 |
+| Allegati effettivi | 1. `docs/design/carriere/asset/tutorial/sfondi/s2-interno.webp`: `00c36da84d6927842194e488ef1b9892cf4d8f1abdb3229a0b0600b1bb7e50a0`; 2. `docs/design/client-c0/r1/card.png`: `4e575d0d7dc9ca43e410ccf7e94b9e16adffd32bafbd6fa7039b6aa5302f259a` |
+| Prompt riscritto | non esposto |
+| source | `originali/base.com.DentiStretti.png` |
+| File restituito | `C:/Users/gesucca/.codex/generated_images/01a22bfe-7d88-7f21-8f9b-68ee35b02e75/exec-63e9cc98-f51b-4691-9b67-f1d59ca4d688.png` |
+| sourceWidth / sourceHeight | 1254 / 1254 px |
+| sourceBytes / sourceSha256 | 3355205 / `1e2b1251d5d7dc143d3dba76034381e2826aad7b8e8c94e19afec7c989aaf761` |
+| Anteprima | [WebP](anteprime/base.com.DentiStretti.webp), 512 px, qualità 80 |
+| Associazione | certa: unica risposta al prompt 21, nessuna selezione tra varianti |
+| Tentativi scartati | Nessuno. |
+| Controllo a 60 px | Bocca e denti leggibili; goccia minuta. |
+| Anomalie visive | Solo parte inferiore del viso, senza occhi; arti non inquadrati. Nessun cappuccio o somiglianza identificabile; nessuna copia evidente di card.png. |
+| Giudizio del proprietario | In attesa. |
+
+### Sputo nel Posacenere
+
+| Campo | Valore |
+|---|---|
+| bindingName | `base.com.SputoDaPosacenere` |
+| promptSha256 | `f0a366b1e5961f1ad086054c7ae0e9b4415d9654d52f332860aabff438cb0e59` |
+| tool / model / date | `image_gen.imagegen` / non esposto / 2026-11-30 |
+| Allegati effettivi | 1. `docs/design/carriere/asset/tutorial/sfondi/s2-interno.webp`: `00c36da84d6927842194e488ef1b9892cf4d8f1abdb3229a0b0600b1bb7e50a0`; 2. `docs/design/client-c0/r1/card.png`: `4e575d0d7dc9ca43e410ccf7e94b9e16adffd32bafbd6fa7039b6aa5302f259a` |
+| Prompt riscritto | non esposto |
+| source | `originali/base.com.SputoDaPosacenere.png` |
+| File restituito | `C:/Users/gesucca/.codex/generated_images/01a22bfe-7d88-7f21-8f9b-68ee35b02e75/exec-768b5216-ed83-4a3d-b64d-df4aabd50c70.png` |
+| sourceWidth / sourceHeight | 1254 / 1254 px |
+| sourceBytes / sourceSha256 | 3108520 / `545a8cec05d8a49bcdb70f2be177369bfeb25d4367adb6976789927929c00f7c` |
+| Anteprima | [WebP](anteprime/base.com.SputoDaPosacenere.webp), 512 px, qualità 80 |
+| Associazione | certa: unica risposta al prompt 22, nessuna selezione tra varianti |
+| Tentativi scartati | Nessuno. |
+| Controllo a 60 px | Due figure e getto leggibili; mozziconi minuti. |
+| Anomalie visive | Posacenere e getto riconoscibili, mani visibili; volti nascosti. Nessun cappuccio evidente o somiglianza ai sette; nessuna copia evidente di card.png. |
+| Giudizio del proprietario | In attesa. |
+
+### Spintone
+
+| Campo | Valore |
+|---|---|
+| bindingName | `base.com.Spintone` |
+| promptSha256 | `e3d1dff292f9a301a21b8fc7cd8322db1155c1c0f2b125080208e5843e75d52a` |
+| tool / model / date | `image_gen.imagegen` / non esposto / 2026-11-30 |
+| Allegati effettivi | 1. `docs/design/carriere/asset/tutorial/sfondi/s2-interno.webp`: `00c36da84d6927842194e488ef1b9892cf4d8f1abdb3229a0b0600b1bb7e50a0`; 2. `docs/design/client-c0/r1/card.png`: `4e575d0d7dc9ca43e410ccf7e94b9e16adffd32bafbd6fa7039b6aa5302f259a` |
+| Prompt riscritto | non esposto |
+| source | `originali/base.com.Spintone.png` |
+| File restituito | `C:/Users/gesucca/.codex/generated_images/01a22bfe-7d88-7f21-8f9b-68ee35b02e75/exec-ed97133c-1f89-455e-8cec-432f22490fc0.png` |
+| sourceWidth / sourceHeight | 1254 / 1254 px |
+| sourceBytes / sourceSha256 | 3096108 / `4cfc2f92b54b181c4dcaffdc2fa8f2a71c4ec1b8568b873bd598e31719b9f9a6` |
+| Anteprima | [WebP](anteprime/base.com.Spintone.webp), 512 px, qualità 80 |
+| Associazione | certa: unica risposta al prompt 23, nessuna selezione tra varianti |
+| Tentativi scartati | Nessuno. |
+| Controllo a 60 px | Spinta e caduta leggibili; bicchieri minuti. |
+| Anomalie visive | Due mani spingono da fuori campo; avventore di spalle, bicchieri riconoscibili. Nessun cappuccio evidente o somiglianza ai sette; nessuna copia evidente di card.png. |
+| Giudizio del proprietario | In attesa. |
+
+### Coccio di Bottiglia
+
+| Campo | Valore |
+|---|---|
+| bindingName | `base.com.CoccioDiBottiglia` |
+| promptSha256 | `1b29a99899cc12cdab9ebe65ba466caf18e757147e2f5e9f242bcca391d5d7fb` |
+| tool / model / date | `image_gen.imagegen` / non esposto / 2026-11-30 |
+| Allegati effettivi | 1. `docs/design/carriere/asset/tutorial/sfondi/s2-interno.webp`: `00c36da84d6927842194e488ef1b9892cf4d8f1abdb3229a0b0600b1bb7e50a0`; 2. `docs/design/client-c0/r1/card.png`: `4e575d0d7dc9ca43e410ccf7e94b9e16adffd32bafbd6fa7039b6aa5302f259a` |
+| Prompt riscritto | non esposto |
+| source | `originali/base.com.CoccioDiBottiglia.png` |
+| File restituito | `C:/Users/gesucca/.codex/generated_images/01a22bfe-7d88-7f21-8f9b-68ee35b02e75/exec-9de66bd6-b858-48fa-a6f5-2948cb13e727.png` |
+| sourceWidth / sourceHeight | 1254 / 1254 px |
+| sourceBytes / sourceSha256 | 2969176 / `3c55cff7e6752e28d6476bcbdf338d68b3e9ded795751bd31ee38a400bcac3a9` |
+| Anteprima | [WebP](anteprime/base.com.CoccioDiBottiglia.webp), 512 px, qualità 80 |
+| Associazione | certa: unica risposta al prompt 24, nessuna selezione tra varianti |
+| Tentativi scartati | Nessuno. |
+| Controllo a 60 px | Mano e bottiglia marrone leggibili; frammenti minuti. |
+| Anomalie visive | Una mano impugna una bottiglia apparentemente rotta a entrambe le estremità; volto nascosto. Nessun cappuccio evidente o somiglianza ai sette; nessuna copia evidente di card.png. |
+| Giudizio del proprietario | In attesa. |
