@@ -158,6 +158,8 @@ Nota: il `Random` del giocatore è lo stesso che ha mescolato il mazzo all'inizi
 
 ## 5. Piano a blocchi
 
+> Dal 30 novembre 2026 §5 e §6 sono sostituiti dal §4 della [ripresa](sb-30b-ripresa.md#4-piano-aggiornato-sostituisce-56-del-progetto) ([D220](../../set-base-decisioni.md#decisioni-del-proprietario)).
+
 Stime aggiornate dalla sonda. S ≈ 1 sessione, M ≈ 2, L ≈ 3–4 (come la proposta).
 
 | Blocco | Contenuto | Dimensione | Calcolo |

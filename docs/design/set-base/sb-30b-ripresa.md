@@ -168,5 +168,5 @@ la resa è lineare (**non verificata**). Le coppie senza Maestro costano poco (D
 
 ## Stato del documento
 
-Versione 0.1: proposta consegnata, da approvare. Nessun codice di `server/src/main` cambiato; passo 1 (`BozzeStoriche`) nel
+Versione 0.1: proposta consegnata il 30 novembre 2026, **approvata** lo stesso giorno ([D220](../../set-base-decisioni.md#decisioni-del-proprietario)) come raccomandato. Nessun codice di `server/src/main` cambiato; passo 1 (`BozzeStoriche`) nel
 commit precedente.
