@@ -9,8 +9,8 @@ dalla [tabella delle aree](aree-protette.md).
 >
 > - **In vigore:** confini di [E3](#decisioni): solo documenti e un simulatore indipendente, niente `server`, `client-web`,
 >   regolamento e documenti di set. Nomi delle valute: tappi e denti ([E2](#decisioni)).
-> - **In attesa:** nulla. Piano approvato dal proprietario il 30 novembre 2026 («Approvo»).
-> - **Prossimo:** EC-0a, il confronto dei sistemi di collezione dei giochi di carte digitali, che prepara la scelta dei jolly ([E1](#decisioni), punto 2).
+> - **In attesa:** discussione delle combinazioni e delle questioni del [rapporto EC-0a](reports/ec/ec-0a.md).
+> - **Prossimo:** EC-0b a banco con il proprietario per il modello dell'economia 0.1.
 > - **Decisioni da leggere:** E1–E3.
 
 ## Obiettivo e chiusura
@@ -51,7 +51,7 @@ Non si riscrivono qui: si leggono.
 
 | Blocco | Cosa | Passo | Stato |
 |---|---|---|---|
-| EC-0a | Confronto dei sistemi di collezione dei giochi di carte digitali | diretto | prossimo |
+| EC-0a | Confronto dei sistemi di collezione dei giochi di carte digitali | diretto | fatto · [rapporto](reports/ec/ec-0a.md) |
 | EC-0b | Modello dell'economia 0.1 | a banco | — |
 | EC-0c | Simulatore indipendente | diretto | — |
 | EC-0d | Taratura coi numeri, consegne a CA-0f ed EC-1, chiusura | con proposta | — |
