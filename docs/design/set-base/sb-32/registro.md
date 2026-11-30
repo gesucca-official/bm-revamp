@@ -7299,7 +7299,7 @@ Posacenere di Vetro e il token Bottiglia Spaccata restano le immagini scelte col
 
 ## Lotto 9 — Addosso!!!
 
-[Prompt letterale](lotto-09-addosso.md), commit `37347ec`; entrambe le impronte degli allegati coincidono. Una generazione con i due allegati prescritti nell'ordine; nessun rifiuto, rilancio o tentativo scartato. Modello e riscrittura non esposti. Prompt senza delimitatori né ritorno finale, SHA-256 su UTF-8 con ritorni LF. Originale copiato byte per byte fuori da git; anteprima WebP 512 × 512, qualità 80. [Pagina di giudizio](giudizio-lotto-09.html). Sandbox non inizializzabile: letture, copie e verifiche tramite escalation. Controllo dell'immagine intera e della riduzione a 60 px; giudizio del proprietario in attesa.
+[Prompt letterale](lotto-09-addosso.md), commit `37347ec`; entrambe le impronte degli allegati coincidono. Una generazione con i due allegati prescritti nell'ordine; nessun rifiuto, rilancio o tentativo scartato. Modello e riscrittura non esposti. Prompt senza delimitatori né ritorno finale, SHA-256 su UTF-8 con ritorni LF. Originale copiato byte per byte fuori da git; anteprima WebP 512 × 512, qualità 80. [Pagina di giudizio](giudizio-lotto-09.html). Sandbox non inizializzabile: letture, copie e verifiche tramite escalation. Controllo dell'immagine intera e della riduzione a 60 px; giudizio del proprietario riportato nella tabella.
 
 | Campo | Valore |
 |---|---|
@@ -7316,4 +7316,4 @@ Posacenere di Vetro e il token Bottiglia Spaccata restano le immagini scelte col
 | Associazione | certa: unica risposta al prompt, nessuna selezione tra varianti |
 | Tentativi scartati | Nessuno. |
 | Controllo a 60 px | Carica a testa bassa leggibile; il piano del tavolo è visibile di traverso, ma il salto oltre il tavolo è ambiguo. Nessun testo, etichetta o volto riconoscibile; nessuna figura ricorda chiaramente un personaggio ricorrente. Due braccia e due pugni al soggetto; una mano e un braccio visibili nella sagoma al bordo, il resto è fuori campo. |
-| Giudizio del proprietario | In attesa. |
+| Giudizio del proprietario | «L'immagine mi piace, va bene così.» |
