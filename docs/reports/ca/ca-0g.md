@@ -1,7 +1,7 @@
 # CA-0g — Client delle carriere: proposta
 
 Proposta del 30 novembre 2026, passo «con proposta», dal [piano CA-0](../../ca-plan.md#ca-0g--client-delle-carriere). Nessun codice in
-questo passo. **Esito: proposta consegnata, STOP per la decisione del proprietario sulle domande 1–5.**
+questo passo. **Esito: proposta consegnata; decisa il 30 novembre 2026 con le raccomandazioni (DC9).**
 
 ## In breve
 
@@ -164,6 +164,13 @@ ancora «tetto C4 di 32 MiB»; `size.mjs` e il README dicono 48 MiB (D197 (5)).
 5. **Font.** Eccezione a C4-3 per i tre font OFL (Russo One, League Gothic, Caveat Brush), locali, con licenza, solo nella parte delle
    carriere, sottoinsieme di caratteri latini, controllata da `assets.test.ts`? **Raccomando:** sì; senza, scena e bacheca perdono il
    carattere scelto nelle Fasi D e F del prototipo.
+
+## Decisione del proprietario
+
+30 novembre 2026, sulla revisione della regia: «Come raccomandi tu». Le domande 1–5 sono decise come le raccomandazioni del §9
+([DC9](../../ca-plan.md#decisioni)). La regia ha verificato sul codice i vincoli citati (`size.mjs` con il tetto di 48 MiB, la prova C4-3
+di `assets.test.ts`, l'esclusione della parte di scena del cast in `pacchetto.ts`) e rifatto le verifiche «Sempre» dei documenti, verdi.
+L'osservazione sul tetto di 32 MiB in `verifiche-client.md` va alla regia del client. Prossima la fase G0.
 
 ## Scelte prese
 
