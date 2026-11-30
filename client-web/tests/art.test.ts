@@ -10,12 +10,9 @@ const layout:AtlasLayout={files:manifest.files.filter(f=>f.tiles) as AtlasFile[]
 const classes:string[]=[...catalog.cards,...catalog.characters,...catalog.tokens].map((c:{class:string})=>c.class);
 
 // SB-31 F2 (D196 (6)): one or more atlas files per set, 8x8 cells of 256 px, named <set>-<n>.webp; the manifest says for each class which atlas and which cell.
-// SB-28, D184 (2): the annex is the live Set Base 1.0 (117 cards, 7 characters, 1 token: 125 classes). The atlas still draws the 40 classes
-// of the Set Base 0.1; the images are SB-32's. The 34 classes that stay in the set keep their own tile, the other 91 get the neutral
-// placeholder (no-img.png) until SB-32 draws them, and the 6 classes that left the set (D182, D183) keep a tile no card asks for.
-const LEFT_THE_SET=['bruiser.WhatchaDoin','com.ShuffleFeet','junkie.BadTrip','junkie.BeggingMoney','junkie.EverythingIsDrug','junkie.GoingBerserk'];
+// SB-32 (D192, D224): all 125 classes have their own illustration.
 const file=(n:number)=>layout.files[n];
-test('O9: every class of the annex has its own cell in an atlas of its set, or the placeholder while its art is missing (SB-28, D184 (2); SB-31 F2)',()=>{
+test('SB-32: every class of the annex has its own cell in an atlas of its set',()=>{
  assert.equal(classes.length,125);
  const used=new Set<string>();let drawn=0,placeholders=0;
  const ph=placeholderRef(layout);
@@ -30,8 +27,8 @@ test('O9: every class of the annex has its own cell in an atlas of its set, or t
   const f=artFrame(r.cell,owner);
   assert.ok(f.x>=0&&f.y>=0&&f.x+f.size<=owner.width&&f.y+f.size<=owner.height,`${c} frame outside the image`);
  }
- assert.equal(drawn,34,'classes of the annex with their own tile');assert.equal(placeholders,91,'classes of the annex on the placeholder until SB-32');
- assert.deepEqual(layout.files.flatMap(f=>Object.keys(f.tiles)).filter(c=>!classes.includes(c)).sort(),[...LEFT_THE_SET].sort(),'the manifest names no class the annex does not know, but the six that left the set');
+ assert.equal(drawn,125,'classes of the annex with their own tile');assert.equal(placeholders,0,'no class of the annex on the placeholder');
+ assert.deepEqual(layout.files.flatMap(f=>Object.keys(f.tiles)).filter(c=>!classes.includes(c)).sort(),[],'the manifest names no class the annex does not know');
 });
 
 test('O9, SB-31 F2: the atlases are 8x8 cells of 256 px named after their set, within the owner limits, and no class is in two of them',()=>{

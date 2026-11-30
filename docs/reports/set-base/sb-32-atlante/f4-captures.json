@@ -1,0 +1,152 @@
+{
+ "date": "2026-11-30T14:05:02.059Z",
+ "url": "http://127.0.0.1:4320",
+ "kind": "Edge via Playwright on PC against a local server on a temporary database; not a physical device",
+ "runs": [
+  {
+   "size": "1366x768",
+   "captures": [
+    {
+     "file": "f4-1366x768-01-catalogo.jpg",
+     "name": "catalogo",
+     "note": "Catalogo senza filtri: la barra dei filtri sopra le carte, i personaggi in ordine di nome, la rarità su ogni faccia."
+    },
+    {
+     "file": "f4-1366x768-02-catalogo-filtri.jpg",
+     "name": "catalogo-filtri",
+     "note": "Catalogo con due filtri insieme: le carte rare di Mara (e la sua faccia): ne restano meno di ciascun filtro da solo."
+    },
+    {
+     "file": "f4-1366x768-03-catalogo-P.jpg",
+     "name": "catalogo-P",
+     "note": "Rarità «P»: solo i sette personaggi, nessuna carta."
+    },
+    {
+     "file": "f4-1366x768-04-editor-filtri.jpg",
+     "name": "editor-filtri",
+     "note": "Editor: filtri per personaggio e tipo sopra «Mazzo regolare»; la barra del mazzo resta in vista."
+    },
+    {
+     "file": "f4-1366x768-05-editor-riepilogo.jpg",
+     "name": "editor-riepilogo",
+     "note": "Riepilogo O15 aperto dalla barra: personaggio, base, ultima risorsa, legate e le carte regolari con copie, «Regolari n / 20»."
+    },
+    {
+     "file": "f4-1366x768-06-mano-costo.jpg",
+     "name": "mano-costo",
+     "note": "La mano: «Craniata Patriottica» costa 30 SALUTE (HEALTH 115); il costo è disegnato sulla faccia."
+    },
+    {
+     "file": "f4-1366x768-07-mano-costo-faccia.jpg",
+     "name": "mano-costo-faccia",
+     "note": "Particolare della faccia di «Craniata Patriottica»."
+    },
+    {
+     "file": "f4-1366x768-08-ispezione-costo.jpg",
+     "name": "ispezione-costo",
+     "note": "Ispezione di «Craniata Patriottica»: riga Costo «30 Salute»."
+    }
+   ],
+   "measures": {
+    "filterTargets": [
+     {
+      "w": 150,
+      "h": 44,
+      "id": "filter-character"
+     },
+     {
+      "w": 150,
+      "h": 44,
+      "id": "filter-rarity"
+     },
+     {
+      "w": 150,
+      "h": 44,
+      "id": "filter-type"
+     },
+     {
+      "w": 459,
+      "h": 44,
+      "id": "card-search"
+     }
+    ],
+    "filterBar": {
+     "h": 61,
+     "w": 1042
+    },
+    "deckBar": {
+     "top": 26,
+     "bottom": 74,
+     "h": 48,
+     "sheetTop": 23,
+     "sheetBottom": 745,
+     "viewport": 768,
+     "text": "Regolari 0 / 20 · legate 2 / 2 · ultima risorsa ✓"
+    },
+    "barTarget": [
+     {
+      "w": 1038,
+      "h": 44,
+      "id": "deck-bar-open"
+     }
+    ],
+    "summary": {
+     "top": 72,
+     "bottom": 266,
+     "h": 194,
+     "viewport": 768,
+     "text": "Personaggio Duccio Braccio Teso Azione base Prima gli Italiani Ultima risorsa Addosso!!! Legate 2 / 2 (Dis)onore alla Bandiera, Rialziamoci e Partite! Regolari 20 / 20 Craniata Patriottica ×2 E Allora...? ×2 La Storia la Scrivono i Vincitori ×2 Nocche Sbucciate ×2 Stoico come un Busto di Bronzo ×2 Testa Dura ×2 Afferrare ×2 AMMALIAMOTI DI BOTTE ×2 Denti Stretti ×2 Estrema Fretta di Alcolizzarsi ×2"
+    }
+   },
+   "health": {
+    "attempts": 2,
+    "found": true,
+    "first": {
+     "card": "Craniata Patriottica",
+     "cost": {
+      "HEALTH": 30
+     },
+     "health": 115,
+     "inspection": {
+      "cost": "30 Salute",
+      "short": null
+     },
+     "shots": [
+      "f4-1366x768-06-mano-costo.jpg",
+      "f4-1366x768-07-mano-costo-faccia.jpg"
+     ]
+    },
+    "turns": 7,
+    "shortfall": null
+   }
+  },
+  {
+   "size": "844x390",
+   "captures": [
+    {
+     "file": "f4-844x390-01-catalogo.jpg",
+     "name": "catalogo",
+     "note": "Catalogo senza filtri: la barra dei filtri sopra le carte, i personaggi in ordine di nome, la rarità su ogni faccia."
+    }
+   ],
+   "measures": {
+    "filterTargets": [
+     {
+      "w": 88,
+      "h": 44,
+      "id": "filters-toggle"
+     }
+    ],
+    "filterBar": {
+     "h": 44,
+     "w": 768
+    }
+   },
+   "health": null
+  }
+ ],
+ "problems": [],
+ "errors": [],
+ "health": {},
+ "failure": "locator.selectOption: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByTestId('filter-character')\u001b[22m\n\u001b[2m    - locator resolved to <select data-testid=\"filter-character\">…</select>\u001b[22m\n\u001b[2m  - attempting select option action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible and enabled\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying select option action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible and enabled\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying select option action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    59 × waiting for element to be visible and enabled\u001b[22m\n\u001b[2m       - element is not visible\u001b[22m\n\u001b[2m     - retrying select option action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\n    at pick (E:\\bm\\client-web\\tools\\sb31-f4-captures.mjs:53:42)\n    at run (E:\\bm\\client-web\\tools\\sb31-f4-captures.mjs:68:8)\n    at async file:///E:/bm/client-web/tools/sb31-f4-captures.mjs:153:29"
+}

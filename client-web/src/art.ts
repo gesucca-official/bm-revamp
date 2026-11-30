@@ -1,4 +1,4 @@
-// O9, SB-31 F2 (D196 (6)): provisional illustrations are looked up by bindingName in the manifest of the atlases, one or more per set (8×8 cells).
+// SB-31 F2, SB-32 (D196 (6), D224): illustrations are looked up by bindingName in the manifest of the atlases, one or more per set (8×8 cells).
 /** One atlas file of a set: its grid, its size and the cells of the classes it holds. */
 export interface AtlasFile {file:string;set:string;atlas:number;cols:number;rows:number;cell:number;pad:number;width:number;height:number;placeholder?:number;tiles:Record<string,number>}
 export interface AtlasLayout {files:AtlasFile[]}

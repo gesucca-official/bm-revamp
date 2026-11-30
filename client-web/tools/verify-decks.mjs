@@ -222,8 +222,8 @@ try{
   assert.equal(withDamage,46,'46 catalog faces with damage (SB-28, D184 (6); 12 in the Set Base 0.1)');step('catalogDamage',{faces:faces.length,withDamage,characters:shownChars.length,faceTotal:faces.length+shownChars.length});assert.equal(faces.length+shownChars.length,124);}
  step('catalog',{cards:shownCards.length,characters:shownChars.length,total:shownCards.length+shownChars.length,annexVersion:annex.version,withIllustration:art,noHorizontalScroll:scroll.page,sheetScrolls:scroll.sheet});
  assert.equal(shownCards.length+shownChars.length,124);
- // SB-28, D184 (6): the atlas still draws 33 of these 124 faces (SB-32 draws the rest); every other face shows the placeholder, none stays blank.
- assert.equal(art+placeholders,124,'every face has its own tile or the placeholder');assert.equal(art,33,'faces with their own tile in the atlas (the 34 of the art test, less the token, which has no face)');assert.ok(scroll.page);
+ // SB-32, D224: all 124 catalog faces have their own tile; the 125th class is the token.
+ assert.equal(art+placeholders,124,'every face has its own tile or the placeholder');assert.equal(art,124,'all catalog faces have their own tile in the atlas (the token has no face)');assert.ok(scroll.page);
  // SB-31 F4 (D196 (4), D197 (4), D198 (9)): the filters of the catalog intersect, the characters come in the order by name (the same at every start), every face shows the rarity of the print.
  {
   const pick=async(id,value)=>{await openFilters();await page.getByTestId(id).selectOption(value);await closeFilters();};

@@ -9,7 +9,7 @@ import {readFile,writeFile,unlink,readdir} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 const sharp=createRequire(import.meta.url)('../../client-c0/revision/node_modules/sharp');
 // To add a set: one line here (its id, as in the annex `set` field, and its source folder with assets.json) and `npm run atlas`.
-const SETS=[{id:'base',dir:'../docs/design/client-c2/o9-art/'}];
+const SETS=[{id:'base',dir:'../docs/design/set-base/sb-32/'}];
 const COLS=8,ROWS=8,CELL=256,PAD=2,QUALITY=76,INK='#30231e',PER_ATLAS=COLS*ROWS;
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const catalog=JSON.parse(await readFile('../docs/rules-catalog.json','utf8'));

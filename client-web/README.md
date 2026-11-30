@@ -660,7 +660,7 @@ Maven e VerifyAll non insieme sulla stessa macchina. Fuori dal lancio unico, una
 ./client-web/run.ps1 -Task Test     # modello e sessione con trasporto finto
 ./client-web/run.ps1 -Task Build    # tsc + build di produzione
 ./client-web/run.ps1 -Task Size     # limiti rigidi (JS 500 KB e totale 4 MB gzip, atlante 2048 px, texture 64 MB) e, a parte, il tetto di C4 sulle texture (48 MiB)
-./client-web/run.ps1 -Task Atlas    # rigenera l'atlante O9 (servono i PNG locali, fuori da git)
+./client-web/run.ps1 -Task Atlas    # rigenera gli atlanti Set Base (servono i PNG locali, fuori da git)
 ./client-web/run.ps1 -Task Verify   # partite reali: richiede server e Serve attivi
 ./client-web/run.ps1 -Task VerifyModes   # due account, code e 1v1: richiede server e Serve attivi
 ./client-web/run.ps1 -Task VerifyLifecycle   # clock, forfait, rientri, riavvio: avvia da sé il server

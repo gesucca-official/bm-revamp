@@ -1,3 +1,5 @@
+> **Nota SB-32:** gli atlanti non provengono più da questa cartella (D192, D197 (6)); `assets.json` resta come documento storico.
+
 # Illustrazioni provvisorie (O9)
 
 27 ottobre 2026. Una illustrazione per ognuna delle 40 classi dell'allegato

@@ -31,43 +31,63 @@
     {
       "file": "art/base-0.webp",
       "kind": "image",
-      "author": "Progetto Botte Micidiali: 40 illustrazioni del Set Base 0.1 generate ex novo con imagegen integrato (O9), una per classe dell'allegato rules-catalog.json; nessuna immagine da Internet, nessun asset di C0 o del debug, nessun pixel riusato",
+      "author": "Progetto Botte Micidiali: 125 illustrazioni del Set Base generate con imagegen, selezionate in D224",
       "url": "nessuno: non scaricata",
-      "version": "2026-10-27",
+      "version": "2026-11-30",
       "license": "Diritti riservati del progetto; nessuna licenza concessa, nessuna dichiarazione di esclusivitÃ  dell'output",
-      "modifications": "Ogni PNG (1254x1254) ridotto a 252 px (Lanczos3) con 2 px di bordo copiato, composto in 8x8 riquadri da 256 px e compresso in WebP qualità 76 con sharp 0.35.5; il riquadro 40 è un segnaposto tinta unita #30231e; nessun ritocco. SB-31 F2: l'atlante si chiama come il set (<set>-<n>.webp) e ha 8x8 riquadri (prima atlas.webp, 8x6); stessi riquadri e stesse celle, ricodificati (la compressione con perdita cambia di poco i pixel)",
-      "destination": "Illustrazioni delle carte (client-web/src/art.ts, scene.ts e HTML), servito come /art/base-0.webp; il manifesto dice per ogni classe atlante e riquadro",
-      "sha256": "61e331c0f6f3f14242733602dda0db6439c595f1250c20ae0f83a7023fa74a35",
-      "bytes": 541608,
+      "modifications": "Illustrazioni ridotte a 252 px (Lanczos3), bordo copiato di 2 px, atlanti WebP qualità 76; manifest generato da atlas.mjs.",
+      "destination": "Illustrazioni delle carte, servite come /art/base-0.webp",
+      "sha256": "09f6684eb70e63db58721bc6c8d8f6c40930cdb672b6421035e555f84ab96e62",
+      "bytes": 937992,
       "source": {
-        "file": "docs/design/client-c2/o9-art/*.png (40 PNG)",
-        "sha256": "per ogni riquadro in docs/design/client-c2/o9-art/assets.json",
-        "tracked": false
+        "file": "docs/design/set-base/sb-32/assets.json",
+        "sha256": "impronte dei PNG per riquadro nel file",
+        "tracked": true
       },
       "provenance": [
-        "docs/design/client-c2/o9-art/README.md",
-        "docs/design/client-c2/o9-art/assets.json"
+        "docs/design/set-base/sb-32/assets.json"
       ],
-      "gap": "I 40 PNG sorgente e i prompt letterali sono solo su questo PC (fuori da git, decisione del proprietario): atlas.webp Ã¨ verificabile con le impronte, `Atlas` non si riesegue da un clone pulito; modello registrato dal C2PA come Â«ChatGPT gpt-imageÂ», versione esatta non esposta"
+      "gap": "PNG originali fuori da git; Atlas richiede gli originali locali."
+    },
+    {
+      "file": "art/base-1.webp",
+      "kind": "image",
+      "author": "Progetto Botte Micidiali: 125 illustrazioni del Set Base generate con imagegen, selezionate in D224",
+      "url": "nessuno: non scaricata",
+      "version": "2026-11-30",
+      "license": "Diritti riservati del progetto; nessuna licenza concessa, nessuna dichiarazione di esclusivitÃ  dell'output",
+      "modifications": "Illustrazioni ridotte a 252 px (Lanczos3), bordo copiato di 2 px, atlanti WebP qualità 76; manifest generato da atlas.mjs.",
+      "destination": "Illustrazioni delle carte, servite come /art/base-1.webp",
+      "sha256": "1ed007080072e50239a8c485c2361d6439f94b29e8c64f220701143591cfa923",
+      "bytes": 830618,
+      "source": {
+        "file": "docs/design/set-base/sb-32/assets.json",
+        "sha256": "impronte dei PNG per riquadro nel file",
+        "tracked": true
+      },
+      "provenance": [
+        "docs/design/set-base/sb-32/assets.json"
+      ],
+      "gap": "PNG originali fuori da git; Atlas richiede gli originali locali."
     },
     {
       "file": "art/manifest.json",
       "kind": "data",
-      "author": "Progetto Botte Micidiali: scritto da client-web/tools/atlas.mjs (riquadri dell'atlante) e a mano (voce di table.webp)",
+      "author": "Progetto Botte Micidiali: 125 illustrazioni del Set Base generate con imagegen, selezionate in D224",
       "url": "nessuno",
-      "version": "2026-11-04",
+      "version": "2026-11-30",
       "license": "Diritti riservati del progetto; nessuna licenza concessa",
-      "modifications": "C4-5a: metadati del piano e dei tre sprite aggiornati; mappa dei riquadri dellâ€™atlante invariata",
-      "destination": "Mappa bindingName -> riquadro letta a runtime (client-web/src/art.ts), servita come /art/manifest.json",
-      "sha256": "56bbf91b968b45fe274e49733eef68228c0bcafda6af0270ab572c76c2de0dd3",
-      "bytes": 2371,
+      "modifications": "Illustrazioni ridotte a 252 px (Lanczos3), bordo copiato di 2 px, atlanti WebP qualità 76; manifest generato da atlas.mjs.",
+      "destination": "Mappa bindingName verso atlante e riquadro",
+      "sha256": "0ffa9c16b432b4cd646b4963b2b64449b15c92101f29050beb07c544a421100f",
+      "bytes": 6343,
       "source": {
-        "file": "client-web/tools/atlas.mjs",
-        "sha256": "non applicabile",
+        "file": "docs/design/set-base/sb-32/assets.json",
+        "sha256": "impronte dei PNG per riquadro nel file",
         "tracked": true
       },
       "provenance": [
-        "docs/design/client-c2/o9-art/README.md"
+        "docs/design/set-base/sb-32/assets.json"
       ]
     },
     {
