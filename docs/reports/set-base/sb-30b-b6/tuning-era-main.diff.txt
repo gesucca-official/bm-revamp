@@ -1,0 +1,245 @@
+diff --git a/server/src/main/java/com/gsc/bm/model/game/bot/DifficilePolicy.java b/server/src/main/java/com/gsc/bm/model/game/bot/DifficilePolicy.java
+index 2cad940..19c0bb1 100644
+--- a/server/src/main/java/com/gsc/bm/model/game/bot/DifficilePolicy.java
++++ b/server/src/main/java/com/gsc/bm/model/game/bot/DifficilePolicy.java
+@@ -62,13 +62,67 @@ public final class DifficilePolicy implements BotPolicy {
+     static final double CLIP = 0.95;
+     /** Moves valued within this of the best (one and a half points of health) are left to the style. */
+     static final double TIE = 0.015;
++    /**
++     * B6: for each threat, the value over the variants of the turn (order in a tied speed group, searches found or not) is
++     * {@code (1 − this) × worst + this × mean}; 0 is the pure worst case of B5b. The threats themselves stay at their worst.
++     */
++    static final double VARIANT_MEAN = 0;
++    /**
++     * B6: the value over the public threats of a turn (each hit shown and payable, plus «no known move») is
++     * {@code (1 − this) × worst + this × mean}; 0 is the pure worst case of B5b, where a defence is valued as if no hit came.
++     */
++    static final double THREAT_MEAN = 0;
++    /** B6: the tie band when no opponent shows a payable hit (the style, which expects an unseen hit, decides more); live {@link #TIE}. */
++    static final double TIE_QUIET = TIE;
++
++    /**
++     * SB-30b B6: the weights of {@link #evaluate} and the tie band, as one declared set. {@link #LIVE} holds the constants above,
++     * the ones the levels play with; the ladder's tuning builds others (D85, D222 (1)).
++     */
++    public static final class Weights {
++        /** The constants above: the weights of the live Difficile and Maestro. */
++        public static final Weights LIVE = new Weights(W_HEALTH, W_POISON, W_SHOWN, W_TOKEN, W_PLAYABLE, W_HOLD_DAMAGE, W_HOLD_OTHER, TIE,
++                VARIANT_MEAN, THREAT_MEAN, TIE_QUIET);
++
++        final double health, poison, shown, token, playable, holdDamage, holdOther, tie, variantMean, threatMean, tieQuiet;
++
++        public Weights(double health, double poison, double shown, double token, double playable, double holdDamage,
++                       double holdOther, double tie, double variantMean, double threatMean, double tieQuiet) {
++            if (variantMean < 0 || variantMean > 1) throw new IllegalArgumentException("variantMean fra 0 e 1: " + variantMean);
++            if (threatMean < 0 || threatMean > 1) throw new IllegalArgumentException("threatMean fra 0 e 1: " + threatMean);
++            this.health = health;
++            this.poison = poison;
++            this.shown = shown;
++            this.token = token;
++            this.playable = playable;
++            this.holdDamage = holdDamage;
++            this.holdOther = holdOther;
++            this.tie = tie;
++            this.variantMean = variantMean;
++            this.threatMean = threatMean;
++            this.tieQuiet = tieQuiet;
++        }
++
++        @Override public String toString() {
++            return "health=" + health + " poison=" + poison + " shown=" + shown + " token=" + token + " playable=" + playable
++                    + " holdDamage=" + holdDamage + " holdOther=" + holdOther + " tie=" + tie + " variantMean=" + variantMean
++                    + " threatMean=" + threatMean + " tieQuiet=" + tieQuiet;
++        }
++    }
+ 
+     private final BotPolicy inner;
+     private final Map<String, BotView.CardSeen> catalog;
++    private final Weights weights;
+ 
+     public DifficilePolicy(BotPolicy inner, Map<String, BotView.CardSeen> catalog) {
++        this(inner, catalog, Weights.LIVE);
++    }
++
++    /** B6: with the given weights; the live game uses {@link Weights#LIVE}. */
++    public DifficilePolicy(BotPolicy inner, Map<String, BotView.CardSeen> catalog, Weights weights) {
+         this.inner = Objects.requireNonNull(inner);
+         this.catalog = Map.copyOf(catalog);
++        this.weights = Objects.requireNonNull(weights);
+     }
+ 
+     public BotPolicy inner() { return inner; }
+@@ -82,7 +136,8 @@ public final class DifficilePolicy implements BotPolicy {
+     @Override
+     public LegalMove choose(BotView view, List<LegalMove> legalMoves, Random random) {
+         if (archivedRules(view)) return inner.choose(view, legalMoves, random);
+-        return inner.choose(view, kept(view, values(view, legalMoves)), random);
++        double tie = weights.tieQuiet == weights.tie || !TurnForecast.threats(view).isEmpty() ? weights.tie : weights.tieQuiet;
++        return inner.choose(view, kept(values(view, legalMoves), tie), random);
+     }
+ 
+     /** The archived 1.13 rules ({@link com.gsc.bm.model.game.Ruleset#LEGACY}): the Difficile passes the hand to the style. */
+@@ -103,32 +158,41 @@ public final class DifficilePolicy implements BotPolicy {
+         return values;
+     }
+ 
+-    /** The moves left to the style: those within {@link #TIE} of the best value. */
+-    static List<LegalMove> kept(BotView view, Map<LegalMove, Double> values) {
++    /** The moves left to the style: those within {@code tie} ({@link #TIE} live) of the best value. */
++    static List<LegalMove> kept(Map<LegalMove, Double> values, double tie) {
+         double best = Collections.max(values.values());
+         List<LegalMove> kept = new ArrayList<>();
+-        values.forEach((m, v) -> { if (v >= best - TIE) kept.add(m); });
++        values.forEach((m, v) -> { if (v >= best - tie) kept.add(m); });
+         return kept;
+     }
+ 
+     /**
+-     * The worst case over the public threats (and «no known move») and the variants of one turn played from {@code table}. At
+-     * turn 1 each outcome still standing is valued by the best own reply; at turn 2 by {@link #evaluate}.
++     * The worst case over the public threats (and «no known move») of one turn played from {@code table}, blended with their mean
++     * as {@link Weights#threatMean} says (live: the worst case); for each threat, the variants count as
++     * {@link Weights#variantMean} says (live: their worst case). At turn 1 each outcome still standing is
++     * valued by the best own reply; at turn 2 by {@link #evaluate}.
+      */
+     private double worstOverThreats(ViewTable table, ViewTable.Play mine, List<ViewTable.Play> threats, String me, boolean first) {
+-        double worst = Double.POSITIVE_INFINITY;
++        double worst = Double.POSITIVE_INFINITY, total = 0;
+         List<ViewTable.Play> cases = new ArrayList<>(threats);
+         cases.add(null);
+         for (ViewTable.Play threat : cases) {
+             List<ViewTable.Play> plays = Arrays.asList(mine, threat);
++            double low = Double.POSITIVE_INFINITY, sum = 0;
++            int n = 0;
+             for (ViewTable.Flags flags : variants(table, plays)) {
+                 ViewTable next = table.copy();
+                 next.playTurn(plays, flags);
+-                double value = first && !next.over() ? bestReply(next, me) : evaluate(next, me);
+-                if (value < worst) worst = value;
++                double value = first && !next.over() ? bestReply(next, me) : evaluate(next, me, weights);
++                if (value < low) low = value;
++                sum += value;
++                n++;
+             }
++            double value = weights.variantMean == 0 ? low : (1 - weights.variantMean) * low + weights.variantMean * sum / n;
++            if (value < worst) worst = value;
++            total += value;
+         }
+-        return worst;
++        return weights.threatMean == 0 ? worst : (1 - weights.threatMean) * worst + weights.threatMean * total / cases.size();
+     }
+ 
+     /** Turn 2: the best own reply from the hand known after turn 1, each at its worst case; a void move if none is legal. */
+@@ -211,7 +275,10 @@ public final class DifficilePolicy implements BotPolicy {
+      * at the next turn and (B5b2) the own known hand, with the weights above. ALCOHOL is played by the table within the horizon
+      * (armour, ALERTNESS) and not valued beyond it.
+      */
+-    static double evaluate(ViewTable table, String me) {
++    static double evaluate(ViewTable table, String me) { return evaluate(table, me, Weights.LIVE); }
++
++    /** B6: {@link #evaluate(ViewTable, String)} with the given weights. */
++    static double evaluate(ViewTable table, String me, Weights w) {
+         ViewTable.Side self = table.sides.get(me);
+         boolean anyFoeUp = false, anyFoe = false;
+         ViewTable.Side strongest = null;
+@@ -226,11 +293,11 @@ public final class DifficilePolicy implements BotPolicy {
+         if (self.down()) return anyFoeUp ? -1 : 0;
+         if (anyFoe && !anyFoeUp) return 1;
+         if (strongest == null) return CLIP;
+-        double value = W_HEALTH * (self.get(Resource.HEALTH) - strongest.get(Resource.HEALTH))
+-                - W_POISON * poisonDue(self) + W_POISON * poisonDue(strongest)
+-                - W_SHOWN * shownHits(strongest) + W_SHOWN * shownHits(self)
+-                - W_TOKEN * tokens(self) + W_TOKEN * tokens(strongest)
+-                + W_PLAYABLE * playable(self) + held(self);
++        double value = w.health * (self.get(Resource.HEALTH) - strongest.get(Resource.HEALTH))
++                - w.poison * poisonDue(self) + w.poison * poisonDue(strongest)
++                - w.shown * shownHits(strongest) + w.shown * shownHits(self)
++                - w.token * tokens(self) + w.token * tokens(strongest)
++                + w.playable * playable(self) + held(self, w);
+         return Math.max(-CLIP, Math.min(CLIP, value));
+     }
+ 
+@@ -268,13 +335,15 @@ public final class DifficilePolicy implements BotPolicy {
+      * {@link #W_HOLD_OTHER} for a card without damage; bound, basic and last resort cards are not counted. The cards drawn
+      * within the horizon are unknown and count nothing, the same for every move.
+      */
+-    static double held(ViewTable.Side s) {
++    static double held(ViewTable.Side s) { return held(s, Weights.LIVE); }
++
++    static double held(ViewTable.Side s, Weights w) {
+         if (!s.handKnown) return 0;
+         double value = 0;
+         for (BotView.CardSeen c : s.hand) {
+             if (c.isCharacterBound() || c.isBasicAction() || c.isLastResort()) continue;
+             double damage = StyleSupport.damageOf(c);
+-            value += damage > 0 ? W_HOLD_DAMAGE * damage : W_HOLD_OTHER;
++            value += damage > 0 ? w.holdDamage * damage : w.holdOther;
+         }
+         return value;
+     }
+diff --git a/server/src/main/java/com/gsc/bm/model/game/bot/MaestroPolicy.java b/server/src/main/java/com/gsc/bm/model/game/bot/MaestroPolicy.java
+index 160eab9..77b270a 100644
+--- a/server/src/main/java/com/gsc/bm/model/game/bot/MaestroPolicy.java
++++ b/server/src/main/java/com/gsc/bm/model/game/bot/MaestroPolicy.java
+@@ -38,6 +38,8 @@ public final class MaestroPolicy implements BotPolicy {
+     private static final long WORLD_STEP = 0x9E3779B97F4A7C15L, ROLLOUT_SALT = 0x5DEECE66DL, FIRST_SALT = 0x2545F4914F6CDD1DL;
+     /** Means closer than this are a tie, left to the style. */
+     static final double TIE = 1e-9;
++    /** B6: the opponents' rotation over the aggressive, prudent and resources styles, one slot each (§2.3: equal weights). */
++    static final int[] MIX = {1, 1, 1};
+ 
+     private final BotPolicy inner;
+     private final BotPolicy normale;
+@@ -47,6 +49,7 @@ public final class MaestroPolicy implements BotPolicy {
+     private final int worlds, horizon;
+     private final long limitNanos;
+     private final LongSupplier clock;
++    private final DifficilePolicy.Weights weights;
+ 
+     /** For the measures: fixed {@code worlds}, no time limit. */
+     public MaestroPolicy(BotPolicy inner, Map<String, BotView.CardSeen> catalog, Map<String, StarterList> lists, int worlds, int horizon) {
+@@ -61,12 +64,32 @@ public final class MaestroPolicy implements BotPolicy {
+ 
+     MaestroPolicy(BotPolicy inner, Map<String, BotView.CardSeen> catalog, Map<String, StarterList> lists, int worlds, int horizon,
+                   long limitNanos, LongSupplier clock) {
++        this(inner, catalog, lists, worlds, horizon, limitNanos, clock, DifficilePolicy.Weights.LIVE, MIX);
++    }
++
++    /**
++     * B6, for the ladder's tuning: fixed {@code worlds}, no time limit, the given weights of the value at the horizon and
++     * {@code mix}, how many slots of the opponents' rotation go to the aggressive, prudent and resources styles (live: {@link #MIX}).
++     */
++    public MaestroPolicy(BotPolicy inner, Map<String, BotView.CardSeen> catalog, Map<String, StarterList> lists, int worlds, int horizon,
++                         DifficilePolicy.Weights weights, int[] mix) {
++        this(inner, catalog, lists, worlds, horizon, 0, System::nanoTime, weights, mix);
++    }
++
++    private MaestroPolicy(BotPolicy inner, Map<String, BotView.CardSeen> catalog, Map<String, StarterList> lists, int worlds,
++                          int horizon, long limitNanos, LongSupplier clock, DifficilePolicy.Weights weights, int[] mix) {
+         if (worlds < 1 || horizon < 1) throw new IllegalArgumentException("mondi e orizzonte almeno 1: " + worlds + ", " + horizon);
+         this.inner = Objects.requireNonNull(inner);
+         this.normale = new LethalAwarePolicy(inner);
++        this.weights = Objects.requireNonNull(weights);
+         List<BotPolicy> models = new ArrayList<>();
+-        for (BotPolicy style : List.of(new AggressivePolicy(), new PrudentPolicy(), new ResourceAwarePolicy()))
+-            models.add(new LethalAwarePolicy(new SoughtHitPolicy(style, SoughtHitPolicy.Timing.ALWAYS)));
++        for (int i = 0; i < mix.length && i < 3; i++)
++            for (int c = 0; c < mix[i]; c++) {
++                BotPolicy style = i == 0 ? new AggressivePolicy() : i == 1 ? new PrudentPolicy() : new ResourceAwarePolicy();
++                models.add(new LethalAwarePolicy(new SoughtHitPolicy(style, SoughtHitPolicy.Timing.ALWAYS)));
++            }
++        if (mix.length != 3 || models.isEmpty())
++            throw new IllegalArgumentException("miscela: tre pesi non negativi, almeno uno positivo (" + mix.length + " pesi)");
+         this.opponentModels = Collections.unmodifiableList(models);
+         this.sampler = new WorldSampler(catalog, lists);
+         this.worlds = worlds;
+@@ -158,7 +181,7 @@ public final class MaestroPolicy implements BotPolicy {
+                                 : play(opponentModels.get((w + o++) % opponentModels.size()), table, seat, rollout));
+                     table.playTurn(plays, null);
+                 }
+-                sums[m] += DifficilePolicy.evaluate(table, me);
++                sums[m] += DifficilePolicy.evaluate(table, me, weights);
+             }
+             done++;
+         }
