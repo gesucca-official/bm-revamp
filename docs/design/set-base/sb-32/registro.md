@@ -6625,3 +6625,24 @@ Allegati: originale `originali/com.Steal-4.png`, SHA-256 `5babff65dca533eadd72a6
 ~~~text
 Edit the colour illustration using the supplied black-and-white mask. Remove only Sergio's resting hand and the visible forearm at the bottom left, inside the white marked area. Reconstruct the counter surface and clothing naturally. The black area is protected: preserve Sergio's other arm and hand stealing the drink, the drink, the distracted patron, both faces, composition, lighting, colours and inked texture. Do not add any new hand or limb. Keep the square opaque full-bleed illustration.
 ~~~
+
+#### Risultato — Furto con Destrezza versione 5
+
+Prompt preventivo nel commit `7b4f913`. Una generazione, nessun rifiuto o rilancio; versione 4 conservata.
+
+| Campo | Valore |
+|---|---|
+| bindingName | `com.Steal` |
+| promptSha256 | `cb578cacc58b6817ae68150eb76c162803717becb4abb5277332b606aa6c14fc` |
+| tool / model / date | `image_gen.imagegen` / non esposto / 2026-11-30 |
+| Allegati effettivi | originale versione 4 e maschera in chat, come indicati nel prompt preventivo |
+| Prompt riscritto | non esposto |
+| source | `originali/com.Steal-5.png` |
+| File restituito | `C:/Users/gesucca/.codex/generated_images/01a22bfe-7d88-7f21-8f9b-68ee35b02e75/exec-bfc231e4-dbe5-4139-857a-5757024e4281.png` |
+| sourceWidth / sourceHeight | 1254 / 1254 px |
+| sourceBytes / sourceSha256 | 2854001 / `6b9f2b9ec3319b6269f0cc1457ced36e40263030dab5503565c3f0cd0902fab2` |
+| Anteprima | [WebP](anteprime/com.Steal-5.webp), 512 px qualità 80 |
+| Associazione | unica risposta al prompt con maschera |
+| Tentativi scartati | Nessuno. |
+| Controllo a 60 px e anomalie | Mano appoggiata rimossa; Sergio, drink e avventore leggibili. Una mano di Sergio visibile sul bicchiere, altro braccio fuori vista; volti riconoscibili, nessun cappuccio evidente. |
+| Giudizio del proprietario | In attesa. |
