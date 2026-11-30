@@ -9,10 +9,10 @@ dalla [tabella delle aree](aree-protette.md).
 >
 > - **In vigore:** confini di [E3](#decisioni): solo documenti e un simulatore indipendente, niente `server`, `client-web`,
 >   regolamento e documenti di set. Nomi delle valute: tappi e denti ([E2](#decisioni)).
-> - **In attesa:** EC-0b a banco: la variante D ([E4](#decisioni)) e la combinazione della regia vanno entrambe nel modello 0.1; aperte le
->   questioni del [rapporto EC-0a](reports/ec/ec-0a.md).
+> - **In attesa:** EC-0b a banco: la variante D ([E4](#decisioni)) e la combinazione della regia vanno entrambe nel modello 0.1, con le regole di
+>   [E5](#decisioni); aperte le altre questioni del [rapporto EC-0a](reports/ec/ec-0a.md), prima la definizione di tier 2.
 > - **Prossimo:** EC-0b a banco con il proprietario per il modello dell'economia 0.1.
-> - **Decisioni da leggere:** E1–E4.
+> - **Decisioni da leggere:** E1–E5.
 
 ## Obiettivo e chiusura
 
@@ -98,3 +98,4 @@ Titolo: numeri tarati col simulatore fino all'obiettivo di E1, modello 1.0, cons
 | E2 | 30 novembre 2026 | **Nomi delle valute** (domanda aperta 4 della roadmap): la scarsa sono i **tappi**, «quelli a corona delle bottiglie di birra»; la forte sono i **denti**, «rotti recuperati agli avversari delle risse». | proprietario, in sessione |
 | E3 | 30 novembre 2026 | Confini di EC-0: solo documenti e un simulatore indipendente, nei percorsi di «Confini e dipendenze»; niente `server`, `client-web`, regolamento, documenti di set e catalogo. | proposta della regia; piano approvato dal proprietario: «Approvo» |
 | E4 | 30 novembre 2026 | **Variante D del proprietario**, da mettere a confronto nel modello e nel simulatore insieme alla combinazione raccomandata dalla regia (A del [rapporto EC-0a](reports/ec/ec-0a.md) più le tappe di B, senza C). Il proprietario: «l'idea di convertire frammenti in jolly non mi fa impazzire». La variante: 1. «il contatore di A, che ogni N buste ti garantisce un jolly che puoi convertire in qualunque carta, ma senza la protezione dei doppioni e i frammenti»; 2. «le tappe della carriera, poche e importanti»; 3. «una specie di negozio alternativo, tipo "Il mercato nero di Sergio", che compra le tue carte in cambio di valuta. così il giocatore può convertire le carte in eccesso in una delle due valute a sua scelta, con le quale può comprare buste per ottenere le carte che gli servono, o altro». Prezzi, limiti e che cosa si può vendere si decidono in EC-0b. | proprietario, in sessione |
+| E5 | 30 novembre 2026 | **Regole della variante D** ([E4](#decisioni)), alle proposte della regia. 1. Il mercato nero compra «solo le carte che eccedono la tua collezione»: le copie oltre la seconda (R02); P, Sergio e Duccio non si vendono. Nota a margine del proprietario: «completare il set base e le successive espansioni dovrà essere un achievement». 2. La vendita in denti ha un cambio molto peggiore di quella in tappi, con un tetto settimanale («sono d'accordo»). 3. Nessun giro che si ripaga da sé: busta comprata, carte rivendute, busta nuova perdono sempre valore («d'accordissimo»). 4. **Jolly unico o per rarità, da studiare:** «se uno utilizza un jolly per una comune, peggio per lui. i personaggi sono pochi, un jolly specifico per P non avrebbe tanto senso. potremmo fare che i personaggi non si possono ottenere con i jolly, e mantenere il jolly unico. va studiato». Il modello porta come ipotesi principale il jolly unico, che non dà personaggi; il simulatore lo confronta coi jolly per rarità. | proprietario, in sessione |
