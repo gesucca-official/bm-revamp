@@ -2,7 +2,7 @@
 
 Blocco del 30 novembre 2026, su [D85](../../set-base-decisioni.md) (3)–(4), D91 (4)–(5), [D220](../../set-base-decisioni.md) (5) e
 D222 (4); piano nel §4 della [ripresa](../../design/set-base/sb-30b-ripresa.md#4-piano-aggiornato-sostituisce-56-del-progetto).
-Passo diretto. **STOP per il proprietario.**
+Passo diretto. **Accettata** il 30 novembre 2026 ([D229](../../set-base-decisioni.md#decisioni-del-proprietario)): domande 1–5 come raccomandato dalla regia.
 
 ## Esito in breve
 
