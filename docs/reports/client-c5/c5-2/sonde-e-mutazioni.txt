@@ -1,0 +1,31 @@
+== probe-force1 12:00:40
+exit 0
+resize-duel restarts [{"match":1,"turn":1,"over":false,"eliminated":false}] steps 3
+resize-ffa restarts [{"match":1,"turn":1,"over":false,"eliminated":false}] steps 3
+problems [] errors 0 ok true
+== probe-force3 12:02:36
+exit 1
+resize-duel restarts [{"match":1,"turn":1,"over":false,"eliminated":false},{"match":2,"turn":1,"over":false,"eliminated":false},{"match":3,"turn":1,"over":false,"eliminated":false}] steps 0
+resize-ffa restarts [{"match":1,"turn":1,"over":false,"eliminated":false},{"match":2,"turn":1,"over":false,"eliminated":false},{"match":3,"turn":17,"over":true,"eliminated":true}] steps 0
+problems ["resize-duel-1366x768: own seat out after the first move in 3 matches: resizing not exercised","resize-ffa-1366x768: own seat out after the first move in 3 matches: resizing not exercised"] errors 0 ok false
+== m1-force1 12:05:19
+exit 0
+resize-duel restarts null steps 3
+resize-ffa restarts null steps 3
+problems [] errors 0 ok true
+== m2-force3 12:06:13
+exit 0
+resize-duel restarts [{"match":1,"turn":1,"over":false,"eliminated":false},{"match":2,"turn":1,"over":false,"eliminated":false},{"match":3,"turn":1,"over":false,"eliminated":false}] steps 0
+resize-ffa restarts [{"match":1,"turn":1,"over":false,"eliminated":false},{"match":2,"turn":1,"over":false,"eliminated":false},{"match":3,"turn":1,"over":false,"eliminated":false}] steps 0
+problems [] errors 0 ok true
+== probe-unr-844 844x390 12:09:31
+exit 1
+AssertionError [ERR_ASSERTION]: status chip: none reachable among 1
+no json
+== probe-unr-750 750x292 12:09:43
+exit 0
+status null unreachable [{"turn":5,"chips":1},{"turn":6,"chips":1},{"turn":3,"chips":2},{"turn":4,"chips":1},{"turn":5,"chips":3},{"turn":6,"chips":1},{"turn":10,"chips":1},{"turn":11,"chips":1},{"turn":12,"chips":1},{"turn":13,"chips":1}] limit R1: no reachable status chip at 750x292
+== m3-unr-844 844x390 12:10:43
+exit 0
+status null unreachable [{"turn":5,"chips":1},{"turn":6,"chips":1},{"turn":7,"chips":2},{"turn":4,"chips":1},{"turn":5,"chips":1},{"turn":6,"chips":1},{"turn":7,"chips":1},{"turn":8,"chips":1},{"turn":9,"chips":1},{"turn":11,"chips":1},{"turn":12,"chips":1},{"turn":13,"chips":1},{"turn":14,"chips":1},{"turn":15,"chips":1},{"turn":16,"chips":1},{"turn":2,"chips":2},{"turn":3,"chips":2},{"turn":4,"chips":2},{"turn":5,"chips":1},{"turn":6,"chips":1},{"turn":7,"chips":1},{"turn":3,"chips":1},{"turn":4,"chips":2},{"turn":5,"chips":2},{"turn":6,"chips":2},{"turn":7,"chips":2},{"turn":8,"chips":3},{"turn":9,"chips":2},{"turn":10,"chips":2}] limit R1: no reachable status chip at 750x292
+done 12:12:31

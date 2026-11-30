@@ -6,9 +6,9 @@ versione 64. C0–C4 sono chiuse ([piano C4](client-c4-plan.md)). Stato corrente
 > **Ripartenza** (aggiornata il 30 novembre 2026, dopo D3). La aggiorna chi chiude un blocco e la regia a ogni decisione ([metodo](orchestrazione-lavoro.md#avvio-di-un-filone)).
 >
 > - **In vigore:** C5 ridotta ([D1](#decisioni-del-proprietario)): regressione completa, un passaggio di correzione, guida di avvio, rapporto. Senza la prova umana C. C5-1 accettato ([D2](#decisioni-del-proprietario)): R23 e R25 sono limiti di 750×292.
-> - **In corso:** C5-2, attuazione della proposta approvata ([D3](#decisioni-del-proprietario), [proposta](reports/client-c5/c5-2.md#proposta)), nella stessa sessione dell'esecutore.
+> - **In corso:** nessun blocco. C5-2 consegnato (`60d752b`): R21, R22, R24 chiusi; R23 e R25 limiti accettati.
 > - **Prossimo:** revisione del rapporto di C5-2, poi la chiusura di C5 da parte del proprietario.
-> - **In attesa:** il rapporto di attuazione di C5-2. C5-2 e l'ingresso dei lotti di SB-32 nell'atlante non girano insieme: chi parte prima finisce le sue verifiche.
+> - **In attesa:** revisione del [rapporto C5-2](reports/client-c5/c5-2.md), domande 1–2. Gli strumenti si pushano prima del prossimo blocco che li usa su un'altra macchina. Nessun lotto SB-32 è entrato nell'atlante durante i giri.
 > - **Decisioni da leggere:** D3, D2, D1; [D16 del piano C4](client-c4-plan.md#decisioni-del-proprietario) (metodo delle verifiche); [D1 della roadmap del prodotto](product-roadmap.md#decisioni-del-proprietario).
 
 ## Obiettivo
@@ -38,7 +38,7 @@ rifà le proprie verifiche (`Size` e quelle grafiche); non riapre C5.
 | Blocco | Contenuto | Passo | Stato |
 |---|---|---|---|
 | C5-1 | Consolidamento: matrice completa, attribuzione dei rossi, guida di avvio provata da checkout, rapporto | diretto, con STOP sui blocchi | **accettato** il 27 novembre 2026 ([D2](#decisioni-del-proprietario), [rapporto](reports/client-c5/c5-1.md)) |
-| C5-2 | Correzione degli strumenti per R21, R22 e R24, un solo passaggio, con controllo mirato | con proposta (strumenti condivisi) | proposta approvata il 30 novembre 2026 ([D3](#decisioni-del-proprietario)), attuazione in corso |
+| C5-2 | Correzione degli strumenti per R21, R22 e R24, un solo passaggio, con controllo mirato | con proposta (strumenti condivisi) | **consegnato** il 30 novembre 2026, in attesa della revisione ([D3](#decisioni-del-proprietario), [rapporto](reports/client-c5/c5-2.md)) |
 
 ### C5-1 — Consolidamento
 
@@ -79,6 +79,8 @@ commit di base e su quello nuovo, stessi casi e stessi esiti, differenze spiegat
 `VerifyLayout` a 1366×768 (più giri di `resize-ffa`, numero dichiarato), `Verify` a 750×292 e a 844×390; più le righe «Sempre».
 Il registro dei rossi chiude R21, R22 e R24; R23 e R25 restano come limiti di 750×292 (D2). Il rapporto ha la sezione per le altre
 macchine; gli strumenti si pushano prima del prossimo blocco che li usa.
+
+**Stato (30 novembre 2026): consegnato, in attesa della revisione.** Proposta approvata in D3. Correzioni in `60d752b`; sul commit nuovo `Test` 412/412, `VerifyPublic` 1366×768 e 844×390, `Verify` 750×292 e 844×390, `VerifyLayout` 1366×768 (1 giro completo + 5 giri `resize`) verdi con gli stessi casi della base (sulla base rosso solo R21). Sonde fuori dal repository e 3 mutazioni rilevate. Registro: R21, R22, R24 chiusi; R23 e R25 limiti accettati. [Rapporto](reports/client-c5/c5-2.md), domande 1–2.
 
 ## Decisioni del proprietario
 
