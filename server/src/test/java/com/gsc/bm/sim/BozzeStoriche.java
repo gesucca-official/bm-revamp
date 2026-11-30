@@ -7,6 +7,10 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
@@ -34,17 +38,23 @@ import static com.gsc.bm.model.cards.base.SetBaseIds.*;
 final class BozzeStoriche {
     private static final ObjectMapper JSON = new ObjectMapper();
 
-    /** I parametri tolti, per carta: si tolgono solo se valgono 0. */
-    static final Map<String, Set<String>> TOLTI = Map.of(
-            DOWN_IN_ONE, Set.of("selfHit", "maxDamage"),
-            LAST_ROUND, Set.of("maxDamage"),
-            GOT_ANY_SPARE_CHANGE, Set.of("alertnessFromTarget"),
-            THATS_ENOUGH, Set.of("alertnessToTarget"));
-    /** I numeri che la classe di allora usava quando la bozza li taceva, per carta. */
-    static final Map<String, Map<String, Integer>> TACIUTI = Map.of(
-            DOWN_IN_ONE, Map.of("perAlcohol", 1),
-            LAST_ROUND, Map.of("perPlay", 0, "perPlaySelf", 0),
-            DRAG_INTO_THE_TUNNEL, Map.of("poison", 0));
+    /**
+     * I parametri tolti, per carta: si tolgono solo se valgono 0. SB-30b (D217 (1)): mappe e insiemi a ordine fisso, non
+     * {@code Map.of}/{@code Set.of}, il cui ordine di iterazione cambia da una JVM all'altra.
+     */
+    static final Map<String, Set<String>> TOLTI = ordinata(
+            DOWN_IN_ONE, insieme("selfHit", "maxDamage"),
+            LAST_ROUND, insieme("maxDamage"),
+            GOT_ANY_SPARE_CHANGE, insieme("alertnessFromTarget"),
+            THATS_ENOUGH, insieme("alertnessToTarget"));
+    /**
+     * I numeri che la classe di allora usava quando la bozza li taceva, per carta, scritti in quest'ordine. SB-30b: per «Ultimo
+     * Giro» {@code perPlaySelf} prima di {@code perPlay}, l'ordine del passo 0 di riferimento ({@code draft.json} {@code e38405a2…}).
+     */
+    static final Map<String, Map<String, Integer>> TACIUTI = ordinata(
+            DOWN_IN_ONE, ordinata("perAlcohol", 1),
+            LAST_ROUND, ordinata("perPlaySelf", 0, "perPlay", 0),
+            DRAG_INTO_THE_TUNNEL, ordinata("poison", 0));
     /** SB-28: le carte condivise la cui forma del Set Base 0.1 è uscita col set; nelle bozze 0.1 prendono costo e numeri del set vivo. */
     static final Set<String> CONDIVISE_01 = Set.of(THATS_ENOUGH, DRAG_INTO_THE_TUNNEL, DISASSEMBLE,
             EXCUSE_ME_SORRY_CAN_YOU_STOP);
@@ -52,6 +62,20 @@ final class BozzeStoriche {
     static final String SET_VIVO = "/sets/base.json";
 
     private BozzeStoriche() { }
+
+    /** Una mappa immutabile che si itera nell'ordine delle coppie chiave, valore date. */
+    @SuppressWarnings("unchecked")
+    private static <V> Map<String, V> ordinata(Object... coppie) {
+        Map<String, V> map = new LinkedHashMap<>();
+        for (int i = 0; i < coppie.length; i += 2)
+            if (map.put((String) coppie[i], (V) coppie[i + 1]) != null) throw new IllegalArgumentException("chiave ripetuta: " + coppie[i]);
+        return Collections.unmodifiableMap(map);
+    }
+
+    /** Un insieme immutabile che si itera nell'ordine dato. */
+    private static Set<String> insieme(String... nomi) {
+        return Collections.unmodifiableSet(new LinkedHashSet<>(List.of(nomi)));
+    }
 
     static Draft fromClasspath(String resource) throws Exception {
         try (InputStream input = BozzeStoriche.class.getResourceAsStream(resource)) {
