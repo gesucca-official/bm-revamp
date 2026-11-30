@@ -7296,3 +7296,24 @@ Giudizio del proprietario: «vanno bene». Approvate Mescolone Micidiale version
 | Pasticca Abbandonata | `base.items.PasticcaTrovataSulBancone` | 1 | [WebP](anteprime/base.items.PasticcaTrovataSulBancone.webp) |
 
 Posacenere di Vetro e il token Bottiglia Spaccata restano le immagini scelte col campione ([D192](../../../set-base-decisioni.md#decisioni-del-proprietario)): con questo lotto hanno un’illustrazione 124 delle 125 classi del Set Base. Manca Addosso!!! (`com.last.Struggle`), l’ultima risorsa generica, che nessun lotto aveva in elenco: la regia l’ha notato dopo la chiusura, va in un lotto a parte. Originali scelti verificati presenti in `originali/`, fuori da git; anteprime 512×512 WebP qualità 80. Note della regia per la passata di omogeneità (D206): in Doppio Malto da Discount 1 la crepa sul fondo si legge poco a 60 px; in Pasticca Abbandonata 1 la pillola non è riconoscibile, come chiede la guida. Nessuna integrazione nell’atlante in questo lotto. Nessun comportamento di gioco o atteso modificato.
+
+## Lotto 9 — Addosso!!!
+
+[Prompt letterale](lotto-09-addosso.md), commit `37347ec`; entrambe le impronte degli allegati coincidono. Una generazione con i due allegati prescritti nell'ordine; nessun rifiuto, rilancio o tentativo scartato. Modello e riscrittura non esposti. Prompt senza delimitatori né ritorno finale, SHA-256 su UTF-8 con ritorni LF. Originale copiato byte per byte fuori da git; anteprima WebP 512 × 512, qualità 80. [Pagina di giudizio](giudizio-lotto-09.html). Sandbox non inizializzabile: letture, copie e verifiche tramite escalation. Controllo dell'immagine intera e della riduzione a 60 px; giudizio del proprietario in attesa.
+
+| Campo | Valore |
+|---|---|
+| bindingName | `com.last.Struggle` |
+| promptSha256 | `2ef32d83f6aa54561ae364503cad0e60dc99b8ab7896305bb70cf7fb337bffa2` |
+| tool / model / date | `image_gen.imagegen` / non esposto / 2026-11-30 |
+| Allegati effettivi | 1. `docs/design/carriere/asset/tutorial/sfondi/s2-interno.webp`: `00c36da84d6927842194e488ef1b9892cf4d8f1abdb3229a0b0600b1bb7e50a0`; 2. `docs/design/client-c0/r1/card.png`: `4e575d0d7dc9ca43e410ccf7e94b9e16adffd32bafbd6fa7039b6aa5302f259a` |
+| Prompt riscritto | non esposto |
+| source | `originali/com.last.Struggle.png` |
+| File restituito | `C:/Users/gesucca/.codex/generated_images/01a22c9f-7805-7331-93c3-2b86a4a0d64a/exec-bb842def-87bb-4f6c-94af-02b42ed4490d.png` |
+| sourceWidth / sourceHeight | 1254 / 1254 px |
+| sourceBytes / sourceSha256 | 2792236 / `e1edc9f49f3f53a6d44800d79f19533bfc201f493b0b8cea6bc8830e0e08651f` |
+| Anteprima | [WebP](anteprime/com.last.Struggle.webp), 512 px, qualità 80 |
+| Associazione | certa: unica risposta al prompt, nessuna selezione tra varianti |
+| Tentativi scartati | Nessuno. |
+| Controllo a 60 px | Carica a testa bassa leggibile; il piano del tavolo è visibile di traverso, ma il salto oltre il tavolo è ambiguo. Nessun testo, etichetta o volto riconoscibile; nessuna figura ricorda chiaramente un personaggio ricorrente. Due braccia e due pugni al soggetto; una mano e un braccio visibili nella sagoma al bordo, il resto è fuori campo. |
+| Giudizio del proprietario | In attesa. |
