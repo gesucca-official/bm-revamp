@@ -7372,7 +7372,7 @@ Audit sui dodici originali scelti; il riferimento ha SHA-256 `07a0170824c935625c
 | `base.rocco.EAllora-3` | sì | destra | sì | ok |
 | `base.rocco.Incassare` | sì | destra | sì | ok |
 | `base.rocco.NeHoPreseDiPeggio-3` | sì | destra | no, forma incompleta | da correggere |
-| `base.rocco.NoccheSbucciate-5` | sì | destra | no, punto mancante | da correggere |
+| `base.rocco.NoccheSbucciate-5` | sì | destra | sì | ok |
 | `base.rocco.PrimaIo-3` | sì | destra | sì | ok |
 | `base.rocco.TeLoSpiegoIo-3` | sì | destra | sì | ok |
 | `base.rocco.TestaDura-2` | sì | destra | sì | ok |
@@ -7396,10 +7396,6 @@ Edit only the neck area of the man in the attached original. Remove the extra do
 Edit only the neck area of the man in the attached original. Redraw the tattoo on the RIGHT side of his own neck (his right; the viewer's left when he faces the viewer). The tattoo is a circle with a cross inside, with the left half of the circle and the left arm of the cross left out and the tip of the lower arm detached like a dot, so that it reads as a question mark. The curve opens to the right and is never mirrored. This is his only tattoo. Keep everything else in the image unchanged.
 ```
 
-**`base.rocco.NoccheSbucciate-5`** — promptSha256: `44df42d0411c78f4ae6e96d034ab39762328c7fc35a481f68fe8ab188c9adeac`
-
-```text
-Edit only the neck area of the man in the attached original. Redraw the tattoo and restore its detached dot on the RIGHT side of his own neck (his right; the viewer's left when he faces the viewer). The tattoo is a circle with a cross inside, with the left half of the circle and the left arm of the cross left out and the tip of the lower arm detached like a dot, so that it reads as a question mark. The curve opens to the right and is never mirrored. This is his only tattoo. Keep everything else in the image unchanged.
-```
+Il prompt per Nocche Sbucciate presente nel commit preliminare non viene usato: l’ingrandimento dell’originale completo mostra il punto, inizialmente tagliato dal ritaglio.
 
 Giudizio del proprietario: In attesa.
