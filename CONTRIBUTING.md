@@ -47,6 +47,16 @@ Per le carriere (storie, cast, formato o strumento, [tabella delle aree](docs/ar
 `Check` converte e controlla ogni storia del serbatoio e la prova del prototipo contro il cast: per storia nodi, stati, finali, errori
 e avvisi (esce con 1 se c'è un errore) e confronta i pacchetti JSON committati (`tools/carriere/pacchetti/`) con quelli che si genererebbero: dopo una modifica a una storia o al cast che usa, alzare la `versione` in `tools/carriere/carriere.json` e rigenerarli con `-Task Package`. Per le sole prove del prototipo: `./prototipi/carriere/run.ps1 -Task Test`.
 
+Per l’economia ([tabella delle aree](docs/aree-protette.md#economia)):
+
+```powershell
+python -X utf8 -B -m unittest discover -s tools/economia
+python -X utf8 -B tools/economia/run.py
+```
+
+Il secondo comando esegue D e R con il seme e le ripetizioni di `parametri.json`, ferma il calcolo dopo 10 minuti e scrive le
+misure in `docs/reports/ec/ec-0c/`. Per una misura dichiarata con un campione diverso usare `--ripetizioni` e `--seme`.
+
 Per il client web le verifiche e le misure ufficiali sono nel [README del client](client-web/README.md#lancio-unico-c4-1-o23)
 e nel [piano C4](docs/client-c4-plan.md#obiettivo-e-regole-comuni): 1366×768 e 844×390 per tutte, e dal 10 novembre 2026
 anche **1920×1080 per `Verify` e `VerifyLayout`** (C4-11). Da C4-1c il giro predefinito la include per queste due sole verifiche.

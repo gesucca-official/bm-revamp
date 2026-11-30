@@ -117,6 +117,15 @@ il [formato delle carriere](carriere/formato.md) e i numeri del controllo sulle 
 |---|---|---|
 | una storia, il cast (`tools/carriere/cast.json`), il catalogo dei modificatori (`docs/carriere/modificatori.md`), il formato o lo strumento | il controllo delle carriere: `./tools/carriere/run.ps1 -Task Check` (confronta anche i pacchetti committati; dopo una storia, il cast usato o un modificatore usato alzare la versione in `carriere.json` e `-Task Package`); per lo strumento anche `-Task Test`, e per il prototipo `./prototipi/carriere/run.ps1 -Task Test` e `-Task Check`; da G1 (CA-0g), quando il client li importa, per il motore condiviso (`tools/carriere/src/gioco/`) o lo strumento anche `./client-web/run.ps1 -Task Test` e `-Task Build` | 0 errori; numeri uguali a prima, o ogni differenza spiegata nel rapporto |
 
+## Economia
+
+**Percorsi** `tools/economia/`, `docs/economia/` e rapporti `docs/reports/ec/`. **Protetto** l'isolamento dal gioco, la lettura
+dei mazzi secondo R02 e i vincoli del [modello](economia/modello.md).
+
+| Se cambia | Esegui | Prosegui se |
+|---|---|---|
+| simulatore, parametri o ingressi di una misura dell'economia | i test e il run completo indicati in [CONTRIBUTING](../CONTRIBUTING.md), più le verifiche [Sempre](#sempre) pertinenti | test verdi, entrambe le famiglie di scenari presenti per tutti i profili, vincoli del modello rispettati e differenze nelle misure spiegate nel rapporto |
+
 ## Client di debug
 
 **Percorsi:** `client-debug/`. **Protetto:** la parità delle funzioni e le copie delle regole.

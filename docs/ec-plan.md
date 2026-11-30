@@ -9,10 +9,9 @@ dalla [tabella delle aree](aree-protette.md).
 >
 > - **In vigore:** confini di [E3](#decisioni): solo documenti e un simulatore indipendente, niente `server`, `client-web`,
 >   regolamento e documenti di set. Nomi delle valute: tappi e denti ([E2](#decisioni)).
-> - **In attesa:** EC-0b a banco: la variante D ([E4](#decisioni)) e la combinazione della regia vanno entrambe nel modello 0.1, con le regole di
->   [E5](#decisioni); aperte le altre questioni del [rapporto EC-0a](reports/ec/ec-0a.md): tier 2 deciso in [E6](#decisioni), prossime buste e flussi.
-> - **Prossimo:** EC-0c, il simulatore, sulla [bozza del modello 0.1](economia/modello.md) corretta con [E7](#decisioni).
-> - **Decisioni da leggere:** E1–E7.
+> - **In attesa:** revisione del [primo giro EC-0c](reports/ec/ec-0c.md), risultati E1 e domande 1–3.
+> - **Prossimo:** EC-0d con il proprietario, per la taratura e le consegne a CA-0f ed EC-1.
+> - **Decisioni da leggere:** E1, E5–E7.
 
 ## Obiettivo e chiusura
 
@@ -54,7 +53,7 @@ Non si riscrivono qui: si leggono.
 |---|---|---|---|
 | EC-0a | Confronto dei sistemi di collezione dei giochi di carte digitali | diretto | fatto · [rapporto](reports/ec/ec-0a.md) |
 | EC-0b | Modello dell'economia 0.1 | a banco | in corso · [bozza](economia/modello.md) |
-| EC-0c | Simulatore indipendente | diretto | prossimo |
+| EC-0c | Simulatore indipendente | diretto | fatto · [rapporto e misure](reports/ec/ec-0c.md) |
 | EC-0d | Taratura coi numeri, consegne a CA-0f ed EC-1, chiusura | con proposta | — |
 
 ### EC-0a — Confronto dei sistemi di collezione
