@@ -7207,7 +7207,7 @@ Prompt preventivi nel commit `900e1a0`. Due richieste riuscite, nessun rifiuto n
 | Tentativi scartati | Nessuno; versione 1 conservata. |
 | Controllo a 60 px | Bicchiere di plastica e strati torbidi leggibili; vapore sottile. |
 | Anomalie visive | Bicchiere unico traslucido a coste con parete piegata, liquido sotto il bordo, bolle e vapore. Nessuna caraffa. Nessuna persona o mano, testo, etichetta o marca visibile; nessuna ripresa evidente di elementi di card.png (non allegato). |
-| Giudizio del proprietario | In attesa. |
+| Giudizio del proprietario | vanno bene |
 
 ##### Amaro nel Bicchiere di Plastica — versione 2
 
@@ -7263,6 +7263,10 @@ Prompt preventivo nel commit `f7c046c`. Una generazione, nessun rifiuto o rilanc
 | Tentativi scartati | Nessuno; versioni 1 e 2 conservate. |
 | Controllo a 60 px | Un solo bicchiere e una sola superficie del liquido; fascia interna vuota visibile sotto il bordo. |
 | Anomalie visive | Bicchiere unico coerente, con parete esterna opaca e lato schiacciato; liquido visibile soltanto attraverso la sola apertura superiore, sotto il bordo. Nessuna seconda apertura o superficie duplicata. Nessuna persona o mano, testo, etichetta o marca visibile. card.png non allegato; nessuna ripresa evidente di suoi elementi. |
-| Giudizio del proprietario | In attesa. |
+| Giudizio del proprietario | vanno bene |
 
 Verifiche del secondo giro: `git diff --check`, `python scripts/check-rules.py` e `python scripts/check-links.py docs/design/set-base/sb-32/registro.md` verdi. Originale identico byte per byte al file restituito; anteprima verificata a 60 px; riferimenti della pagina esistenti e tutte le versioni conservate. Lotto aperto; nessun push.
+
+### Giudizio sulle correzioni — Lotto 8 — 30 novembre 2026
+
+Giudizio del proprietario: «vanno bene». Approvate Mescolone Micidiale versione 2 (`com.items.MarvelousCocktail-2`) e Amaro nel Bicchiere di Plastica versione 3 (`base.items.AmaroNelBicchiereDiPlastica-3`). Restano le approvazioni delle altre quindici immagini («le altre mi piacciono»). Versioni precedenti conservate. Nessuna chiusura del lotto e nessuna decisione della regia.
