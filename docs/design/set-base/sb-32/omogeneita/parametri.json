@@ -1,0 +1,18 @@
+{
+  "riferimento": "docs/design/carriere/asset/tutorial/sfondi/s2-interno.webp",
+  "riferimentoSha256": "00c36da84d6927842194e488ef1b9892cf4d8f1abdb3229a0b0600b1bb7e50a0",
+  "forza": 0.6,
+  "fattoreMin": 0.8,
+  "fattoreMax": 1.25,
+  "misuraPx": 256,
+  "esclusioni": [
+    "com.items.MarvelousCocktail"
+  ],
+  "saturazioneDuccio": {
+    "classi": [
+      "base.character.Rocco",
+      "base.rocco.*"
+    ],
+    "minimo": 1.0
+  }
+}

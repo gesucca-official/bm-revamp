@@ -7327,3 +7327,36 @@ Posacenere di Vetro e il token Bottiglia Spaccata restano le immagini scelte col
 | Addosso!!! | `com.last.Struggle` | 1 | [WebP](anteprime/com.last.Struggle.webp) |
 
 Con questo lotto tutte le 125 classi del Set Base (117 carte, 7 personaggi, il token) hanno un’illustrazione scelta: lotti 1–9 più il campione (D193). Originale verificato presente in `originali/`, fuori da git; anteprima 512×512 WebP qualità 80. Nota della regia per la passata di omogeneità (D206): a 60 px il salto oltre il tavolo si legge poco, la carica a testa bassa sì. Nessuna integrazione nell’atlante in questo lotto. Nessun comportamento di gioco o atteso modificato.
+
+## Passata di omogeneità — fase 1 (D226)
+
+30 novembre 2026. Copie riproducibili in `omogenee/` (fuori da git); [foglio di giudizio](omogeneita/giudizio-fase-1.html).
+
+- [Script](omogeneita/correggi.mjs): SHA-256 `62363306533a876d03e5ae4bb4a165e973ecd2d1cb213c154cdc56424e36e1d9`.
+- [Parametri](omogeneita/parametri.json): SHA-256 `6a7c821079b981e288d42bb4bfa4b3d2103d9bdeb11f5a5a308c493efe22b9f7`.
+- Riferimento: L 0.214084 · C 0.126775 · S 0.580251 · W 0.184333.
+- Mediana prima: L 0.232065 · C 0.143488 · S 0.536476 · W 0.195304; dopo: L 0.220495 · C 0.133278 · S 0.533129 · W 0.190727.
+- Mescolone Micidiale copiato invariato. Misure, fattori e impronte delle 125 immagini in [misure.json](omogeneita/misure.json).
+- Clamp raggiunto da 7 immagini: `base.cesira.ContoSalato` (C); `base.items.AmaroNelBicchiereDiPlastica` (C, L); `base.items.CascoDaLavoro` (C, L); `base.items.ContoDelTavoloSei` (C, L); `base.items.EspressoDelDistributore` (C); `base.items.GhiaccioNelTovagliolo` (C, L); `base.rocco.NoccheSbucciate` (C).
+- Determinismo: due esecuzioni hanno prodotto 251 file identici byte per byte (125 PNG, 125 WebP e misure.json). Tutti i 125 originali hanno ancora l’impronta in assets.json.
+
+La maschera rosa è stata provata e scartata su indicazione della regia: sotto la luce calda la tonalità del cocktail si sovrappone a pelle, legno e cuscini. Per le classi di Duccio il fattore di saturazione non scende sotto 1, dopo il clamp. Nelle anteprime il cocktail rosa rimane riconoscibile; la correzione agisce sull’intera immagine.
+
+| Classe | Fattore prima della regola | Dopo | Cambiato |
+|---|---:|---:|---|
+| `base.character.Rocco` | 0.999198 | 1.000000 | sì |
+| `base.rocco.Capocciata` | 1.068765 | 1.068765 | no |
+| `base.rocco.EAllora` | 1.147119 | 1.147119 | no |
+| `base.rocco.Incassare` | 1.087800 | 1.087800 | no |
+| `base.rocco.NeHoPreseDiPeggio` | 1.085854 | 1.085854 | no |
+| `base.rocco.NoccheSbucciate` | 1.010380 | 1.010380 | no |
+| `base.rocco.PrimaIo` | 1.048189 | 1.048189 | no |
+| `base.rocco.TeLoSpiegoIo` | 1.089621 | 1.089621 | no |
+| `base.rocco.TestaDura` | 1.068771 | 1.068771 | no |
+| `base.rocco.bound.AlzoLaVoce` | 1.090263 | 1.090263 | no |
+| `base.rocco.bound.Colpetto` | 1.043071 | 1.043071 | no |
+| `base.rocco.bound.MiRialzo` | 1.123685 | 1.123685 | no |
+
+Verifiche: `git diff --check` senza segnalazioni; `python scripts/check-rules.py` verde; `python scripts/check-links.py` segnala i 22 link rotti preesistenti, nessuno nuovo. Pagina: 125 classi e 250 immagini presenti, sintassi JavaScript verificata.
+
+Giudizio del proprietario: In attesa.
