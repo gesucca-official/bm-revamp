@@ -6442,3 +6442,77 @@ Allegati effettivi: originale `originali/base.com.AcquaInFaccia-3.png` (SHA-256 
 ~~~text
 Edit the colour illustration using the supplied black-and-white mask: remove only the extra arm and hand hanging down along the left side of Mara, in the white marked region. Reconstruct the clothing and background naturally where that arm was. The black region is protected: preserve the rest of the illustration, including Mara's face, her arm holding the glass, the glass opening, the water stream and the recipient's face and pose. Keep the original square opaque composition, colours, ink lines and painted texture. Do not add any new limb, text or border.
 ~~~
+
+#### Risultato della rimozione locale — Svegliaaah! versione 4
+
+Prompt preventivo nel commit `7a761e1`. Una generazione, nessun rifiuto o rilancio.
+
+| Campo | Valore |
+|---|---|
+| bindingName | `base.com.AcquaInFaccia` |
+| promptSha256 | `1df2c180d07ebee6b01a1e38941df9ff4b6ad428269a0f142f3f3c23dbd65cea` |
+| tool / model / date | `image_gen.imagegen` / non esposto / 2026-11-30 |
+| Prompt riscritto | non esposto |
+| source | `originali/base.com.AcquaInFaccia-4.png` |
+| File restituito | `C:/Users/gesucca/.codex/generated_images/01a22bfe-7d88-7f21-8f9b-68ee35b02e75/exec-9b382f61-fec0-47f3-8d3c-afcd558c15c8.png` |
+| sourceWidth / sourceHeight | 1254 / 1254 px |
+| sourceBytes / sourceSha256 | 2833889 / `f059e3bc067cf086c1330156a6d101979b748804ae39a5bbf400274cc0ae4484` |
+| Anteprima | [WebP](anteprime/base.com.AcquaInFaccia-4.webp), 512 px qualità 80 |
+| Associazione | unica risposta al prompt con maschera |
+| Tentativi scartati | Nessuno. |
+| Controllo visivo | Braccio laterale rimosso; bicchiere da correggere secondo il proprietario. |
+| Giudizio del proprietario | fare il bicchiere cilindrico, ora è strano |
+
+### Terzo giro di correzioni — Lotto 7 — 30 novembre 2026
+
+Giudizi del proprietario riportati letteralmente sotto. Approvazione collettiva sulle altre versioni: «le altre vanno bene». Nuova scena autorizzata per STORDIAMOTI dopo il rifiuto precedente; il tentativo rifiutato resta conservato nel registro.
+
+#### base.com.AcquaInFaccia — versione 5
+
+Giudizio: «fare il bicchiere cilindrico, ora è strano».
+
+Allegato unico: `docs/design/set-base/sb-32/originali/base.com.AcquaInFaccia-4.png`, SHA-256 `f059e3bc067cf086c1330156a6d101979b748804ae39a5bbf400274cc0ae4484`.
+
+~~~text
+Edit attachment 1 locally: replace only the glass in Mara's hand with a physically coherent transparent cylindrical tumbler, straight parallel sides, a circular rim seen as one clean ellipse, and one flat base. Keep the natural grip and make the water exit only through the open rim. Preserve the removed arm, faces, composition and all other details. Preserve the square opaque full-bleed European inked-comic style and restrained colours. No hoods, lettering, labels, logos, frames or watermarks.
+~~~
+
+#### com.Steal — versione 4
+
+Giudizio: «furto: togliamo la mano della sigaretta a sergio e facciamogliela usare per rubare la bevuta. occhio al numero e alla direzione delle mani di sergio! mettiamo la bevuta più vicina all'avventore, in modo che si capisca che glielo sta rubando».
+
+Allegato unico: `docs/design/set-base/sb-32/originali/com.Steal-3.png`, SHA-256 `a7e2fa2e2c74ecd709b0151a22ec86787f46451a3c52048dac0cc7b4b711d5ed`.
+
+~~~text
+Edit attachment 1: remove Sergio's cigarette and reposition that same arm and hand to stealthily take the drink. Put the drink directly beside the distracted patron, within that patron's space. Sergio has exactly two arms and two hands, one left and one right: the former cigarette hand reaches across to steal the drink, the other rests naturally on Sergio's own side of the counter. Make every wrist and finger direction anatomically coherent. Preserve the distracted patron and Sergio's identity. Preserve the square opaque full-bleed European inked-comic style and restrained colours. No hoods, lettering, labels, logos, frames or watermarks.
+~~~
+
+#### base.com.RincorsaDalMarciapiede — versione 4
+
+Giudizio: «fretta: piera ha le gambe strane, sistemiamole in modo che siano anturali, poi va bene».
+
+Allegato unico: `docs/design/set-base/sb-32/originali/base.com.RincorsaDalMarciapiede-3.png`, SHA-256 `dc73fbbf3806e7a50ed25f62610bd7cf1f05f6cc8a727e83c0069d2f9d92a205`.
+
+~~~text
+Edit attachment 1 locally: correct only Piera's legs and feet into a natural running stride. Give her two legs connected plausibly to her hips, coherent knees and ankles, one foot pushing off the floor and the other advancing. Preserve her shoes, body build, furious face, pushing arms, patron and counter. Preserve the square opaque full-bleed European inked-comic style and restrained colours. No hoods, lettering, labels, logos, frames or watermarks.
+~~~
+
+#### base.com.Spintone — versione 4
+
+Giudizio: «spintone. proprio non ci siamo. inventati una scena diversa, io sono un po' a corto di udee».
+
+Allegato unico: `docs/design/set-base/sb-32/originali/base.com.Spintone-3.png`, SHA-256 `a528ae4dc4c12d4550743a3d316828d278f996310e8f2e89d23bbf9b7e629e88`.
+
+~~~text
+Use attachment 1 only for visual style and bar continuity; make a completely new scene. Clear side view of two fully visible ordinary adult patrons: one firmly shoves the other's upper chest with both palms, making the recipient stagger backward with one foot raised and both hands close to his own chest to regain balance. The pusher's two feet are planted, elbows bent; show both heads, necks and shoulders naturally connected. Simple uncluttered silhouettes, no falling table or flying glasses. Exactly two arms, two hands and two legs per person, anatomically correct left and right hands. Preserve the square opaque full-bleed European inked-comic style and restrained colours. No hoods, lettering, labels, logos, frames or watermarks.
+~~~
+
+#### bruiser.StunningBlow — versione 3
+
+Giudizio: «ah, per STORDIAMOTI: rifacciamola, inventati una scena con spazienzio che stordisce qualcuno».
+
+Allegato unico: `docs/design/set-base/sb-32/originali/bruiser.StunningBlow.png`, SHA-256 `2d78a3111ab1031268f5bfbd4f2168c8ef5af5c137359f02b877f4c31daf87ab`.
+
+~~~text
+Create a new non-graphic comic scene using attachment 1 for Spazienzio's identity and bar style: enormous bald bare-chested Spazienzio has just made a thunderous handclap beside an adult patron. Show Spazienzio's two palms together, a clear comic sound burst without letters, and the startled patron wobbling dazed with small spirals above his head. No strike, injury or blood. Preserve Spazienzio's face, fixed tattoo map and burgundy trousers. Show two coherent arms and hands per person, naturally connected heads and legs. Preserve the square opaque full-bleed European inked-comic style and restrained colours. No hoods, lettering, labels, logos, frames or watermarks.
+~~~
