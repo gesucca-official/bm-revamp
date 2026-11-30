@@ -54,7 +54,7 @@ Non si riscrivono qui: si leggono.
 |---|---|---|---|
 | EC-0a | Confronto dei sistemi di collezione dei giochi di carte digitali | diretto | fatto · [rapporto](reports/ec/ec-0a.md) |
 | EC-0b | Modello dell'economia 0.1 | a banco | in corso · [bozza](economia/modello.md) |
-| EC-0c | Simulatore indipendente | diretto | — |
+| EC-0c | Simulatore indipendente | diretto | prossimo |
 | EC-0d | Taratura coi numeri, consegne a CA-0f ed EC-1, chiusura | con proposta | — |
 
 ### EC-0a — Confronto dei sistemi di collezione
@@ -81,10 +81,19 @@ giornaliere, carriera) e di denti (vie «più ostiche», per D10); tetti contro 
 
 ### EC-0c — Simulatore indipendente
 
-Script Python in `tools/economia/`, senza dipendenze dal server ([E1](#decisioni), punto 4). Legge i parametri del modello da un file
-di dati e rarità e conteggi del set dal documento del set; simula giocatori con profili dichiarati (minuti al giorno, tasso di
-vittoria, carriera finita o no) e misura guadagno medio al giorno e tempo per ogni traguardo, con seme e più ripetizioni. Test propri
-e una riga nuova nella tabella delle aree. Dettaglio quando è il prossimo.
+Script Python in `tools/economia/`, senza dipendenze dal server ([E1](#decisioni), punto 4), con test propri, seme e più ripetizioni.
+
+- **Ingressi, solo letti:** i parametri del [modello](economia/modello.md), trascritti in `tools/economia/parametri.json`, uno per
+  scenario (D, R) e per variante; rarità e starter da `server/src/main/resources/sets/base.json`; i sette mazzi-obiettivo di
+  [E6](#decisioni) da `server/src/test/resources/set-base/sb-22/costruiti.json`.
+- **Giocatore simulato:** parte con gli starter base e i tre avanzati, le tappe della carriera e le carte dei nodi. Ogni giorno gioca
+  secondo il profilo, compra buste appena può, spende jolly e carte dei nodi sulle carte mancanti del mazzo più vicino, vende le
+  eccedenti (scenario D). Ogni politica del giocatore è una scelta dichiarata nel rapporto.
+- **Uscite:** le misure del §7 del modello, per scenario, variante e profilo, e il controllo dei vincoli: rivendita sotto il 40%
+  e numeri tondi.
+- **Una prima corsa sui numeri della bozza**, senza tararli: la taratura è EC-0d. Se una misura richiede un numero che il modello
+  non dà, l'esecutore sceglie un'ipotesi tonda, la segna in `parametri.json` e la elenca nel rapporto.
+- Una riga nuova nella tabella delle aree e i comandi in `CONTRIBUTING.md`.
 
 ### EC-0d — Taratura e chiusura
 
