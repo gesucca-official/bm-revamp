@@ -5358,7 +5358,7 @@ Originali scelti verificati presenti in `originali/`, fuori da git; anteprime 51
 | Tentativi scartati | Nessuno. |
 | Controllo a 60 px | Spazienzio e figura lanciata leggibili; mani minute. |
 | Anomalie visive | Tre figure, volti avversari nascosti; possibile cappuccio abbassato sull'avversario in basso. Arti parzialmente coperti; mani visibili. |
-| Giudizio del proprietario | In attesa. |
+| Giudizio del proprietario | le altre che non ho menzionato vanno bene |
 
 ### ORMALE GUARIAMOTI
 
@@ -5378,7 +5378,7 @@ Originali scelti verificati presenti in `originali/`, fuori da git; anteprime 51
 | Tentativi scartati | Nessuno. |
 | Controllo a 60 px | Pugno e rinculo leggibili; nuvola distinta, mani minute. |
 | Anomalie visive | Avversario di spalle, volto nascosto; possibile cappuccio abbassato. Due braccia per figura visibili in parte; nuvola presso la bocca. |
-| Giudizio del proprietario | In attesa. |
+| Giudizio del proprietario | guariamoti: rendiamo più chiaro che l'avventore sta espellendo la tossicità e altre malattie in seguito al pugno estremamente violento di spazienzio |
 
 ### AMMALIAMOTI DI BOTTE
 
@@ -5398,7 +5398,7 @@ Originali scelti verificati presenti in `originali/`, fuori da git; anteprime 51
 | Tentativi scartati | Nessuno. |
 | Controllo a 60 px | Pugno e corpo ripiegato leggibili; mano verde minuta. |
 | Anomalie visive | Avversario volto in ombra, possibile cappuccio abbassato; arti in parte coperti, pugno a contatto col ventre. |
-| Giudizio del proprietario | In attesa. |
+| Giudizio del proprietario | ammaliamoti di botte: non mi piace, facciamola diversa. invece del pugno facciamo dare a spazienzio una bella ginocchiata all'avventore, così forte da farlo ammalare |
 
 ### STORDIAMOTI HO DETTO
 
@@ -5418,7 +5418,7 @@ Originali scelti verificati presenti in `originali/`, fuori da git; anteprime 51
 | Tentativi scartati | Nessuno. |
 | Controllo a 60 px | Schiaffo e rinculo leggibili; spirale minuta. |
 | Anomalie visive | Avversario di spalle senza volto riconoscibile; colletto visibile, mani e braccia distinguibili. |
-| Giudizio del proprietario | In attesa. |
+| Giudizio del proprietario | stordiamoti: non va bene, la mano è al contrario. facciamola diversa, facciamo prendere a spazienzio l'avventore per i piedi e facciamoglielo battere in terra |
 
 ### PERMESSO SCUSA PUOI SMETTERLA
 
@@ -5438,7 +5438,7 @@ Originali scelti verificati presenti in `originali/`, fuori da git; anteprime 51
 | Tentativi scartati | Nessuno. |
 | Controllo a 60 px | Strappo e due figure leggibili; maniche minute. |
 | Anomalie visive | Volto avversario nascosto; giacca con due maniche rovesciate, braccia distinte; nessun cappuccio evidente. |
-| Giudizio del proprietario | In attesa. |
+| Giudizio del proprietario | permesso scusa: la camicia dell'avventore è fatta in modo innaturale, ha troppe maniche. facciamo che spazienzio prende l'avventore per il colletto senza spogliarlo |
 
 ### GENTILE IL TUO CAREZZO
 
@@ -5458,7 +5458,7 @@ Originali scelti verificati presenti in `originali/`, fuori da git; anteprime 51
 | Tentativi scartati | Nessuno. |
 | Controllo a 60 px | Pugno sul viso e figura seduta leggibili. |
 | Anomalie visive | Avversario di spalle con possibile cappuccio abbassato; sgabello piccolo rispetto a Spazienzio; arti parzialmente fuori campo. |
-| Giudizio del proprietario | In attesa. |
+| Giudizio del proprietario | le altre che non ho menzionato vanno bene |
 
 ### Svegliaaah!
 
@@ -5478,7 +5478,7 @@ Originali scelti verificati presenti in `originali/`, fuori da git; anteprime 51
 | Tentativi scartati | Nessuno. |
 | Controllo a 60 px | Mara, bicchiere e spruzzo leggibili; dita minute. |
 | Anomalie visive | Cappuccio di Mara abbassato; viso dell'avventrice parzialmente visibile sotto lo spruzzo. Bicchiere coerente; mani visibili. |
-| Giudizio del proprietario | In attesa. |
+| Giudizio del proprietario | svegliah: la mano di mara che regge il casco di alluminio è di troppo, e il bicchiere è troppo targo. inoltre, mara dovrebbe essere più arrabbiata |
 
 ### Estasi da Coca Etilene
 
@@ -5498,7 +5498,7 @@ Originali scelti verificati presenti in `originali/`, fuori da git; anteprime 51
 | Tentativi scartati | Nessuno. |
 | Controllo a 60 px | Celestina e pugno leggibili; bicchieri minuti. |
 | Anomalie visive | Avversario di spalle, volto nascosto; nessun cappuccio evidente. Arti visibili, bicchieri sul bancone. |
-| Giudizio del proprietario | In attesa. |
+| Giudizio del proprietario | estasi: celestina dovrebbe avere una faccia più spiritata, completamente assatanata ed essere un po' con le vene in rilievo. inoltre, l'avventore è girato strano e l'azione dovrebbe apparire più violenta |
 
 ### Ce l'Hai Due Spicci?
 
@@ -5518,7 +5518,7 @@ Originali scelti verificati presenti in `originali/`, fuori da git; anteprime 51
 | Tentativi scartati | Nessuno. |
 | Controllo a 60 px | Celestina e due bicchieri distinguibili; mani minute. |
 | Anomalie visive | Avventore in ombra con possibile cappuccio abbassato; bicchieri di forma simile, mani visibili. |
-| Giudizio del proprietario | In attesa. |
+| Giudizio del proprietario | due spicci: celestina dovrebbe essere un po' rannicchiata e avere un'espressione di finta miseria |
 
 ### Due Dita in Gola
 
@@ -5538,7 +5538,7 @@ Originali scelti verificati presenti in `originali/`, fuori da git; anteprime 51
 | Tentativi scartati | Nessuno. |
 | Controllo a 60 px | Piera e lavandino leggibili; espressione minuta. |
 | Anomalie visive | Due braccia e mani appoggiate al lavandino; oggetto riconoscibile, nessun cappuccio o altro volto. |
-| Giudizio del proprietario | In attesa. |
+| Giudizio del proprietario | le altre che non ho menzionato vanno bene |
 
 ### Riprendere Fiato
 
@@ -5558,7 +5558,7 @@ Originali scelti verificati presenti in `originali/`, fuori da git; anteprime 51
 | Tentativi scartati | Nessuno. |
 | Controllo a 60 px | Beppe inginocchiato leggibile; mani minute. |
 | Anomalie visive | Due braccia aperte; maglietta con disegno e segni simili a scritte. Nessun altro volto o cappuccio visibile. |
-| Giudizio del proprietario | In attesa. |
+| Giudizio del proprietario | riprendere fiato: beppe dovrebbe avere una mano sui fianchi e una sul ginocchio. sta riprendendo fiato, non prendendosi gli applausi del pubblico |
 
 ### Fasciatura d'Emergenza
 
@@ -5578,7 +5578,7 @@ Originali scelti verificati presenti in `originali/`, fuori da git; anteprime 51
 | Tentativi scartati | Nessuno. |
 | Controllo a 60 px | Duccio e fasciatura leggibili; nodo minuto. |
 | Anomalie visive | Il braccio fasciato termina senza mano visibile; altra mano tira il tessuto. Cocktail riconoscibile; nessun cappuccio. |
-| Giudizio del proprietario | In attesa. |
+| Giudizio del proprietario | fasciatura: a duccio manca tutto l'avambraccio e la mano sinistra |
 
 ### Sgambetto
 
@@ -5598,7 +5598,7 @@ Originali scelti verificati presenti in `originali/`, fuori da git; anteprime 51
 | Tentativi scartati | Nessuno. |
 | Controllo a 60 px | Sergio e figura che cade leggibili; piede minuto. |
 | Anomalie visive | Avventore di spalle, mani protese; due braccia di Sergio, sigaretta e bicchiere riconoscibili. Nessun cappuccio evidente. |
-| Giudizio del proprietario | In attesa. |
+| Giudizio del proprietario | le altre che non ho menzionato vanno bene |
 
 ### Mano Lesta
 
@@ -5618,7 +5618,7 @@ Originali scelti verificati presenti in `originali/`, fuori da git; anteprime 51
 | Tentativi scartati | Nessuno. |
 | Controllo a 60 px | Due figure e stretta leggibili; dita minute. |
 | Anomalie visive | Sergio con mano sulla spalla; mani sovrapposte nella stretta, volto avventore nascosto; nessun cappuccio evidente. |
-| Giudizio del proprietario | In attesa. |
+| Giudizio del proprietario | mano lesta: la mano di sergio sulla spalla dell'avventore gli passa attraverso al collo, mettiamola da un'altra parte, ad esempio facendogli pluckare un capello all'avventore |
 
 ### Afferrare
 
@@ -5638,7 +5638,7 @@ Originali scelti verificati presenti in `originali/`, fuori da git; anteprime 51
 | Tentativi scartati | Nessuno. |
 | Controllo a 60 px | Mano e bottiglietta leggibili; bicchieri minuti. |
 | Anomalie visive | Una mano in primo piano; bottiglietta con piccolo rettangolo bianco, bicchieri riconoscibili. Nessun volto o cappuccio; nessuna copia evidente di card.png. |
-| Giudizio del proprietario | In attesa. |
+| Giudizio del proprietario | afferrare: non ci siamo, la mano ha due pollici e la bottiglia è storta. anche i bicchieri sono fatti male |
 
 ### Furto con Destrezza
 
@@ -5658,7 +5658,7 @@ Originali scelti verificati presenti in `originali/`, fuori da git; anteprime 51
 | Tentativi scartati | Nessuno. |
 | Controllo a 60 px | Mano e bicchierino distinguibili; gesto minuto. |
 | Anomalie visive | Una mano verso il bicchierino, figura di spalle senza volto; nessun cappuccio evidente. Non si notano somiglianze ai sette né copie evidenti di card.png. |
-| Giudizio del proprietario | In attesa. |
+| Giudizio del proprietario | furto: la mano è strana e non c'è nesuna destrezza nel rubare a uno che è di spalle |
 
 ### Scatto Repentino
 
@@ -5678,7 +5678,7 @@ Originali scelti verificati presenti in `originali/`, fuori da git; anteprime 51
 | Tentativi scartati | Nessuno. |
 | Controllo a 60 px | Due figure basse distinguibili; azione poco chiara. |
 | Anomalie visive | Due mani per figura visibili, una tiene un cappello, l'altra un bicchiere; volti nascosti. Nessun cappuccio evidente o somiglianza ai sette; nessuna copia evidente di card.png. |
-| Giudizio del proprietario | In attesa. |
+| Giudizio del proprietario | le altre che non ho menzionato vanno bene |
 
 ### Foratone da 28
 
@@ -5698,7 +5698,7 @@ Originali scelti verificati presenti in `originali/`, fuori da git; anteprime 51
 | Tentativi scartati | Nessuno. |
 | Controllo a 60 px | Mattone e figura che si ripara leggibili; dita minute. |
 | Anomalie visive | Mattone forato riconoscibile; volti nascosti, braccia parzialmente sovrapposte. Nessun cappuccio evidente o somiglianza ai sette; nessuna copia evidente di card.png. |
-| Giudizio del proprietario | In attesa. |
+| Giudizio del proprietario | foratone: l'avventore che lancia il marrone è al contrario, lo sta lanciando nella direzione opposta a dove sta volando. mettiamoci beppe invece dell'avventore random e giriamolo dalla parte giusta, con le proporzioni adatte |
 
 ### Estrema Fretta di Alcolizzarsi
 
@@ -5718,7 +5718,7 @@ Originali scelti verificati presenti in `originali/`, fuori da git; anteprime 51
 | Tentativi scartati | Nessuno. |
 | Controllo a 60 px | Due figure e porta leggibili; direzione del movimento ambigua. |
 | Anomalie visive | Volti nascosti, arti parzialmente sovrapposti; porta riconoscibile. Nessun cappuccio evidente o somiglianza ai sette; nessuna copia evidente di card.png. |
-| Giudizio del proprietario | In attesa. |
+| Giudizio del proprietario | estrema fretta: non ha senso, da fuori devono correre dentro, non il contrario. invece di due avventori random mettiamo piera e un avventore, che si accapigliano per entrare nel Serraglio |
 
 ### Tecnica del Carapace Mentale
 
@@ -5738,7 +5738,7 @@ Originali scelti verificati presenti in `originali/`, fuori da git; anteprime 51
 | Tentativi scartati | Nessuno. |
 | Controllo a 60 px | Figura raccolta e scarpa leggibili; mani minute. |
 | Anomalie visive | Due braccia sul capo, avversario tagliato ai bordi; volti nascosti. Nessun cappuccio evidente o somiglianza ai sette; nessuna copia evidente di card.png. |
-| Giudizio del proprietario | In attesa. |
+| Giudizio del proprietario | le altre che non ho menzionato vanno bene |
 
 ### Denti Stretti
 
@@ -5758,7 +5758,7 @@ Originali scelti verificati presenti in `originali/`, fuori da git; anteprime 51
 | Tentativi scartati | Nessuno. |
 | Controllo a 60 px | Bocca e denti leggibili; goccia minuta. |
 | Anomalie visive | Solo parte inferiore del viso, senza occhi; arti non inquadrati. Nessun cappuccio o somiglianza identificabile; nessuna copia evidente di card.png. |
-| Giudizio del proprietario | In attesa. |
+| Giudizio del proprietario | le altre che non ho menzionato vanno bene |
 
 ### Sputo nel Posacenere
 
@@ -5778,7 +5778,7 @@ Originali scelti verificati presenti in `originali/`, fuori da git; anteprime 51
 | Tentativi scartati | Nessuno. |
 | Controllo a 60 px | Due figure e getto leggibili; mozziconi minuti. |
 | Anomalie visive | Posacenere e getto riconoscibili, mani visibili; volti nascosti. Nessun cappuccio evidente o somiglianza ai sette; nessuna copia evidente di card.png. |
-| Giudizio del proprietario | In attesa. |
+| Giudizio del proprietario | sputo nel posacenere: l'avventore che subisce il posacenere ha due mani destre e la testa al contrario: facciamolo meglio |
 
 ### Spintone
 
@@ -5798,7 +5798,7 @@ Originali scelti verificati presenti in `originali/`, fuori da git; anteprime 51
 | Tentativi scartati | Nessuno. |
 | Controllo a 60 px | Spinta e caduta leggibili; bicchieri minuti. |
 | Anomalie visive | Due mani spingono da fuori campo; avventore di spalle, bicchieri riconoscibili. Nessun cappuccio evidente o somiglianza ai sette; nessuna copia evidente di card.png. |
-| Giudizio del proprietario | In attesa. |
+| Giudizio del proprietario | spintone: brutta, rifacciamola con la gente meno storta e con le mani che spingono giuste |
 
 ### Coccio di Bottiglia
 
@@ -5818,4 +5818,144 @@ Originali scelti verificati presenti in `originali/`, fuori da git; anteprime 51
 | Tentativi scartati | Nessuno. |
 | Controllo a 60 px | Mano e bottiglia marrone leggibili; frammenti minuti. |
 | Anomalie visive | Una mano impugna una bottiglia apparentemente rotta a entrambe le estremità; volto nascosto. Nessun cappuccio evidente o somiglianza ai sette; nessuna copia evidente di card.png. |
-| Giudizio del proprietario | In attesa. |
+| Giudizio del proprietario | coccio di bottiglia: la bottiglia è fatta male, rendiamola credibile |
+
+### Giudizio del proprietario e primo giro di correzioni — 30 novembre 2026
+
+Il proprietario ha giudicato le versioni iniziali con le parole riportate nelle rispettive tabelle. Le sette carte non menzionate sono approvate con «le altre che non ho menzionato vanno bene». Seguono i prompt letterali preventivi, uno per carta; le versioni iniziali restano conservate. Le correzioni locali usano soltanto l’originale della carta; le due nuove scene con Beppe e Piera aggiungono il rispettivo identikit.
+
+#### bruiser.HealingBlow — versione 2
+
+Allegati, in ordine: 1. `docs/design/set-base/sb-32/originali/bruiser.HealingBlow.png`: `e883e9236499c89feea9783ff9a05ec97b498d91497576987dfd66098ee76213`.
+
+~~~text
+Edit attachment 1, the existing Botte Micidiali card illustration, to apply this correction. Preserve its square full-bleed hand-inked European comic style, restrained palette, dive-bar setting and readable composition; preserve existing character identity unless the correction changes the subject. Make the violent impact of Spazienzio's punch unmistakable and make the struck patron visibly expel toxicity and illness as a pale sickly grey-green cloud from his mouth, using clear stylized comic shapes; no blood or text. All visible anatomy and object shapes must be physically coherent; anonymous patrons have no recognizable faces and no figure wears a hood. No text, lettering, logos, frames, borders or watermarks.
+~~~
+
+#### bruiser.SickeningBlow — versione 2
+
+Allegati, in ordine: 1. `docs/design/set-base/sb-32/originali/bruiser.SickeningBlow.png`: `ae974fa36f2540c53c986a21b47b815324731eca926955163d239abc1fcabe92`.
+
+~~~text
+Edit attachment 1, the existing Botte Micidiali card illustration, to apply this correction. Preserve its square full-bleed hand-inked European comic style, restrained palette, dive-bar setting and readable composition; preserve existing character identity unless the correction changes the subject. Replace the punch with Spazienzio driving a powerful knee into the patron's stomach. Show a clear forceful impact and the patron folding over, visibly sickly green. Show both figures' legs and arms coherently. All visible anatomy and object shapes must be physically coherent; anonymous patrons have no recognizable faces and no figure wears a hood. No text, lettering, logos, frames, borders or watermarks.
+~~~
+
+#### bruiser.StunningBlow — versione 2
+
+Allegati, in ordine: 1. `docs/design/set-base/sb-32/originali/bruiser.StunningBlow.png`: `2d78a3111ab1031268f5bfbd4f2168c8ef5af5c137359f02b877f4c31daf87ab`.
+
+~~~text
+Edit attachment 1, the existing Botte Micidiali card illustration, to apply this correction. Preserve its square full-bleed hand-inked European comic style, restrained palette, dive-bar setting and readable composition; preserve existing character identity unless the correction changes the subject. Replace the slap with Spazienzio firmly gripping the patron by both feet and smashing him down onto the floor in one clear violent motion. Make both grips, limbs and impact physically coherent; no blood. All visible anatomy and object shapes must be physically coherent; anonymous patrons have no recognizable faces and no figure wears a hood. No text, lettering, logos, frames, borders or watermarks.
+~~~
+
+#### bruiser.BadEducation — versione 2
+
+Allegati, in ordine: 1. `docs/design/set-base/sb-32/originali/bruiser.BadEducation.png`: `165789b8b4c403f02d314d297024c67c1449dca38bdb59129c634acedaaae7b0`.
+
+~~~text
+Edit attachment 1, the existing Botte Micidiali card illustration, to apply this correction. Preserve its square full-bleed hand-inked European comic style, restrained palette, dive-bar setting and readable composition; preserve existing character identity unless the correction changes the subject. Replace the torn garment and excess sleeves: Spazienzio grabs the clothed patron by the collar and pulls him forcefully, without removing clothing. The patron wears one coherent shirt with exactly two sleeves and two arms. All visible anatomy and object shapes must be physically coherent; anonymous patrons have no recognizable faces and no figure wears a hood. No text, lettering, logos, frames, borders or watermarks.
+~~~
+
+#### base.com.AcquaInFaccia — versione 2
+
+Allegati, in ordine: 1. `docs/design/set-base/sb-32/originali/base.com.AcquaInFaccia.png`: `1494e17ea9e1a91284f088119fa735df2f8e3591293602740b4e2082c1f3ec85`.
+
+~~~text
+Edit attachment 1, the existing Botte Micidiali card illustration, to apply this correction. Preserve its square full-bleed hand-inked European comic style, restrained palette, dive-bar setting and readable composition; preserve existing character identity unless the correction changes the subject. Remove Mara's extra hand and the aluminium helmet; give Mara exactly two coherent arms and hands, with one hand naturally holding a narrower ordinary drinking glass. Make her face visibly angrier while keeping the water splash and her identity. All visible anatomy and object shapes must be physically coherent; anonymous patrons have no recognizable faces and no figure wears a hood. No text, lettering, logos, frames, borders or watermarks.
+~~~
+
+#### base.com.EstasiDaCocaEtilene — versione 2
+
+Allegati, in ordine: 1. `docs/design/set-base/sb-32/originali/base.com.EstasiDaCocaEtilene.png`: `29acbf987cbf531951612a13f196d5ac12af3dc53e56db76e507f78800d8d0e0`.
+
+~~~text
+Edit attachment 1, the existing Botte Micidiali card illustration, to apply this correction. Preserve its square full-bleed hand-inked European comic style, restrained palette, dive-bar setting and readable composition; preserve existing character identity unless the correction changes the subject. Give Celestina a possessed, wildly frenzied expression with subtly raised veins; make the blow look substantially more violent. Reorient the patron into a physically plausible pose reacting to the impact, with coherent limbs and a concealed face. All visible anatomy and object shapes must be physically coherent; anonymous patrons have no recognizable faces and no figure wears a hood. No text, lettering, logos, frames, borders or watermarks.
+~~~
+
+#### base.com.BeggingMoney — versione 2
+
+Allegati, in ordine: 1. `docs/design/set-base/sb-32/originali/base.com.BeggingMoney.png`: `5d761b66e5f2035b6b3ed0a35106734a9e52140f02cfb5e50ac1514e671e06a5`.
+
+~~~text
+Edit attachment 1, the existing Botte Micidiali card illustration, to apply this correction. Preserve its square full-bleed hand-inked European comic style, restrained palette, dive-bar setting and readable composition; preserve existing character identity unless the correction changes the subject. Pose Celestina slightly hunched and curled in, wearing an exaggerated expression of feigned misery while asking the patron. Preserve the two matching glasses, her identity and coherent hands. All visible anatomy and object shapes must be physically coherent; anonymous patrons have no recognizable faces and no figure wears a hood. No text, lettering, logos, frames, borders or watermarks.
+~~~
+
+#### base.com.SecondoFiato — versione 2
+
+Allegati, in ordine: 1. `docs/design/set-base/sb-32/originali/base.com.SecondoFiato.png`: `825da41e3582b533fd8cf1aa7237c38dde83647ce7f85d346ae526a594747c40`.
+
+~~~text
+Edit attachment 1, the existing Botte Micidiali card illustration, to apply this correction. Preserve its square full-bleed hand-inked European comic style, restrained palette, dive-bar setting and readable composition; preserve existing character identity unless the correction changes the subject. Replace Beppe's arms-out pose with one hand resting on his hip and the other on his knee; he is catching his breath after exertion. Give him exactly two natural arms and hands. All visible anatomy and object shapes must be physically coherent; anonymous patrons have no recognizable faces and no figure wears a hood. No text, lettering, logos, frames, borders or watermarks.
+~~~
+
+#### base.com.FasciaturaColFazzolettaccio — versione 2
+
+Allegati, in ordine: 1. `docs/design/set-base/sb-32/originali/base.com.FasciaturaColFazzolettaccio.png`: `8e0a2657daaba08d8afcbc2144b948be350a1af3a84c5b40fc8a4e363162f600`.
+
+~~~text
+Edit attachment 1, the existing Botte Micidiali card illustration, to apply this correction. Preserve its square full-bleed hand-inked European comic style, restrained palette, dive-bar setting and readable composition; preserve existing character identity unless the correction changes the subject. Restore Duccio's complete left forearm and left hand, naturally connected at the elbow and wrist. Keep the bandage action legible with exactly two coherent arms and hands. All visible anatomy and object shapes must be physically coherent; anonymous patrons have no recognizable faces and no figure wears a hood. No text, lettering, logos, frames, borders or watermarks.
+~~~
+
+#### base.com.ManoLesta — versione 2
+
+Allegati, in ordine: 1. `docs/design/set-base/sb-32/originali/base.com.ManoLesta.png`: `044cc5295274be07bd07754e075f7c11b8d83f7bcbcadea1d4924db452b1e021`.
+
+~~~text
+Edit attachment 1, the existing Botte Micidiali card illustration, to apply this correction. Preserve its square full-bleed hand-inked European comic style, restrained palette, dive-bar setting and readable composition; preserve existing character identity unless the correction changes the subject. Move Sergio's hand off the patron's shoulder and neck: have him delicately pluck a single hair from the patron's head with that hand while the other hand shakes the patron's hand. Make both arms and hands connect naturally, with no intersecting neck. All visible anatomy and object shapes must be physically coherent; anonymous patrons have no recognizable faces and no figure wears a hood. No text, lettering, logos, frames, borders or watermarks.
+~~~
+
+#### com.Grab — versione 2
+
+Allegati, in ordine: 1. `docs/design/set-base/sb-32/originali/com.Grab.png`: `df167cbadf670897ec0f25fc5cb85137e20be03aeea2629c08d71bddec250c81`.
+
+~~~text
+Edit attachment 1, the existing Botte Micidiali card illustration, to apply this correction. Preserve its square full-bleed hand-inked European comic style, restrained palette, dive-bar setting and readable composition; preserve existing character identity unless the correction changes the subject. Redraw the grabbing hand with one thumb and four fingers gripping a single straight, physically coherent small bottle; redraw each glass with a single believable rim, walls and base. Keep the clear grabbing action. All visible anatomy and object shapes must be physically coherent; anonymous patrons have no recognizable faces and no figure wears a hood. No text, lettering, logos, frames, borders or watermarks.
+~~~
+
+#### com.Steal — versione 2
+
+Allegati, in ordine: 1. `docs/design/set-base/sb-32/originali/com.Steal.png`: `6fe6b1aef87df7031423cf025dbe4d4b1786a3d4eabfc9fd64c73a42bd7344f1`.
+
+~~~text
+Edit attachment 1, the existing Botte Micidiali card illustration, to apply this correction. Preserve its square full-bleed hand-inked European comic style, restrained palette, dive-bar setting and readable composition; preserve existing character identity unless the correction changes the subject. Redraw the hand with anatomically coherent fingers and make the theft visibly dexterous: the patron faces partly toward the glass while the other hand stealthily slips the small grappa glass away without being noticed. Keep the patron anonymous. All visible anatomy and object shapes must be physically coherent; anonymous patrons have no recognizable faces and no figure wears a hood. No text, lettering, logos, frames, borders or watermarks.
+~~~
+
+#### base.com.MattoneDelCantiere — versione 2
+
+Allegati, in ordine: 1. `docs/design/set-base/sb-32/originali/base.com.MattoneDelCantiere.png`: `7b62b4019d83ed7d2df1c7cb9cd11e51a87384c8080756b59f90cf7aa95de5cd`; 2. `docs/design/set-base/identikit/riferimenti/beppe.png`: `238b9f7aba48483a9e572ca12d130ebcf8e1e9faa26b8b5761619fd1943b2d67`.
+
+~~~text
+Edit attachment 1, the existing Botte Micidiali card illustration, to apply this correction. Preserve its square full-bleed hand-inked European comic style, restrained palette, dive-bar setting and readable composition; preserve existing character identity unless the correction changes the subject. Replace the thrower with Beppe from attachment 2, preserving his face, beard, bun, build and work overalls. Turn his body toward the airborne brick and make his throwing arm follow through in the same direction as the brick's flight toward the ducking patron. Keep body proportions and both figures' limbs physically plausible. All visible anatomy and object shapes must be physically coherent; anonymous patrons have no recognizable faces and no figure wears a hood. No text, lettering, logos, frames, borders or watermarks.
+~~~
+
+#### base.com.RincorsaDalMarciapiede — versione 2
+
+Allegati, in ordine: 1. `docs/design/set-base/sb-32/originali/base.com.RincorsaDalMarciapiede.png`: `93a0dedff64cd7e47568e6f259283b802dc29e3a1a91e9eee2c45ca868728430`; 2. `docs/design/set-base/identikit/riferimenti/piera.png`: `8106e214afb0fb1cb05fa6eeeb060af9548b354a99eaa1d14af35f86d170d24c`.
+
+~~~text
+Edit attachment 1, the existing Botte Micidiali card illustration, to apply this correction. Preserve its square full-bleed hand-inked European comic style, restrained palette, dive-bar setting and readable composition; preserve existing character identity unless the correction changes the subject. Replace the two generic figures with Piera from attachment 2 and one anonymous patron jostling each other to rush from the street through the doorway into the Serraglio. Make the direction from outside to inside unmistakable; preserve Piera's face, build and black clothing, with coherent hands and limbs. All visible anatomy and object shapes must be physically coherent; anonymous patrons have no recognizable faces and no figure wears a hood. No text, lettering, logos, frames, borders or watermarks.
+~~~
+
+#### base.com.SputoDaPosacenere — versione 2
+
+Allegati, in ordine: 1. `docs/design/set-base/sb-32/originali/base.com.SputoDaPosacenere.png`: `545a8cec05d8a49bcdb70f2be177369bfeb25d4367adb6976789927929c00f7c`.
+
+~~~text
+Edit attachment 1, the existing Botte Micidiali card illustration, to apply this correction. Preserve its square full-bleed hand-inked European comic style, restrained palette, dive-bar setting and readable composition; preserve existing character identity unless the correction changes the subject. Correct the recipient's head orientation and anatomy: the head connects naturally to the neck and faces away from the thrown ash; give the recipient one left and one right hand, each connected to its own arm. Preserve the clear ashtray splash. All visible anatomy and object shapes must be physically coherent; anonymous patrons have no recognizable faces and no figure wears a hood. No text, lettering, logos, frames, borders or watermarks.
+~~~
+
+#### base.com.Spintone — versione 2
+
+Allegati, in ordine: 1. `docs/design/set-base/sb-32/originali/base.com.Spintone.png`: `4cfc2f92b54b181c4dcaffdc2fa8f2a71c4ec1b8568b873bd598e31719b9f9a6`.
+
+~~~text
+Edit attachment 1, the existing Botte Micidiali card illustration, to apply this correction. Preserve its square full-bleed hand-inked European comic style, restrained palette, dive-bar setting and readable composition; preserve existing character identity unless the correction changes the subject. Recompose the shove with anatomically plausible figures and an unmistakable two-handed push into the patron's upper body. The two pushing hands have correct left and right anatomy, connect naturally to their arms, and the patron falls into the tipping table. All visible anatomy and object shapes must be physically coherent; anonymous patrons have no recognizable faces and no figure wears a hood. No text, lettering, logos, frames, borders or watermarks.
+~~~
+
+#### base.com.CoccioDiBottiglia — versione 2
+
+Allegati, in ordine: 1. `docs/design/set-base/sb-32/originali/base.com.CoccioDiBottiglia.png`: `3c55cff7e6752e28d6476bcbdf338d68b3e9ded795751bd31ee38a400bcac3a9`.
+
+~~~text
+Edit attachment 1, the existing Botte Micidiali card illustration, to apply this correction. Preserve its square full-bleed hand-inked European comic style, restrained palette, dive-bar setting and readable composition; preserve existing character identity unless the correction changes the subject. Redraw the brown glass bottle as one physically credible object: the hand grips its intact neck and the bottom shatters against the counter edge, leaving a coherent jagged lower break with shards flying away. One thumb and four fingers form a natural grip. All visible anatomy and object shapes must be physically coherent; anonymous patrons have no recognizable faces and no figure wears a hood. No text, lettering, logos, frames, borders or watermarks.
+~~~
