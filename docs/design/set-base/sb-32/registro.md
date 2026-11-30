@@ -6751,3 +6751,24 @@ Allegato unico: `originali/bruiser.StunningBlow-4.png`, SHA-256 `2762cec6b1aa9ec
 ~~~text
 Edit attachment 1 locally. Add a single clear pale comic impact burst exactly behind and around Spazienzio's clapping palms to make the clap visible. Preserve the current hand sizes, positions and proximity to the patron, all anatomy, faces, tattoos, clothing, composition, colours and bar. Do not restore dizziness spirals, stars, body movement lines or any other graphic effect elsewhere. No letters or sound-effect text. Keep the square opaque full-bleed inked-comic illustration.
 ~~~
+
+#### Risultato — STORDIAMOTI versione 5
+
+Prompt preventivo nel commit `3b79e68`. Una generazione, nessun rifiuto o rilancio.
+
+| Campo | Valore |
+|---|---|
+| bindingName | `bruiser.StunningBlow` |
+| promptSha256 | `ffe66e295326c7fa18c5a29acb03fdb191b890b98c9313157e5743ceb466fbd1` |
+| tool / model / date | `image_gen.imagegen` / non esposto / 2026-11-30 |
+| Allegati effettivi | unico: `originali/bruiser.StunningBlow-4.png`, SHA-256 `2762cec6b1aa9ec627dc18a70a318fb41f6d081955a7a4a06884cfa9770310d6` |
+| Prompt riscritto | non esposto |
+| source | `originali/bruiser.StunningBlow-5.png` |
+| File restituito | `C:/Users/gesucca/.codex/generated_images/01a22bfe-7d88-7f21-8f9b-68ee35b02e75/exec-99236a50-88ae-4e29-896f-0b3fdac0db36.png` |
+| sourceWidth / sourceHeight | 1254 / 1254 px |
+| sourceBytes / sourceSha256 | 2584446 / `28bcb9a3525bcdd62cd74f02d4e3492bc60ee2d5d6a4bb7c3d4a10cd83ddb51f` |
+| Anteprima | [WebP](anteprime/bruiser.StunningBlow-5.webp), 512 px qualità 80 |
+| Associazione | unica risposta al prompt di correzione |
+| Tentativi scartati | Nessuno. |
+| Controllo a 60 px e anomalie | Battimano e scoppio chiaro leggibili; mani unite vicino al volto avversario. Spirali e linee di movimento assenti; volto avversario riconoscibile, nessun cappuccio evidente. |
+| Giudizio del proprietario | In attesa. |
