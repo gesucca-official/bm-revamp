@@ -27,8 +27,8 @@ import java.util.Set;
  *       found or not; B5b2: an own search whose announced card the own view knows in the deck is found), of the best own
  *       reply m2 from the hand left (plus the card found, when the variant says so), itself valued at its worst case over the
  *       threats shown at turn 2 and their variants.</li>
- *   <li>The value at the end of the horizon is {@link #evaluate}: simple, with declared weights; tuning is B6. Since B5b2 the
- *       own known hand has a value there, so a discard costs what the card would have been worth.</li>
+ *   <li>The value at the end of the horizon is {@link #evaluate}: simple, with declared weights ({@link Weights}), tuned in
+ *       B6. B5b2 gave the own known hand a value there; B6 set its weights to zero (D222 (1)).</li>
  *   <li>The wrapped style breaks ties among the moves within {@link #TIE} of the best, so the personality stays.</li>
  * </ol>
  * It draws nothing from the Random itself; the wrapped style does, as with the Normale. With the archived 1.13 rules
@@ -52,23 +52,59 @@ public final class DifficilePolicy implements BotPolicy {
     static final double W_PLAYABLE = 0.005;
     /**
      * B5b2 (D220 (1)): each own known card in hand at the horizon, per point of nominal damage of a hit
-     * ({@link StyleSupport#damageOf}): half a point of health, since a card held may never be played. Bound, basic and last
-     * resort cards never leave the hand and are not counted.
+     * ({@link StyleSupport#damageOf}); bound, basic and last resort cards never leave the hand and are not counted. B5b2 had
+     * half a point of health; B6 (D222 (1), "anche a zero") sets it to zero: on 5,250 paired games against the Normale the
+     * Difficile scores 2.2 points more without the hand's value (sb-30b-b6-report).
      */
-    static final double W_HOLD_DAMAGE = 0.005;
-    /** B5b2 (D220 (1)): each own known card in hand at the horizon that deals no damage: three points of health. */
-    static final double W_HOLD_OTHER = 0.03;
+    static final double W_HOLD_DAMAGE = 0;
+    /** B5b2 (D220 (1)): each own known card in hand at the horizon that deals no damage; B5b2 three points of health, B6 zero. */
+    static final double W_HOLD_OTHER = 0;
     /** A position not over is worth at most this much, below a win (+1) and above a loss (−1). */
     static final double CLIP = 0.95;
     /** Moves valued within this of the best (one and a half points of health) are left to the style. */
     static final double TIE = 0.015;
 
+    /**
+     * SB-30b B6: the weights of {@link #evaluate} and the tie band, as one declared set. {@link #LIVE} holds the constants above,
+     * the ones the levels play with; the ladder's tuning builds others (D85, D222 (1)).
+     */
+    public static final class Weights {
+        /** The constants above: the weights of the live Difficile and Maestro. */
+        public static final Weights LIVE = new Weights(W_HEALTH, W_POISON, W_SHOWN, W_TOKEN, W_PLAYABLE, W_HOLD_DAMAGE, W_HOLD_OTHER, TIE);
+
+        final double health, poison, shown, token, playable, holdDamage, holdOther, tie;
+
+        public Weights(double health, double poison, double shown, double token, double playable, double holdDamage,
+                       double holdOther, double tie) {
+            this.health = health;
+            this.poison = poison;
+            this.shown = shown;
+            this.token = token;
+            this.playable = playable;
+            this.holdDamage = holdDamage;
+            this.holdOther = holdOther;
+            this.tie = tie;
+        }
+
+        @Override public String toString() {
+            return "health=" + health + " poison=" + poison + " shown=" + shown + " token=" + token + " playable=" + playable
+                    + " holdDamage=" + holdDamage + " holdOther=" + holdOther + " tie=" + tie;
+        }
+    }
+
     private final BotPolicy inner;
     private final Map<String, BotView.CardSeen> catalog;
+    private final Weights weights;
 
     public DifficilePolicy(BotPolicy inner, Map<String, BotView.CardSeen> catalog) {
+        this(inner, catalog, Weights.LIVE);
+    }
+
+    /** B6: with the given weights; the live game uses {@link Weights#LIVE}. */
+    public DifficilePolicy(BotPolicy inner, Map<String, BotView.CardSeen> catalog, Weights weights) {
         this.inner = Objects.requireNonNull(inner);
         this.catalog = Map.copyOf(catalog);
+        this.weights = Objects.requireNonNull(weights);
     }
 
     public BotPolicy inner() { return inner; }
@@ -82,7 +118,7 @@ public final class DifficilePolicy implements BotPolicy {
     @Override
     public LegalMove choose(BotView view, List<LegalMove> legalMoves, Random random) {
         if (archivedRules(view)) return inner.choose(view, legalMoves, random);
-        return inner.choose(view, kept(view, values(view, legalMoves)), random);
+        return inner.choose(view, kept(values(view, legalMoves), weights.tie), random);
     }
 
     /** The archived 1.13 rules ({@link com.gsc.bm.model.game.Ruleset#LEGACY}): the Difficile passes the hand to the style. */
@@ -103,11 +139,11 @@ public final class DifficilePolicy implements BotPolicy {
         return values;
     }
 
-    /** The moves left to the style: those within {@link #TIE} of the best value. */
-    static List<LegalMove> kept(BotView view, Map<LegalMove, Double> values) {
+    /** The moves left to the style: those within {@code tie} ({@link #TIE} live) of the best value. */
+    static List<LegalMove> kept(Map<LegalMove, Double> values, double tie) {
         double best = Collections.max(values.values());
         List<LegalMove> kept = new ArrayList<>();
-        values.forEach((m, v) -> { if (v >= best - TIE) kept.add(m); });
+        values.forEach((m, v) -> { if (v >= best - tie) kept.add(m); });
         return kept;
     }
 
@@ -124,7 +160,7 @@ public final class DifficilePolicy implements BotPolicy {
             for (ViewTable.Flags flags : variants(table, plays)) {
                 ViewTable next = table.copy();
                 next.playTurn(plays, flags);
-                double value = first && !next.over() ? bestReply(next, me) : evaluate(next, me);
+                double value = first && !next.over() ? bestReply(next, me) : evaluate(next, me, weights);
                 if (value < worst) worst = value;
             }
         }
@@ -211,7 +247,10 @@ public final class DifficilePolicy implements BotPolicy {
      * at the next turn and (B5b2) the own known hand, with the weights above. ALCOHOL is played by the table within the horizon
      * (armour, ALERTNESS) and not valued beyond it.
      */
-    static double evaluate(ViewTable table, String me) {
+    static double evaluate(ViewTable table, String me) { return evaluate(table, me, Weights.LIVE); }
+
+    /** B6: {@link #evaluate(ViewTable, String)} with the given weights. */
+    static double evaluate(ViewTable table, String me, Weights w) {
         ViewTable.Side self = table.sides.get(me);
         boolean anyFoeUp = false, anyFoe = false;
         ViewTable.Side strongest = null;
@@ -226,11 +265,11 @@ public final class DifficilePolicy implements BotPolicy {
         if (self.down()) return anyFoeUp ? -1 : 0;
         if (anyFoe && !anyFoeUp) return 1;
         if (strongest == null) return CLIP;
-        double value = W_HEALTH * (self.get(Resource.HEALTH) - strongest.get(Resource.HEALTH))
-                - W_POISON * poisonDue(self) + W_POISON * poisonDue(strongest)
-                - W_SHOWN * shownHits(strongest) + W_SHOWN * shownHits(self)
-                - W_TOKEN * tokens(self) + W_TOKEN * tokens(strongest)
-                + W_PLAYABLE * playable(self) + held(self);
+        double value = w.health * (self.get(Resource.HEALTH) - strongest.get(Resource.HEALTH))
+                - w.poison * poisonDue(self) + w.poison * poisonDue(strongest)
+                - w.shown * shownHits(strongest) + w.shown * shownHits(self)
+                - w.token * tokens(self) + w.token * tokens(strongest)
+                + w.playable * playable(self) + held(self, w);
         return Math.max(-CLIP, Math.min(CLIP, value));
     }
 
@@ -268,13 +307,15 @@ public final class DifficilePolicy implements BotPolicy {
      * {@link #W_HOLD_OTHER} for a card without damage; bound, basic and last resort cards are not counted. The cards drawn
      * within the horizon are unknown and count nothing, the same for every move.
      */
-    static double held(ViewTable.Side s) {
+    static double held(ViewTable.Side s) { return held(s, Weights.LIVE); }
+
+    static double held(ViewTable.Side s, Weights w) {
         if (!s.handKnown) return 0;
         double value = 0;
         for (BotView.CardSeen c : s.hand) {
             if (c.isCharacterBound() || c.isBasicAction() || c.isLastResort()) continue;
             double damage = StyleSupport.damageOf(c);
-            value += damage > 0 ? W_HOLD_DAMAGE * damage : W_HOLD_OTHER;
+            value += damage > 0 ? w.holdDamage * damage : w.holdOther;
         }
         return value;
     }

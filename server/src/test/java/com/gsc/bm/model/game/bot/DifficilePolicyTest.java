@@ -271,6 +271,14 @@ class DifficilePolicyTest {
     }
 
     /**
+     * B6: the weights of B5b2, with the own hand valued at the horizon (half a point of health per point of damage of a hit,
+     * three points for a card without damage). The live weights set the hand to zero (D222 (1)); the scenarios below keep
+     * these to prove the hand term itself, and check the live weights apart.
+     */
+    static final DifficilePolicy.Weights B5B2 = new DifficilePolicy.Weights(DifficilePolicy.W_HEALTH, DifficilePolicy.W_POISON,
+            DifficilePolicy.W_SHOWN, DifficilePolicy.W_TOKEN, DifficilePolicy.W_PLAYABLE, 0.005, 0.03, DifficilePolicy.TIE);
+
+    /**
      * Spazienzio prepares the big hit instead of the 2 HIT bound. The view knows Impact and Blow in the deck. Glare finds Impact
      * (the hit payable next turn with the reward, D97): +25 V, and next turn Impact deals 35, more than any line of Smack (2 + 2
      * over two turns). The style prefers Smack: the Normale plays it, the Difficile is offered only Glare. Before B5b2 the search
@@ -280,7 +288,7 @@ class DifficilePolicyTest {
     @Test void spazienzioPreparesTheBigHitInsteadOfTheBound() {
         BotView v = spazienzio(Map.of("x.Impact", IMPACT, "x.Blow", BLOW));
         Prefer inNormale = new Prefer("Smack"), inDifficile = new Prefer("Smack");
-        DifficilePolicy d = new DifficilePolicy(inDifficile, CATALOG);
+        DifficilePolicy d = new DifficilePolicy(inDifficile, CATALOG, B5B2);
         assertEquals("Smack", new LethalAwarePolicy(inNormale).choose(v, v.legalMoves(), new Random(1)).getCard().getName());
         LegalMove chosen = d.choose(v, v.legalMoves(), new Random(1));
         assertEquals("Glare", chosen.getCard().getName());
@@ -291,6 +299,12 @@ class DifficilePolicyTest {
         assertEquals(0.215, value(d, v, "Smack", "Stone"), 1e-9);
         // Throwing the preparation away is the worst line: 2 + 2 HIT and only Stone left.
         assertEquals(0.045, value(d, v, "Smack", "Glare"), 1e-9);
+        // B6, live weights (hand worth zero): the same choice; Glare loses the 0.03 of the Stone held.
+        Prefer live = new Prefer("Smack");
+        DifficilePolicy dLive = new DifficilePolicy(live, CATALOG);
+        assertEquals("Glare", dLive.choose(v, v.legalMoves(), new Random(1)).getCard().getName());
+        assertEquals(List.of("Glare"), Run.names(live.offered));
+        assertEquals(0.36, value(dLive, v, "Glare", null), 1e-9);
     }
 
     /**
@@ -315,22 +329,27 @@ class DifficilePolicyTest {
      * only as cards payable next turn, so keeping the unpayable Strike was worth 0.005 less than keeping the Stone. Now the
      * hand left at the horizon is worth half a point per point of damage and three points for a card without damage: keeping
      * the Strike is worth 0.10, the Stone 0.03 and its 0.005 as a payable card, and the Strike is never thrown.
+     * <p>
+     * B6: with the live weights the hand is worth zero again (D222 (1), measured: +2.2 points against the Normale), so the two
+     * discards differ only by the Stone's 0.005 as a payable card, within the tie: the style throws the Strike, as the Normale.
      */
     @Test void aDiscardThatThrowsAwayAUsefulCard() {
         BotView.CardSeen strike = printedHit("Strike", "x.Strike", 20, 2, Map.of(Resource.VIOLENCE, 30));
         BotView v = view(seat("me", Map.of(), List.of()), List.of(bound("Smack", 2), strike, stone(),
                 printedHit("Jab", "x.Jab", 5, 2, Map.of())), List.of(), seat("foe", Map.of(), List.of()), List.of());
         Prefer style = new Prefer("Smack");
-        DifficilePolicy d = new DifficilePolicy(style, Map.of());
+        DifficilePolicy d = new DifficilePolicy(style, Map.of(), B5B2);
         LegalMove normale = new LethalAwarePolicy(new Prefer("Smack")).choose(v, v.legalMoves(), new Random(1));
         assertEquals("Strike", normale.getDiscard());
         double keepStrike = value(d, v, "Smack", "Stone"), keepStone = value(d, v, "Smack", "Strike");
-        assertEquals(20 * DifficilePolicy.W_HOLD_DAMAGE - DifficilePolicy.W_HOLD_OTHER - DifficilePolicy.W_PLAYABLE,
-                keepStrike - keepStone, 1e-9);
+        assertEquals(20 * 0.005 - 0.03 - DifficilePolicy.W_PLAYABLE, keepStrike - keepStone, 1e-9);
         LegalMove chosen = d.choose(v, v.legalMoves(), new Random(1));
         assertEquals("Smack", chosen.getCard().getName());
         assertEquals("Stone", chosen.getDiscard());
         assertTrue(style.offered.stream().noneMatch(m -> "Strike".equals(m.getDiscard())));
+        DifficilePolicy dLive = new DifficilePolicy(new Prefer("Smack"), Map.of());
+        assertEquals(-DifficilePolicy.W_PLAYABLE, value(dLive, v, "Smack", "Stone") - value(dLive, v, "Smack", "Strike"), 1e-9);
+        assertEquals("Strike", dLive.choose(v, v.legalMoves(), new Random(1)).getDiscard());
     }
 
     /** D94: the searched cards are read in one place, as a list. */

@@ -31,13 +31,18 @@ import java.util.function.LongSupplier;
  */
 public final class MaestroPolicy implements BotPolicy {
 
-    /** D220, §4 of the restart: worlds per decision and horizon in turns. */
-    public static final int WORLDS = 100, HORIZON = 3;
+    /**
+     * Worlds per decision and horizon in turns. D220 (section 4 of the restart) had N = 100; B6 measured the same strength with
+     * N = 50 (Difficile-Maestro 69.4% against 70.5%, Normale-Maestro 84.9% against 83.3%, 750 games each) at half the cost.
+     */
+    public static final int WORLDS = 50, HORIZON = 3;
     /** §2.7: the live game's time limit, under the 2 s cap of D85 (4) with a margin. */
     public static final long LIVE_LIMIT_NANOS = 800_000_000L;
     private static final long WORLD_STEP = 0x9E3779B97F4A7C15L, ROLLOUT_SALT = 0x5DEECE66DL, FIRST_SALT = 0x2545F4914F6CDD1DL;
     /** Means closer than this are a tie, left to the style. */
     static final double TIE = 1e-9;
+    /** B6: the opponents' rotation over the aggressive, prudent and resources styles, one slot each (§2.3: equal weights). */
+    static final int[] MIX = {1, 1, 1};
 
     private final BotPolicy inner;
     private final BotPolicy normale;
@@ -47,6 +52,7 @@ public final class MaestroPolicy implements BotPolicy {
     private final int worlds, horizon;
     private final long limitNanos;
     private final LongSupplier clock;
+    private final DifficilePolicy.Weights weights;
 
     /** For the measures: fixed {@code worlds}, no time limit. */
     public MaestroPolicy(BotPolicy inner, Map<String, BotView.CardSeen> catalog, Map<String, StarterList> lists, int worlds, int horizon) {
@@ -61,12 +67,32 @@ public final class MaestroPolicy implements BotPolicy {
 
     MaestroPolicy(BotPolicy inner, Map<String, BotView.CardSeen> catalog, Map<String, StarterList> lists, int worlds, int horizon,
                   long limitNanos, LongSupplier clock) {
+        this(inner, catalog, lists, worlds, horizon, limitNanos, clock, DifficilePolicy.Weights.LIVE, MIX);
+    }
+
+    /**
+     * B6, for the ladder's tuning: fixed {@code worlds}, no time limit, the given weights of the value at the horizon and
+     * {@code mix}, how many slots of the opponents' rotation go to the aggressive, prudent and resources styles (live: {@link #MIX}).
+     */
+    public MaestroPolicy(BotPolicy inner, Map<String, BotView.CardSeen> catalog, Map<String, StarterList> lists, int worlds, int horizon,
+                         DifficilePolicy.Weights weights, int[] mix) {
+        this(inner, catalog, lists, worlds, horizon, 0, System::nanoTime, weights, mix);
+    }
+
+    private MaestroPolicy(BotPolicy inner, Map<String, BotView.CardSeen> catalog, Map<String, StarterList> lists, int worlds,
+                          int horizon, long limitNanos, LongSupplier clock, DifficilePolicy.Weights weights, int[] mix) {
         if (worlds < 1 || horizon < 1) throw new IllegalArgumentException("mondi e orizzonte almeno 1: " + worlds + ", " + horizon);
         this.inner = Objects.requireNonNull(inner);
         this.normale = new LethalAwarePolicy(inner);
+        this.weights = Objects.requireNonNull(weights);
         List<BotPolicy> models = new ArrayList<>();
-        for (BotPolicy style : List.of(new AggressivePolicy(), new PrudentPolicy(), new ResourceAwarePolicy()))
-            models.add(new LethalAwarePolicy(new SoughtHitPolicy(style, SoughtHitPolicy.Timing.ALWAYS)));
+        for (int i = 0; i < mix.length && i < 3; i++)
+            for (int c = 0; c < mix[i]; c++) {
+                BotPolicy style = i == 0 ? new AggressivePolicy() : i == 1 ? new PrudentPolicy() : new ResourceAwarePolicy();
+                models.add(new LethalAwarePolicy(new SoughtHitPolicy(style, SoughtHitPolicy.Timing.ALWAYS)));
+            }
+        if (mix.length != 3 || models.isEmpty())
+            throw new IllegalArgumentException("miscela: tre pesi non negativi, almeno uno positivo (" + mix.length + " pesi)");
         this.opponentModels = Collections.unmodifiableList(models);
         this.sampler = new WorldSampler(catalog, lists);
         this.worlds = worlds;
@@ -158,7 +184,7 @@ public final class MaestroPolicy implements BotPolicy {
                                 : play(opponentModels.get((w + o++) % opponentModels.size()), table, seat, rollout));
                     table.playTurn(plays, null);
                 }
-                sums[m] += DifficilePolicy.evaluate(table, me);
+                sums[m] += DifficilePolicy.evaluate(table, me, weights);
             }
             done++;
         }
