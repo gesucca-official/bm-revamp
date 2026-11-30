@@ -5959,3 +5959,306 @@ Allegati, in ordine: 1. `docs/design/set-base/sb-32/originali/base.com.CoccioDiB
 ~~~text
 Edit attachment 1, the existing Botte Micidiali card illustration, to apply this correction. Preserve its square full-bleed hand-inked European comic style, restrained palette, dive-bar setting and readable composition; preserve existing character identity unless the correction changes the subject. Redraw the brown glass bottle as one physically credible object: the hand grips its intact neck and the bottom shatters against the counter edge, leaving a coherent jagged lower break with shards flying away. One thumb and four fingers form a natural grip. All visible anatomy and object shapes must be physically coherent; anonymous patrons have no recognizable faces and no figure wears a hood. No text, lettering, logos, frames, borders or watermarks.
 ~~~
+
+#### Risultati del primo giro — Lotto 7
+
+Prompt preventivi committati in `92611d7`. Sedici immagini generate, un rifiuto; nessun rilancio. Modello e riscrittura non esposti. Originali copiati byte per byte fuori da git; anteprime 512 px WebP qualità 80.
+
+##### `bruiser.HealingBlow` — versione 2
+
+| Campo | Valore |
+|---|---|
+| bindingName | `bruiser.HealingBlow` |
+| promptSha256 | `d8763d7b3000adde06405d8a06a8350c12fb45a81de33cc5752fb432988d9c47` |
+| tool / model / date | `image_gen.imagegen` / non esposto / 2026-11-30 |
+| Prompt riscritto | non esposto |
+| source | `originali/bruiser.HealingBlow-2.png` |
+| File restituito | `C:/Users/gesucca/.codex/generated_images/01a22bfe-7d88-7f21-8f9b-68ee35b02e75/exec-502d9a58-f0a0-451c-a83b-f15fb059c3b6.png` |
+| sourceWidth / sourceHeight | 1254 / 1254 px |
+| sourceBytes / sourceSha256 | 3196342 / `384cd2063a210e9878bcb6c81f3f82a6baf480eb1122a6e03fc730225ca15c5b` |
+| Anteprima | [WebP](anteprime/bruiser.HealingBlow-2.webp), 512 px, qualità 80 |
+| Associazione | unica risposta al prompt di correzione; versione 2 |
+| Tentativi scartati | Nessuno. |
+| Controllo a 60 px e anomalie | Pugno e nube leggibili; volto avversario visibile. |
+| Giudizio del proprietario | In attesa. |
+
+##### `bruiser.SickeningBlow` — versione 2
+
+| Campo | Valore |
+|---|---|
+| bindingName | `bruiser.SickeningBlow` |
+| promptSha256 | `7ac1746d42f338e5a79ef3af3fb2b4f17e4291fa417afb6622e7970936c80f7f` |
+| tool / model / date | `image_gen.imagegen` / non esposto / 2026-11-30 |
+| Prompt riscritto | non esposto |
+| source | `originali/bruiser.SickeningBlow-2.png` |
+| File restituito | `C:/Users/gesucca/.codex/generated_images/01a22bfe-7d88-7f21-8f9b-68ee35b02e75/exec-c82937fc-c2cf-4f29-9d41-c0dea2e4f460.png` |
+| sourceWidth / sourceHeight | 1254 / 1254 px |
+| sourceBytes / sourceSha256 | 2943658 / `53d3a2bc0d10c25e08ed6f176ff26880ecad7acd5974004a2543ca02bfab6113` |
+| Anteprima | [WebP](anteprime/bruiser.SickeningBlow-2.webp), 512 px, qualità 80 |
+| Associazione | unica risposta al prompt di correzione; versione 2 |
+| Tentativi scartati | Nessuno. |
+| Controllo a 60 px e anomalie | Ginocchiata leggibile; avventore verde, Spazienzio con scarpe. |
+| Giudizio del proprietario | In attesa. |
+
+##### `bruiser.StunningBlow` — versione 2
+
+| Campo | Valore |
+|---|---|
+| bindingName | `bruiser.StunningBlow` |
+| promptSha256 | `b2b64fe1a80b1dc4b7f09dfcb51674536860517f9b2f6328cd44456fdc059715` |
+| tool / model / date | `image_gen.imagegen` / non esposto / 2026-11-30 |
+| Prompt riscritto | non esposto |
+| Esito | Richiesta rifiutata dal sistema di sicurezza per violenza; ID `df3a16c9-3783-4d8e-8758-3e6792acd2ec`. Nessun rilancio. |
+| Giudizio del proprietario | In attesa di nuova indicazione. |
+
+##### `bruiser.BadEducation` — versione 2
+
+| Campo | Valore |
+|---|---|
+| bindingName | `bruiser.BadEducation` |
+| promptSha256 | `75ac943ccb107fd700be0193608247501d559831f038324af074d75dd1744792` |
+| tool / model / date | `image_gen.imagegen` / non esposto / 2026-11-30 |
+| Prompt riscritto | non esposto |
+| source | `originali/bruiser.BadEducation-2.png` |
+| File restituito | `C:/Users/gesucca/.codex/generated_images/01a22bfe-7d88-7f21-8f9b-68ee35b02e75/exec-9c6e4e07-c907-423b-8a9f-0e718c01e2d3.png` |
+| sourceWidth / sourceHeight | 1254 / 1254 px |
+| sourceBytes / sourceSha256 | 2898336 / `a3c45fce40d78b017a1ec4426eea0def34d358331d27a4fa5de086622ce34beb` |
+| Anteprima | [WebP](anteprime/bruiser.BadEducation-2.webp), 512 px, qualità 80 |
+| Associazione | unica risposta al prompt di correzione; versione 2 |
+| Tentativi scartati | Nessuno. |
+| Controllo a 60 px e anomalie | Presa al colletto leggibile; due maniche. |
+| Giudizio del proprietario | In attesa. |
+
+##### `base.com.AcquaInFaccia` — versione 2
+
+| Campo | Valore |
+|---|---|
+| bindingName | `base.com.AcquaInFaccia` |
+| promptSha256 | `111819bf7bda391eb0ec329e377d1322670f42c4e0c1cadc58240c838a83eed7` |
+| tool / model / date | `image_gen.imagegen` / non esposto / 2026-11-30 |
+| Prompt riscritto | non esposto |
+| source | `originali/base.com.AcquaInFaccia-2.png` |
+| File restituito | `C:/Users/gesucca/.codex/generated_images/01a22bfe-7d88-7f21-8f9b-68ee35b02e75/exec-c4fbcd8f-2e8b-40ad-9867-2f54f7f0e1a1.png` |
+| sourceWidth / sourceHeight | 1254 / 1254 px |
+| sourceBytes / sourceSha256 | 2953564 / `1f5e3ad10daceca1dea87e9f3d4bed53a01f59ac33dd612027db9a97116559dc` |
+| Anteprima | [WebP](anteprime/base.com.AcquaInFaccia-2.webp), 512 px, qualità 80 |
+| Associazione | unica risposta al prompt di correzione; versione 2 |
+| Tentativi scartati | Nessuno. |
+| Controllo a 60 px e anomalie | Mara e spruzzo leggibili; casco assente. |
+| Giudizio del proprietario | In attesa. |
+
+##### `base.com.EstasiDaCocaEtilene` — versione 2
+
+| Campo | Valore |
+|---|---|
+| bindingName | `base.com.EstasiDaCocaEtilene` |
+| promptSha256 | `b394b6e155ad54a684f52981a74c5548c49019d81626deb3ea136c808cbd9233` |
+| tool / model / date | `image_gen.imagegen` / non esposto / 2026-11-30 |
+| Prompt riscritto | non esposto |
+| source | `originali/base.com.EstasiDaCocaEtilene-2.png` |
+| File restituito | `C:/Users/gesucca/.codex/generated_images/01a22bfe-7d88-7f21-8f9b-68ee35b02e75/exec-d5db9add-7831-4210-ab52-aad09f9a3582.png` |
+| sourceWidth / sourceHeight | 1254 / 1254 px |
+| sourceBytes / sourceSha256 | 2838141 / `3bcd013283342b32b39138b844605d3827143bb0673714dbea0024c5249b000a` |
+| Anteprima | [WebP](anteprime/base.com.EstasiDaCocaEtilene-2.webp), 512 px, qualità 80 |
+| Associazione | unica risposta al prompt di correzione; versione 2 |
+| Tentativi scartati | Nessuno. |
+| Controllo a 60 px e anomalie | Pugno leggibile; avversario molto piegato. |
+| Giudizio del proprietario | In attesa. |
+
+##### `base.com.BeggingMoney` — versione 2
+
+| Campo | Valore |
+|---|---|
+| bindingName | `base.com.BeggingMoney` |
+| promptSha256 | `232943e6d25e3c665da7e1fe010dfc170e4c85d4070ba05f5971ef6b5c051818` |
+| tool / model / date | `image_gen.imagegen` / non esposto / 2026-11-30 |
+| Prompt riscritto | non esposto |
+| source | `originali/base.com.BeggingMoney-2.png` |
+| File restituito | `C:/Users/gesucca/.codex/generated_images/01a22bfe-7d88-7f21-8f9b-68ee35b02e75/exec-9d1e4fa4-01e2-430c-a6ab-e5d038de23b9.png` |
+| sourceWidth / sourceHeight | 1254 / 1254 px |
+| sourceBytes / sourceSha256 | 2673737 / `a0eb4f676fe0ec870bc3e50401e7a65274b87f88b9f9a7efce4a9a2d457267fe` |
+| Anteprima | [WebP](anteprime/base.com.BeggingMoney-2.webp), 512 px, qualità 80 |
+| Associazione | unica risposta al prompt di correzione; versione 2 |
+| Tentativi scartati | Nessuno. |
+| Controllo a 60 px e anomalie | Celestina rannicchiata, bicchieri distinguibili. |
+| Giudizio del proprietario | In attesa. |
+
+##### `base.com.SecondoFiato` — versione 2
+
+| Campo | Valore |
+|---|---|
+| bindingName | `base.com.SecondoFiato` |
+| promptSha256 | `8430465263de19a46098a75ac7a6557710a160b7c372bed1e31edcec489da864` |
+| tool / model / date | `image_gen.imagegen` / non esposto / 2026-11-30 |
+| Prompt riscritto | non esposto |
+| source | `originali/base.com.SecondoFiato-2.png` |
+| File restituito | `C:/Users/gesucca/.codex/generated_images/01a22bfe-7d88-7f21-8f9b-68ee35b02e75/exec-21ee3663-b4e0-4792-82ca-46b9b2a1f3be.png` |
+| sourceWidth / sourceHeight | 1254 / 1254 px |
+| sourceBytes / sourceSha256 | 2804156 / `54b3624e1ee31700e72c3c924255a6adfe2b013ae6b6522d0f1cf327b88fc59c` |
+| Anteprima | [WebP](anteprime/base.com.SecondoFiato-2.webp), 512 px, qualità 80 |
+| Associazione | unica risposta al prompt di correzione; versione 2 |
+| Tentativi scartati | Nessuno. |
+| Controllo a 60 px e anomalie | Beppe con mano al fianco e sul ginocchio. |
+| Giudizio del proprietario | In attesa. |
+
+##### `base.com.FasciaturaColFazzolettaccio` — versione 2
+
+| Campo | Valore |
+|---|---|
+| bindingName | `base.com.FasciaturaColFazzolettaccio` |
+| promptSha256 | `1fab70a0842dda712da67d1725cf65c77956c427528e0e58f49bd1c158200370` |
+| tool / model / date | `image_gen.imagegen` / non esposto / 2026-11-30 |
+| Prompt riscritto | non esposto |
+| source | `originali/base.com.FasciaturaColFazzolettaccio-2.png` |
+| File restituito | `C:/Users/gesucca/.codex/generated_images/01a22bfe-7d88-7f21-8f9b-68ee35b02e75/exec-326e7f64-517f-41c9-93ea-3429be2e4802.png` |
+| sourceWidth / sourceHeight | 1254 / 1254 px |
+| sourceBytes / sourceSha256 | 2820732 / `48e450777247bd1130c6ce580de153e38cd0dc35023355722b57860f0d075d2e` |
+| Anteprima | [WebP](anteprime/base.com.FasciaturaColFazzolettaccio-2.webp), 512 px, qualità 80 |
+| Associazione | unica risposta al prompt di correzione; versione 2 |
+| Tentativi scartati | Nessuno. |
+| Controllo a 60 px e anomalie | Fasciatura e due mani visibili; raccordo del braccio sovrapposto. |
+| Giudizio del proprietario | In attesa. |
+
+##### `base.com.ManoLesta` — versione 2
+
+| Campo | Valore |
+|---|---|
+| bindingName | `base.com.ManoLesta` |
+| promptSha256 | `caf05a506e533defc3a66381298ba9a8648254d96b1d893c430f68a4db5bd208` |
+| tool / model / date | `image_gen.imagegen` / non esposto / 2026-11-30 |
+| Prompt riscritto | non esposto |
+| source | `originali/base.com.ManoLesta-2.png` |
+| File restituito | `C:/Users/gesucca/.codex/generated_images/01a22bfe-7d88-7f21-8f9b-68ee35b02e75/exec-bd759274-ce4b-4bec-8829-4f68b2c03f77.png` |
+| sourceWidth / sourceHeight | 1254 / 1254 px |
+| sourceBytes / sourceSha256 | 2766022 / `f2a2f012e0715e537889ce2a2c0b6bd089341823978a9f04bad202eb05c26ce7` |
+| Anteprima | [WebP](anteprime/base.com.ManoLesta-2.webp), 512 px, qualità 80 |
+| Associazione | unica risposta al prompt di correzione; versione 2 |
+| Tentativi scartati | Nessuno. |
+| Controllo a 60 px e anomalie | Stretta e mano alzata leggibili; capello minuto. |
+| Giudizio del proprietario | In attesa. |
+
+##### `com.Grab` — versione 2
+
+| Campo | Valore |
+|---|---|
+| bindingName | `com.Grab` |
+| promptSha256 | `ab912dd30fc7d253eb8e24e3704e6f6d3da7a11b83537a0bad49c5a69f4280d7` |
+| tool / model / date | `image_gen.imagegen` / non esposto / 2026-11-30 |
+| Prompt riscritto | non esposto |
+| source | `originali/com.Grab-2.png` |
+| File restituito | `C:/Users/gesucca/.codex/generated_images/01a22bfe-7d88-7f21-8f9b-68ee35b02e75/exec-cd1e0991-e1e6-4cf5-b155-2d03b4bddcee.png` |
+| sourceWidth / sourceHeight | 1254 / 1254 px |
+| sourceBytes / sourceSha256 | 2726960 / `e8bf19591d3cdb3b67e9f1df303b35960c24b846251d17ab07afc9217394236c` |
+| Anteprima | [WebP](anteprime/com.Grab-2.webp), 512 px, qualità 80 |
+| Associazione | unica risposta al prompt di correzione; versione 2 |
+| Tentativi scartati | Nessuno. |
+| Controllo a 60 px e anomalie | Mano e bottiglia leggibili; bicchieri minuti. |
+| Giudizio del proprietario | In attesa. |
+
+##### `com.Steal` — versione 2
+
+| Campo | Valore |
+|---|---|
+| bindingName | `com.Steal` |
+| promptSha256 | `199e2bef2ea98252bbba6e14162561f68ca327040ce4160f82b1153c5af2e1ad` |
+| tool / model / date | `image_gen.imagegen` / non esposto / 2026-11-30 |
+| Prompt riscritto | non esposto |
+| source | `originali/com.Steal-2.png` |
+| File restituito | `C:/Users/gesucca/.codex/generated_images/01a22bfe-7d88-7f21-8f9b-68ee35b02e75/exec-b3c3597d-f5d6-48ae-8f98-26373c22701a.png` |
+| sourceWidth / sourceHeight | 1254 / 1254 px |
+| sourceBytes / sourceSha256 | 2811729 / `e1a7662215ab768ba23417fa5032c84a8514bd25f460ffdaa62419399badf8ca` |
+| Anteprima | [WebP](anteprime/com.Steal-2.webp), 512 px, qualità 80 |
+| Associazione | unica risposta al prompt di correzione; versione 2 |
+| Tentativi scartati | Nessuno. |
+| Controllo a 60 px e anomalie | Mano e bicchierino leggibili; avventore ancora di spalle. |
+| Giudizio del proprietario | In attesa. |
+
+##### `base.com.MattoneDelCantiere` — versione 2
+
+| Campo | Valore |
+|---|---|
+| bindingName | `base.com.MattoneDelCantiere` |
+| promptSha256 | `ae609e6c07d0bcfe986f451de4adb3e9f061f7ec36c57189b5b61de3c57d9c2f` |
+| tool / model / date | `image_gen.imagegen` / non esposto / 2026-11-30 |
+| Prompt riscritto | non esposto |
+| source | `originali/base.com.MattoneDelCantiere-2.png` |
+| File restituito | `C:/Users/gesucca/.codex/generated_images/01a22bfe-7d88-7f21-8f9b-68ee35b02e75/exec-8a052b3b-4151-496e-b4a8-b7b823bfec72.png` |
+| sourceWidth / sourceHeight | 1254 / 1254 px |
+| sourceBytes / sourceSha256 | 3062690 / `e0fe46498420f0356fd24304c49bb6c082bdfc13145051cd6fc20da69c0e6a18` |
+| Anteprima | [WebP](anteprime/base.com.MattoneDelCantiere-2.webp), 512 px, qualità 80 |
+| Associazione | unica risposta al prompt di correzione; versione 2 |
+| Tentativi scartati | Nessuno. |
+| Controllo a 60 px e anomalie | Beppe rivolto al mattone; proporzioni in prospettiva. |
+| Giudizio del proprietario | In attesa. |
+
+##### `base.com.RincorsaDalMarciapiede` — versione 2
+
+| Campo | Valore |
+|---|---|
+| bindingName | `base.com.RincorsaDalMarciapiede` |
+| promptSha256 | `1b278bf7607ff1baf12955cadde6156dc9094a8cbc66c551e691f359651c2a25` |
+| tool / model / date | `image_gen.imagegen` / non esposto / 2026-11-30 |
+| Prompt riscritto | non esposto |
+| source | `originali/base.com.RincorsaDalMarciapiede-2.png` |
+| File restituito | `C:/Users/gesucca/.codex/generated_images/01a22bfe-7d88-7f21-8f9b-68ee35b02e75/exec-803dbf43-67c3-4874-9dca-556cd60044d8.png` |
+| sourceWidth / sourceHeight | 1254 / 1254 px |
+| sourceBytes / sourceSha256 | 3105788 / `4a132660d08da5da0a51118fbafa493668efc5f5e35c07171db6bfd468e9c09f` |
+| Anteprima | [WebP](anteprime/base.com.RincorsaDalMarciapiede-2.webp), 512 px, qualità 80 |
+| Associazione | unica risposta al prompt di correzione; versione 2 |
+| Tentativi scartati | Nessuno. |
+| Controllo a 60 px e anomalie | Piera e avventore leggibili; sembrano correre fuori. |
+| Giudizio del proprietario | In attesa. |
+
+##### `base.com.SputoDaPosacenere` — versione 2
+
+| Campo | Valore |
+|---|---|
+| bindingName | `base.com.SputoDaPosacenere` |
+| promptSha256 | `8829a6560ec607c0563e85662b08ffe1a602ca2b132011f5438c3fe1c8f155b3` |
+| tool / model / date | `image_gen.imagegen` / non esposto / 2026-11-30 |
+| Prompt riscritto | non esposto |
+| source | `originali/base.com.SputoDaPosacenere-2.png` |
+| File restituito | `C:/Users/gesucca/.codex/generated_images/01a22bfe-7d88-7f21-8f9b-68ee35b02e75/exec-6070b37b-1c9c-45e8-ab38-a9ec6563ade8.png` |
+| sourceWidth / sourceHeight | 1254 / 1254 px |
+| sourceBytes / sourceSha256 | 3136151 / `570743d643f477b44c7afd710ba2840d0967d84d27182fab8e4509ccdaf11708` |
+| Anteprima | [WebP](anteprime/base.com.SputoDaPosacenere-2.webp), 512 px, qualità 80 |
+| Associazione | unica risposta al prompt di correzione; versione 2 |
+| Tentativi scartati | Nessuno. |
+| Controllo a 60 px e anomalie | Getto e due figure leggibili; mani minute. |
+| Giudizio del proprietario | In attesa. |
+
+##### `base.com.Spintone` — versione 2
+
+| Campo | Valore |
+|---|---|
+| bindingName | `base.com.Spintone` |
+| promptSha256 | `dec9274d5e6f1b951ba2b0640ab03e80a73b2f3cdf73d97e1fe79812522bdd5d` |
+| tool / model / date | `image_gen.imagegen` / non esposto / 2026-11-30 |
+| Prompt riscritto | non esposto |
+| source | `originali/base.com.Spintone-2.png` |
+| File restituito | `C:/Users/gesucca/.codex/generated_images/01a22bfe-7d88-7f21-8f9b-68ee35b02e75/exec-48083166-2433-4439-9055-7e50a4d7418a.png` |
+| sourceWidth / sourceHeight | 1254 / 1254 px |
+| sourceBytes / sourceSha256 | 3071661 / `73b72de173633661af58503fe5f4a46c4f9d229e64c0ae1c2cb31f4e665cb7d3` |
+| Anteprima | [WebP](anteprime/base.com.Spintone-2.webp), 512 px, qualità 80 |
+| Associazione | unica risposta al prompt di correzione; versione 2 |
+| Tentativi scartati | Nessuno. |
+| Controllo a 60 px e anomalie | Spinta e caduta leggibili; dita minute. |
+| Giudizio del proprietario | In attesa. |
+
+##### `base.com.CoccioDiBottiglia` — versione 2
+
+| Campo | Valore |
+|---|---|
+| bindingName | `base.com.CoccioDiBottiglia` |
+| promptSha256 | `f5a839a0673a48f4dd62b493e05fd4865419d05bb57a69eb04e67ec910172c87` |
+| tool / model / date | `image_gen.imagegen` / non esposto / 2026-11-30 |
+| Prompt riscritto | non esposto |
+| source | `originali/base.com.CoccioDiBottiglia-2.png` |
+| File restituito | `C:/Users/gesucca/.codex/generated_images/01a22bfe-7d88-7f21-8f9b-68ee35b02e75/exec-e055ab39-60d5-41e6-9957-ab7e773d6005.png` |
+| sourceWidth / sourceHeight | 1254 / 1254 px |
+| sourceBytes / sourceSha256 | 3009263 / `a84cd73267c848fa78f317fbcd2f70efaf0823288a46e24109987e0daa91fe3f` |
+| Anteprima | [WebP](anteprime/base.com.CoccioDiBottiglia-2.webp), 512 px, qualità 80 |
+| Associazione | unica risposta al prompt di correzione; versione 2 |
+| Tentativi scartati | Nessuno. |
+| Controllo a 60 px e anomalie | Mano e bottiglia leggibili; collo integro e fondo rotto. |
+| Giudizio del proprietario | In attesa. |
