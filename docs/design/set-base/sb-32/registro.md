@@ -6805,3 +6805,352 @@ Prompt preventivo nel commit `3b79e68`. Una generazione, nessun rifiuto o rilanc
 | Coccio di Bottiglia | `base.com.CoccioDiBottiglia` | 2 | [WebP](anteprime/base.com.CoccioDiBottiglia-2.webp) |
 
 Originali scelti verificati presenti in `originali/`, fuori da git; anteprime 512×512 WebP qualità 80. Nota della regia per la passata di omogeneità (D206): Tecnica del Carapace Mentale 1 doveva stare sul marciapiede, ma lo sfondo si legge come l’interno del bar. Nessuna integrazione nell’atlante in questo lotto. Nessun comportamento di gioco o atteso modificato.
+
+
+## Lotto 8 — Oggetti
+
+[Prompt letterali](lotto-08-oggetti.md), commit `4b299a5`, verificati invariati. Le tre impronte degli allegati coincidono. Diciassette generazioni in ordine, una per prompt con esattamente i due allegati prescritti; nessun rifiuto, rilancio o tentativo scartato. Modello e riscrittura non esposti. Prompt senza delimitatori né ritorno finale, SHA-256 su UTF-8 con ritorni LF. Originali copiati byte per byte fuori da git; anteprime WebP 512 × 512, qualità 80. [Pagina di giudizio](giudizio-lotto-08.html). Sandbox non inizializzabile: letture, copie e verifiche tramite escalation. Controllo visivo delle immagini intere e delle riduzioni a 60 px; il giudizio del proprietario resta in attesa.
+
+### Negroni Trovato per Terra
+
+| Campo | Valore |
+|---|---|
+| bindingName | `com.items.CocktailOnTheGround` |
+| promptSha256 | `64c959e071d1c33328cce30f8f4f1df8b0030809f7ec2cab4bc035e267c394fc` |
+| tool / model / date | `image_gen.imagegen` / non esposto / 2026-11-30 |
+| Allegati effettivi | 1. `docs/design/carriere/asset/tutorial/sfondi/s2-interno.webp`: `00c36da84d6927842194e488ef1b9892cf4d8f1abdb3229a0b0600b1bb7e50a0`; 2. `docs/design/client-c0/r1/card.png`: `4e575d0d7dc9ca43e410ccf7e94b9e16adffd32bafbd6fa7039b6aa5302f259a` |
+| Prompt riscritto | non esposto |
+| source | `originali/com.items.CocktailOnTheGround.png` |
+| File restituito | `C:/Users/gesucca/.codex/generated_images/01a22c7e-7b53-7e02-9ce7-1ccd39cef22f/exec-b87f4394-48b0-4144-a2a4-64ff915b2dd9.png` |
+| sourceWidth / sourceHeight | 1254 / 1254 px |
+| sourceBytes / sourceSha256 | 3077965 / `0ca23c15aad962ba41829569d888b1eaa0e2b221a72baabe60f742e1d874bc64` |
+| Anteprima | [WebP](anteprime/com.items.CocktailOnTheGround.webp), 512 px, qualità 80 |
+| Associazione | certa: unica risposta al prompt 1, nessuna selezione tra varianti |
+| Tentativi scartati | Nessuno. |
+| Controllo a 60 px | Bicchiere e arancia leggibili; mozzicone e ghiaccio minuti. |
+| Anomalie visive | Bicchiere unico e coerente, fetta d'arancia a cavallo del bordo e mozzicone nel liquido; gamba della sedia vicina al margine. Nessuna persona o mano, testo, etichetta o marca visibile. Nessuna ripresa evidente di uomo, cornice o foglio di card.png. |
+| Giudizio del proprietario | In attesa. |
+
+### Bionda da 66, Calda
+
+| Campo | Valore |
+|---|---|
+| bindingName | `com.items.RottenBeer` |
+| promptSha256 | `c0db1c6c1e263bf34a0ab6d8653dcdbd01daefaadd166dbf8d571c1859c59815` |
+| tool / model / date | `image_gen.imagegen` / non esposto / 2026-11-30 |
+| Allegati effettivi | 1. `docs/design/carriere/asset/tutorial/sfondi/s2-interno.webp`: `00c36da84d6927842194e488ef1b9892cf4d8f1abdb3229a0b0600b1bb7e50a0`; 2. `docs/design/client-c0/r1/card.png`: `4e575d0d7dc9ca43e410ccf7e94b9e16adffd32bafbd6fa7039b6aa5302f259a` |
+| Prompt riscritto | non esposto |
+| source | `originali/com.items.RottenBeer.png` |
+| File restituito | `C:/Users/gesucca/.codex/generated_images/01a22c7e-7b53-7e02-9ce7-1ccd39cef22f/exec-d27012dc-d1e1-455a-9e8a-4fa26c1dd808.png` |
+| sourceWidth / sourceHeight | 1254 / 1254 px |
+| sourceBytes / sourceSha256 | 2564776 / `d10f7aab0142f3d1dc7435fc58804c67ac02877ead63841d2946135e81c8be08` |
+| Anteprima | [WebP](anteprime/com.items.RottenBeer.webp), 512 px, qualità 80 |
+| Associazione | certa: unica risposta al prompt 2, nessuna selezione tra varianti |
+| Tentativi scartati | Nessuno. |
+| Controllo a 60 px | Bottiglia e livello della birra leggibili; gocce minute. |
+| Anomalie visive | Bottiglia unica aperta, senza etichetta, con liquido a circa metà e gocce esterne. Nessuna persona o mano, scritta o marca. Nessuna ripresa evidente di elementi di card.png. |
+| Giudizio del proprietario | In attesa. |
+
+### Doppio Malto da Discount
+
+| Campo | Valore |
+|---|---|
+| bindingName | `com.items.AnotherRottenBeer` |
+| promptSha256 | `3963e33c8aa31f85a86571e9086e1c852a788e8621c20f5370eb4207d68bac34` |
+| tool / model / date | `image_gen.imagegen` / non esposto / 2026-11-30 |
+| Allegati effettivi | 1. `docs/design/carriere/asset/tutorial/sfondi/s2-interno.webp`: `00c36da84d6927842194e488ef1b9892cf4d8f1abdb3229a0b0600b1bb7e50a0`; 2. `docs/design/client-c0/r1/card.png`: `4e575d0d7dc9ca43e410ccf7e94b9e16adffd32bafbd6fa7039b6aa5302f259a` |
+| Prompt riscritto | non esposto |
+| source | `originali/com.items.AnotherRottenBeer.png` |
+| File restituito | `C:/Users/gesucca/.codex/generated_images/01a22c7e-7b53-7e02-9ce7-1ccd39cef22f/exec-9ce4c046-7761-48c6-ace3-f132cef2f53b.png` |
+| sourceWidth / sourceHeight | 1254 / 1254 px |
+| sourceBytes / sourceSha256 | 2678171 / `bc74c83f9a1d653ad893077f45d0c8771598631a3b7b968216413370b484532e` |
+| Anteprima | [WebP](anteprime/com.items.AnotherRottenBeer.webp), 512 px, qualità 80 |
+| Associazione | certa: unica risposta al prompt 3, nessuna selezione tra varianti |
+| Tentativi scartati | Nessuno. |
+| Controllo a 60 px | Bottiglia verde intera leggibile; crepa sul fondo poco evidente. |
+| Anomalie visive | Bottiglia unica verde, collo intero e crepa alla base con perdita; non è una bottiglia spezzata. Nessuna persona o mano, testo, etichetta o marca. Nessuna ripresa evidente di elementi di card.png. |
+| Giudizio del proprietario | In attesa. |
+
+### Mescolone Micidiale
+
+| Campo | Valore |
+|---|---|
+| bindingName | `com.items.MarvelousCocktail` |
+| promptSha256 | `0d0b4e2d21833f37476d81ebc13316f6c70fea482b5c8b86b794f017108f5697` |
+| tool / model / date | `image_gen.imagegen` / non esposto / 2026-11-30 |
+| Allegati effettivi | 1. `docs/design/carriere/asset/tutorial/sfondi/s2-interno.webp`: `00c36da84d6927842194e488ef1b9892cf4d8f1abdb3229a0b0600b1bb7e50a0`; 2. `docs/design/client-c0/r1/card.png`: `4e575d0d7dc9ca43e410ccf7e94b9e16adffd32bafbd6fa7039b6aa5302f259a` |
+| Prompt riscritto | non esposto |
+| source | `originali/com.items.MarvelousCocktail.png` |
+| File restituito | `C:/Users/gesucca/.codex/generated_images/01a22c7e-7b53-7e02-9ce7-1ccd39cef22f/exec-80358eb1-a417-4ea3-ad26-42b01dde8551.png` |
+| sourceWidth / sourceHeight | 1254 / 1254 px |
+| sourceBytes / sourceSha256 | 2597777 / `018ff12355ab9c6bb7fe9a61bd4ecb1858d4c1c022dc3d7d672612650b0e244d` |
+| Anteprima | [WebP](anteprime/com.items.MarvelousCocktail.webp), 512 px, qualità 80 |
+| Associazione | certa: unica risposta al prompt 4, nessuna selezione tra varianti |
+| Tentativi scartati | Nessuno. |
+| Controllo a 60 px | Caraffa e tre strati colorati leggibili; bolle minute. |
+| Anomalie visive | Caraffa unica panciuta con collo stretto, tre strati, bolle e vapore. Etichette chiare sulle bottiglie di sfondo, senza testo decifrabile; nessuna persona o mano, marca o scritta leggibile. Nessuna ripresa evidente di elementi di card.png. |
+| Giudizio del proprietario | In attesa. |
+
+### Amaro nel Bicchiere di Plastica
+
+| Campo | Valore |
+|---|---|
+| bindingName | `base.items.AmaroNelBicchiereDiPlastica` |
+| promptSha256 | `55b96d409bad60ef5b3c5ffe9146d7e7931ff60faaf75df081ff036d334e12d5` |
+| tool / model / date | `image_gen.imagegen` / non esposto / 2026-11-30 |
+| Allegati effettivi | 1. `docs/design/carriere/asset/tutorial/sfondi/s2-interno.webp`: `00c36da84d6927842194e488ef1b9892cf4d8f1abdb3229a0b0600b1bb7e50a0`; 2. `docs/design/client-c0/r1/card.png`: `4e575d0d7dc9ca43e410ccf7e94b9e16adffd32bafbd6fa7039b6aa5302f259a` |
+| Prompt riscritto | non esposto |
+| source | `originali/base.items.AmaroNelBicchiereDiPlastica.png` |
+| File restituito | `C:/Users/gesucca/.codex/generated_images/01a22c7e-7b53-7e02-9ce7-1ccd39cef22f/exec-2ae9730d-14de-4642-ac66-92988a1c574f.png` |
+| sourceWidth / sourceHeight | 1254 / 1254 px |
+| sourceBytes / sourceSha256 | 2777144 / `18937efa1730834690f38afe563b826bffc60ab3db2d260db0000c3fc7a7d9d7` |
+| Anteprima | [WebP](anteprime/base.items.AmaroNelBicchiereDiPlastica.webp), 512 px, qualità 80 |
+| Associazione | certa: unica risposta al prompt 5, nessuna selezione tra varianti |
+| Tentativi scartati | Nessuno. |
+| Controllo a 60 px | Bicchiere chiaro deformato e liquido scuro leggibili. |
+| Anomalie visive | Bicchiere unico a coste, parete schiacciata e liquido scuro. Nessuna persona o mano, testo, etichetta o marca. Nessuna ripresa evidente di elementi di card.png. |
+| Giudizio del proprietario | In attesa. |
+
+### Espresso della Macchinetta
+
+| Campo | Valore |
+|---|---|
+| bindingName | `base.items.EspressoDelDistributore` |
+| promptSha256 | `8a098a09ee26b8fd782e8c1d12ad3e0f8b68babad05130f36a9f85dbed5a79c6` |
+| tool / model / date | `image_gen.imagegen` / non esposto / 2026-11-30 |
+| Allegati effettivi | 1. `docs/design/carriere/asset/tutorial/sfondi/s2-interno.webp`: `00c36da84d6927842194e488ef1b9892cf4d8f1abdb3229a0b0600b1bb7e50a0`; 2. `docs/design/client-c0/r1/card.png`: `4e575d0d7dc9ca43e410ccf7e94b9e16adffd32bafbd6fa7039b6aa5302f259a` |
+| Prompt riscritto | non esposto |
+| source | `originali/base.items.EspressoDelDistributore.png` |
+| File restituito | `C:/Users/gesucca/.codex/generated_images/01a22c7e-7b53-7e02-9ce7-1ccd39cef22f/exec-2f9a7d48-43f7-42e2-beb0-d4fb2717c12a.png` |
+| sourceWidth / sourceHeight | 1254 / 1254 px |
+| sourceBytes / sourceSha256 | 3146836 / `068186e4c23dd12dfe72e33ab7345738a477971ecfa550edde0a0effc6806def` |
+| Anteprima | [WebP](anteprime/base.items.EspressoDelDistributore.webp), 512 px, qualità 80 |
+| Associazione | certa: unica risposta al prompt 6, nessuna selezione tra varianti |
+| Tentativi scartati | Nessuno. |
+| Controllo a 60 px | Bicchierino sotto l'erogatore leggibile; getto e vapore sottili. |
+| Anomalie visive | Bicchierino unico sotto un erogatore, forma coerente; viti a croce della macchina, nessun display o tasto. Nessuna persona o mano, testo, etichetta o marca. Nessuna ripresa evidente di elementi di card.png. |
+| Giudizio del proprietario | In attesa. |
+
+### Kebab Abbandonato
+
+| Campo | Valore |
+|---|---|
+| bindingName | `base.items.PaninoDelKebab` |
+| promptSha256 | `17edc99d28b7b6888875c782ab2ec0f1e68601a524f6829b4a73dbc3422edecf` |
+| tool / model / date | `image_gen.imagegen` / non esposto / 2026-11-30 |
+| Allegati effettivi | 1. `docs/design/carriere/asset/tutorial/sfondi/s2-interno.webp`: `00c36da84d6927842194e488ef1b9892cf4d8f1abdb3229a0b0600b1bb7e50a0`; 2. `docs/design/client-c0/r1/card.png`: `4e575d0d7dc9ca43e410ccf7e94b9e16adffd32bafbd6fa7039b6aa5302f259a` |
+| Prompt riscritto | non esposto |
+| source | `originali/base.items.PaninoDelKebab.png` |
+| File restituito | `C:/Users/gesucca/.codex/generated_images/01a22c7e-7b53-7e02-9ce7-1ccd39cef22f/exec-1367258e-e422-46c4-bd0b-d32b5bf2b470.png` |
+| sourceWidth / sourceHeight | 1254 / 1254 px |
+| sourceBytes / sourceSha256 | 3158370 / `783142321386c05c13550621ad2e35c47b92ab5b0ecbcd9f000b899f119f063c` |
+| Anteprima | [WebP](anteprime/base.items.PaninoDelKebab.webp), 512 px, qualità 80 |
+| Associazione | certa: unica risposta al prompt 7, nessuna selezione tra varianti |
+| Tentativi scartati | Nessuno. |
+| Controllo a 60 px | Rotolo farcito e alluminio leggibili; ingredienti minuti. |
+| Anomalie visive | Un rotolo di kebab parzialmente avvolto nell'alluminio sulla seduta della sedia, con ripieno e frammenti caduti. Nessuna persona o mano, testo, etichetta o marca. Nessuna ripresa evidente di elementi di card.png. |
+| Giudizio del proprietario | In attesa. |
+
+### Acqua Minerale Sgasata
+
+| Campo | Valore |
+|---|---|
+| bindingName | `base.items.MezzaMineraleSgasata` |
+| promptSha256 | `b35006687bef22d7b0707e11bc63dcb97e4446782673f138dab40e66d9bebb45` |
+| tool / model / date | `image_gen.imagegen` / non esposto / 2026-11-30 |
+| Allegati effettivi | 1. `docs/design/carriere/asset/tutorial/sfondi/s2-interno.webp`: `00c36da84d6927842194e488ef1b9892cf4d8f1abdb3229a0b0600b1bb7e50a0`; 2. `docs/design/client-c0/r1/card.png`: `4e575d0d7dc9ca43e410ccf7e94b9e16adffd32bafbd6fa7039b6aa5302f259a` |
+| Prompt riscritto | non esposto |
+| source | `originali/base.items.MezzaMineraleSgasata.png` |
+| File restituito | `C:/Users/gesucca/.codex/generated_images/01a22c7e-7b53-7e02-9ce7-1ccd39cef22f/exec-686118e3-3412-4bfa-874a-8dda9a433ec4.png` |
+| sourceWidth / sourceHeight | 1254 / 1254 px |
+| sourceBytes / sourceSha256 | 2964612 / `119af50ab961d9c3a58da997c2fd91754f1d6438b001abfbade2df4b045108e5` |
+| Anteprima | [WebP](anteprime/base.items.MezzaMineraleSgasata.webp), 512 px, qualità 80 |
+| Associazione | certa: unica risposta al prompt 8, nessuna selezione tra varianti |
+| Tentativi scartati | Nessuno. |
+| Controllo a 60 px | Bottiglia aperta e schiacciata leggibile; acqua poco contrastata. |
+| Anomalie visive | Bottiglia unica di plastica con collo filettato aperto, parete schiacciata e fondo lobato; manca il tappo. Nessuna persona o mano, testo, etichetta o marca. Nessuna ripresa evidente di elementi di card.png. |
+| Giudizio del proprietario | In attesa. |
+
+### Guanti da Officina
+
+| Campo | Valore |
+|---|---|
+| bindingName | `base.items.GuantiDaOfficina` |
+| promptSha256 | `83581fb7cff9b6b777c3be49a5af631f1f255e3c20d7e4339c1881454f684cc3` |
+| tool / model / date | `image_gen.imagegen` / non esposto / 2026-11-30 |
+| Allegati effettivi | 1. `docs/design/carriere/asset/tutorial/sfondi/s2-interno.webp`: `00c36da84d6927842194e488ef1b9892cf4d8f1abdb3229a0b0600b1bb7e50a0`; 2. `docs/design/client-c0/r1/card.png`: `4e575d0d7dc9ca43e410ccf7e94b9e16adffd32bafbd6fa7039b6aa5302f259a` |
+| Prompt riscritto | non esposto |
+| source | `originali/base.items.GuantiDaOfficina.png` |
+| File restituito | `C:/Users/gesucca/.codex/generated_images/01a22c7e-7b53-7e02-9ce7-1ccd39cef22f/exec-c2706c3a-3f75-470b-830b-17d944210194.png` |
+| sourceWidth / sourceHeight | 1254 / 1254 px |
+| sourceBytes / sourceSha256 | 3486303 / `06a4225a2d8454f0c4436e4ddb92706fdbc26f23476b805f6b181e4f336a1862` |
+| Anteprima | [WebP](anteprime/base.items.GuantiDaOfficina.webp), 512 px, qualità 80 |
+| Associazione | certa: unica risposta al prompt 9, nessuna selezione tra varianti |
+| Tentativi scartati | Nessuno. |
+| Controllo a 60 px | Coppia di guanti leggibile; singole dita poco separate. |
+| Anomalie visive | Due guanti vuoti con polsini aperti, dita piegate e parzialmente sovrapposte; non emergono mani o persone. Nessun testo, etichetta o marca. Nessuna ripresa evidente della mano di card.png. |
+| Giudizio del proprietario | In attesa. |
+
+### Giubbotto di Finta Pelle
+
+| Campo | Valore |
+|---|---|
+| bindingName | `base.items.GiubbottoDiFintaPelle` |
+| promptSha256 | `07008336f9affa117964be9a84898eee54f6f3f84cd31cfddae475fe6391b38f` |
+| tool / model / date | `image_gen.imagegen` / non esposto / 2026-11-30 |
+| Allegati effettivi | 1. `docs/design/carriere/asset/tutorial/sfondi/s2-interno.webp`: `00c36da84d6927842194e488ef1b9892cf4d8f1abdb3229a0b0600b1bb7e50a0`; 2. `docs/design/client-c0/r1/card.png`: `4e575d0d7dc9ca43e410ccf7e94b9e16adffd32bafbd6fa7039b6aa5302f259a` |
+| Prompt riscritto | non esposto |
+| source | `originali/base.items.GiubbottoDiFintaPelle.png` |
+| File restituito | `C:/Users/gesucca/.codex/generated_images/01a22c7e-7b53-7e02-9ce7-1ccd39cef22f/exec-a7a2641e-663f-4d3f-aeb8-c0e74599c7e5.png` |
+| sourceWidth / sourceHeight | 1254 / 1254 px |
+| sourceBytes / sourceSha256 | 2946351 / `0b70e8fa8b2834db05cafe9d50f37aef223f0c42b626a0dc8dc8205b626d938c` |
+| Anteprima | [WebP](anteprime/base.items.GiubbottoDiFintaPelle.webp), 512 px, qualità 80 |
+| Associazione | certa: unica risposta al prompt 10, nessuna selezione tra varianti |
+| Tentativi scartati | Nessuno. |
+| Controllo a 60 px | Giubbotto vuoto sulla sedia leggibile; usura minuta. |
+| Anomalie visive | Giubbotto vuoto con due maniche, zip e bottoni, appoggiato allo schienale; nessuna persona o mano. Nessun testo, etichetta o marca. Nessuna ripresa evidente di elementi di card.png. |
+| Giudizio del proprietario | In attesa. |
+
+### Casco da Cantiere
+
+| Campo | Valore |
+|---|---|
+| bindingName | `base.items.CascoDaLavoro` |
+| promptSha256 | `4bed4cd2765fedadc25e93253710314016bcc7b8f90f151d42e99d03efc3b939` |
+| tool / model / date | `image_gen.imagegen` / non esposto / 2026-11-30 |
+| Allegati effettivi | 1. `docs/design/carriere/asset/tutorial/sfondi/s2-interno.webp`: `00c36da84d6927842194e488ef1b9892cf4d8f1abdb3229a0b0600b1bb7e50a0`; 2. `docs/design/client-c0/r1/card.png`: `4e575d0d7dc9ca43e410ccf7e94b9e16adffd32bafbd6fa7039b6aa5302f259a` |
+| Prompt riscritto | non esposto |
+| source | `originali/base.items.CascoDaLavoro.png` |
+| File restituito | `C:/Users/gesucca/.codex/generated_images/01a22c7e-7b53-7e02-9ce7-1ccd39cef22f/exec-ea7b7a05-7623-4d30-a031-b1ef83493053.png` |
+| sourceWidth / sourceHeight | 1254 / 1254 px |
+| sourceBytes / sourceSha256 | 3079721 / `1101dd4c7f9709e5ae78a25f7a6eeaa81ca9440e0f5bf26f95241c9e30eaa641` |
+| Anteprima | [WebP](anteprime/base.items.CascoDaLavoro.webp), 512 px, qualità 80 |
+| Associazione | certa: unica risposta al prompt 11, nessuna selezione tra varianti |
+| Tentativi scartati | Nessuno. |
+| Controllo a 60 px | Casco chiaro e visiera leggibili; ammaccatura visibile. |
+| Anomalie visive | Casco unico con visiera, nervature e ammaccatura laterale. Etichette sulle bottiglie di sfondo, senza testo decifrabile; nessuna persona o mano, marca o scritta leggibile. Nessuna ripresa evidente di elementi di card.png. |
+| Giudizio del proprietario | In attesa. |
+
+### Ghiaccio nel Tovagliolo
+
+| Campo | Valore |
+|---|---|
+| bindingName | `base.items.GhiaccioNelTovagliolo` |
+| promptSha256 | `d53da653e0d5366ceb50ee7a00ac56aa912f959542e992139efd5f5d78210d65` |
+| tool / model / date | `image_gen.imagegen` / non esposto / 2026-11-30 |
+| Allegati effettivi | 1. `docs/design/carriere/asset/tutorial/sfondi/s2-interno.webp`: `00c36da84d6927842194e488ef1b9892cf4d8f1abdb3229a0b0600b1bb7e50a0`; 2. `docs/design/client-c0/r1/card.png`: `4e575d0d7dc9ca43e410ccf7e94b9e16adffd32bafbd6fa7039b6aa5302f259a` |
+| Prompt riscritto | non esposto |
+| source | `originali/base.items.GhiaccioNelTovagliolo.png` |
+| File restituito | `C:/Users/gesucca/.codex/generated_images/01a22c7e-7b53-7e02-9ce7-1ccd39cef22f/exec-3430ab39-9433-4b4a-a1b8-8b673bab1049.png` |
+| sourceWidth / sourceHeight | 1254 / 1254 px |
+| sourceBytes / sourceSha256 | 3472540 / `dda189ff590ed4dcd7a0bd58e43feae82908bd0dd3a3cfc67e7db03b69cfff17` |
+| Anteprima | [WebP](anteprime/base.items.GhiaccioNelTovagliolo.webp), 512 px, qualità 80 |
+| Associazione | certa: unica risposta al prompt 12, nessuna selezione tra varianti |
+| Tentativi scartati | Nessuno. |
+| Controllo a 60 px | Cubetti e involucro leggibili; gocce minute. |
+| Anomalie visive | Quattro cubetti dentro un involucro con gocce e pozza; l'involucro ha righe rosse e aspetto di stoffa anziché carta bianca semplice. Nessuna persona o mano, lettera, etichetta o marca. Nessuna ripresa evidente di elementi di card.png. |
+| Giudizio del proprietario | In attesa. |
+
+### Santino di San Briaco
+
+| Campo | Valore |
+|---|---|
+| bindingName | `base.items.SantinoDellaPortinaia` |
+| promptSha256 | `a7b44d4129f51f64c044ca3eff30d172f84b636e1ac6d3e0f37419c02cbf624e` |
+| tool / model / date | `image_gen.imagegen` / non esposto / 2026-11-30 |
+| Allegati effettivi | 1. `docs/design/carriere/asset/tutorial/sfondi/s2-interno.webp`: `00c36da84d6927842194e488ef1b9892cf4d8f1abdb3229a0b0600b1bb7e50a0`; 2. `docs/design/client-c0/r1/card.png`: `4e575d0d7dc9ca43e410ccf7e94b9e16adffd32bafbd6fa7039b6aa5302f259a` |
+| Prompt riscritto | non esposto |
+| source | `originali/base.items.SantinoDellaPortinaia.png` |
+| File restituito | `C:/Users/gesucca/.codex/generated_images/01a22c7e-7b53-7e02-9ce7-1ccd39cef22f/exec-a789b299-7293-4069-b67a-86533b61a77c.png` |
+| sourceWidth / sourceHeight | 1254 / 1254 px |
+| sourceBytes / sourceSha256 | 3133163 / `97bbee426aeb59a43ac9c1798ba22440eaa6c4614cd5e6d4d5bc337ddd93f9d9` |
+| Anteprima | [WebP](anteprime/base.items.SantinoDellaPortinaia.webp), 512 px, qualità 80 |
+| Associazione | certa: unica risposta al prompt 13, nessuna selezione tra varianti |
+| Tentativi scartati | Nessuno. |
+| Controllo a 60 px | Santino e aureola leggibili; volto minuto. |
+| Anomalie visive | Un santino rettangolare piegato incastrato nella cornice dello specchio; unico volto quello stampato del santo barbuto con aureola ocra. Nessuna persona o mano nella scena. Etichette sfocate sulle bottiglie riflesse; nessun testo o marca decifrabile. Il ritratto e il bordo del santino sono richiesti; nessuna ripresa evidente dell'uomo o della cornice da gioco di card.png. |
+| Giudizio del proprietario | In attesa. |
+
+### Grappa della Casa
+
+| Campo | Valore |
+|---|---|
+| bindingName | `base.items.GrappaDellaCasa` |
+| promptSha256 | `47991bd8440b592a21f72bbb6b69eecc4cc03bbd2dbf48951bd0724842217dc0` |
+| tool / model / date | `image_gen.imagegen` / non esposto / 2026-11-30 |
+| Allegati effettivi | 1. `docs/design/carriere/asset/tutorial/sfondi/s2-interno.webp`: `00c36da84d6927842194e488ef1b9892cf4d8f1abdb3229a0b0600b1bb7e50a0`; 2. `docs/design/client-c0/r1/card.png`: `4e575d0d7dc9ca43e410ccf7e94b9e16adffd32bafbd6fa7039b6aa5302f259a` |
+| Prompt riscritto | non esposto |
+| source | `originali/base.items.GrappaDellaCasa.png` |
+| File restituito | `C:/Users/gesucca/.codex/generated_images/01a22c7e-7b53-7e02-9ce7-1ccd39cef22f/exec-725ae25f-e48c-4520-8339-9a7b9e678d5a.png` |
+| sourceWidth / sourceHeight | 1254 / 1254 px |
+| sourceBytes / sourceSha256 | 2828853 / `6acc2216ca159e64741355de4da9ca241f92058e0ca5086a37f197aba71764ae` |
+| Anteprima | [WebP](anteprime/base.items.GrappaDellaCasa.webp), 512 px, qualità 80 |
+| Associazione | certa: unica risposta al prompt 14, nessuna selezione tra varianti |
+| Tentativi scartati | Nessuno. |
+| Controllo a 60 px | Bottiglia e bicchierino distinti; liquido trasparente poco evidente. |
+| Anomalie visive | Bottiglia unica trasparente con tappo di sughero e bicchierino separato, entrambi senza etichetta; bottiglia non riempita fino al collo. Etichette sulle bottiglie di sfondo, senza testo decifrabile; nessuna persona o mano, marca o scritta leggibile. Nessuna ripresa evidente di elementi di card.png. |
+| Giudizio del proprietario | In attesa. |
+
+### Conto del Tavolo Sei
+
+| Campo | Valore |
+|---|---|
+| bindingName | `base.items.ContoDelTavoloSei` |
+| promptSha256 | `932745b3ed94a9eef79b8e9f808f85de321dd7572b11629ee67bc709e8e3ea52` |
+| tool / model / date | `image_gen.imagegen` / non esposto / 2026-11-30 |
+| Allegati effettivi | 1. `docs/design/carriere/asset/tutorial/sfondi/s2-interno.webp`: `00c36da84d6927842194e488ef1b9892cf4d8f1abdb3229a0b0600b1bb7e50a0`; 2. `docs/design/client-c0/r1/card.png`: `4e575d0d7dc9ca43e410ccf7e94b9e16adffd32bafbd6fa7039b6aa5302f259a` |
+| Prompt riscritto | non esposto |
+| source | `originali/base.items.ContoDelTavoloSei.png` |
+| File restituito | `C:/Users/gesucca/.codex/generated_images/01a22c7e-7b53-7e02-9ce7-1ccd39cef22f/exec-3b52ac83-ecce-41c5-965c-838a8e5a1bd6.png` |
+| sourceWidth / sourceHeight | 1254 / 1254 px |
+| sourceBytes / sourceSha256 | 3312543 / `217152d6afb58891c78f2a9e9daec56889c5570305bd84217b294e5f13ca0bdb` |
+| Anteprima | [WebP](anteprime/base.items.ContoDelTavoloSei.webp), 512 px, qualità 80 |
+| Associazione | certa: unica risposta al prompt 15, nessuna selezione tra varianti |
+| Tentativi scartati | Nessuno. |
+| Controllo a 60 px | Lunga striscia arrotolata e bicchieri leggibili; nessuna scritta. |
+| Anomalie visive | Striscia larga e continua con riccioli e rotolo, più simile a carta in rotolo che a scontrino stampato; quattro bicchieri con residui. Posacenere verde a sinistra simile a quello di card.png: possibile ripresa non richiesta della scena da tavolo. Nessuna persona o mano, testo, etichetta o marca. |
+| Giudizio del proprietario | In attesa. |
+
+### Sigaretta Accesa
+
+| Campo | Valore |
+|---|---|
+| bindingName | `base.items.SigarettaAccesa` |
+| promptSha256 | `6328999e7b0d92ed34f9dc16fea58f738f4e3ccbd797bd7bb076f5b27e3863ff` |
+| tool / model / date | `image_gen.imagegen` / non esposto / 2026-11-30 |
+| Allegati effettivi | 1. `docs/design/carriere/asset/tutorial/sfondi/s2-interno.webp`: `00c36da84d6927842194e488ef1b9892cf4d8f1abdb3229a0b0600b1bb7e50a0`; 2. `docs/design/client-c0/r1/card.png`: `4e575d0d7dc9ca43e410ccf7e94b9e16adffd32bafbd6fa7039b6aa5302f259a` |
+| Prompt riscritto | non esposto |
+| source | `originali/base.items.SigarettaAccesa.png` |
+| File restituito | `C:/Users/gesucca/.codex/generated_images/01a22c7e-7b53-7e02-9ce7-1ccd39cef22f/exec-34fcb9c8-57ac-4220-b4f5-823119884b81.png` |
+| sourceWidth / sourceHeight | 1254 / 1254 px |
+| sourceBytes / sourceSha256 | 2976321 / `e81e87720ef22426dfded1c632891d4e899f8b51de33862be5f197979e669fde` |
+| Anteprima | [WebP](anteprime/base.items.SigarettaAccesa.webp), 512 px, qualità 80 |
+| Associazione | certa: unica risposta al prompt 16, nessuna selezione tra varianti |
+| Tentativi scartati | Nessuno. |
+| Controllo a 60 px | Sigaretta e posacenere leggibili; brace minuta, fumo sottile. |
+| Anomalie visive | Una sigaretta accesa e un posacenere metallico ammaccato, con incavi e parete verde scrostata. Il colore e gli incavi ricordano il posacenere di card.png, benché qui appaia di latta: possibile ripresa dal riferimento. Nessuna persona o mano, testo, etichetta o marca. |
+| Giudizio del proprietario | In attesa. |
+
+### Pasticca Abbandonata
+
+| Campo | Valore |
+|---|---|
+| bindingName | `base.items.PasticcaTrovataSulBancone` |
+| promptSha256 | `2127a41e394f4757f6f3302d9a196a2f3b4196745a3aec28e8004be9ccedd2e5` |
+| tool / model / date | `image_gen.imagegen` / non esposto / 2026-11-30 |
+| Allegati effettivi | 1. `docs/design/set-base/identikit/riferimenti/celestina.png`: `5e0ff04816d65929762a3eb740ddeaa7a3d74d267423a47af13e37fff751d811`; 2. `docs/design/carriere/asset/tutorial/sfondi/s2-interno.webp`: `00c36da84d6927842194e488ef1b9892cf4d8f1abdb3229a0b0600b1bb7e50a0` |
+| Prompt riscritto | non esposto |
+| source | `originali/base.items.PasticcaTrovataSulBancone.png` |
+| File restituito | `C:/Users/gesucca/.codex/generated_images/01a22c7e-7b53-7e02-9ce7-1ccd39cef22f/exec-78789b1e-5da6-4d60-8399-c0a3a7c6a0c4.png` |
+| sourceWidth / sourceHeight | 1254 / 1254 px |
+| sourceBytes / sourceSha256 | 3025513 / `f39bdf1abc9b2163c9c961172a0dc6e547f198c5e91d977f344366ed9277a09d` |
+| Anteprima | [WebP](anteprime/base.items.PasticcaTrovataSulBancone.webp), 512 px, qualità 80 |
+| Associazione | certa: unica risposta al prompt 17, nessuna selezione tra varianti |
+| Tentativi scartati | Nessuno. |
+| Controllo a 60 px | Volto e mano che copre leggibili; riflesso minuto, pillola non riconoscibile. |
+| Anomalie visive | Celestina con due braccia e due mani visibili, una sul bancone e una al volto; mano in primo piano molto grande. Tuta vinaccia/viola bruno anziché viola netto. Avventore anonimo a sinistra con possibile cappuccio abbassato. Etichette sulle bottiglie di sfondo, nessun testo o marchio decifrabile. Fra le dita solo un piccolo riflesso giallo-rosso: pillola, compressa o capsula non riconoscibile. card.png non allegato. |
+| Giudizio del proprietario | In attesa. |
+
+### Verifiche del lotto 8
+
+Originali verificati identici byte per byte ai file restituiti; anteprime 512 × 512 px, WebP qualità 80. Verifiche: `git diff --check` verde; `python scripts/check-rules.py` verde; `python scripts/check-links.py` con gli stessi 22 link rotti del controllo preliminare sulla base `bb3ff3b`, nessuno nuovo (nessuno nel registro). Nessuna modifica a file normativi, codice, catalogo, atlante o client. Originali esclusi da git; nessun push. Lotto lasciato aperto, tutti i giudizi in attesa.
