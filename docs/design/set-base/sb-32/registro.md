@@ -6741,3 +6741,13 @@ Prompt preventivi nel commit `41999a5`. Tre generazioni, nessun rifiuto o rilanc
 | Tentativi scartati | Nessuno. |
 | Controllo a 60 px e anomalie | Mani ridotte e vicine al viso dell'avventore; segni grafici rimossi. A 60 px il gesto è leggibile, lo stordimento dipende da postura e volto. |
 | Giudizio del proprietario | In attesa. |
+
+### STORDIAMOTI — ripristino dell’effetto sul clap — 30 novembre 2026
+
+Giudizio del proprietario: «vanno bene, ma stordiamoci rimettiamo l'effetto sul clap delle mani». Svegliaaah! 6 e Spintone 5 approvate; STORDIAMOTI 4 approvata con la correzione locale dell’effetto sul battimano. Una richiesta, versione 5; nessuna chiusura del lotto.
+
+Allegato unico: `originali/bruiser.StunningBlow-4.png`, SHA-256 `2762cec6b1aa9ec627dc18a70a318fb41f6d081955a7a4a06884cfa9770310d6`.
+
+~~~text
+Edit attachment 1 locally. Add a single clear pale comic impact burst exactly behind and around Spazienzio's clapping palms to make the clap visible. Preserve the current hand sizes, positions and proximity to the patron, all anatomy, faces, tattoos, clothing, composition, colours and bar. Do not restore dizziness spirals, stars, body movement lines or any other graphic effect elsewhere. No letters or sound-effect text. Keep the square opaque full-bleed inked-comic illustration.
+~~~
