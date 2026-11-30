@@ -7184,3 +7184,49 @@ Allegato unico: `originali/base.items.AmaroNelBicchiereDiPlastica.png`, SHA-256 
 ~~~text
 Edit attachment 1 locally. Lower the dark brown herbal liqueur inside the white plastic cup to approximately half the cup's height. Show a clearly visible empty inner wall between the liquid surface and the rim, including at the crushed side, so the drink is unmistakably well below the brim. Keep the existing cup's outer shape, horizontal ribs, rolled rim and crushed side unchanged. Preserve the same cup size and position, bar table, background, composition, warm side lighting, cast shadow, colours, ink contours and painted texture. Do not add any object or alter the rest of the scene. Keep a square opaque full-bleed comic illustration, with no people, hands, text, labels, logos, watermarks or borders.
 ~~~
+
+#### Risultati del primo giro — Lotto 8
+
+Prompt preventivi nel commit `900e1a0`. Due richieste riuscite, nessun rifiuto né rilancio. Originali copiati byte per byte; anteprime WebP 512 × 512, qualità 80. Le due versioni 2 restano in attesa del giudizio del proprietario.
+
+##### Mescolone Micidiale — versione 2
+
+| Campo | Valore |
+|---|---|
+| bindingName | `com.items.MarvelousCocktail` |
+| promptSha256 | `242b4332099aab575b3cfa7ed70c038db58fd5d98871cb8ce4bdc97aa4547233` |
+| tool / model / date | `image_gen.imagegen` / non esposto / 2026-11-30 |
+| Allegati effettivi | unico: `originali/com.items.MarvelousCocktail.png`, SHA-256 `018ff12355ab9c6bb7fe9a61bd4ecb1858d4c1c022dc3d7d672612650b0e244d` |
+| Prompt riscritto | non esposto |
+| source | `originali/com.items.MarvelousCocktail-2.png` |
+| File restituito | `C:/Users/gesucca/.codex/generated_images/01a22c7e-7b53-7e02-9ce7-1ccd39cef22f/exec-8a35bc77-5f42-4b91-8b43-67b2cb42cc1d.png` |
+| sourceWidth / sourceHeight | 1254 / 1254 px |
+| sourceBytes / sourceSha256 | 2541808 / `6f59403ac63f88cccecb72e95e49e1d0b28133dcecff08fe0bce2c1826a8e75c` |
+| Anteprima | [WebP](anteprime/com.items.MarvelousCocktail-2.webp), 512 px, qualità 80 |
+| Associazione | certa: unica risposta al prompt preventivo della carta, nessuna selezione tra varianti |
+| Tentativi scartati | Nessuno; versione 1 conservata. |
+| Controllo a 60 px | Bicchiere di plastica e strati torbidi leggibili; vapore sottile. |
+| Anomalie visive | Bicchiere unico traslucido a coste con parete piegata, liquido sotto il bordo, bolle e vapore. Nessuna caraffa. Nessuna persona o mano, testo, etichetta o marca visibile; nessuna ripresa evidente di elementi di card.png (non allegato). |
+| Giudizio del proprietario | In attesa. |
+
+##### Amaro nel Bicchiere di Plastica — versione 2
+
+| Campo | Valore |
+|---|---|
+| bindingName | `base.items.AmaroNelBicchiereDiPlastica` |
+| promptSha256 | `3d84c5f201375dcf20a68ee1e0f319a9e303a98993ce9bbee22d193bbd526aa7` |
+| tool / model / date | `image_gen.imagegen` / non esposto / 2026-11-30 |
+| Allegati effettivi | unico: `originali/base.items.AmaroNelBicchiereDiPlastica.png`, SHA-256 `18937efa1730834690f38afe563b826bffc60ab3db2d260db0000c3fc7a7d9d7` |
+| Prompt riscritto | non esposto |
+| source | `originali/base.items.AmaroNelBicchiereDiPlastica-2.png` |
+| File restituito | `C:/Users/gesucca/.codex/generated_images/01a22c7e-7b53-7e02-9ce7-1ccd39cef22f/exec-62154079-3a96-497a-9b69-69467a8bef3f.png` |
+| sourceWidth / sourceHeight | 1254 / 1254 px |
+| sourceBytes / sourceSha256 | 2703541 / `fb0a427574d38631ce11e9bb6e34a8182b527b1d785612ccdbc090254122bc1f` |
+| Anteprima | [WebP](anteprime/base.items.AmaroNelBicchiereDiPlastica-2.webp), 512 px, qualità 80 |
+| Associazione | certa: unica risposta al prompt preventivo della carta, nessuna selezione tra varianti |
+| Tentativi scartati | Nessuno; versione 1 conservata. |
+| Controllo a 60 px | Due aperture e due superfici del liquido visibili; forma incoerente. |
+| Anomalie visive | Il livello è sotto il bordo superiore, ma una seconda apertura con bordo e liquido compare nella parete anteriore: forma impossibile e liquido duplicato. Nessuna persona o mano, testo, etichetta o marca visibile; nessuna ripresa evidente di elementi di card.png (non allegato). |
+| Giudizio del proprietario | In attesa. |
+
+Verifiche del giro: `git diff --check` verde; `python scripts/check-rules.py` verde; `python scripts/check-links.py docs/design/set-base/sb-32/registro.md` verde, nessun link rotto. Originali identici byte per byte ai file restituiti; entrambe le anteprime WebP 512 × 512, qualità 80; pagina con 17 carte e versioni precedenti conservate. Lotto aperto; nessun push.
