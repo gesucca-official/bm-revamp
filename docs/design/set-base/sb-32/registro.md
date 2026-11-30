@@ -7270,3 +7270,29 @@ Verifiche del secondo giro: `git diff --check`, `python scripts/check-rules.py` 
 ### Giudizio sulle correzioni — Lotto 8 — 30 novembre 2026
 
 Giudizio del proprietario: «vanno bene». Approvate Mescolone Micidiale versione 2 (`com.items.MarvelousCocktail-2`) e Amaro nel Bicchiere di Plastica versione 3 (`base.items.AmaroNelBicchiereDiPlastica-3`). Restano le approvazioni delle altre quindici immagini («le altre mi piacciono»). Versioni precedenti conservate. Nessuna chiusura del lotto e nessuna decisione della regia.
+
+## Chiusura del lotto 8
+
+30 novembre 2026. Dopo due giri di correzione tutte le 17 immagini hanno il giudizio favorevole del proprietario; alla rassegna della regia: «Approvo, chiudi» ([D223](../../../set-base-decisioni.md#decisioni-del-proprietario)). Versioni scelte:
+
+| Carta | bindingName | Versione | Anteprima |
+|---|---|---:|---|
+| Negroni Trovato per Terra | `com.items.CocktailOnTheGround` | 1 | [WebP](anteprime/com.items.CocktailOnTheGround.webp) |
+| Bionda da 66, Calda | `com.items.RottenBeer` | 1 | [WebP](anteprime/com.items.RottenBeer.webp) |
+| Doppio Malto da Discount | `com.items.AnotherRottenBeer` | 1 | [WebP](anteprime/com.items.AnotherRottenBeer.webp) |
+| Mescolone Micidiale | `com.items.MarvelousCocktail` | 2 | [WebP](anteprime/com.items.MarvelousCocktail-2.webp) |
+| Amaro nel Bicchiere di Plastica | `base.items.AmaroNelBicchiereDiPlastica` | 3 | [WebP](anteprime/base.items.AmaroNelBicchiereDiPlastica-3.webp) |
+| Espresso della Macchinetta | `base.items.EspressoDelDistributore` | 1 | [WebP](anteprime/base.items.EspressoDelDistributore.webp) |
+| Kebab Abbandonato | `base.items.PaninoDelKebab` | 1 | [WebP](anteprime/base.items.PaninoDelKebab.webp) |
+| Acqua Minerale Sgasata | `base.items.MezzaMineraleSgasata` | 1 | [WebP](anteprime/base.items.MezzaMineraleSgasata.webp) |
+| Guanti da Officina | `base.items.GuantiDaOfficina` | 1 | [WebP](anteprime/base.items.GuantiDaOfficina.webp) |
+| Giubbotto di Finta Pelle | `base.items.GiubbottoDiFintaPelle` | 1 | [WebP](anteprime/base.items.GiubbottoDiFintaPelle.webp) |
+| Casco da Cantiere | `base.items.CascoDaLavoro` | 1 | [WebP](anteprime/base.items.CascoDaLavoro.webp) |
+| Ghiaccio nel Tovagliolo | `base.items.GhiaccioNelTovagliolo` | 1 | [WebP](anteprime/base.items.GhiaccioNelTovagliolo.webp) |
+| Santino di San Briaco | `base.items.SantinoDellaPortinaia` | 1 | [WebP](anteprime/base.items.SantinoDellaPortinaia.webp) |
+| Grappa della Casa | `base.items.GrappaDellaCasa` | 1 | [WebP](anteprime/base.items.GrappaDellaCasa.webp) |
+| Conto del Tavolo Sei | `base.items.ContoDelTavoloSei` | 1 | [WebP](anteprime/base.items.ContoDelTavoloSei.webp) |
+| Sigaretta Accesa | `base.items.SigarettaAccesa` | 1 | [WebP](anteprime/base.items.SigarettaAccesa.webp) |
+| Pasticca Abbandonata | `base.items.PasticcaTrovataSulBancone` | 1 | [WebP](anteprime/base.items.PasticcaTrovataSulBancone.webp) |
+
+Posacenere di Vetro e il token Bottiglia Spaccata restano le immagini scelte col campione ([D192](../../../set-base-decisioni.md#decisioni-del-proprietario)): con questo lotto tutte le carte, i personaggi e il token del Set Base hanno un’illustrazione. Originali scelti verificati presenti in `originali/`, fuori da git; anteprime 512×512 WebP qualità 80. Note della regia per la passata di omogeneità (D206): in Doppio Malto da Discount 1 la crepa sul fondo si legge poco a 60 px; in Pasticca Abbandonata 1 la pillola non è riconoscibile, come chiede la guida. Nessuna integrazione nell’atlante in questo lotto. Nessun comportamento di gioco o atteso modificato.
