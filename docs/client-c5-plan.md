@@ -1,15 +1,15 @@
 # Piano C5 — Consegnare il client web per i playtest (ridotta)
 
+**C5 chiusa dal proprietario il 30 novembre 2026 ([D4](#decisioni-del-proprietario)).**
+
 26 novembre 2026. Regolamento **2.3** col [Set Base 1.0.4](sets/base.md) (aggiornato la sera dello stesso giorno, dopo SB-30a, SB-34 e CA-0e), [roadmap del client](client-roadmap.md#c5-consegnare-il-client-web-per-i-playtest)
 versione 64. C0–C4 sono chiuse ([piano C4](client-c4-plan.md)). Stato corrente nell'[indice](README.md#filoni-attivi).
 
-> **Ripartenza** (aggiornata il 30 novembre 2026, dopo D3). La aggiorna chi chiude un blocco e la regia a ogni decisione ([metodo](orchestrazione-lavoro.md#avvio-di-un-filone)).
+> **Ripartenza** (aggiornata il 30 novembre 2026, dopo D4). La aggiorna chi chiude un blocco e la regia a ogni decisione ([metodo](orchestrazione-lavoro.md#avvio-di-un-filone)).
 >
-> - **In vigore:** C5 ridotta ([D1](#decisioni-del-proprietario)): regressione completa, un passaggio di correzione, guida di avvio, rapporto. Senza la prova umana C. C5-1 accettato ([D2](#decisioni-del-proprietario)): R23 e R25 sono limiti di 750×292.
-> - **In corso:** nessun blocco. C5-2 consegnato (`60d752b`): R21, R22, R24 chiusi; R23 e R25 limiti accettati.
-> - **Prossimo:** revisione del rapporto di C5-2, poi la chiusura di C5 da parte del proprietario.
-> - **In attesa:** revisione del [rapporto C5-2](reports/client-c5/c5-2.md), domande 1–2. Gli strumenti si pushano prima del prossimo blocco che li usa su un'altra macchina. Nessun lotto SB-32 è entrato nell'atlante durante i giri.
-> - **Decisioni da leggere:** D3, D2, D1; [D16 del piano C4](client-c4-plan.md#decisioni-del-proprietario) (metodo delle verifiche); [D1 della roadmap del prodotto](product-roadmap.md#decisioni-del-proprietario).
+> - **C5 chiusa** dal proprietario il 30 novembre 2026 ([D4](#decisioni-del-proprietario)): C5-1 e C5-2 accettati; limiti di 750×292 R1, R4, R23, R25 e `statusLimit` di `Verify`. Tappe C del client tutte chiuse.
+> - **Dopo:** la [roadmap del prodotto](product-roadmap.md) (D1 di quella pagina): subito ST-1 e DE-1; la prova umana del client e O19 con le prime partite degli amici in DE-1. Sbloccati anche EC-0 e CA-0g, e l'ingresso dei lotti di SB-32 nell'atlante.
+> - **Per le altre macchine:** tirare almeno `60d752b` prima di usare `Test`, `VerifyPublic`, `VerifyLayout` o `Verify` (R21).
 
 ## Obiettivo
 
@@ -38,7 +38,7 @@ rifà le proprie verifiche (`Size` e quelle grafiche); non riapre C5.
 | Blocco | Contenuto | Passo | Stato |
 |---|---|---|---|
 | C5-1 | Consolidamento: matrice completa, attribuzione dei rossi, guida di avvio provata da checkout, rapporto | diretto, con STOP sui blocchi | **accettato** il 27 novembre 2026 ([D2](#decisioni-del-proprietario), [rapporto](reports/client-c5/c5-1.md)) |
-| C5-2 | Correzione degli strumenti per R21, R22 e R24, un solo passaggio, con controllo mirato | con proposta (strumenti condivisi) | **consegnato** il 30 novembre 2026, in attesa della revisione ([D3](#decisioni-del-proprietario), [rapporto](reports/client-c5/c5-2.md)) |
+| C5-2 | Correzione degli strumenti per R21, R22 e R24, un solo passaggio, con controllo mirato | con proposta (strumenti condivisi) | **accettato** il 30 novembre 2026 ([D3](#decisioni-del-proprietario), [D4](#decisioni-del-proprietario), [rapporto](reports/client-c5/c5-2.md)) |
 
 ### C5-1 — Consolidamento
 
@@ -80,7 +80,7 @@ commit di base e su quello nuovo, stessi casi e stessi esiti, differenze spiegat
 Il registro dei rossi chiude R21, R22 e R24; R23 e R25 restano come limiti di 750×292 (D2). Il rapporto ha la sezione per le altre
 macchine; gli strumenti si pushano prima del prossimo blocco che li usa.
 
-**Stato (30 novembre 2026): consegnato, in attesa della revisione.** Proposta approvata in D3. Correzioni in `60d752b`; sul commit nuovo `Test` 412/412, `VerifyPublic` 1366×768 e 844×390, `Verify` 750×292 e 844×390, `VerifyLayout` 1366×768 (1 giro completo + 5 giri `resize`) verdi con gli stessi casi della base (sulla base rosso solo R21). Sonde fuori dal repository e 3 mutazioni rilevate. Registro: R21, R22, R24 chiusi; R23 e R25 limiti accettati. [Rapporto](reports/client-c5/c5-2.md), domande 1–2.
+**Stato (30 novembre 2026): accettato ([D4](#decisioni-del-proprietario)).** Proposta approvata in D3. Correzioni in `60d752b`; sul commit nuovo `Test` 412/412, `VerifyPublic` 1366×768 e 844×390, `Verify` 750×292 e 844×390, `VerifyLayout` 1366×768 (1 giro completo + 5 giri `resize`) verdi con gli stessi casi della base (sulla base rosso solo R21). Sonde fuori dal repository e 3 mutazioni rilevate. Registro: R21, R22, R24 chiusi; R23 e R25 limiti accettati. [Rapporto](reports/client-c5/c5-2.md), domande 1–2.
 
 ## Decisioni del proprietario
 
@@ -89,3 +89,4 @@ macchine; gli strumenti si pushano prima del prossimo blocco che li usa.
 | D1 | C5 ridotta | 26 novembre 2026, alla proposta della regia («una C5 ridotta, invece di toglierla del tutto: tieni regressione, guida e rapporto; la prova con 4 persone la sostituiscono le partite con gli amici dopo DE-1»). Il proprietario: «C5 ridotta». 1. C5 tiene la regressione completa sul codice corrente, un passaggio di correzione dei blocchi emersi, la guida di avvio e il rapporto dei limiti residui. 2. Esce la prova umana C con quattro persone: le prime partite con gli amici dopo DE-1 fanno da prova umana del client, e i ritorni si correggono dopo (D1 della roadmap del prodotto). 3. O19 si decide dopo quelle partite, non in C5. 4. Gli altri rimandi «dopo C5» restano come sono; la chiusura di C5 continua a sbloccare ST-1, DE-1, EC-0 e CA-0g. 5. `client-debug` resta fino alla chiusura di C5. |
 | D2 | C5-1 accettato, risposte alle domande 1–3 | 27 novembre 2026, alle raccomandazioni della regia sul [rapporto C5-1](reports/client-c5/c5-1.md) (`7c2975c`). Il proprietario: «Sì, come proponi». 1. Si apre C5-2, con proposta, per correggere gli strumenti per R21 (`R08a` nelle due liste dell'indice), R22 (`resize-ffa` con il posto proprio eliminato) e R24 (`Verify` passa il mouse su un gettone raggiungibile; a 750×292, se non ce n'è uno, lo dichiara). 2. R24, per la parte del client, e R25 sono limiti della misura minima, come R1 e R4: vengono dal contenuto (gli starter del Set Base hanno più oggetti per posto), non da codice del client, e D6 del piano C4 non fa di 750×292 un obiettivo. 3. R23 resta una voce nuova accanto a R4. |
 | D3 | C5-2: proposta approvata | 30 novembre 2026, alla raccomandazione della regia di approvare così com'è la [proposta](reports/client-c5/c5-2.md#proposta) (`36a397f`). Il proprietario: «approvo». 1. R21: `R08a` nelle due liste, confronto esatto invariato. 2. R22: `resize-ffa` riparte fino a 3 partite se il posto proprio esce alla prima mossa, ogni ripartenza nel JSON; rosso esplicito se esce in tutte e 3. 3. R24: `status-tip` sul primo gettone raggiungibile secondo `hitAt`; alle misure diverse da 750×292 nessun gettone raggiungibile resta un errore, a 750×292 si dichiara il limite di R1 (D2 (2)). 4. Giri, sonde fuori dal repository e mutazioni come nella proposta. 5. L'attuazione la fa la stessa sessione che ha scritto la proposta. |
+| D4 | C5-2 accettato, C5 chiusa | 30 novembre 2026, alle raccomandazioni della regia sul [rapporto C5-2](reports/client-c5/c5-2.md) (`0abc27c`). Il proprietario: «Sì, chiudi C5». 1. C5-2 accettato: R21, R22 e R24 chiusi nel registro. 2. Domanda 1: le sonde bastano come prova del ramo di R22, nessun controllo ripetuto. 3. Domanda 2: `statusLimit` di `Verify` a 750×292 è un limite di R1, accanto a R23 e R25 (D2 (2)). 4. Nessun `VerifyAll` completo dopo C5-2: il controllo mirato è quello previsto da C5. 5. C5 chiusa: si apre la roadmap del prodotto (ST-1 e DE-1); `client-debug` resta finché un blocco non decide altrimenti. |

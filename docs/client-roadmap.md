@@ -1,6 +1,6 @@
 # Roadmap del client web animato
 
-**26 novembre 2026 — versione 64. C0, C1, C2, C3 e C4 sono chiuse; la prossima tappa è C5, ridotta ([piano C5](client-c5-plan.md), D1).** C4 è stata chiusa dal proprietario l'11 novembre 2026 («Approvo, chiudi C4»; [piano C4](client-c4-plan.md), [Fase B di C4-9](reports/client-c4/c4-9.md#fase-b-11-novembre-2026)). C3 è stata chiusa dal proprietario il 3 novembre 2026 dopo la prova su desktop e iPhone ([piano C3](client-c3-plan.md), [rapporto C3](reports/client-c3-report.md)). Stato corrente in sintesi nell'[indice della documentazione](README.md#stato-corrente);
+**30 novembre 2026 — versione 65. Le tappe C0–C5 sono tutte chiuse.** C5, ridotta, è stata chiusa dal proprietario il 30 novembre 2026 («Sì, chiudi C5»; [piano C5](client-c5-plan.md), D4). Il seguito è nella [roadmap del prodotto](product-roadmap.md). C4 è stata chiusa dal proprietario l'11 novembre 2026 («Approvo, chiudi C4»; [piano C4](client-c4-plan.md), [Fase B di C4-9](reports/client-c4/c4-9.md#fase-b-11-novembre-2026)). C3 è stata chiusa dal proprietario il 3 novembre 2026 dopo la prova su desktop e iPhone ([piano C3](client-c3-plan.md), [rapporto C3](reports/client-c3-report.md)). Stato corrente in sintesi nell'[indice della documentazione](README.md#stato-corrente);
 esiti nei rapporti [C0](reports/client-c0-r2-report.md), [C1](reports/client-c1-report.md)
 e [C2](reports/client-c2-report.md). Questa pagina tiene criteri e attività delle
 tappe, osservazioni [O1–O14](#osservazioni-del-proprietario-dopo-c1) e
@@ -620,6 +620,8 @@ segnala quando la disposizione entra.
 
 ### C5 Consegnare il client web per i playtest
 
+**Chiusa dal proprietario il 30 novembre 2026 ([D4 del piano C5](client-c5-plan.md#decisioni-del-proprietario)):** regressione completa sul codice corrente ([C5-1](reports/client-c5/c5-1.md)), strumenti corretti ([C5-2](reports/client-c5/c5-2.md)), guida di avvio provata da clone pulito; limiti di 750×292 nel [registro dei rossi](reports/rossi-noti.md).
+
 **Ridotta dal proprietario il 26 novembre 2026 ([D1 del piano C5](client-c5-plan.md#decisioni-del-proprietario)):**
 resta tutto tranne la prova umana C, che passa alle prime partite con gli amici dopo DE-1; O19 si decide dopo quelle
 partite. Blocchi e stato nel [piano C5](client-c5-plan.md).
@@ -782,11 +784,12 @@ Manifest e approvazione I22 non vanno rigenerati per adeguarli al nuovo client.
   decidere come trattare in un'attività distinta il limite umano senza mosse,
   se le prove ne mostrano frequenza incompatibile con i playtest.
 
-**Prossimo passo (26 novembre 2026):** C5 ridotta ([piano](client-c5-plan.md)): regressione completa, guida di avvio e rapporto; la prova umana del ritmo e la decisione su O19 passano alle partite con gli amici dopo DE-1. C4 è chiusa ([piano](client-c4-plan.md)). C3 è chiusa ([rapporto](reports/client-c3-report.md#c3-7--consolidamento)); le attività A1 e A3 (tipo e importo del danno nel catalogo, dal regolamento) l'hanno preceduta. O15 e O16 (riepilogo del mazzo e deckbuilder più funzionale) vanno insieme in un'attività successiva dedicata; O17 e O18 cambiano regole e protocollo: attività separate, da aprire dal regolamento; O20 resta da valutare a parte dal proprietario.
+**Prossimo passo (30 novembre 2026):** C5 è chiusa ([piano](client-c5-plan.md), D4); si passa alla [roadmap del prodotto](product-roadmap.md), subito ST-1 e DE-1. La prova umana del ritmo e la decisione su O19 vengono con le partite con gli amici dopo DE-1. C4 è chiusa ([piano](client-c4-plan.md)). C3 è chiusa ([rapporto](reports/client-c3-report.md#c3-7--consolidamento)); le attività A1 e A3 (tipo e importo del danno nel catalogo, dal regolamento) l'hanno preceduta. O15 e O16 (riepilogo del mazzo e deckbuilder più funzionale) vanno insieme in un'attività successiva dedicata; O17 e O18 cambiano regole e protocollo: attività separate, da aprire dal regolamento; O20 resta da valutare a parte dal proprietario.
 Nessuna prova sintetica vale come parità funzionale o partita reale.
 
 ## Revisioni
 
+- **Versione 65 — 30 novembre 2026:** **C5 chiusa dal proprietario** («Sì, chiudi C5», [D4 del piano C5](client-c5-plan.md#decisioni-del-proprietario)) dopo [C5-1](reports/client-c5/c5-1.md) (matrice completa sul codice corrente, guida di avvio da clone pulito) e [C5-2](reports/client-c5/c5-2.md) (R21, R22, R24 negli strumenti). Limiti di 750×292: R1, R4, R23, R25 e `statusLimit` di `Verify`. Tappe C0–C5 tutte chiuse.
 - **Versione 64 — 26 novembre 2026:** C5 ridotta dal proprietario ([D1 del piano C5](client-c5-plan.md#decisioni-del-proprietario), «C5 ridotta»): tolta la prova umana C, che passa alle prime partite con gli amici dopo DE-1, e con lei la decisione su O19; restano regressione completa, correzione, guida di avvio e rapporto. Nuovo [piano C5](client-c5-plan.md).
 - **Versione 63 — 21 novembre 2026:** nuove osservazioni [O33 e O34](#osservazioni-registrate-durante-sb-22) dalla prova SB-22 del Set Base (segno P+/P− sulla carta; nessuna mossa annullata animata per un personaggio morto), da assegnare.
 - **Versione 62 — 12 novembre 2026:** nuova osservazione [O32](#osservazioni-registrate-durante-c4) (quantità di danno e barriera sull'impatto), dopo C5 con eventi strutturati dal server.

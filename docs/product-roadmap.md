@@ -6,7 +6,7 @@ gioco aggiornano prima il regolamento o il documento interessato. Lo stato del p
 qui ci sono l'ordine delle tappe, le decisioni prese e i punti critici. I piani di dettaglio, con blocchi e verifiche, si scrivono
 all'avvio di ciascuna tappa, come per [C4](client-c4-plan.md) e il [Set Base](set-base-plan.md).
 
-**Quando parte ([D1](#decisioni-del-proprietario)):** dopo la chiusura di C5. Nulla di questa roadmap interferisce con C4, C5 e i
+**Quando parte ([D1](#decisioni-del-proprietario)):** dopo la chiusura di C5, avvenuta il 30 novembre 2026 ([D4 del piano C5](client-c5-plan.md#decisioni-del-proprietario)). Nulla di questa roadmap interferisce con C4, C5 e i
 blocchi del Set Base in corso. Le prove umane che quei piani chiedono le fa il proprietario come oggi; i ritorni di amici e tester
 arrivati dopo si correggono dopo. **Eccezione ([D22](#decisioni-del-proprietario)):** il lavoro di progetto e di contenuto delle carriere,
 che non tocca `client-web` né i piani in corso, procede già ora; lo stato è nella sezione [lavori anticipati](#lavori-anticipati).
