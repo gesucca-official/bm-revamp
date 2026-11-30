@@ -14,7 +14,7 @@ finché EC-1 ed EC-2 non lo portano nei documenti normativi. **Tutti i numeri so
 - **Jolly:** si riscatta con una carta a scelta, mai con un personaggio ([E5](../ec-plan.md#decisioni), punto 4).
 - **Niente scambi fra giocatori.**
 
-**Collezione di partenza** *(proposta)*: alla registrazione gli starter base (Spazienzio e Mara); gli starter avanzati (Celestina, Piera,
+**Collezione di partenza** ([E7](../ec-plan.md#decisioni), punto 5): alla registrazione gli starter base (Spazienzio e Mara); gli starter avanzati (Celestina, Piera,
 Beppe) arrivano dalla carriera per D18. Con uno starter arrivano il personaggio, la base, le legate e l'ultima risorsa del mazzo.
 
 ## 2. Due scenari da confrontare
@@ -33,18 +33,18 @@ N da 6 a 12.
 
 ## 3. Buste
 
-**Busta ordinaria** *(proposta)*: **6 carte**, cioè 2 C, 3 NC e uno slot alto. Nello slot alto esce una R; con probabilità **1 su 10** un
-personaggio al posto della R. La proporzione segue il set, dove le NC sono più delle C.
+**Busta ordinaria** ([E7](../ec-plan.md#decisioni), punto 1): **6 carte**, cioè 3 C, 2 NC e uno slot alto. Nello slot alto esce una R; con
+probabilità **1 su 10** *(proposta)* un personaggio al posto della R.
 
 - **Prezzo:** 1.000 tappi o 100 denti.
-- **Personaggi nello slot alto** *(proposta, da decidere)*: solo personaggi non ancora posseduti; se li hai tutti, esce una R. Senza questa
-  regola un personaggio doppio non serve a nulla e non si vende ([E5](../ec-plan.md#decisioni), punto 1). È l'unica protezione dai doppioni
+- **Personaggi nello slot alto** ([E7](../ec-plan.md#decisioni), punto 4): solo personaggi non ancora posseduti; se li hai tutti, esce una R.
+  Un personaggio doppio non servirebbe a nulla e non si vende ([E5](../ec-plan.md#decisioni), punto 1). È l'unica protezione dai doppioni
   dello scenario D.
 - **Probabilità dichiarate** al giocatore fin da EC-2 (roadmap).
 
 **Busta del personaggio** ([D20](../product-roadmap.md#decisioni-del-proprietario)) *(proposta)*: una busta ordinaria con lo slot alto
 garantito su un personaggio non ancora posseduto, fra quelli che non arrivano con uno starter (oggi Sergio e Duccio). Costa **3.000 tappi o
-250 denti**. Non si offre più quando non restano personaggi da trovare.
+300 denti** *(proposta)*. Non si può più comprare quando non restano personaggi da trovare ([E7](../ec-plan.md#decisioni), punto 4).
 
 **Che cosa arriva col personaggio** (domanda 8 della [roadmap](../product-roadmap.md#domande-aperte)) *(proposta)*: la prima copia di Sergio
 o di Duccio porta il suo mazzo di prova del Set Base (personaggio, base, legate, ultima risorsa e 20 regolari), come uno starter avanzato.
@@ -53,17 +53,18 @@ Così la sua mini-carriera (CA-5) si gioca subito con un mazzo conforme a R02.
 ## 4. Mercato nero di Sergio (solo scenario D)
 
 Compra **solo le copie eccedenti**, mai personaggi ([E5](../ec-plan.md#decisioni), punto 1). A ogni vendita il giocatore sceglie la valuta.
+Nel racconto Sergio «ricicla» le carte in pacchetti sottobanco e li spaccia per nuovi a qualcun altro ([E7](../ec-plan.md#decisioni), punto 2).
 
 | Rarità | Tappi | Denti |
 |---|---:|---:|
 | C | 20 | 1 |
 | NC | 50 | 2 |
-| R | 200 | 8 |
+| R | 200 | 10 |
 
 - **Tetto in denti:** 30 denti a settimana dal mercato; oltre, solo tappi ([E5](../ec-plan.md#decisioni), punto 2).
-- **Nessun giro che si ripaga** ([E5](../ec-plan.md#decisioni), punto 3): il valore atteso di rivendita di una busta deve restare sotto il
-  **40% del suo prezzo**, in ciascuna valuta. Coi numeri qui sopra una busta tutta eccedente rende 390 tappi su 1.000, oppure 16 denti
-  su 100. Il simulatore controlla il vincolo a ogni taratura.
+- **Nessun giro che si ripaga** ([E5](../ec-plan.md#decisioni), punto 3). Le buste non si rivendono: si vendono solo carte. Il controllo è
+  questo: se tutte le carte di una busta fossero eccedenti, venderle tutte deve rendere meno del **40% del prezzo della busta**, in
+  ciascuna valuta. Coi numeri qui sopra rendono 360 tappi su 1.000, oppure 17 denti su 100. Il simulatore controlla il vincolo a ogni taratura.
 - *(proposta)* Il mercato vende anche «altro», come chiede E4: per ora nulla oltre alle buste. Cosmetici e oggetti di carriera sono lavoro più
   avanti.
 
@@ -71,17 +72,19 @@ Compra **solo le copie eccedenti**, mai personaggi ([E5](../ec-plan.md#decisioni
 
 **Partite** *(proposta)*. Contano contro il computer e, quando ci sarà, in PvP. Per ogni giorno:
 
-- 1ª vittoria 150 tappi, 2ª 100, 3ª 50, dalla 4ª alla 15ª 10 tappi ciascuna;
-- sconfitta: 10 tappi, fino a 10 al giorno.
+- 1ª vittoria 300 tappi, 2ª 200, 3ª 100, dalla 4ª alla 10ª 50 tappi ciascuna;
+- sconfitta: 25 tappi, fino a 10 al giorno.
+
+Con la missione giornaliera, il profilo «normale» (§7) guadagna **1.000 tappi al giorno**, cioè una busta ([E7](../ec-plan.md#decisioni), punto 3).
 
 **Missioni** *(proposta)*:
 
-- **giornaliera:** 1 al giorno, 250 tappi, se ne accumulano al più 3;
+- **giornaliera:** 1 al giorno, 300 tappi, se ne accumulano al più 3;
 - **settimanale:** 7 vittorie nella settimana, 1 busta più 10 denti.
 
 **Carriera.** Forma decisa il 14 novembre 2026 ([principale.md](../design/carriere/principale.md)). La prima vittoria di un nodo dà una
-carta a scelta; *(proposta)* la scelta è fra 3 carte di una rarità fissata dal nodo, e un nodo vinto di nuovo dà 10 tappi (D16). Le tappe
-importanti ([E4](../ec-plan.md#decisioni), punto 2) *(numeri proposti)*:
+carta a scelta, fra 3 carte di una rarità fissata dal nodo ([E7](../ec-plan.md#decisioni), punto 6); e un nodo vinto di nuovo dà 10 tappi (D16). Le tappe
+importanti ([E4](../ec-plan.md#decisioni), punto 2), coi numeri accettati come primo tentativo ([E7](../ec-plan.md#decisioni), punto 7):
 
 | Tappa | Ricompensa |
 |---|---|
@@ -102,10 +105,11 @@ classifica (PV) e l'acquisto (PU).
 
 *(proposta)* Tutto si decide sul server (CA-0f, EC-1); il simulatore misura soltanto l'effetto dei numeri.
 
-- Le ricompense delle partite calano nel giorno come in §5; dopo la 15ª vittoria non si guadagna altro.
+- Le ricompense delle partite calano nel giorno come in §5; dopo la 10ª vittoria e la 10ª sconfitta non si guadagna altro.
 - Una partita vale per le ricompense solo se dura almeno 3 turni del giocatore e, contro il computer, a livello Normale o superiore.
 - Tappe, nodi alla prima vittoria e achievement si accreditano una volta sola per account.
-- **Guadagno massimo di un giorno** (partite e missione): 770 tappi (420 dalle vittorie, 100 dalle sconfitte, 250 dalla missione); con le missioni accumulate al più 1.270.
+- **Guadagno massimo di un giorno** (partite e missione): 1.500 tappi (950 dalle vittorie, 250 dalle sconfitte, 300 dalla missione); con
+  le missioni accumulate al più 2.100.
 
 ## 7. Obiettivo free to play e misure
 
@@ -113,7 +117,7 @@ Obiettivo di [E1](../ec-plan.md#decisioni), con i mazzi di [E6](../ec-plan.md#de
 finita e da un mazzo con cui guadagnare. Giocando ogni giorno, entro **7 giorni** deve poter completare almeno uno dei sette costruiti di
 SB-21z, aprendo buste o riscattando jolly.
 
-**Soglia proposta:** ci riesce l'**80%** dei giocatori simulati del profilo «normale».
+**Soglia:** ci riesce l'**80%** dei giocatori simulati del profilo «normale» (primo tentativo, [E7](../ec-plan.md#decisioni), punto 7).
 
 **Profili** *(proposta)*:
 
@@ -135,13 +139,12 @@ Il profilo farming serve a misurare quanto rendono i tetti, non l'obiettivo.
 - valore di rivendita per busta, per il vincolo del 40%;
 - rapporto fra il guadagno del profilo farming e quello del normale.
 
-## 8. Da decidere
+## 8. Numeri tondi
 
-1. Personaggi nello slot alto solo se non posseduti (§3)?
-2. Collezione di partenza: solo gli starter base, con gli avanzati dalla carriera (§1)?
-3. La carta a scelta del nodo: 3 proposte di una rarità fissata dal nodo (§5)?
-4. Le cifre delle tappe di carriera e della soglia dell'80% vanno bene come primo tentativo?
+Ogni prezzo, ricompensa e soglia che il giocatore vede è una cifra tonda e facile da dividere: per i tappi 10, 20, 25 o 50 sotto il
+centinaio e multipli di 50 sopra; per i denti 1, 2, 5 o multipli di 5 ([E7](../ec-plan.md#decisioni), punto 8). Il simulatore prova solo valori che rispettano questa regola.
 
 ## Revisioni
 
 - **0.1 (bozza) — 30 novembre 2026:** prima stesura della regia, coi due scenari D e R.
+- **0.1 (bozza, seconda stesura) — 30 novembre 2026:** busta 3 C, 2 NC, 1 R; una busta al giorno per il profilo normale; numeri tondi; risposte al vecchio §8 ([E7](../ec-plan.md#decisioni)).
