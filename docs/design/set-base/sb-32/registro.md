@@ -6516,3 +6516,102 @@ Allegato unico: `docs/design/set-base/sb-32/originali/bruiser.StunningBlow.png`,
 ~~~text
 Create a new non-graphic comic scene using attachment 1 for Spazienzio's identity and bar style: enormous bald bare-chested Spazienzio has just made a thunderous handclap beside an adult patron. Show Spazienzio's two palms together, a clear comic sound burst without letters, and the startled patron wobbling dazed with small spirals above his head. No strike, injury or blood. Preserve Spazienzio's face, fixed tattoo map and burgundy trousers. Show two coherent arms and hands per person, naturally connected heads and legs. Preserve the square opaque full-bleed European inked-comic style and restrained colours. No hoods, lettering, labels, logos, frames or watermarks.
 ~~~
+
+#### Risultati del terzo giro — Lotto 7
+
+Prompt preventivi nel commit `57617f8`. Cinque generazioni, nessun rifiuto o rilancio; originali copiati byte per byte, anteprime WebP 512 px qualità 80.
+
+##### `base.com.AcquaInFaccia` — versione 5
+
+| Campo | Valore |
+|---|---|
+| bindingName | `base.com.AcquaInFaccia` |
+| promptSha256 | `180247c2264cf13880a3d4beed47717242f97ba8f285a18910d586f843a599c7` |
+| tool / model / date | `image_gen.imagegen` / non esposto / 2026-11-30 |
+| Allegati effettivi | unico: `docs/design/set-base/sb-32/originali/base.com.AcquaInFaccia-4.png`, SHA-256 `f059e3bc067cf086c1330156a6d101979b748804ae39a5bbf400274cc0ae4484` |
+| Prompt riscritto | non esposto |
+| source | `originali/base.com.AcquaInFaccia-5.png` |
+| File restituito | `C:/Users/gesucca/.codex/generated_images/01a22bfe-7d88-7f21-8f9b-68ee35b02e75/exec-0242cb8c-15a9-4318-9693-cca253368bad.png` |
+| sourceWidth / sourceHeight | 1254 / 1254 px |
+| sourceBytes / sourceSha256 | 2595557 / `088207969d4d2fcf4a115078f2614eded42dec666d45cfcb6bf949493af115a1` |
+| Anteprima | [WebP](anteprime/base.com.AcquaInFaccia-5.webp), 512 px, qualità 80 |
+| Associazione | unica risposta al prompt di correzione |
+| Tentativi scartati | Nessuno. |
+| Controllo a 60 px e anomalie | Bicchiere e getto leggibili; bordi e dita minuti. Braccio laterale assente, volto avventrice visibile. |
+| Giudizio del proprietario | In attesa. |
+
+##### `com.Steal` — versione 4
+
+| Campo | Valore |
+|---|---|
+| bindingName | `com.Steal` |
+| promptSha256 | `8954bc624ee95dd32b859cd6432038482cb735947ac85bd6ad9fd07d9c3e6ce2` |
+| tool / model / date | `image_gen.imagegen` / non esposto / 2026-11-30 |
+| Allegati effettivi | unico: `docs/design/set-base/sb-32/originali/com.Steal-3.png`, SHA-256 `a7e2fa2e2c74ecd709b0151a22ec86787f46451a3c52048dac0cc7b4b711d5ed` |
+| Prompt riscritto | non esposto |
+| source | `originali/com.Steal-4.png` |
+| File restituito | `C:/Users/gesucca/.codex/generated_images/01a22bfe-7d88-7f21-8f9b-68ee35b02e75/exec-9b31608b-192f-4dd9-ad63-9b6fbe8ce2ff.png` |
+| sourceWidth / sourceHeight | 1254 / 1254 px |
+| sourceBytes / sourceSha256 | 2797701 / `5babff65dca533eadd72a6d498c7a45494b3e183d395bcf22ba666e525adb013` |
+| Anteprima | [WebP](anteprime/com.Steal-4.webp), 512 px, qualità 80 |
+| Associazione | unica risposta al prompt di correzione |
+| Tentativi scartati | Nessuno. |
+| Controllo a 60 px e anomalie | Drink vicino all'avventore e gesto leggibili; Sergio ha due mani visibili, una sul bicchiere e una sul banco. |
+| Giudizio del proprietario | In attesa. |
+
+##### `base.com.RincorsaDalMarciapiede` — versione 4
+
+| Campo | Valore |
+|---|---|
+| bindingName | `base.com.RincorsaDalMarciapiede` |
+| promptSha256 | `22e43b51cec6647c7b1da7263cff78c1cdbbc5ea2d93e2e536badc5cc92d274f` |
+| tool / model / date | `image_gen.imagegen` / non esposto / 2026-11-30 |
+| Allegati effettivi | unico: `docs/design/set-base/sb-32/originali/base.com.RincorsaDalMarciapiede-3.png`, SHA-256 `dc73fbbf3806e7a50ed25f62610bd7cf1f05f6cc8a727e83c0069d2f9d92a205` |
+| Prompt riscritto | non esposto |
+| source | `originali/base.com.RincorsaDalMarciapiede-4.png` |
+| File restituito | `C:/Users/gesucca/.codex/generated_images/01a22bfe-7d88-7f21-8f9b-68ee35b02e75/exec-91a050fc-adf4-40bd-9500-0105a6987d26.png` |
+| sourceWidth / sourceHeight | 1254 / 1254 px |
+| sourceBytes / sourceSha256 | 3192081 / `18287b31f44062dacdf9bcfea8097bf55b710648c48cd4f0e523015a0e7d7f34` |
+| Anteprima | [WebP](anteprime/base.com.RincorsaDalMarciapiede-4.webp), 512 px, qualità 80 |
+| Associazione | unica risposta al prompt di correzione |
+| Tentativi scartati | Nessuno. |
+| Controllo a 60 px e anomalie | Piera e spinta leggibili; gambe in falcata, piedi minuti. |
+| Giudizio del proprietario | In attesa. |
+
+##### `base.com.Spintone` — versione 4
+
+| Campo | Valore |
+|---|---|
+| bindingName | `base.com.Spintone` |
+| promptSha256 | `106486848659363a1cfafaa692416ddd26cacad63edd71d80966d8e2fb419b9b` |
+| tool / model / date | `image_gen.imagegen` / non esposto / 2026-11-30 |
+| Allegati effettivi | unico: `docs/design/set-base/sb-32/originali/base.com.Spintone-3.png`, SHA-256 `a528ae4dc4c12d4550743a3d316828d278f996310e8f2e89d23bbf9b7e629e88` |
+| Prompt riscritto | non esposto |
+| source | `originali/base.com.Spintone-4.png` |
+| File restituito | `C:/Users/gesucca/.codex/generated_images/01a22bfe-7d88-7f21-8f9b-68ee35b02e75/exec-b4b8ebc2-834d-4827-8fb9-4a924cba4e80.png` |
+| sourceWidth / sourceHeight | 1254 / 1254 px |
+| sourceBytes / sourceSha256 | 3198909 / `6ae707ee62432cafd912770c717a6251cb7c08cbd791489d5440fabc92da165e` |
+| Anteprima | [WebP](anteprime/base.com.Spintone-4.webp), 512 px, qualità 80 |
+| Associazione | unica risposta al prompt di correzione |
+| Tentativi scartati | Nessuno. |
+| Controllo a 60 px e anomalie | Due figure intere e spinta leggibili; mani sovrapposte sul petto, visi riconoscibili. |
+| Giudizio del proprietario | In attesa. |
+
+##### `bruiser.StunningBlow` — versione 3
+
+| Campo | Valore |
+|---|---|
+| bindingName | `bruiser.StunningBlow` |
+| promptSha256 | `5b521ada55f6e27150c2e27e73af696e53b07e23c62e890b33e329b2866a8b27` |
+| tool / model / date | `image_gen.imagegen` / non esposto / 2026-11-30 |
+| Allegati effettivi | unico: `docs/design/set-base/sb-32/originali/bruiser.StunningBlow.png`, SHA-256 `2d78a3111ab1031268f5bfbd4f2168c8ef5af5c137359f02b877f4c31daf87ab` |
+| Prompt riscritto | non esposto |
+| source | `originali/bruiser.StunningBlow-3.png` |
+| File restituito | `C:/Users/gesucca/.codex/generated_images/01a22bfe-7d88-7f21-8f9b-68ee35b02e75/exec-b015a887-09d1-4186-8a30-899a303c9d38.png` |
+| sourceWidth / sourceHeight | 1254 / 1254 px |
+| sourceBytes / sourceSha256 | 3150118 / `f4386bdb67145d3572647993036cbaf3937012403cea49162e555c881bd7f079` |
+| Anteprima | [WebP](anteprime/bruiser.StunningBlow-3.webp), 512 px, qualità 80 |
+| Associazione | unica risposta al prompt di correzione |
+| Tentativi scartati | Nessuno. |
+| Controllo a 60 px e anomalie | Battimano e avventore stordito leggibili; mani unite, spirali visibili e volto avventore riconoscibile. |
+| Giudizio del proprietario | In attesa. |
