@@ -6314,3 +6314,121 @@ Allegati, in ordine: 1. `docs/design/set-base/sb-32/originali/base.com.Spintone-
 ~~~text
 Edit attachment 1. Reframe to show the pusher's complete head naturally connected to the neck and shoulders. Give the pushed patron a naturally aligned head facing in the direction of his fall and both hands raised close to his torso to brace himself, not reaching aimlessly outward. Show two coherent arms per figure and a physically believable shove into the table. Square opaque full-bleed hand-inked European comic illustration; preserve the restrained palette and dive-bar setting. Coherent anatomy and objects, no hoods, text, labels, logos, borders or watermarks.
 ~~~
+
+#### Risultati del secondo giro — Lotto 7
+
+Prompt preventivi nel commit `7d459a3`. Sei generazioni, nessun rifiuto o rilancio. Originali conservati byte per byte; anteprime WebP 512 px qualità 80.
+
+##### `base.com.AcquaInFaccia` — versione 3
+
+| Campo | Valore |
+|---|---|
+| bindingName | `base.com.AcquaInFaccia` |
+| promptSha256 | `79420537d3a006883d91a6fcd5645ae6b9b328681997f54e2c6a83047d87b1fa` |
+| tool / model / date | `image_gen.imagegen` / non esposto / 2026-11-30 |
+| Allegati effettivi | 1. `docs/design/set-base/sb-32/originali/base.com.AcquaInFaccia-2.png`: `1f5e3ad10daceca1dea87e9f3d4bed53a01f59ac33dd612027db9a97116559dc` |
+| Prompt riscritto | non esposto |
+| source | `originali/base.com.AcquaInFaccia-3.png` |
+| File restituito | `C:/Users/gesucca/.codex/generated_images/01a22bfe-7d88-7f21-8f9b-68ee35b02e75/exec-04e66c0c-81d7-4414-8607-ed7368ba7fda.png` |
+| sourceWidth / sourceHeight | 1254 / 1254 px |
+| sourceBytes / sourceSha256 | 2850138 / `860b6427a18acbb9174b3d72524d0cbd1e95c12d473f4569e762f8ac8fc16580` |
+| Anteprima | [WebP](anteprime/base.com.AcquaInFaccia-3.webp), 512 px, qualità 80 |
+| Associazione | unica risposta al prompt di correzione, versione 3 |
+| Tentativi scartati | Nessuno. |
+| Controllo a 60 px e anomalie | Mara e getto leggibili; braccio laterale ancora presente, rimozione con maschera richiesta. |
+| Giudizio del proprietario | In attesa. |
+
+##### `com.Grab` — versione 3
+
+| Campo | Valore |
+|---|---|
+| bindingName | `com.Grab` |
+| promptSha256 | `dbd3c91541048e19949ae0ceb4177be8af07d3d5e2d02d827d07a3bfa2b44b5c` |
+| tool / model / date | `image_gen.imagegen` / non esposto / 2026-11-30 |
+| Allegati effettivi | 1. `docs/design/set-base/sb-32/originali/com.Grab-2.png`: `e8bf19591d3cdb3b67e9f1df303b35960c24b846251d17ab07afc9217394236c` |
+| Prompt riscritto | non esposto |
+| source | `originali/com.Grab-3.png` |
+| File restituito | `C:/Users/gesucca/.codex/generated_images/01a22bfe-7d88-7f21-8f9b-68ee35b02e75/exec-ff5b14e9-1c60-433d-a46f-5f993facff97.png` |
+| sourceWidth / sourceHeight | 1254 / 1254 px |
+| sourceBytes / sourceSha256 | 2991014 / `cf3df11605e83c3586b9ab3fc9a8eee141258e44b397b959c992568196018245` |
+| Anteprima | [WebP](anteprime/com.Grab-3.webp), 512 px, qualità 80 |
+| Associazione | unica risposta al prompt di correzione, versione 3 |
+| Tentativi scartati | Nessuno. |
+| Controllo a 60 px e anomalie | Mano e bottiglie leggibili; dita e presa minute. |
+| Giudizio del proprietario | In attesa. |
+
+##### `com.Steal` — versione 3
+
+| Campo | Valore |
+|---|---|
+| bindingName | `com.Steal` |
+| promptSha256 | `cb107361b8035e7120a6108001aa85b6b1ba6a9cf59ee8e44115a56ba55294a3` |
+| tool / model / date | `image_gen.imagegen` / non esposto / 2026-11-30 |
+| Allegati effettivi | 1. `docs/design/set-base/sb-32/originali/com.Steal-2.png`: `e1a7662215ab768ba23417fa5032c84a8514bd25f460ffdaa62419399badf8ca`; 2. `docs/design/set-base/identikit/riferimenti/sergio.png`: `27ceebba2f27067cdcd10f2e6c2d96f50f73c7d0db7afdd962cf0c2f0c7e6cbe` |
+| Prompt riscritto | non esposto |
+| source | `originali/com.Steal-3.png` |
+| File restituito | `C:/Users/gesucca/.codex/generated_images/01a22bfe-7d88-7f21-8f9b-68ee35b02e75/exec-b0353c90-99da-49fb-80f6-67d20d6f2289.png` |
+| sourceWidth / sourceHeight | 1254 / 1254 px |
+| sourceBytes / sourceSha256 | 3019345 / `a7e2fa2e2c74ecd709b0151a22ec86787f46451a3c52048dac0cc7b4b711d5ed` |
+| Anteprima | [WebP](anteprime/com.Steal-3.webp), 512 px, qualità 80 |
+| Associazione | unica risposta al prompt di correzione, versione 3 |
+| Tentativi scartati | Nessuno. |
+| Controllo a 60 px e anomalie | Sergio, drink e avventore distratto leggibili; mani minute. |
+| Giudizio del proprietario | In attesa. |
+
+##### `base.com.MattoneDelCantiere` — versione 3
+
+| Campo | Valore |
+|---|---|
+| bindingName | `base.com.MattoneDelCantiere` |
+| promptSha256 | `9fadbf8912e0e07a769af6eb0155f090fd3564a51dd0da811fa0c3503a8840a9` |
+| tool / model / date | `image_gen.imagegen` / non esposto / 2026-11-30 |
+| Allegati effettivi | 1. `docs/design/set-base/sb-32/originali/base.com.MattoneDelCantiere-2.png`: `e0fe46498420f0356fd24304c49bb6c082bdfc13145051cd6fc20da69c0e6a18` |
+| Prompt riscritto | non esposto |
+| source | `originali/base.com.MattoneDelCantiere-3.png` |
+| File restituito | `C:/Users/gesucca/.codex/generated_images/01a22bfe-7d88-7f21-8f9b-68ee35b02e75/exec-2ed44ede-9ddf-49a1-b198-1dacee2bc37e.png` |
+| sourceWidth / sourceHeight | 1254 / 1254 px |
+| sourceBytes / sourceSha256 | 3156798 / `b0e58be0e7de4be14c3914f77e023c77c8727fc5e33ee253f691319ebed355e7` |
+| Anteprima | [WebP](anteprime/base.com.MattoneDelCantiere-3.webp), 512 px, qualità 80 |
+| Associazione | unica risposta al prompt di correzione, versione 3 |
+| Tentativi scartati | Nessuno. |
+| Controllo a 60 px e anomalie | Beppe e mattone leggibili; lancio verso il primo piano. |
+| Giudizio del proprietario | In attesa. |
+
+##### `base.com.RincorsaDalMarciapiede` — versione 3
+
+| Campo | Valore |
+|---|---|
+| bindingName | `base.com.RincorsaDalMarciapiede` |
+| promptSha256 | `ff0c43bb619936779affeccda95741a045684661af03e98d0b37f6a2e124adf0` |
+| tool / model / date | `image_gen.imagegen` / non esposto / 2026-11-30 |
+| Allegati effettivi | 1. `docs/design/set-base/sb-32/originali/base.com.RincorsaDalMarciapiede-2.png`: `4a132660d08da5da0a51118fbafa493668efc5f5e35c07171db6bfd468e9c09f` |
+| Prompt riscritto | non esposto |
+| source | `originali/base.com.RincorsaDalMarciapiede-3.png` |
+| File restituito | `C:/Users/gesucca/.codex/generated_images/01a22bfe-7d88-7f21-8f9b-68ee35b02e75/exec-d72deea0-d546-4c26-803c-914194150ce6.png` |
+| sourceWidth / sourceHeight | 1254 / 1254 px |
+| sourceBytes / sourceSha256 | 3418238 / `dc73fbbf3806e7a50ed25f62610bd7cf1f05f6cc8a727e83c0069d2f9d92a205` |
+| Anteprima | [WebP](anteprime/base.com.RincorsaDalMarciapiede-3.webp), 512 px, qualità 80 |
+| Associazione | unica risposta al prompt di correzione, versione 3 |
+| Tentativi scartati | Nessuno. |
+| Controllo a 60 px e anomalie | Corsa al bancone e spinta leggibili; piedi minuti. |
+| Giudizio del proprietario | In attesa. |
+
+##### `base.com.Spintone` — versione 3
+
+| Campo | Valore |
+|---|---|
+| bindingName | `base.com.Spintone` |
+| promptSha256 | `699bb7569472c2971c5d4958124b236683a63e9273d1bb507c759002f9b05977` |
+| tool / model / date | `image_gen.imagegen` / non esposto / 2026-11-30 |
+| Allegati effettivi | 1. `docs/design/set-base/sb-32/originali/base.com.Spintone-2.png`: `73b72de173633661af58503fe5f4a46c4f9d229e64c0ae1c2cb31f4e665cb7d3` |
+| Prompt riscritto | non esposto |
+| source | `originali/base.com.Spintone-3.png` |
+| File restituito | `C:/Users/gesucca/.codex/generated_images/01a22bfe-7d88-7f21-8f9b-68ee35b02e75/exec-536347b9-daf6-46a0-aa86-e5601b9592a5.png` |
+| sourceWidth / sourceHeight | 1254 / 1254 px |
+| sourceBytes / sourceSha256 | 3195099 / `a528ae4dc4c12d4550743a3d316828d278f996310e8f2e89d23bbf9b7e629e88` |
+| Anteprima | [WebP](anteprime/base.com.Spintone-3.webp), 512 px, qualità 80 |
+| Associazione | unica risposta al prompt di correzione, versione 3 |
+| Tentativi scartati | Nessuno. |
+| Controllo a 60 px e anomalie | Due teste e spinta leggibili; mani raccolte davanti al busto. |
+| Giudizio del proprietario | In attesa. |
