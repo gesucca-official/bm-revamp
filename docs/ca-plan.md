@@ -12,17 +12,17 @@ verifiche si scelgono dalla [tabella delle aree](aree-protette.md).
 >   concreti. Nessuna partita li applica fino a CA-0f. Le storie restano nel [serbatoio](design/carriere/README.md), senza valore normativo ([DC4](#decisioni)).
 >   Il [prototipo](design/carriere/prototipo.md) (CA-0a) resta il posto dove provare le storie; il formato è il
 >   [formato delle carriere 0.2](carriere/formato.md) (CA-0b, CA-0e).
-> - **In attesa:** revisione di CA-0g G0 ([rapporto](reports/ca/ca-0g-g0.md), domanda 1).
+> - **In attesa:** nulla.
 > - **Prossimo:** la parte di strumento di CA-0 è finita (CA-0c: `tools/carriere/`; CA-0d: pacchetti versionati con impronte in
 >   `tools/carriere/pacchetti/`, [rapporto](reports/ca/ca-0d.md)). **CA-0e chiuso** il 26 novembre 2026 ([DC8](#decisioni)).
 >   CA-0f aspetta SB-30, che nel Set Base viene dopo i lotti di SB-32 e C5, ed EC-0, non ancora partito; CA-0g: proposta decisa il 30
->   novembre 2026 ([DC9](#decisioni)); G0 fatta (motore, mappa e cast in `tools/carriere`), poi G1–G7 coi vincoli di DC9.
+>   novembre 2026 ([DC9](#decisioni)); G0 accettata ([DC10](#decisioni)); prossima G1, mai insieme alla fase di DE-1 su `vite.config.ts` e `main.tsx`, poi G2–G7 coi vincoli di DC9.
 > - **Fuori dal piano, nel serbatoio:** dialoghi della campagna principale completi e mockup alla 0.3.7 sui dialoghi veri
 >   ([riga](product-roadmap.md#lavori-anticipati)); illustrazioni approvate e adottate dal prototipo il 21 novembre 2026, con i
 >   ripieghi dell'[elenco](design/carriere/illustrazioni.md#campagna-principale) per le espressioni che non si generano; secondo giro delle
 >   bocche adottato. Restano aperti la prova del prototipo su un telefono vero e l'idea, non decisa, di rinominare il nodo F1
 >   ([prossimi passi](design/carriere/principale.md#prossimi-passi)).
-> - **Decisioni da leggere:** DC1–DC9.
+> - **Decisioni da leggere:** DC1–DC10.
 
 ## Obiettivo e chiusura
 
@@ -55,7 +55,7 @@ contro computer, progressi e achievement salvati lato server. Il tutorial vero �
 | [CA-0d](#ca-0d--pacchetto-delle-carriere) | Pacchetto JSON con versione e impronte, controllato come `check-rules.py` controlla le carte | dopo CA-0c | diretto | **Chiuso** il 21 novembre 2026 ([rapporto](reports/ca/ca-0d.md)) |
 | [CA-0e](#ca-0e--modificatori-di-incontro) | Modificatori di incontro nel regolamento, con la precedenza di R00 | dopo SB-28 | con proposta | Proposta decisa ([DC5](#decisioni)); **Chiuso** il 26 novembre 2026 ([rapporto](reports/ca/ca-0e.md), [DC8](#decisioni)) |
 | CA-0f | Motore lato server: progressi, segni, achievement, ricompense protette dal farming | dopo SB-30 ed EC-0 | con proposta | — |
-| [CA-0g](#ca-0g--client-delle-carriere) | Scena di dialogo e bacheca nella shell React, banco della fluidità nel client | dopo C5 | con proposta, poi a fasi | Proposta decisa il 30 novembre 2026 ([rapporto](reports/ca/ca-0g.md), [DC9](#decisioni)); G0 fatta, da rivedere ([rapporto](reports/ca/ca-0g-g0.md)) |
+| [CA-0g](#ca-0g--client-delle-carriere) | Scena di dialogo e bacheca nella shell React, banco della fluidità nel client | dopo C5 | con proposta, poi a fasi | Proposta decisa il 30 novembre 2026 ([rapporto](reports/ca/ca-0g.md), [DC9](#decisioni)); G0 accettata ([rapporto](reports/ca/ca-0g-g0.md), [DC10](#decisioni)); prossima G1 |
 
 ### CA-0b — Formato delle carriere 0.1
 
@@ -136,7 +136,7 @@ novembre 2026), che chiude anche il confine di [DC1](#decisioni) su `client-web`
 `tools/carriere` alla chiusura con la prova del proprietario; interruttore di build spento nella build di DE-1; pacchetti importati alla
 build dietro una fonte sostituibile da CA-0f; salvataggio locale provvisorio e partite simulate; regola di `Size` a parte per gli asset
 delle carriere e font OFL solo nella loro parte. Decisa il 30 novembre 2026 con le raccomandazioni ([DC9](#decisioni)).
-**G0** fatta il 30 novembre 2026, da rivedere ([rapporto](reports/ca/ca-0g-g0.md)): motore, mappa e cast in `tools/carriere`, tracce di
+**G0** fatta e accettata il 30 novembre 2026 ([rapporto](reports/ca/ca-0g-g0.md), [DC10](#decisioni)): motore, mappa e cast in `tools/carriere`, tracce di
 conformità della «prova» in `tools/carriere/tracce/`. **Prossimo:** G1.
 
 ## Decisioni
@@ -152,3 +152,4 @@ conformità della «prova» in `tools/carriere/tracce/`. **Prossimo:** G1.
 | DC7 | 26 novembre 2026 | Eccezione a DC1 per l'attuazione di CA-0e, solo per il passaggio di versione: il regolamento 2.3 porta il Set Base alla 1.0.4 (il set richiede il regolamento pubblicato), quindi possono cambiare `server/src/main/resources/sets/base.json` (generato) e la riga della versione in `MatchArchiveTest.java`; nessun codice di `server/src/main` | Proprietario: «Sì, approvo» |
 | DC8 | 26 novembre 2026 | CA-0e chiuso con le raccomandazioni della regia sulle domande 1–3 dell'attuazione: (1) i testi dei sei modificatori restano come li ha scritti l'esecutore; (2) i limiti dei parametri restano nel catalogo, non nel regolamento; (3) i PDF di stampa rimasti al Set Base 1.0.2 sono del Set Base: si segnalano alla sua regia, nessun lavoro delle carriere | Proprietario: «Sì, chiudi» |
 | DC9 | 30 novembre 2026 | Proposta di CA-0g approvata con le raccomandazioni sulle domande 1–5 del [rapporto](reports/ca/ca-0g.md#decisione-del-proprietario): (1) fasi G0–G7 in quest'ordine, G0 subito, G1 mai in parallelo alla fase di DE-1 su `vite.config.ts` e `main.tsx`, G2 dopo l'ingresso dei lotti di SB-32 nell'atlante, CA-0g sul portatile con Playwright e banco mai insieme alle misure del Set Base; (2) carriere dietro un interruttore di build spento fino a CA-0f, nel client solo la «prova»; (3) salvataggio locale provvisorio senza migrazione e partite simulate fino a CA-0f; (4) asset delle carriere fuori dalla build normale e dai suoi limiti; a interruttore acceso picco di texture decodificate di una scena o della bacheca entro 32 MiB, derivati ridotti; (5) eccezione a C4-3 per Russo One, League Gothic e Caveat Brush (OFL), solo nella parte delle carriere. Il confine di DC1 su `client-web` cade per CA-0g nel perimetro di ciascuna fase; `server` resta escluso | Proprietario: «Come raccomandi tu» |
+| DC10 | 30 novembre 2026 | G0 di CA-0g accettata dopo la revisione della regia ([rapporto](reports/ca/ca-0g-g0.md#decisione-del-proprietario)): motore, mappa e cast in `tools/carriere`, tracce di conformità della «prova». Ratificato l'allargamento del perimetro ai soli sei indirizzi di link in tre documenti di design (risposta del proprietario all'esecutore: «Aggiorna i link»). Domanda 1: la storia «prova» resta in `prototipi/carriere/storie/` e si sposta in `tools/carriere/` nel primo blocco che alza comunque la sua versione; il segnaposto di Grappino lo decide G2 | Proprietario: «Sì, accetta» |

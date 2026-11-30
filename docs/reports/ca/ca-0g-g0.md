@@ -1,7 +1,7 @@
 # CA-0g, fase G0 — Motore condiviso
 
 30 novembre 2026, passo diretto, dalla [proposta](ca-0g.md) (§1 riga G0, §3, §6) e [DC9](../../ca-plan.md#decisioni).
-**Esito: fatta, in attesa di revisione.** Motore del giro, mappa e cast sono in `tools/carriere`; il prototipo li importa da lì e non ne
+**Esito: fatta e accettata il 30 novembre 2026 ([DC10](../../ca-plan.md#decisioni)).** Motore del giro, mappa e cast sono in `tools/carriere`; il prototipo li importa da lì e non ne
 tiene copie; prove verdi, numeri del controllo identici. Lo spostamento rompeva 6 link in tre documenti di design: STOP, poi i soli
 indirizzi aggiornati col sì del proprietario ([i sei link](#i-sei-link)). Una cosa resta fra strumento e prototipo: la storia «prova» è ancora un
 file del prototipo, che lo strumento **legge** (non importa): [domanda 1](#domande).
@@ -102,6 +102,14 @@ prompt non mi faceva scrivere.
    `prototipi/carriere/segnaposto/` (la «prova» non lo mostra). Spostare la storia cambia i byte di `pacchetti/prova.json`, che qui è
    protetto. **Raccomando:** lasciare com'è e spostarla in `tools/carriere/` nel primo blocco che alza comunque la versione della «prova»;
    il segnaposto lo decide G2, quando genera gli asset.
+
+## Decisione del proprietario
+
+30 novembre 2026, sulla revisione della regia: «Sì, accetta». La regia ha rifatto le verifiche della riga «Carriere»: strumento 52/52,
+prototipo 107/107, `-Task Check` di strumento e prototipo con gli stessi numeri (principale 27 nodi, 665 stati, 49 avvisi; 3 pacchetti,
+0 errori), nessun link rotto nuovo. Ratificato l'aggiornamento dei sei indirizzi. Domanda 1 come raccomandato: la «prova» resta nel
+prototipo fino al primo blocco che ne alza la versione. Restano annotati, senza lavoro ora: le prove dello strumento senza controllo dei
+tipi e il percorso assoluto di `prova-bocca.mjs`.
 
 ## Stato del lavoro
 
