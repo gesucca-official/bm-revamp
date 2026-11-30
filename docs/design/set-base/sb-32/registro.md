@@ -7242,3 +7242,27 @@ Allegato unico: `originali/base.items.AmaroNelBicchiereDiPlastica.png`, SHA-256 
 ~~~text
 Edit attachment 1. Keep exactly one white disposable plastic cup with one continuous outer wall, one base and ONE opening at the top, bounded by ONE rolled rim. Reduce the amount of dark brown herbal liqueur so that it is clearly below the brim. Inside the existing top opening, paint a broad empty ivory inner wall descending from the back rim to ONE recessed dark oval liquid surface. The opaque front wall naturally hides the front portion of that liquid surface. The drink must only be visible THROUGH THE TOP OPENING. The entire exterior front wall must remain solid, opaque white plastic with its original ribs and crushed side: no cutaway, window, hole, second lip, second cup, stacked cup or second visible liquid surface. Preserve the cup's size, position and outer silhouette, the bar table, background, warm side light, cast shadow, palette, irregular ink contours and painted texture. Keep the square opaque full-bleed illustration. No people, hands, text, labels, logos, brands, frames or watermarks.
 ~~~
+
+#### Risultato del secondo giro — Amaro versione 3
+
+Prompt preventivo nel commit `f7c046c`. Una generazione, nessun rifiuto o rilancio. Originale copiato byte per byte; anteprima WebP 512 × 512, qualità 80.
+
+| Campo | Valore |
+|---|---|
+| bindingName | `base.items.AmaroNelBicchiereDiPlastica` |
+| promptSha256 | `a42bdb3be505be8707f6f4611c388564d1432a1dfa0e105720674a493b1a7b71` |
+| tool / model / date | `image_gen.imagegen` / non esposto / 2026-11-30 |
+| Allegati effettivi | unico: `originali/base.items.AmaroNelBicchiereDiPlastica.png`, SHA-256 `18937efa1730834690f38afe563b826bffc60ab3db2d260db0000c3fc7a7d9d7` |
+| Prompt riscritto | non esposto |
+| source | `originali/base.items.AmaroNelBicchiereDiPlastica-3.png` |
+| File restituito | `C:/Users/gesucca/.codex/generated_images/01a22c7e-7b53-7e02-9ce7-1ccd39cef22f/exec-4df1ac39-7065-482f-bbe6-6381a3b0c3d0.png` |
+| sourceWidth / sourceHeight | 1254 / 1254 px |
+| sourceBytes / sourceSha256 | 2698205 / `ae39e47cdb1cfc3681dfefccabd9c6e85f4b6f37d7179fa70f73d566734abb5a` |
+| Anteprima | [WebP](anteprime/base.items.AmaroNelBicchiereDiPlastica-3.webp), 512 px, qualità 80 |
+| Associazione | certa: unica risposta al prompt preventivo della carta, nessuna selezione tra varianti |
+| Tentativi scartati | Nessuno; versioni 1 e 2 conservate. |
+| Controllo a 60 px | Un solo bicchiere e una sola superficie del liquido; fascia interna vuota visibile sotto il bordo. |
+| Anomalie visive | Bicchiere unico coerente, con parete esterna opaca e lato schiacciato; liquido visibile soltanto attraverso la sola apertura superiore, sotto il bordo. Nessuna seconda apertura o superficie duplicata. Nessuna persona o mano, testo, etichetta o marca visibile. card.png non allegato; nessuna ripresa evidente di suoi elementi. |
+| Giudizio del proprietario | In attesa. |
+
+Verifiche del secondo giro: `git diff --check`, `python scripts/check-rules.py` e `python scripts/check-links.py docs/design/set-base/sb-32/registro.md` verdi. Originale identico byte per byte al file restituito; anteprima verificata a 60 px; riferimenti della pagina esistenti e tutte le versioni conservate. Lotto aperto; nessun push.
