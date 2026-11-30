@@ -5980,7 +5980,7 @@ Prompt preventivi committati in `92611d7`. Sedici immagini generate, un rifiuto;
 | Associazione | unica risposta al prompt di correzione; versione 2 |
 | Tentativi scartati | Nessuno. |
 | Controllo a 60 px e anomalie | Pugno e nube leggibili; volto avversario visibile. |
-| Giudizio del proprietario | In attesa. |
+| Giudizio del proprietario | le altre vanno bene |
 
 ##### `bruiser.SickeningBlow` — versione 2
 
@@ -5998,7 +5998,7 @@ Prompt preventivi committati in `92611d7`. Sedici immagini generate, un rifiuto;
 | Associazione | unica risposta al prompt di correzione; versione 2 |
 | Tentativi scartati | Nessuno. |
 | Controllo a 60 px e anomalie | Ginocchiata leggibile; avventore verde, Spazienzio con scarpe. |
-| Giudizio del proprietario | In attesa. |
+| Giudizio del proprietario | le altre vanno bene |
 
 ##### `bruiser.StunningBlow` — versione 2
 
@@ -6027,7 +6027,7 @@ Prompt preventivi committati in `92611d7`. Sedici immagini generate, un rifiuto;
 | Associazione | unica risposta al prompt di correzione; versione 2 |
 | Tentativi scartati | Nessuno. |
 | Controllo a 60 px e anomalie | Presa al colletto leggibile; due maniche. |
-| Giudizio del proprietario | In attesa. |
+| Giudizio del proprietario | le altre vanno bene |
 
 ##### `base.com.AcquaInFaccia` — versione 2
 
@@ -6045,7 +6045,7 @@ Prompt preventivi committati in `92611d7`. Sedici immagini generate, un rifiuto;
 | Associazione | unica risposta al prompt di correzione; versione 2 |
 | Tentativi scartati | Nessuno. |
 | Controllo a 60 px e anomalie | Mara e spruzzo leggibili; casco assente. |
-| Giudizio del proprietario | In attesa. |
+| Giudizio del proprietario | svegliah: ancora non va bene c'è il braccio di troppo e il bicchiere anche se è orientato giusto, spruzza l'acqua d aun lato e non dalla sua apertura. inoltre, l'avventrice che si prende l'acuqa non ha la faccia |
 
 ##### `base.com.EstasiDaCocaEtilene` — versione 2
 
@@ -6063,7 +6063,7 @@ Prompt preventivi committati in `92611d7`. Sedici immagini generate, un rifiuto;
 | Associazione | unica risposta al prompt di correzione; versione 2 |
 | Tentativi scartati | Nessuno. |
 | Controllo a 60 px e anomalie | Pugno leggibile; avversario molto piegato. |
-| Giudizio del proprietario | In attesa. |
+| Giudizio del proprietario | le altre vanno bene |
 
 ##### `base.com.BeggingMoney` — versione 2
 
@@ -6081,7 +6081,7 @@ Prompt preventivi committati in `92611d7`. Sedici immagini generate, un rifiuto;
 | Associazione | unica risposta al prompt di correzione; versione 2 |
 | Tentativi scartati | Nessuno. |
 | Controllo a 60 px e anomalie | Celestina rannicchiata, bicchieri distinguibili. |
-| Giudizio del proprietario | In attesa. |
+| Giudizio del proprietario | le altre vanno bene |
 
 ##### `base.com.SecondoFiato` — versione 2
 
@@ -6099,7 +6099,7 @@ Prompt preventivi committati in `92611d7`. Sedici immagini generate, un rifiuto;
 | Associazione | unica risposta al prompt di correzione; versione 2 |
 | Tentativi scartati | Nessuno. |
 | Controllo a 60 px e anomalie | Beppe con mano al fianco e sul ginocchio. |
-| Giudizio del proprietario | In attesa. |
+| Giudizio del proprietario | le altre vanno bene |
 
 ##### `base.com.FasciaturaColFazzolettaccio` — versione 2
 
@@ -6117,7 +6117,7 @@ Prompt preventivi committati in `92611d7`. Sedici immagini generate, un rifiuto;
 | Associazione | unica risposta al prompt di correzione; versione 2 |
 | Tentativi scartati | Nessuno. |
 | Controllo a 60 px e anomalie | Fasciatura e due mani visibili; raccordo del braccio sovrapposto. |
-| Giudizio del proprietario | In attesa. |
+| Giudizio del proprietario | le altre vanno bene |
 
 ##### `base.com.ManoLesta` — versione 2
 
@@ -6135,7 +6135,7 @@ Prompt preventivi committati in `92611d7`. Sedici immagini generate, un rifiuto;
 | Associazione | unica risposta al prompt di correzione; versione 2 |
 | Tentativi scartati | Nessuno. |
 | Controllo a 60 px e anomalie | Stretta e mano alzata leggibili; capello minuto. |
-| Giudizio del proprietario | In attesa. |
+| Giudizio del proprietario | le altre vanno bene |
 
 ##### `com.Grab` — versione 2
 
@@ -6153,7 +6153,7 @@ Prompt preventivi committati in `92611d7`. Sedici immagini generate, un rifiuto;
 | Associazione | unica risposta al prompt di correzione; versione 2 |
 | Tentativi scartati | Nessuno. |
 | Controllo a 60 px e anomalie | Mano e bottiglia leggibili; bicchieri minuti. |
-| Giudizio del proprietario | In attesa. |
+| Giudizio del proprietario | afferrare: non mi piace, la bottiglia è troppo piccola e i bicchieri sul tavolo sono storti. facciamo un'altra scena, una mano che si protende per afferrare una delle bottiglie sugli scaffali dietro il bancone |
 
 ##### `com.Steal` — versione 2
 
@@ -6171,7 +6171,7 @@ Prompt preventivi committati in `92611d7`. Sedici immagini generate, un rifiuto;
 | Associazione | unica risposta al prompt di correzione; versione 2 |
 | Tentativi scartati | Nessuno. |
 | Controllo a 60 px e anomalie | Mano e bicchierino leggibili; avventore ancora di spalle. |
-| Giudizio del proprietario | In attesa. |
+| Giudizio del proprietario | furto: non mi piace ancora, l'avventore che subisce il furto è di spalle e non c'è alcuna destrezza. facciamo un'altra scena, facciamo sergio che ruba un drink a un avventore mentre questo è distratto |
 
 ##### `base.com.MattoneDelCantiere` — versione 2
 
@@ -6189,7 +6189,7 @@ Prompt preventivi committati in `92611d7`. Sedici immagini generate, un rifiuto;
 | Associazione | unica risposta al prompt di correzione; versione 2 |
 | Tentativi scartati | Nessuno. |
 | Controllo a 60 px e anomalie | Beppe rivolto al mattone; proporzioni in prospettiva. |
-| Giudizio del proprietario | In attesa. |
+| Giudizio del proprietario | foratone: beppe deve essere un po' rivolto verso la "telecamera", sta lanciando il foratone verso l'avventore che è più vicino all'osservatore di lui |
 
 ##### `base.com.RincorsaDalMarciapiede` — versione 2
 
@@ -6207,7 +6207,7 @@ Prompt preventivi committati in `92611d7`. Sedici immagini generate, un rifiuto;
 | Associazione | unica risposta al prompt di correzione; versione 2 |
 | Tentativi scartati | Nessuno. |
 | Controllo a 60 px e anomalie | Piera e avventore leggibili; sembrano correre fuori. |
-| Giudizio del proprietario | In attesa. |
+| Giudizio del proprietario | fretta: i piedi di piera sono strani, e stanno ancora uscendo dal locale, non entrando. facciamola diversa: facciamo chequei due stanno correndo verso il bancone, piera sta spingendo l'avventore e ha una faccia assatanata |
 
 ##### `base.com.SputoDaPosacenere` — versione 2
 
@@ -6225,7 +6225,7 @@ Prompt preventivi committati in `92611d7`. Sedici immagini generate, un rifiuto;
 | Associazione | unica risposta al prompt di correzione; versione 2 |
 | Tentativi scartati | Nessuno. |
 | Controllo a 60 px e anomalie | Getto e due figure leggibili; mani minute. |
-| Giudizio del proprietario | In attesa. |
+| Giudizio del proprietario | le altre vanno bene |
 
 ##### `base.com.Spintone` — versione 2
 
@@ -6243,7 +6243,7 @@ Prompt preventivi committati in `92611d7`. Sedici immagini generate, un rifiuto;
 | Associazione | unica risposta al prompt di correzione; versione 2 |
 | Tentativi scartati | Nessuno. |
 | Controllo a 60 px e anomalie | Spinta e caduta leggibili; dita minute. |
-| Giudizio del proprietario | In attesa. |
+| Giudizio del proprietario | spintone: l'avventore che spinge non ha la testa, e quello che viene spinto ha la mano che cerca di raggiungere non si sa cosa e la testa rivolta troppo di lato |
 
 ##### `base.com.CoccioDiBottiglia` — versione 2
 
@@ -6261,4 +6261,56 @@ Prompt preventivi committati in `92611d7`. Sedici immagini generate, un rifiuto;
 | Associazione | unica risposta al prompt di correzione; versione 2 |
 | Tentativi scartati | Nessuno. |
 | Controllo a 60 px e anomalie | Mano e bottiglia leggibili; collo integro e fondo rotto. |
-| Giudizio del proprietario | In attesa. |
+| Giudizio del proprietario | le altre vanno bene |
+
+### Secondo giro di correzioni — Lotto 7 — 30 novembre 2026
+
+Giudizi riportati nelle tabelle precedenti; approvazione collettiva: «le altre vanno bene». STORDIAMOTI resta senza nuova immagine dopo il rifiuto del primo giro. Sei prompt preventivi, un tentativo per carta; versioni precedenti conservate.
+
+#### base.com.AcquaInFaccia — versione 3
+
+Allegati, in ordine: 1. `docs/design/set-base/sb-32/originali/base.com.AcquaInFaccia-2.png`: `1f5e3ad10daceca1dea87e9f3d4bed53a01f59ac33dd612027db9a97116559dc`.
+
+~~~text
+Edit attachment 1. Give Mara exactly two arms: one holds the glass, the other rests at her side; remove every extra arm. Water must flow exclusively through the glass's open rim toward the recipient, never through its wall or base. Give the recipient a coherent visible fictional face reacting to the splash. Preserve Mara's angry expression and identity. Square opaque full-bleed hand-inked European comic illustration; preserve the restrained palette and dive-bar setting. Coherent anatomy and objects, no hoods, text, labels, logos, borders or watermarks.
+~~~
+
+#### com.Grab — versione 3
+
+Allegati, in ordine: 1. `docs/design/set-base/sb-32/originali/com.Grab-2.png`: `e8bf19591d3cdb3b67e9f1df303b35960c24b846251d17ab07afc9217394236c`.
+
+~~~text
+Use attachment 1 for style and bar continuity, but create a new scene: close view of one anatomically correct hand reaching toward one full-size bottle on the shelves behind the bar. Show five fingers including one thumb, a believable reaching gesture, straight coherent bottles and stable shelves. No glasses on a table. Square opaque full-bleed hand-inked European comic illustration; preserve the restrained palette and dive-bar setting. Coherent anatomy and objects, no hoods, text, labels, logos, borders or watermarks.
+~~~
+
+#### com.Steal — versione 3
+
+Allegati, in ordine: 1. `docs/design/set-base/sb-32/originali/com.Steal-2.png`: `e1a7662215ab768ba23417fa5032c84a8514bd25f460ffdaa62419399badf8ca`; 2. `docs/design/set-base/identikit/riferimenti/sergio.png`: `27ceebba2f27067cdcd10f2e6c2d96f50f73c7d0db7afdd962cf0c2f0c7e6cbe`.
+
+~~~text
+Use attachment 1 for bar and style continuity and attachment 2 for Sergio's identity. Create a new scene: Sergio secretly slides a patron's drink away with a deft hand while the patron looks sideways at a distraction. Show both figures in three-quarter front view, the patron's distracted face visible, the stealing hand and drink clearly visible. Preserve Sergio's face, petrol-blue suit and build from attachment 2. No figure seen entirely from behind. Square opaque full-bleed hand-inked European comic illustration; preserve the restrained palette and dive-bar setting. Coherent anatomy and objects, no hoods, text, labels, logos, borders or watermarks.
+~~~
+
+#### base.com.MattoneDelCantiere — versione 3
+
+Allegati, in ordine: 1. `docs/design/set-base/sb-32/originali/base.com.MattoneDelCantiere-2.png`: `e0fe46498420f0356fd24304c49bb6c082bdfc13145051cd6fc20da69c0e6a18`.
+
+~~~text
+Edit attachment 1. Rotate Beppe partly toward the camera into a three-quarter front view. He throws the hollow brick forward toward the patron who is closer to the viewer. Align his shoulder, throwing arm, hand follow-through, brick trajectory and foreground target coherently. Preserve his identity and believable perspective. Square opaque full-bleed hand-inked European comic illustration; preserve the restrained palette and dive-bar setting. Coherent anatomy and objects, no hoods, text, labels, logos, borders or watermarks.
+~~~
+
+#### base.com.RincorsaDalMarciapiede — versione 3
+
+Allegati, in ordine: 1. `docs/design/set-base/sb-32/originali/base.com.RincorsaDalMarciapiede-2.png`: `4a132660d08da5da0a51118fbafa493668efc5f5e35c07171db6bfd468e9c09f`.
+
+~~~text
+Use attachment 1 for character identity and style, but create a different scene entirely inside the bar. Piera and the patron race toward the bar counter; Piera pushes the patron aside with a wildly frenzied expression. Show the counter clearly ahead of them and coherent running feet, legs, arms and hands. Preserve Piera's build, face and black clothing. No doorway crossing. Square opaque full-bleed hand-inked European comic illustration; preserve the restrained palette and dive-bar setting. Coherent anatomy and objects, no hoods, text, labels, logos, borders or watermarks.
+~~~
+
+#### base.com.Spintone — versione 3
+
+Allegati, in ordine: 1. `docs/design/set-base/sb-32/originali/base.com.Spintone-2.png`: `73b72de173633661af58503fe5f4a46c4f9d229e64c0ae1c2cb31f4e665cb7d3`.
+
+~~~text
+Edit attachment 1. Reframe to show the pusher's complete head naturally connected to the neck and shoulders. Give the pushed patron a naturally aligned head facing in the direction of his fall and both hands raised close to his torso to brace himself, not reaching aimlessly outward. Show two coherent arms per figure and a physically believable shove into the table. Square opaque full-bleed hand-inked European comic illustration; preserve the restrained palette and dive-bar setting. Coherent anatomy and objects, no hoods, text, labels, logos, borders or watermarks.
+~~~
