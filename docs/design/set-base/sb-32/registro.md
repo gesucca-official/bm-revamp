@@ -6680,3 +6680,64 @@ Allegato unico: `docs/design/set-base/sb-32/originali/bruiser.StunningBlow-3.png
 ~~~text
 Edit attachment 1. Reduce Spazienzio's two clapping hands to a believable size proportional to his forearms and body, and move the clap much closer beside the patron's head. Keep both hands naturally connected to their own wrists and arms. Remove every graphic motion line, radiating burst, star and dizziness spiral throughout the picture. Convey the patron's dazed state only through his facial expression and unsteady posture. Preserve Spazienzio's identity, body, tattoos, clothing, the patron and bar. Keep the square opaque full-bleed hand-inked European comic style, restrained palette and painted texture. No hoods, text, labels, logos, frames or watermarks.
 ~~~
+
+#### Risultati del quarto giro — Lotto 7
+
+Prompt preventivi nel commit `41999a5`. Tre generazioni, nessun rifiuto o rilancio. Originali copiati byte per byte e anteprime WebP 512 px qualità 80; tutte le versioni precedenti conservate.
+
+##### `base.com.AcquaInFaccia` — versione 6
+
+| Campo | Valore |
+|---|---|
+| bindingName | `base.com.AcquaInFaccia` |
+| promptSha256 | `81352c79ce8a1f29006f2e0eb38d072a677ad7b6a358d293a740e0505d06b846` |
+| tool / model / date | `image_gen.imagegen` / non esposto / 2026-11-30 |
+| Allegati effettivi | unico: `docs/design/set-base/sb-32/originali/base.com.AcquaInFaccia-5.png`, SHA-256 `088207969d4d2fcf4a115078f2614eded42dec666d45cfcb6bf949493af115a1` |
+| Prompt riscritto | non esposto |
+| source | `originali/base.com.AcquaInFaccia-6.png` |
+| File restituito | `C:/Users/gesucca/.codex/generated_images/01a22bfe-7d88-7f21-8f9b-68ee35b02e75/exec-05cd79ec-80d2-4d65-bb34-3ce1d9aed522.png` |
+| sourceWidth / sourceHeight | 1254 / 1254 px |
+| sourceBytes / sourceSha256 | 2625179 / `9922f88f7cbc4502e488393288936cb50066b56c3d4af41b9fa8d6440bc0e2ff` |
+| Anteprima | [WebP](anteprime/base.com.AcquaInFaccia-6.webp), 512 px qualità 80 |
+| Associazione | unica risposta al prompt di correzione |
+| Tentativi scartati | Nessuno. |
+| Controllo a 60 px e anomalie | Getto e due figure leggibili; bottiglietta strizzata visibile, collo e presa minuti. Un braccio di Mara visibile; volto avventrice riconoscibile. |
+| Giudizio del proprietario | In attesa. |
+
+##### `base.com.Spintone` — versione 5
+
+| Campo | Valore |
+|---|---|
+| bindingName | `base.com.Spintone` |
+| promptSha256 | `e763f7a767213bbd50d34f1592b7b735fccbe5b0482b1288e888c97f562f7016` |
+| tool / model / date | `image_gen.imagegen` / non esposto / 2026-11-30 |
+| Allegati effettivi | unico: `docs/design/set-base/sb-32/originali/base.com.Spintone-4.png`, SHA-256 `6ae707ee62432cafd912770c717a6251cb7c08cbd791489d5440fabc92da165e` |
+| Prompt riscritto | non esposto |
+| source | `originali/base.com.Spintone-5.png` |
+| File restituito | `C:/Users/gesucca/.codex/generated_images/01a22bfe-7d88-7f21-8f9b-68ee35b02e75/exec-58f26de5-5514-4b94-a299-3bab319f512a.png` |
+| sourceWidth / sourceHeight | 1254 / 1254 px |
+| sourceBytes / sourceSha256 | 3353025 / `5490e6f01fe80ebdb681fb4fd738cadc0bbfe7184585299705231f0d4c3eb01a` |
+| Anteprima | [WebP](anteprime/base.com.Spintone-5.webp), 512 px qualità 80 |
+| Associazione | unica risposta al prompt di correzione |
+| Tentativi scartati | Nessuno. |
+| Controllo a 60 px e anomalie | Spinta e sbilanciamento leggibili; due mani sul petto, mani del destinatario aperte e volti riconoscibili. Nessun cappuccio evidente. |
+| Giudizio del proprietario | In attesa. |
+
+##### `bruiser.StunningBlow` — versione 4
+
+| Campo | Valore |
+|---|---|
+| bindingName | `bruiser.StunningBlow` |
+| promptSha256 | `a93e7f0cac105beec429891fb41957c46e759e4fa04e5e75059bfd6c3d30dff3` |
+| tool / model / date | `image_gen.imagegen` / non esposto / 2026-11-30 |
+| Allegati effettivi | unico: `docs/design/set-base/sb-32/originali/bruiser.StunningBlow-3.png`, SHA-256 `f4386bdb67145d3572647993036cbaf3937012403cea49162e555c881bd7f079` |
+| Prompt riscritto | non esposto |
+| source | `originali/bruiser.StunningBlow-4.png` |
+| File restituito | `C:/Users/gesucca/.codex/generated_images/01a22bfe-7d88-7f21-8f9b-68ee35b02e75/exec-9c50dda4-651d-4c7e-80c5-4c8f1cfd11b8.png` |
+| sourceWidth / sourceHeight | 1254 / 1254 px |
+| sourceBytes / sourceSha256 | 2891892 / `2762cec6b1aa9ec627dc18a70a318fb41f6d081955a7a4a06884cfa9770310d6` |
+| Anteprima | [WebP](anteprime/bruiser.StunningBlow-4.webp), 512 px qualità 80 |
+| Associazione | unica risposta al prompt di correzione |
+| Tentativi scartati | Nessuno. |
+| Controllo a 60 px e anomalie | Mani ridotte e vicine al viso dell'avventore; segni grafici rimossi. A 60 px il gesto è leggibile, lo stordimento dipende da postura e volto. |
+| Giudizio del proprietario | In attesa. |
