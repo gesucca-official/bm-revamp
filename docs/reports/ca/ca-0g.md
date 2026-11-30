@@ -172,6 +172,10 @@ ancora «tetto C4 di 32 MiB»; `size.mjs` e il README dicono 48 MiB (D197 (5)).
 di `assets.test.ts`, l'esclusione della parte di scena del cast in `pacchetto.ts`) e rifatto le verifiche «Sempre» dei documenti, verdi.
 L'osservazione sul tetto di 32 MiB in `verifiche-client.md` va alla regia del client. Prossima la fase G0.
 
+**Correzione del 30 novembre 2026 ([DC11](../../ca-plan.md#decisioni)):** le risposte alle domande 4 e 5 cambiano. Asset delle carriere
+caricati per carriera con un tetto di 32 MiB di texture decodificate **per schermata** e peso solo riportato; i font OFL originali, non
+modificati e nell'inventario diventano una regola del client, non un'eccezione delle carriere.
+
 ## Scelte prese
 
 - Cartella `client-web/src/career/`, codice in inglese, testi in italiano; dati e nomi del formato restano quelli del pacchetto.
