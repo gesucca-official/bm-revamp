@@ -11,7 +11,7 @@ dalla [tabella delle aree](aree-protette.md).
 >   regolamento e documenti di set. Nomi delle valute: tappi e denti ([E2](#decisioni)).
 > - **In attesa:** EC-0b a banco: la variante D ([E4](#decisioni)) e la combinazione della regia vanno entrambe nel modello 0.1, con le regole di
 >   [E5](#decisioni); aperte le altre questioni del [rapporto EC-0a](reports/ec/ec-0a.md): tier 2 deciso in [E6](#decisioni), prossime buste e flussi.
-> - **Prossimo:** EC-0b a banco con il proprietario per il modello dell'economia 0.1.
+> - **Prossimo:** il proprietario legge la [bozza del modello 0.1](economia/modello.md) e risponde al suo §8; poi EC-0c, il simulatore.
 > - **Decisioni da leggere:** E1–E6.
 
 ## Obiettivo e chiusura
@@ -31,7 +31,7 @@ con la stessa cultura del banco di misura del Set Base: i numeri prima, l'implem
 ## Confini e dipendenze
 
 - **Dipende da** C5 (chiusa il 30 novembre 2026) e SB-28 (Set Base 1.0 nella partita viva): soddisfatte. Le rarità del set sono quelle
-  di D137 del Set Base (42 C, 56 NC, 18 R, 7 P).
+  del [Set Base](sets/base.md) in vigore (1.0.4: 124 carte, 42 C, 56 NC, 19 R, 7 P).
 - **Scrive solo in:** `docs/ec-plan.md`, `docs/economia/`, `docs/reports/ec/`, `tools/economia/`; più, per EC-0c, una riga nuova nella
   tabella delle aree e il comando in `CONTRIBUTING.md`, e la riga dell'economia in «Filoni attivi» dell'[indice](README.md#filoni-attivi).
 - **Non tocca** `server/`, `client-web/`, il regolamento, i documenti di set, il catalogo, i piani degli altri filoni.
@@ -53,7 +53,7 @@ Non si riscrivono qui: si leggono.
 | Blocco | Cosa | Passo | Stato |
 |---|---|---|---|
 | EC-0a | Confronto dei sistemi di collezione dei giochi di carte digitali | diretto | fatto · [rapporto](reports/ec/ec-0a.md) |
-| EC-0b | Modello dell'economia 0.1 | a banco | — |
+| EC-0b | Modello dell'economia 0.1 | a banco | in corso · [bozza](economia/modello.md) |
 | EC-0c | Simulatore indipendente | diretto | — |
 | EC-0d | Taratura coi numeri, consegne a CA-0f ed EC-1, chiusura | con proposta | — |
 
