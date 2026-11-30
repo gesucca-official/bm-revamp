@@ -7410,3 +7410,7 @@ I file integrali dei tentativi sono nelle uscite locali dello strumento `image_g
 Verifiche: `git diff --check` senza errori (Git segnala una conversione CRLF su un file altrui); `python scripts/check-rules.py` verde; `python scripts/check-links.py` segnala i 22 link rotti preesistenti. Lo script di composizione si avvia con la lista vuota; non è stato esercitato su una composizione reale.
 
 Giudizio del proprietario: In attesa.
+
+## Chiusura di SB-32
+
+30 novembre 2026. Dopo la fase 3 della passata di omogeneità (atlanti dalle copie corrette, `bad1044`) e la prova del proprietario su iPhone: «Va bene, chiudi» ([D230](../../../set-base-decisioni.md#decisioni-del-proprietario)). Le 125 illustrazioni del Set Base sono quelle di D193 e dei lotti 1–9; nel client arrivano come copie corrette dalla passata di omogeneità (D227), mentre i tatuaggi di Duccio restano come scelti (D228). Ogni riquadro ha in [assets.json](assets.json) la sorgente corretta, l’originale da cui viene con la sua impronta, la decisione che l’ha scelto e l’impronta dei parametri della correzione. Originali in `originali/` e copie in `omogenee/`, fuori da git. Nessun comportamento di gioco modificato.
