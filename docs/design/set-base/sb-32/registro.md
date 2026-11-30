@@ -7317,3 +7317,13 @@ Posacenere di Vetro e il token Bottiglia Spaccata restano le immagini scelte col
 | Tentativi scartati | Nessuno. |
 | Controllo a 60 px | Carica a testa bassa leggibile; il piano del tavolo è visibile di traverso, ma il salto oltre il tavolo è ambiguo. Nessun testo, etichetta o volto riconoscibile; nessuna figura ricorda chiaramente un personaggio ricorrente. Due braccia e due pugni al soggetto; una mano e un braccio visibili nella sagoma al bordo, il resto è fuori campo. |
 | Giudizio del proprietario | «L'immagine mi piace, va bene così.» |
+
+## Chiusura del lotto 9
+
+30 novembre 2026. Il proprietario approva la prima versione: «L'immagine mi piace, va bene così.», e chiede di metterla nell'atlante insieme ai lotti 1–8 ([D224](../../../set-base-decisioni.md#decisioni-del-proprietario)). Versione scelta:
+
+| Carta | bindingName | Versione | Anteprima |
+|---|---|---:|---|
+| Addosso!!! | `com.last.Struggle` | 1 | [WebP](anteprime/com.last.Struggle.webp) |
+
+Con questo lotto tutte le 125 classi del Set Base (117 carte, 7 personaggi, il token) hanno un’illustrazione scelta: lotti 1–9 più il campione (D193). Originale verificato presente in `originali/`, fuori da git; anteprima 512×512 WebP qualità 80. Nota della regia per la passata di omogeneità (D206): a 60 px il salto oltre il tavolo si legge poco, la carica a testa bassa sì. Nessuna integrazione nell’atlante in questo lotto. Nessun comportamento di gioco o atteso modificato.
