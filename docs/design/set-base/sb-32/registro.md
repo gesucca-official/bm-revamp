@@ -7398,4 +7398,15 @@ Edit only the neck area of the man in the attached original. Redraw the tattoo o
 
 Il prompt per Nocche Sbucciate presente nel commit preliminare non viene usato: l’ingrandimento dell’originale completo mostra il punto, inizialmente tagliato dal ritaglio.
 
+### Esiti e composizione
+
+- `base.character.Rocco-3`: un tentativo `image_gen.imagegen`; punto in più eliminato, ma forma risultante a P e diversa dal riferimento. Inutilizzabile; nessuna nuova versione.
+- `base.rocco.NeHoPreseDiPeggio-3`: un tentativo `image_gen.imagegen`; la forma resta a P, diversa dal riferimento. Inutilizzabile; nessuna nuova versione.
+- Nessun rettangolo applicato: `tatuaggio/rettangoli.json` è vuoto. Script deterministico `tatuaggio/componi.mjs`, SHA-256 `a7251ae945290661665b5728456755e14722a73675d915764bea0ce86de56dda`. Nessuna verifica di identità esterna applicabile, perché non è stata prodotta alcuna composizione.
+- Nessuna nuova versione, anteprima di versione o copia corretta da produrre; le copie della fase 1 restano il confronto. I ritagli dei due tentativi sono nella pagina di giudizio.
+
+I file integrali dei tentativi sono nelle uscite locali dello strumento `image_gen.imagegen`, rispettivamente `exec-f9aedb81-e8f8-4ceb-86d7-da971d473cc3.png` (SHA-256 `ed10bfb08326bffa4441ce21c6504e15acd391b72622c31d0bf1a330e9acadf`) ed `exec-5dfc953e-ad73-4b60-89ce-fa3571f7cc89.png` (SHA-256 `6d3fde89bed14fecfbef71bb967c2944ff21ad0b3def45786276e60f39de4a31`).
+
+Verifiche: `git diff --check` senza errori (Git segnala una conversione CRLF su un file altrui); `python scripts/check-rules.py` verde; `python scripts/check-links.py` segnala i 22 link rotti preesistenti. Lo script di composizione si avvia con la lista vuota; non è stato esercitato su una composizione reale.
+
 Giudizio del proprietario: In attesa.
