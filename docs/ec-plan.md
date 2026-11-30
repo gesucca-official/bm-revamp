@@ -1,0 +1,98 @@
+# Piano EC-0 — Progetto dell'economia
+
+Scritto il 30 novembre 2026, a banco fra il proprietario e la regia dell'economia, e approvato dal proprietario lo stesso giorno («Approvo»). È il piano di
+[EC-0](product-roadmap.md#ec--economia) della roadmap del prodotto. **Solo piano:** non introduce regole attive (R00 del
+[regolamento](game-rules.md)). Il metodo è quello di [orchestrazione-lavoro.md](orchestrazione-lavoro.md); le verifiche si scelgono
+dalla [tabella delle aree](aree-protette.md).
+
+> **Ripartenza** (aggiornata il 30 novembre 2026). La aggiorna chi chiude un blocco e la regia a ogni decisione.
+>
+> - **In vigore:** confini di [E3](#decisioni): solo documenti e un simulatore indipendente, niente `server`, `client-web`,
+>   regolamento e documenti di set. Nomi delle valute: tappi e denti ([E2](#decisioni)).
+> - **In attesa:** nulla. Piano approvato dal proprietario il 30 novembre 2026 («Approvo»).
+> - **Prossimo:** EC-0a, il confronto dei sistemi di collezione dei giochi di carte digitali, che prepara la scelta dei jolly ([E1](#decisioni), punto 2).
+> - **Decisioni da leggere:** E1–E3.
+
+## Obiettivo e chiusura
+
+Prima di scrivere una riga di inventario o di negozio (EC-1, EC-2), l'economia si decide sulla carta e si prova con un simulatore,
+con la stessa cultura del banco di misura del Set Base: i numeri prima, l'implementazione dopo.
+
+**Criterio di chiusura di EC-0:**
+
+- il **modello dell'economia** ha una versione e dice tutti i numeri: entrate e uscite di tappi e denti, buste, jolly, tetti,
+  prezzi, ricompense della carriera e buste speciali di Sergio e Duccio;
+- il **simulatore**, coi parametri del modello, mostra raggiunto l'obiettivo free to play di [E1](#decisioni), con le ipotesi di
+  gioco dichiarate;
+- sono scritte le **consegne** a CA-0f (ricompense della carriera e tetti che il motore deve far rispettare) e a EC-1 (che cosa
+  il registro dei movimenti deve saper rappresentare).
+
+## Confini e dipendenze
+
+- **Dipende da** C5 (chiusa il 30 novembre 2026) e SB-28 (Set Base 1.0 nella partita viva): soddisfatte. Le rarità del set sono quelle
+  di D137 del Set Base (42 C, 56 NC, 18 R, 7 P).
+- **Scrive solo in:** `docs/ec-plan.md`, `docs/economia/`, `docs/reports/ec/`, `tools/economia/`; più, per EC-0c, una riga nuova nella
+  tabella delle aree e il comando in `CONTRIBUTING.md`, e la riga dell'economia in «Filoni attivi» dell'[indice](README.md#filoni-attivi).
+- **Non tocca** `server/`, `client-web/`, il regolamento, i documenti di set, il catalogo, i piani degli altri filoni.
+- **Chi aspetta EC-0:** CA-0f (motore delle carriere, ricompense protette dal farming), EC-1, EC-2, CA-5.
+
+## Ingressi già decisi
+
+Non si riscrivono qui: si leggono.
+
+- Roadmap del prodotto: D8 (jolly sì), D9 (soldi veri fuori dall'implementazione), D10 (due valute), D16 (ricompense piene alla prima
+  vittoria, ridotte dopo), D17–D18 (starter avanzati, Sergio e Duccio solo da busta), D20 (buste speciali coi personaggi),
+  [domande aperte](product-roadmap.md#domande-aperte) 2, 8 e 9.
+- Set Base: D137 (rarità P «come la mythic rarity di mtga», frequenza nelle buste e jolly da progettare qui).
+- Campagna principale: [forma delle ricompense](design/carriere/principale.md) decisa il 14 novembre 2026 (carta a scelta alla prima
+  vittoria di un nodo, busta allo sblocco del PvP, busta e valuta al primo finale) e sconfitte che aprono un ramo.
+
+## Blocchi
+
+| Blocco | Cosa | Passo | Stato |
+|---|---|---|---|
+| EC-0a | Confronto dei sistemi di collezione dei giochi di carte digitali | diretto | prossimo |
+| EC-0b | Modello dell'economia 0.1 | a banco | — |
+| EC-0c | Simulatore indipendente | diretto | — |
+| EC-0d | Taratura coi numeri, consegne a CA-0f ed EC-1, chiusura | con proposta | — |
+
+### EC-0a — Confronto dei sistemi di collezione
+
+Il proprietario vuole decidere i jolly confrontando come lo fanno i migliori giochi di carte collezionabili digitali ([E1](#decisioni),
+punto 2). Un rapporto, `docs/reports/ec/ec-0a.md`, con fonti citate, su almeno: Magic: The Gathering Arena, Hearthstone, Legends of
+Runeterra, Marvel Snap, Pokémon TCG Pocket, Gwent; altri solo se aggiungono un meccanismo diverso.
+
+Per ciascuno, in forma confrontabile: valute e come si guadagnano, composizione delle buste e garanzie (pity), rarità più alta e sua
+frequenza, jolly o crafting (fonti, tassi, conversione dei doppioni), protezione dai doppioni, tetti giornalieri e missioni, tempo
+stimato per un mazzo competitivo per chi non paga, critiche note dei giocatori. Poi, per il nostro gioco (mazzi da 20 carte con 2 copie
+per R02, 123 carte, 7 personaggi P, Sergio e Duccio solo da busta, niente scambi): due o tre combinazioni candidate di fonti dei jolly,
+con pro, contro e cosa il simulatore dovrà misurare per sceglierle. Nessuna decisione: la prende il proprietario in EC-0b.
+
+**Fatto quando:** il rapporto c'è, ogni dato ha una fonte con data, e le combinazioni candidate sono confrontate sugli stessi criteri.
+
+### EC-0b — Modello dell'economia 0.1
+
+A banco, regia e proprietario. Scrive `docs/economia/modello.md`, con versione e storia delle revisioni, a partire da EC-0a. Contiene:
+fonti di jolly scelte; contenuto e prezzo delle buste, garanzie e frequenza della P; buste speciali di Sergio e Duccio e che cosa si
+riceve col personaggio per giocare subito la sua mini-carriera (domanda aperta 8 della roadmap); entrate di tappi (partite, missioni
+giornaliere, carriera) e di denti (vie «più ostiche», per D10); tetti contro il farming; ricompense degli achievement (domanda 9);
+**definizione misurabile di «tier 2»** per l'obiettivo di [E1](#decisioni); numeri provvisori, da tarare in EC-0d.
+
+### EC-0c — Simulatore indipendente
+
+Script Python in `tools/economia/`, senza dipendenze dal server ([E1](#decisioni), punto 4). Legge i parametri del modello da un file
+di dati e rarità e conteggi del set dal documento del set; simula giocatori con profili dichiarati (minuti al giorno, tasso di
+vittoria, carriera finita o no) e misura guadagno medio al giorno e tempo per ogni traguardo, con seme e più ripetizioni. Test propri
+e una riga nuova nella tabella delle aree. Dettaglio quando è il prossimo.
+
+### EC-0d — Taratura e chiusura
+
+Titolo: numeri tarati col simulatore fino all'obiettivo di E1, modello 1.0, consegne a CA-0f ed EC-1, rapporto di chiusura.
+
+## Decisioni
+
+| # | Data | Decisione | Fonte |
+|---|---|---|---|
+| E1 | 30 novembre 2026 | Avvio di EC-0, con le risposte del proprietario alle domande della regia. 1. **Obiettivo free to play** (idee «buttate lì», da precisare in EC-0b): «una volta finite le carriere uno dovrebbe avere un mazzo per poter farmare currency, e farmando tutti i giorni le "quest" o qualunque cosa inventeremo uno dovrebbe potersi sbustare o craftare almeno un tier 2 in una settimana». 2. **Jolly:** «questa cosa andrebbe brainstormata mettendo a confronto come lo fanno i giochi di carte collezionabili digitali migliori, e decidere quale sistema o quale combinazione di sistemi si adatti meglio al nostro gioco»: da qui EC-0a. 3. Nomi delle valute: E2. 4. **Simulatore:** «una cosa indipendente per ora». | proprietario, in sessione |
+| E2 | 30 novembre 2026 | **Nomi delle valute** (domanda aperta 4 della roadmap): la scarsa sono i **tappi**, «quelli a corona delle bottiglie di birra»; la forte sono i **denti**, «rotti recuperati agli avversari delle risse». | proprietario, in sessione |
+| E3 | 30 novembre 2026 | Confini di EC-0: solo documenti e un simulatore indipendente, nei percorsi di «Confini e dipendenze»; niente `server`, `client-web`, regolamento, documenti di set e catalogo. | proposta della regia; piano approvato dal proprietario: «Approvo» |

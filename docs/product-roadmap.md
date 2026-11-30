@@ -399,7 +399,7 @@ Del 10 novembre 2026, nella conversazione che ha prodotto questa roadmap, salvo 
    dover toccare le rarità dopo il congelamento del set. È l'unico punto di questa roadmap che toccherebbe un piano in corso.
 2. **Jolly:** quali delle quattro fonti candidate, e se comprabili con la valuta forte (EC-0).
 3. **Durata della campagna principale** e del percorso fino allo sblocco del PvP.
-4. **Nomi delle due valute.**
+4. **Nomi delle due valute:** decisa il 30 novembre 2026, tappi e denti ([E2 del piano EC-0](ec-plan.md#decisioni)).
 5. **Superboss:** bara apertamente, come raccomanda la regia, o in modo nascosto?
 6. **Soglia di giocatori** per aprire la classifica (PV-2).
 7. **Hosting di DE-1,** scelto all'avvio dopo aver riverificato le offerte gratuite.
