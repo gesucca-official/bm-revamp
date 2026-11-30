@@ -2,7 +2,7 @@
 
 Blocco del 30 novembre 2026, su [D85](../../set-base-decisioni.md) (1)–(9), D91 (2) e (5), [D220](../../set-base-decisioni.md) (2),
 D222 (1)–(2) e D229 (1)–(3); piano nel §4 della [ripresa](../../design/set-base/sb-30b-ripresa.md#4-piano-aggiornato-sostituisce-56-del-progetto).
-Passo diretto. Pool fermo: Set Base 1.0.4, regolamento 2.3, `Ruleset.LIVE`, i cinque starter vivi, stile della scheda per tutti.
+Passo diretto. **Accettata** il 30 novembre 2026 ([D231](../../set-base-decisioni.md#decisioni-del-proprietario)) con la via (a) della domanda 2: parametri della domanda 1, scala accettata, «Posto Fisso» invariato, celle da rileggere in V4. Pool fermo: Set Base 1.0.4, regolamento 2.3, `Ruleset.LIVE`, i cinque starter vivi, stile della scheda per tutti.
 
 ## Esito in breve
 
