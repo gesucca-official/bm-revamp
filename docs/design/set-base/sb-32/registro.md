@@ -6772,3 +6772,36 @@ Prompt preventivo nel commit `3b79e68`. Una generazione, nessun rifiuto o rilanc
 | Tentativi scartati | Nessuno. |
 | Controllo a 60 px e anomalie | Battimano e scoppio chiaro leggibili; mani unite vicino al volto avversario. Spirali e linee di movimento assenti; volto avversario riconoscibile, nessun cappuccio evidente. |
 | Giudizio del proprietario | In attesa. |
+
+## Chiusura del lotto 7
+
+30 novembre 2026. Dopo quattro giri di correzione e tre ritocchi locali, alla rassegna della regia il proprietario approva anche le tre versioni ancora senza giudizio (STORDIAMOTI 5, Furto con Destrezza 5, Estrema Fretta di Alcolizzarsi 4): «Approvo, chiudi» ([D221](../../../set-base-decisioni.md#decisioni-del-proprietario)). Versioni scelte:
+
+| Carta | bindingName | Versione | Anteprima |
+|---|---|---:|---|
+| GABBIANO, DUNQUE VOLIAMOTI | `bruiser.SeagullFly` | 1 | [WebP](anteprime/bruiser.SeagullFly.webp) |
+| ORMALE GUARIAMOTI | `bruiser.HealingBlow` | 2 | [WebP](anteprime/bruiser.HealingBlow-2.webp) |
+| AMMALIAMOTI DI BOTTE | `bruiser.SickeningBlow` | 2 | [WebP](anteprime/bruiser.SickeningBlow-2.webp) |
+| STORDIAMOTI HO DETTO | `bruiser.StunningBlow` | 5 | [WebP](anteprime/bruiser.StunningBlow-5.webp) |
+| PERMESSO SCUSA PUOI SMETTERLA | `bruiser.BadEducation` | 2 | [WebP](anteprime/bruiser.BadEducation-2.webp) |
+| GENTILE IL TUO CAREZZO | `bruiser.CantFeelAnything` | 1 | [WebP](anteprime/bruiser.CantFeelAnything.webp) |
+| Svegliaaah! | `base.com.AcquaInFaccia` | 6 | [WebP](anteprime/base.com.AcquaInFaccia-6.webp) |
+| Estasi da Coca Etilene | `base.com.EstasiDaCocaEtilene` | 2 | [WebP](anteprime/base.com.EstasiDaCocaEtilene-2.webp) |
+| Ce l'Hai Due Spicci? | `base.com.BeggingMoney` | 2 | [WebP](anteprime/base.com.BeggingMoney-2.webp) |
+| Due Dita in Gola | `base.com.DueDitaInGola` | 1 | [WebP](anteprime/base.com.DueDitaInGola.webp) |
+| Riprendere Fiato | `base.com.SecondoFiato` | 2 | [WebP](anteprime/base.com.SecondoFiato-2.webp) |
+| Fasciatura d'Emergenza | `base.com.FasciaturaColFazzolettaccio` | 2 | [WebP](anteprime/base.com.FasciaturaColFazzolettaccio-2.webp) |
+| Sgambetto | `base.com.Sgambetto` | 1 | [WebP](anteprime/base.com.Sgambetto.webp) |
+| Mano Lesta | `base.com.ManoLesta` | 2 | [WebP](anteprime/base.com.ManoLesta-2.webp) |
+| Afferrare | `com.Grab` | 3 | [WebP](anteprime/com.Grab-3.webp) |
+| Furto con Destrezza | `com.Steal` | 5 | [WebP](anteprime/com.Steal-5.webp) |
+| Scatto Repentino | `base.com.ShuffleFeet` | 1 | [WebP](anteprime/base.com.ShuffleFeet.webp) |
+| Foratone da 28 | `base.com.MattoneDelCantiere` | 3 | [WebP](anteprime/base.com.MattoneDelCantiere-3.webp) |
+| Estrema Fretta di Alcolizzarsi | `base.com.RincorsaDalMarciapiede` | 4 | [WebP](anteprime/base.com.RincorsaDalMarciapiede-4.webp) |
+| Tecnica del Carapace Mentale | `base.com.TartarugaSulMarciapiede` | 1 | [WebP](anteprime/base.com.TartarugaSulMarciapiede.webp) |
+| Denti Stretti | `base.com.DentiStretti` | 1 | [WebP](anteprime/base.com.DentiStretti.webp) |
+| Sputo nel Posacenere | `base.com.SputoDaPosacenere` | 2 | [WebP](anteprime/base.com.SputoDaPosacenere-2.webp) |
+| Spintone | `base.com.Spintone` | 5 | [WebP](anteprime/base.com.Spintone-5.webp) |
+| Coccio di Bottiglia | `base.com.CoccioDiBottiglia` | 2 | [WebP](anteprime/base.com.CoccioDiBottiglia-2.webp) |
+
+Originali scelti verificati presenti in `originali/`, fuori da git; anteprime 512×512 WebP qualità 80. Nota della regia per la passata di omogeneità (D206): Tecnica del Carapace Mentale 1 doveva stare sul marciapiede, ma lo sfondo si legge come l’interno del bar. Nessuna integrazione nell’atlante in questo lotto. Nessun comportamento di gioco o atteso modificato.
