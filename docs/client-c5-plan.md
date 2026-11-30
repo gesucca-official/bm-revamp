@@ -6,9 +6,9 @@ versione 64. C0–C4 sono chiuse ([piano C4](client-c4-plan.md)). Stato corrente
 > **Ripartenza** (aggiornata il 27 novembre 2026, dopo la consegna di C5-1). La aggiorna chi chiude un blocco e la regia a ogni decisione ([metodo](orchestrazione-lavoro.md#avvio-di-un-filone)).
 >
 > - **In vigore:** C5 ridotta ([D1](#decisioni-del-proprietario)): regressione completa, un passaggio di correzione, guida di avvio, rapporto. Senza la prova umana C. C5-1 accettato ([D2](#decisioni-del-proprietario)): R23 e R25 sono limiti di 750×292.
-> - **In corso:** nessun blocco.
+> - **In corso:** C5-2, proposta consegnata ([rapporto](reports/client-c5/c5-2.md#proposta)).
 > - **Prossimo:** C5-2, correzione degli strumenti per R21, R22 e R24 (con proposta). Poi la chiusura di C5 da parte del proprietario.
-> - **In attesa:** il via del proprietario a C5-2. C5-2 e l'ingresso dei lotti di SB-32 nell'atlante non girano insieme: chi parte prima finisce le sue verifiche.
+> - **In attesa:** la decisione del proprietario sulla proposta di C5-2 (D3). C5-2 e l'ingresso dei lotti di SB-32 nell'atlante non girano insieme: chi parte prima finisce le sue verifiche.
 > - **Decisioni da leggere:** D2, D1; [D16 del piano C4](client-c4-plan.md#decisioni-del-proprietario) (metodo delle verifiche); [D1 della roadmap del prodotto](product-roadmap.md#decisioni-del-proprietario).
 
 ## Obiettivo
@@ -38,7 +38,7 @@ rifà le proprie verifiche (`Size` e quelle grafiche); non riapre C5.
 | Blocco | Contenuto | Passo | Stato |
 |---|---|---|---|
 | C5-1 | Consolidamento: matrice completa, attribuzione dei rossi, guida di avvio provata da checkout, rapporto | diretto, con STOP sui blocchi | **accettato** il 27 novembre 2026 ([D2](#decisioni-del-proprietario), [rapporto](reports/client-c5/c5-1.md)) |
-| C5-2 | Correzione degli strumenti per R21, R22 e R24, un solo passaggio, con controllo mirato | con proposta (strumenti condivisi) | da avviare |
+| C5-2 | Correzione degli strumenti per R21, R22 e R24, un solo passaggio, con controllo mirato | con proposta (strumenti condivisi) | proposta consegnata il 30 novembre 2026, in attesa della decisione ([rapporto](reports/client-c5/c5-2.md)) |
 
 ### C5-1 — Consolidamento
 
