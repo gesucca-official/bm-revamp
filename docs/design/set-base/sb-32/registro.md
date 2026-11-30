@@ -7360,3 +7360,46 @@ La maschera rosa è stata provata e scartata su indicazione della regia: sotto l
 Verifiche: `git diff --check` senza segnalazioni; `python scripts/check-rules.py` verde; `python scripts/check-links.py` segnala i 22 link rotti preesistenti, nessuno nuovo. Pagina: 125 classi e 250 immagini presenti, sintassi JavaScript verificata.
 
 Giudizio del proprietario: In attesa.
+
+## Passata di omogeneità — fase 2 (D227)
+
+Audit sui dodici originali scelti; il riferimento ha SHA-256 `07a0170824c935625c3af8fd491a196cf6ce5efe61b12c3ffc5a9fe94ab80779`. In corso: prompt prima delle modifiche; giudizio visivo del proprietario da acquisire.
+
+| Classe e versione | Lato destro visibile | Posizione | Forma conforme | Esito |
+|---|---|---|---|---|
+| `base.character.Rocco-3` | sì | destra | no, due punti | da correggere |
+| `base.rocco.Capocciata-2` | sì | destra | sì | ok |
+| `base.rocco.EAllora-3` | sì | destra | sì | ok |
+| `base.rocco.Incassare` | sì | destra | sì | ok |
+| `base.rocco.NeHoPreseDiPeggio-3` | sì | destra | no, forma incompleta | da correggere |
+| `base.rocco.NoccheSbucciate-5` | sì | destra | no, punto mancante | da correggere |
+| `base.rocco.PrimaIo-3` | sì | destra | sì | ok |
+| `base.rocco.TeLoSpiegoIo-3` | sì | destra | sì | ok |
+| `base.rocco.TestaDura-2` | sì | destra | sì | ok |
+| `base.rocco.bound.AlzoLaVoce` | no, coperto | nessuno visibile | non valutabile | ok |
+| `base.rocco.bound.Colpetto-2` | sì | destra | sì | ok |
+| `base.rocco.bound.MiRialzo-4` | sì | destra | sì | ok |
+
+### Prompt di modifica
+
+Un solo originale allegato per richiesta. Strumento previsto: `image_gen.imagegen`; data: 2026-11-30. Hash calcolato sui byte UTF-8 del solo testo nel blocco, senza newline finale.
+
+**`base.character.Rocco-3`** — promptSha256: `198d8692c1bc4f2df3ee3033093bf84e2a61df7d2faccbdd0d20803efd7d0950`
+
+```text
+Edit only the neck area of the man in the attached original. Remove the extra dot and redraw the tattoo on the RIGHT side of his own neck (his right; the viewer's left when he faces the viewer). The tattoo is a circle with a cross inside, with the left half of the circle and the left arm of the cross left out and the tip of the lower arm detached like a dot, so that it reads as a question mark. The curve opens to the right and is never mirrored. This is his only tattoo. Keep everything else in the image unchanged.
+```
+
+**`base.rocco.NeHoPreseDiPeggio-3`** — promptSha256: `2a268097fa495e6dcab2fa886b8b246f687ce78e5b8ad33d09028d9d2979cf4d`
+
+```text
+Edit only the neck area of the man in the attached original. Redraw the tattoo on the RIGHT side of his own neck (his right; the viewer's left when he faces the viewer). The tattoo is a circle with a cross inside, with the left half of the circle and the left arm of the cross left out and the tip of the lower arm detached like a dot, so that it reads as a question mark. The curve opens to the right and is never mirrored. This is his only tattoo. Keep everything else in the image unchanged.
+```
+
+**`base.rocco.NoccheSbucciate-5`** — promptSha256: `44df42d0411c78f4ae6e96d034ab39762328c7fc35a481f68fe8ab188c9adeac`
+
+```text
+Edit only the neck area of the man in the attached original. Redraw the tattoo and restore its detached dot on the RIGHT side of his own neck (his right; the viewer's left when he faces the viewer). The tattoo is a circle with a cross inside, with the left half of the circle and the left arm of the cross left out and the tip of the lower arm detached like a dot, so that it reads as a question mark. The curve opens to the right and is never mirrored. This is his only tattoo. Keep everything else in the image unchanged.
+```
+
+Giudizio del proprietario: In attesa.
