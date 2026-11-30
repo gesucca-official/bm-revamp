@@ -5,17 +5,18 @@ Scritto il 20 novembre 2026, a banco fra il proprietario e la regia delle carrie
 regole attive (R00 del [regolamento](game-rules.md)). Il metodo è quello di [orchestrazione-lavoro.md](orchestrazione-lavoro.md); le
 verifiche si scelgono dalla [tabella delle aree](aree-protette.md).
 
-> **Ripartenza** (aggiornata il 26 novembre 2026). La aggiorna chi chiude un blocco e la regia a ogni decisione.
+> **Ripartenza** (aggiornata il 30 novembre 2026). La aggiorna chi chiude un blocco e la regia a ogni decisione.
 >
 > - **In vigore:** confini di [DC1](#decisioni): niente `client-web` e `server` fino a C5, SB-30 ed EC-0. Regolamento **2.3** con i
 >   modificatori di incontro (R08a) e Set Base 1.0.4 (CA-0e); il [catalogo dei modificatori](carriere/modificatori.md) 0.1 dice quelli
 >   concreti. Nessuna partita li applica fino a CA-0f. Le storie restano nel [serbatoio](design/carriere/README.md), senza valore normativo ([DC4](#decisioni)).
 >   Il [prototipo](design/carriere/prototipo.md) (CA-0a) resta il posto dove provare le storie; il formato è il
 >   [formato delle carriere 0.2](carriere/formato.md) (CA-0b, CA-0e).
-> - **In attesa:** nulla.
+> - **In attesa:** revisione della [proposta di CA-0g](reports/ca/ca-0g.md) (proposta consegnata il 30 novembre 2026), domande 1–5.
 > - **Prossimo:** la parte di strumento di CA-0 è finita (CA-0c: `tools/carriere/`; CA-0d: pacchetti versionati con impronte in
 >   `tools/carriere/pacchetti/`, [rapporto](reports/ca/ca-0d.md)). **CA-0e chiuso** il 26 novembre 2026 ([DC8](#decisioni)).
->   CA-0f aspetta SB-30, che nel Set Base viene dopo i lotti di SB-32 e C5, ed EC-0, non ancora partito; CA-0g aspetta C5.
+>   CA-0f aspetta SB-30, che nel Set Base viene dopo i lotti di SB-32 e C5, ed EC-0, non ancora partito; CA-0g, sbloccato dalla chiusura
+>   di C5 il 30 novembre 2026, ha la proposta consegnata e aspetta la decisione.
 > - **Fuori dal piano, nel serbatoio:** dialoghi della campagna principale completi e mockup alla 0.3.7 sui dialoghi veri
 >   ([riga](product-roadmap.md#lavori-anticipati)); illustrazioni approvate e adottate dal prototipo il 21 novembre 2026, con i
 >   ripieghi dell'[elenco](design/carriere/illustrazioni.md#campagna-principale) per le espressioni che non si generano; secondo giro delle
@@ -54,7 +55,7 @@ contro computer, progressi e achievement salvati lato server. Il tutorial vero �
 | [CA-0d](#ca-0d--pacchetto-delle-carriere) | Pacchetto JSON con versione e impronte, controllato come `check-rules.py` controlla le carte | dopo CA-0c | diretto | **Chiuso** il 21 novembre 2026 ([rapporto](reports/ca/ca-0d.md)) |
 | [CA-0e](#ca-0e--modificatori-di-incontro) | Modificatori di incontro nel regolamento, con la precedenza di R00 | dopo SB-28 | con proposta | Proposta decisa ([DC5](#decisioni)); **Chiuso** il 26 novembre 2026 ([rapporto](reports/ca/ca-0e.md), [DC8](#decisioni)) |
 | CA-0f | Motore lato server: progressi, segni, achievement, ricompense protette dal farming | dopo SB-30 ed EC-0 | con proposta | — |
-| CA-0g | Scena di dialogo e bacheca nella shell React, banco della fluidità nel client | dopo C5 | a fasi | — |
+| [CA-0g](#ca-0g--client-delle-carriere) | Scena di dialogo e bacheca nella shell React, banco della fluidità nel client | dopo C5 | con proposta, poi a fasi | **Proposta consegnata** il 30 novembre 2026 ([rapporto](reports/ca/ca-0g.md)): in attesa della decisione del proprietario |
 
 ### CA-0b — Formato delle carriere 0.1
 
@@ -124,6 +125,17 @@ Mazzo. Attuata il 26 novembre 2026 dopo la chiusura di SB-34 ([DC6](#decisioni),
 1.0.4 (solo il regolamento richiesto), [catalogo dei modificatori](carriere/modificatori.md) 0.1 coi sei della principale, formato 0.2, strumento che
 risolve e controlla i modificatori, pacchetti di forma 2 con principale alla versione 2 ([attuazione](reports/ca/ca-0e.md#attuazione)). **Chiuso** il 26 novembre 2026
 dopo la revisione della regia ([DC8](#decisioni), [chiusura](reports/ca/ca-0e.md#chiusura)).
+
+### CA-0g — Client delle carriere
+
+**Risultato:** la mini-carriera «prova» si gioca nella shell React con la scena di dialogo e la bacheca del prototipo, e il banco della
+fluidità gira nel client. Progressi lato server e partite vere contro computer restano a CA-0f. Sbloccato dalla chiusura di C5 (30
+novembre 2026), che chiude anche il confine di [DC1](#decisioni) su `client-web` per questo blocco, dopo la decisione sulla proposta.
+
+**Stato:** proposta consegnata il 30 novembre 2026 ([rapporto](reports/ca/ca-0g.md)): otto fasi G0–G7, dalla estrazione del motore in
+`tools/carriere` alla chiusura con la prova del proprietario; interruttore di build spento nella build di DE-1; pacchetti importati alla
+build dietro una fonte sostituibile da CA-0f; salvataggio locale provvisorio e partite simulate; regola di `Size` a parte per gli asset
+delle carriere e font OFL solo nella loro parte. **In attesa:** decisione del proprietario sulle domande 1–5 del rapporto.
 
 ## Decisioni
 
