@@ -6829,7 +6829,7 @@ Originali scelti verificati presenti in `originali/`, fuori da git; anteprime 51
 | Tentativi scartati | Nessuno. |
 | Controllo a 60 px | Bicchiere e arancia leggibili; mozzicone e ghiaccio minuti. |
 | Anomalie visive | Bicchiere unico e coerente, fetta d'arancia a cavallo del bordo e mozzicone nel liquido; gamba della sedia vicina al margine. Nessuna persona o mano, testo, etichetta o marca visibile. Nessuna ripresa evidente di uomo, cornice o foglio di card.png. |
-| Giudizio del proprietario | In attesa. |
+| Giudizio del proprietario | le altre mi piacciono |
 
 ### Bionda da 66, Calda
 
@@ -6849,7 +6849,7 @@ Originali scelti verificati presenti in `originali/`, fuori da git; anteprime 51
 | Tentativi scartati | Nessuno. |
 | Controllo a 60 px | Bottiglia e livello della birra leggibili; gocce minute. |
 | Anomalie visive | Bottiglia unica aperta, senza etichetta, con liquido a circa metà e gocce esterne. Nessuna persona o mano, scritta o marca. Nessuna ripresa evidente di elementi di card.png. |
-| Giudizio del proprietario | In attesa. |
+| Giudizio del proprietario | le altre mi piacciono |
 
 ### Doppio Malto da Discount
 
@@ -6869,7 +6869,7 @@ Originali scelti verificati presenti in `originali/`, fuori da git; anteprime 51
 | Tentativi scartati | Nessuno. |
 | Controllo a 60 px | Bottiglia verde intera leggibile; crepa sul fondo poco evidente. |
 | Anomalie visive | Bottiglia unica verde, collo intero e crepa alla base con perdita; non è una bottiglia spezzata. Nessuna persona o mano, testo, etichetta o marca. Nessuna ripresa evidente di elementi di card.png. |
-| Giudizio del proprietario | In attesa. |
+| Giudizio del proprietario | le altre mi piacciono |
 
 ### Mescolone Micidiale
 
@@ -6889,7 +6889,7 @@ Originali scelti verificati presenti in `originali/`, fuori da git; anteprime 51
 | Tentativi scartati | Nessuno. |
 | Controllo a 60 px | Caraffa e tre strati colorati leggibili; bolle minute. |
 | Anomalie visive | Caraffa unica panciuta con collo stretto, tre strati, bolle e vapore. Etichette chiare sulle bottiglie di sfondo, senza testo decifrabile; nessuna persona o mano, marca o scritta leggibile. Nessuna ripresa evidente di elementi di card.png. |
-| Giudizio del proprietario | In attesa. |
+| Giudizio del proprietario | mescolone non mi piace, lo rifarei come un cocktail mefitico in un bicchiere di plastica |
 
 ### Amaro nel Bicchiere di Plastica
 
@@ -6909,7 +6909,7 @@ Originali scelti verificati presenti in `originali/`, fuori da git; anteprime 51
 | Tentativi scartati | Nessuno. |
 | Controllo a 60 px | Bicchiere chiaro deformato e liquido scuro leggibili. |
 | Anomalie visive | Bicchiere unico a coste, parete schiacciata e liquido scuro. Nessuna persona o mano, testo, etichetta o marca. Nessuna ripresa evidente di elementi di card.png. |
-| Giudizio del proprietario | In attesa. |
+| Giudizio del proprietario | amaro non può essere pieno fino all'orlo |
 
 ### Espresso della Macchinetta
 
@@ -6929,7 +6929,7 @@ Originali scelti verificati presenti in `originali/`, fuori da git; anteprime 51
 | Tentativi scartati | Nessuno. |
 | Controllo a 60 px | Bicchierino sotto l'erogatore leggibile; getto e vapore sottili. |
 | Anomalie visive | Bicchierino unico sotto un erogatore, forma coerente; viti a croce della macchina, nessun display o tasto. Nessuna persona o mano, testo, etichetta o marca. Nessuna ripresa evidente di elementi di card.png. |
-| Giudizio del proprietario | In attesa. |
+| Giudizio del proprietario | le altre mi piacciono |
 
 ### Kebab Abbandonato
 
@@ -6949,7 +6949,7 @@ Originali scelti verificati presenti in `originali/`, fuori da git; anteprime 51
 | Tentativi scartati | Nessuno. |
 | Controllo a 60 px | Rotolo farcito e alluminio leggibili; ingredienti minuti. |
 | Anomalie visive | Un rotolo di kebab parzialmente avvolto nell'alluminio sulla seduta della sedia, con ripieno e frammenti caduti. Nessuna persona o mano, testo, etichetta o marca. Nessuna ripresa evidente di elementi di card.png. |
-| Giudizio del proprietario | In attesa. |
+| Giudizio del proprietario | le altre mi piacciono |
 
 ### Acqua Minerale Sgasata
 
@@ -6969,7 +6969,7 @@ Originali scelti verificati presenti in `originali/`, fuori da git; anteprime 51
 | Tentativi scartati | Nessuno. |
 | Controllo a 60 px | Bottiglia aperta e schiacciata leggibile; acqua poco contrastata. |
 | Anomalie visive | Bottiglia unica di plastica con collo filettato aperto, parete schiacciata e fondo lobato; manca il tappo. Nessuna persona o mano, testo, etichetta o marca. Nessuna ripresa evidente di elementi di card.png. |
-| Giudizio del proprietario | In attesa. |
+| Giudizio del proprietario | le altre mi piacciono |
 
 ### Guanti da Officina
 
@@ -6989,7 +6989,7 @@ Originali scelti verificati presenti in `originali/`, fuori da git; anteprime 51
 | Tentativi scartati | Nessuno. |
 | Controllo a 60 px | Coppia di guanti leggibile; singole dita poco separate. |
 | Anomalie visive | Due guanti vuoti con polsini aperti, dita piegate e parzialmente sovrapposte; non emergono mani o persone. Nessun testo, etichetta o marca. Nessuna ripresa evidente della mano di card.png. |
-| Giudizio del proprietario | In attesa. |
+| Giudizio del proprietario | le altre mi piacciono |
 
 ### Giubbotto di Finta Pelle
 
@@ -7009,7 +7009,7 @@ Originali scelti verificati presenti in `originali/`, fuori da git; anteprime 51
 | Tentativi scartati | Nessuno. |
 | Controllo a 60 px | Giubbotto vuoto sulla sedia leggibile; usura minuta. |
 | Anomalie visive | Giubbotto vuoto con due maniche, zip e bottoni, appoggiato allo schienale; nessuna persona o mano. Nessun testo, etichetta o marca. Nessuna ripresa evidente di elementi di card.png. |
-| Giudizio del proprietario | In attesa. |
+| Giudizio del proprietario | le altre mi piacciono |
 
 ### Casco da Cantiere
 
@@ -7029,7 +7029,7 @@ Originali scelti verificati presenti in `originali/`, fuori da git; anteprime 51
 | Tentativi scartati | Nessuno. |
 | Controllo a 60 px | Casco chiaro e visiera leggibili; ammaccatura visibile. |
 | Anomalie visive | Casco unico con visiera, nervature e ammaccatura laterale. Etichette sulle bottiglie di sfondo, senza testo decifrabile; nessuna persona o mano, marca o scritta leggibile. Nessuna ripresa evidente di elementi di card.png. |
-| Giudizio del proprietario | In attesa. |
+| Giudizio del proprietario | le altre mi piacciono |
 
 ### Ghiaccio nel Tovagliolo
 
@@ -7049,7 +7049,7 @@ Originali scelti verificati presenti in `originali/`, fuori da git; anteprime 51
 | Tentativi scartati | Nessuno. |
 | Controllo a 60 px | Cubetti e involucro leggibili; gocce minute. |
 | Anomalie visive | Quattro cubetti dentro un involucro con gocce e pozza; l'involucro ha righe rosse e aspetto di stoffa anziché carta bianca semplice. Nessuna persona o mano, lettera, etichetta o marca. Nessuna ripresa evidente di elementi di card.png. |
-| Giudizio del proprietario | In attesa. |
+| Giudizio del proprietario | le altre mi piacciono |
 
 ### Santino di San Briaco
 
@@ -7069,7 +7069,7 @@ Originali scelti verificati presenti in `originali/`, fuori da git; anteprime 51
 | Tentativi scartati | Nessuno. |
 | Controllo a 60 px | Santino e aureola leggibili; volto minuto. |
 | Anomalie visive | Un santino rettangolare piegato incastrato nella cornice dello specchio; unico volto quello stampato del santo barbuto con aureola ocra. Nessuna persona o mano nella scena. Etichette sfocate sulle bottiglie riflesse; nessun testo o marca decifrabile. Il ritratto e il bordo del santino sono richiesti; nessuna ripresa evidente dell'uomo o della cornice da gioco di card.png. |
-| Giudizio del proprietario | In attesa. |
+| Giudizio del proprietario | le altre mi piacciono |
 
 ### Grappa della Casa
 
@@ -7089,7 +7089,7 @@ Originali scelti verificati presenti in `originali/`, fuori da git; anteprime 51
 | Tentativi scartati | Nessuno. |
 | Controllo a 60 px | Bottiglia e bicchierino distinti; liquido trasparente poco evidente. |
 | Anomalie visive | Bottiglia unica trasparente con tappo di sughero e bicchierino separato, entrambi senza etichetta; bottiglia non riempita fino al collo. Etichette sulle bottiglie di sfondo, senza testo decifrabile; nessuna persona o mano, marca o scritta leggibile. Nessuna ripresa evidente di elementi di card.png. |
-| Giudizio del proprietario | In attesa. |
+| Giudizio del proprietario | le altre mi piacciono |
 
 ### Conto del Tavolo Sei
 
@@ -7109,7 +7109,7 @@ Originali scelti verificati presenti in `originali/`, fuori da git; anteprime 51
 | Tentativi scartati | Nessuno. |
 | Controllo a 60 px | Lunga striscia arrotolata e bicchieri leggibili; nessuna scritta. |
 | Anomalie visive | Striscia larga e continua con riccioli e rotolo, più simile a carta in rotolo che a scontrino stampato; quattro bicchieri con residui. Posacenere verde a sinistra simile a quello di card.png: possibile ripresa non richiesta della scena da tavolo. Nessuna persona o mano, testo, etichetta o marca. |
-| Giudizio del proprietario | In attesa. |
+| Giudizio del proprietario | le altre mi piacciono |
 
 ### Sigaretta Accesa
 
@@ -7129,7 +7129,7 @@ Originali scelti verificati presenti in `originali/`, fuori da git; anteprime 51
 | Tentativi scartati | Nessuno. |
 | Controllo a 60 px | Sigaretta e posacenere leggibili; brace minuta, fumo sottile. |
 | Anomalie visive | Una sigaretta accesa e un posacenere metallico ammaccato, con incavi e parete verde scrostata. Il colore e gli incavi ricordano il posacenere di card.png, benché qui appaia di latta: possibile ripresa dal riferimento. Nessuna persona o mano, testo, etichetta o marca. |
-| Giudizio del proprietario | In attesa. |
+| Giudizio del proprietario | le altre mi piacciono |
 
 ### Pasticca Abbandonata
 
@@ -7149,8 +7149,38 @@ Originali scelti verificati presenti in `originali/`, fuori da git; anteprime 51
 | Tentativi scartati | Nessuno. |
 | Controllo a 60 px | Volto e mano che copre leggibili; riflesso minuto, pillola non riconoscibile. |
 | Anomalie visive | Celestina con due braccia e due mani visibili, una sul bancone e una al volto; mano in primo piano molto grande. Tuta vinaccia/viola bruno anziché viola netto. Avventore anonimo a sinistra con possibile cappuccio abbassato. Etichette sulle bottiglie di sfondo, nessun testo o marchio decifrabile. Fra le dita solo un piccolo riflesso giallo-rosso: pillola, compressa o capsula non riconoscibile. card.png non allegato. |
-| Giudizio del proprietario | In attesa. |
+| Giudizio del proprietario | le altre mi piacciono |
 
 ### Verifiche del lotto 8
 
 Originali verificati identici byte per byte ai file restituiti; anteprime 512 × 512 px, WebP qualità 80. Verifiche: `git diff --check` verde; `python scripts/check-rules.py` verde; `python scripts/check-links.py` con gli stessi 22 link rotti del controllo preliminare sulla base `bb3ff3b`, nessuno nuovo (nessuno nel registro). Nessuna modifica a file normativi, codice, catalogo, atlante o client. Originali esclusi da git; nessun push. Lotto lasciato aperto, tutti i giudizi in attesa.
+
+
+### Primo giro di correzioni — Lotto 8 — 30 novembre 2026
+
+Giudizio del proprietario, riportato letteralmente:
+
+> mescolone non mi piace, lo rifarei come un cocktail mefitico in un bicchiere di plastica
+>
+> amaro non può essere pieno fino all'orlo
+>
+> le altre mi piacciono
+>
+
+Le altre quindici immagini sono approvate con «le altre mi piacciono». Due richieste, una per carta; suffisso -2, versioni precedenti conservate. Mescolone: nuova composizione con la prima immagine come riferimento stilistico; Amaro: correzione locale con il solo originale da correggere. Nessuna chiusura del lotto.
+
+#### com.items.MarvelousCocktail — versione 2
+
+Allegato unico: `originali/com.items.MarvelousCocktail.png`, SHA-256 `018ff12355ab9c6bb7fe9a61bd4ecb1858d4c1c022dc3d7d672612650b0e244d`.
+
+~~~text
+Use attachment 1 only as a reference for the hand-inked comic style, palette, painted texture and dive-bar setting. Create a new square opaque full-bleed illustration of a noxious-looking cocktail in one cheap, thin, translucent disposable plastic cup with horizontal ribs, a rolled lip and a slightly crumpled side, standing on the worn walnut bar counter. The cup is large and centred, seen from a slightly high three-quarter angle. Inside it, a murky cocktail swirls in sickly dull green, faded violet and cloudy amber, with a few unpleasant bubbles and a thin curling wisp of pale foul-looking vapour rising above it. Keep the liquid visibly below the rim and leave a clear empty band of cup above its surface. The plastic cup must be unmistakable at 60 pixels, with one coherent physically plausible shape. Do not retain the glass carafe, its narrow neck or its rounded belly. Keep the background dark, simple and less sharp, the restrained walnut, tobacco, dusty green and oxblood palette, irregular dark ink contours and worn print texture. One clear warm side light with a consistent cast shadow anchoring the cup. No people or hands, extra objects, labels, stickers, text, letters, numbers, logos, brands, watermarks, card frames or borders.
+~~~
+
+#### base.items.AmaroNelBicchiereDiPlastica — versione 2
+
+Allegato unico: `originali/base.items.AmaroNelBicchiereDiPlastica.png`, SHA-256 `18937efa1730834690f38afe563b826bffc60ab3db2d260db0000c3fc7a7d9d7`.
+
+~~~text
+Edit attachment 1 locally. Lower the dark brown herbal liqueur inside the white plastic cup to approximately half the cup's height. Show a clearly visible empty inner wall between the liquid surface and the rim, including at the crushed side, so the drink is unmistakably well below the brim. Keep the existing cup's outer shape, horizontal ribs, rolled rim and crushed side unchanged. Preserve the same cup size and position, bar table, background, composition, warm side lighting, cast shadow, colours, ink contours and painted texture. Do not add any object or alter the rest of the scene. Keep a square opaque full-bleed comic illustration, with no people, hands, text, labels, logos, watermarks or borders.
+~~~
