@@ -1,7 +1,7 @@
 # SB-30b — B5b2: il Difficile corretto sul set vivo
 
 Blocco del 30 novembre 2026, su [D220](../../set-base-decisioni.md) (1) e (5); piano nel §4 della
-[ripresa](../../design/set-base/sb-30b-ripresa.md#4-piano-aggiornato-sostituisce-56-del-progetto). Passo diretto.
+[ripresa](../../design/set-base/sb-30b-ripresa.md#4-piano-aggiornato-sostituisce-56-del-progetto). Passo diretto. **Accettata** il 30 novembre 2026 ([D222](../../set-base-decisioni.md#decisioni-del-proprietario)): domande 1–4 come raccomandato dalla regia.
 
 ## Esito in breve
 
