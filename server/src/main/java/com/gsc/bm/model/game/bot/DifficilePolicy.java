@@ -16,20 +16,23 @@ import java.util.Random;
 import java.util.Set;
 
 /**
- * D85/D91, SB-30b B5b, playground rules only: the Difficile. It sees what the Normale sees (no covered hand, no draw, no pending
- * move, D77 point 4) and looks two turns ahead on a {@link ViewTable} in forecast mode.
+ * D85/D91, SB-30b B5b and B5b2 (D220), playground rules, which are the live rules since D50: the Difficile. It sees what the
+ * Normale sees (no covered hand, no draw, no pending move, D77 point 4) and looks two turns ahead on a {@link ViewTable} in
+ * forecast mode.
  * <ol>
  *   <li>First the Normale's restriction of the current turn, unchanged ({@link TurnForecast#prefer}): safe first, a surely lethal
  *       hit if there is one, a draw rather than a loss (D77).</li>
  *   <li>Among the moves left, the value of an own move m1 is the worst case over the public threats of turn 1 (each hit an
  *       opponent shows face up and can pay, plus «no known move») and over the variants (order in a tied speed group, searches
- *       found or not), of the best own reply m2 from the hand left (plus the card found, when the variant says so), itself valued
- *       at its worst case over the threats shown at turn 2 and their variants.</li>
- *   <li>The value at the end of the horizon is {@link #evaluate}: simple, with declared weights; tuning is B6.</li>
+ *       found or not; B5b2: an own search whose announced card the own view knows in the deck is found), of the best own
+ *       reply m2 from the hand left (plus the card found, when the variant says so), itself valued at its worst case over the
+ *       threats shown at turn 2 and their variants.</li>
+ *   <li>The value at the end of the horizon is {@link #evaluate}: simple, with declared weights; tuning is B6. Since B5b2 the
+ *       own known hand has a value there, so a discard costs what the card would have been worth.</li>
  *   <li>The wrapped style breaks ties among the moves within {@link #TIE} of the best, so the personality stays.</li>
  * </ol>
- * It draws nothing from the Random itself; the wrapped style does, as with the Normale. With the live rules it is the wrapped
- * policy, like {@link LethalAwarePolicy}.
+ * It draws nothing from the Random itself; the wrapped style does, as with the Normale. With the archived 1.13 rules
+ * ({@link com.gsc.bm.model.game.Ruleset#LEGACY}, archived matches) it is the wrapped policy, like {@link LethalAwarePolicy}.
  * <p>
  * The catalog is the public text of the set's cards by binding: what a searched card does once found, the item a consumed one
  * creates. It is not hidden information. It is not Serializable (card text is not), so a game holding this policy cannot be
@@ -47,6 +50,14 @@ public final class DifficilePolicy implements BotPolicy {
     static final double W_TOKEN = 0.02;
     /** Weight of each distinct own card the bot will be able to pay at the next turn. */
     static final double W_PLAYABLE = 0.005;
+    /**
+     * B5b2 (D220 (1)): each own known card in hand at the horizon, per point of nominal damage of a hit
+     * ({@link StyleSupport#damageOf}): half a point of health, since a card held may never be played. Bound, basic and last
+     * resort cards never leave the hand and are not counted.
+     */
+    static final double W_HOLD_DAMAGE = 0.005;
+    /** B5b2 (D220 (1)): each own known card in hand at the horizon that deals no damage: three points of health. */
+    static final double W_HOLD_OTHER = 0.03;
     /** A position not over is worth at most this much, below a win (+1) and above a loss (−1). */
     static final double CLIP = 0.95;
     /** Moves valued within this of the best (one and a half points of health) are left to the style. */
@@ -70,9 +81,12 @@ public final class DifficilePolicy implements BotPolicy {
 
     @Override
     public LegalMove choose(BotView view, List<LegalMove> legalMoves, Random random) {
-        if (!view.getRuleset().playground()) return inner.choose(view, legalMoves, random);
+        if (archivedRules(view)) return inner.choose(view, legalMoves, random);
         return inner.choose(view, kept(view, values(view, legalMoves)), random);
     }
+
+    /** The archived 1.13 rules ({@link com.gsc.bm.model.game.Ruleset#LEGACY}): the Difficile passes the hand to the style. */
+    private static boolean archivedRules(BotView view) { return !view.getRuleset().playground(); }
 
     /**
      * The value of every move left by the Normale's restriction, in the order given; the moves the restriction drops are absent.
@@ -142,20 +156,33 @@ public final class DifficilePolicy implements BotPolicy {
     /**
      * The variants of one turn worth playing: the order inside a tied speed group always, a search found or not only for a seat
      * whose move searches for a card the catalog describes (otherwise «found» would change nothing, or have no text to play).
+     * B5b2: when the seat's own view knows a copy of an announced card in its deck ({@link #announcedInDeck}), only «found».
      */
     private List<ViewTable.Flags> variants(ViewTable table, List<ViewTable.Play> plays) {
         String first = table.sides.keySet().iterator().next();
-        boolean firstSearches = false, secondSearches = false;
+        boolean[] firstFinds = {false}, secondFinds = {false};
         for (ViewTable.Play p : plays) {
             if (p == null || !searchesKnown(p.card)) continue;
-            if (p.seat.equals(first)) firstSearches = true; else secondSearches = true;
+            boolean[] finds = announcedInDeck(table.sides.get(p.seat), p.card) ? new boolean[]{true} : new boolean[]{false, true};
+            if (p.seat.equals(first)) firstFinds = finds; else secondFinds = finds;
         }
         List<ViewTable.Flags> variants = new ArrayList<>();
         for (boolean order : new boolean[]{true, false})
-            for (boolean f1 : firstSearches ? new boolean[]{false, true} : new boolean[]{false})
-                for (boolean f2 : secondSearches ? new boolean[]{false, true} : new boolean[]{false})
+            for (boolean f1 : firstFinds)
+                for (boolean f2 : secondFinds)
                     variants.add(new ViewTable.Flags(order, f1, f2));
         return variants;
+    }
+
+    /**
+     * B5b2 (D220 (1)): the seat's own view says that a copy of a card its move announces is in its deck
+     * ({@code BotView.Self.searchable}, the announced cards of the two-name searches in hand). Only the bot's own side
+     * carries it; an opponent's search stays «found or not». Public to the seat: its own deck list, never the order.
+     */
+    static boolean announcedInDeck(ViewTable.Side side, BotView.CardSeen card) {
+        if (side == null || side.searchable.isEmpty()) return false;
+        for (String binding : sought(card)) if (side.searchable.containsKey(binding)) return true;
+        return false;
     }
 
     private boolean searchesKnown(BotView.CardSeen card) {
@@ -180,9 +207,9 @@ public final class DifficilePolicy implements BotPolicy {
     /**
      * §2.6, kept simple, for the bot {@code me}: +1 if every opponent is down and the bot is not, −1 if the bot is down and some
      * opponent is not, 0 if all are down. Otherwise, clipped to ±{@link #CLIP}: health difference against the healthiest opponent
-     * still up, the POISON due at the next end of turn, payable hits shown face up, vulnerability tokens, and own cards payable
-     * at the next turn, with the weights above. ALCOHOL is played by the table within the horizon (armour, ALERTNESS) and not
-     * valued beyond it.
+     * still up, the POISON due at the next end of turn, payable hits shown face up, vulnerability tokens, own cards payable
+     * at the next turn and (B5b2) the own known hand, with the weights above. ALCOHOL is played by the table within the horizon
+     * (armour, ALERTNESS) and not valued beyond it.
      */
     static double evaluate(ViewTable table, String me) {
         ViewTable.Side self = table.sides.get(me);
@@ -203,7 +230,7 @@ public final class DifficilePolicy implements BotPolicy {
                 - W_POISON * poisonDue(self) + W_POISON * poisonDue(strongest)
                 - W_SHOWN * shownHits(strongest) + W_SHOWN * shownHits(self)
                 - W_TOKEN * tokens(self) + W_TOKEN * tokens(strongest)
-                + W_PLAYABLE * playable(self);
+                + W_PLAYABLE * playable(self) + held(self);
         return Math.max(-CLIP, Math.min(CLIP, value));
     }
 
@@ -234,6 +261,22 @@ public final class DifficilePolicy implements BotPolicy {
         Set<Integer> ids = new HashSet<>();
         for (ViewTable.Stat t : s.statuses) if (t.exposure != null) ids.add(t.exposure);
         return ids.size();
+    }
+
+    /**
+     * B5b2: the value of the own known hand at the horizon, {@link #W_HOLD_DAMAGE} per point of nominal damage of a hit and
+     * {@link #W_HOLD_OTHER} for a card without damage; bound, basic and last resort cards are not counted. The cards drawn
+     * within the horizon are unknown and count nothing, the same for every move.
+     */
+    static double held(ViewTable.Side s) {
+        if (!s.handKnown) return 0;
+        double value = 0;
+        for (BotView.CardSeen c : s.hand) {
+            if (c.isCharacterBound() || c.isBasicAction() || c.isLastResort()) continue;
+            double damage = StyleSupport.damageOf(c);
+            value += damage > 0 ? W_HOLD_DAMAGE * damage : W_HOLD_OTHER;
+        }
+        return value;
     }
 
     /** Distinct own known cards payable now, as {@link TurnForecast#payable} decides. */

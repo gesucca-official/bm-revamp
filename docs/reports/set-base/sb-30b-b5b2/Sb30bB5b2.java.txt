@@ -1,0 +1,189 @@
+package com.gsc.bm.sim;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.gsc.bm.model.Resource;
+import com.gsc.bm.model.game.Ruleset;
+import com.gsc.bm.model.game.bot.*;
+
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.*;
+
+import static com.gsc.bm.sim.StarterBalanceMeasureTest.DECKS;
+
+/**
+ * SB-30b B5b2 (outside the repository): Difficile vs Normale on the live set, as the restart (Sb30bRipresa): sets/base.json,
+ * Ruleset.LIVE, the five starters in the 25 ordered pairs, Difficile in seat 1 for k/25 even, sheet style for both levels.
+ * Usage: java ... Sb30bB5b2 <out-dir> <mode: check|diag> <games> <firstSeed> <policy: live|v> [S=0/1] [perDamage] [flat] [onlyDeck]
+ * policy live = DifficilePolicy of the classpath; v = DifficileVariant with the diagnosis switches.
+ * diag: at each decision of the Difficile, the move ranked best (before the style) under the four switch settings.
+ */
+public final class Sb30bB5b2 {
+    static final ObjectMapper JSON = new ObjectMapper();
+    static final String LIVE = "classpath:/sets/base.json";
+    static final String BOUND_SPAZIENZIO = "SVEGLIAMOCI - MA TU NO", GLARE = "PAZIENZA: FINITA",
+            SELTZ = "Violenta Spruzzata di Seltz", POSTO_FISSO = "Posto Fisso";
+
+    public static void main(String[] args) throws Exception {
+        Path out = Path.of(args[0]);
+        Files.createDirectories(out);
+        String mode = args[1];
+        int games = Integer.parseInt(args[2]);
+        long first = Long.parseLong(args[3]);
+        String policy = args[4];
+        if (policy.equals("v")) {
+            DifficileVariant.SEARCH_FROM_VIEW = args[5].equals("1");
+            DifficileVariant.HOLD_PER_DAMAGE = Double.parseDouble(args[6]);
+            DifficileVariant.HOLD_FLAT = Double.parseDouble(args[7]);
+        }
+        String only = args.length > 8 && !args[8].equals("-") ? args[8] : null;
+        Draft live = Draft.load(List.of(LIVE));
+        Map<String, BotView.CardSeen> catalog = PublicCatalog.of(live);
+        long t0 = System.nanoTime();
+        Map<String, Object> summary = new LinkedHashMap<>();
+        summary.put("source", LIVE);
+        summary.put("ruleset", Ruleset.LIVE.id());
+        summary.put("mode", mode);
+        summary.put("policy", policy.equals("v") ? "variant S=" + DifficileVariant.SEARCH_FROM_VIEW + " perDamage="
+                + DifficileVariant.HOLD_PER_DAMAGE + " flat=" + DifficileVariant.HOLD_FLAT : "DifficilePolicy (classpath)");
+        if (only != null) summary.put("onlyDifficileDeck", only);
+        summary.putAll(check(live, catalog, games, first, policy, mode.equals("diag"), only));
+        summary.put("seconds", (System.nanoTime() - t0) / 1e9);
+        String name = args.length > 9 ? args[9] : mode + ".json";
+        Files.writeString(out.resolve(name), JSON.writeValueAsString(summary));
+        System.out.println(JSON.writerWithDefaultPrettyPrinter().writeValueAsString(summary));
+    }
+
+    static BotPolicy sought(BotPolicy style) { return new SoughtHitPolicy(style, SoughtHitPolicy.Timing.ALWAYS); }
+
+    static BotPolicy style(Draft live, String deck) {
+        return ComPolicies.STYLES.get(live.characterBotStyle(live.characterOf(deck))).get();
+    }
+
+    /** Ranks the moves with the variant under a switch setting; restores the switches. */
+    static LegalMove best(DifficileVariant v, BotView view, List<LegalMove> legal, boolean s, double perDamage, double flat) {
+        boolean s0 = DifficileVariant.SEARCH_FROM_VIEW; double d0 = DifficileVariant.HOLD_PER_DAMAGE, f0 = DifficileVariant.HOLD_FLAT;
+        DifficileVariant.SEARCH_FROM_VIEW = s; DifficileVariant.HOLD_PER_DAMAGE = perDamage; DifficileVariant.HOLD_FLAT = flat;
+        try {
+            Map<LegalMove, Double> values = v.values(view, legal);
+            return Collections.max(values.entrySet(), Map.Entry.comparingByValue()).getKey();
+        } finally {
+            DifficileVariant.SEARCH_FROM_VIEW = s0; DifficileVariant.HOLD_PER_DAMAGE = d0; DifficileVariant.HOLD_FLAT = f0;
+        }
+    }
+
+    static final class Recorder implements BotPolicy {
+        final BotPolicy inner; final List<Long> nanos; final Map<String, Long> counts; final boolean isPiera, diag;
+        final Map<String, Long> played, discarded; final DifficileVariant probe;
+        Recorder(BotPolicy inner, List<Long> nanos, Map<String, Long> counts, boolean isPiera, Map<String, Long> played,
+                 Map<String, Long> discarded, boolean diag, DifficileVariant probe) {
+            this.inner = inner; this.nanos = nanos; this.counts = counts; this.isPiera = isPiera; this.played = played;
+            this.discarded = discarded; this.diag = diag; this.probe = probe;
+        }
+        @Override public LegalMove choose(BotView view, List<LegalMove> legal, Random random) {
+            long t = System.nanoTime();
+            LegalMove m = inner.choose(view, legal, random);
+            nanos.add(System.nanoTime() - t);
+            played.merge(m.getCard().getName(), 1L, Long::sum);
+            if (m.getDiscard() != null) discarded.merge(m.getCard().getName() + " <- " + m.getDiscard(), 1L, Long::sum);
+            if (isPiera) {
+                add("pieraDecisions");
+                if (m.getCard().getName().equals(POSTO_FISSO)) add("pieraPostoFisso");
+            }
+            if (diag && probe != null) diagnose(view, legal, m);
+            return m;
+        }
+        void add(String k) { counts.merge(k, 1L, Long::sum); }
+        static boolean boundHit(LegalMove m) {
+            return m.getCard().isCharacterBound() && m.getCard().nominalDamage() > 0;
+        }
+        void diagnose(BotView view, List<LegalMove> legal, LegalMove chosen) {
+            boolean glare = legal.stream().anyMatch(l -> l.getCard().getName().equals(GLARE));
+            add("decisions");
+            LegalMove base = best(probe, view, legal, false, 0, 0);
+            LegalMove s = best(probe, view, legal, true, 0, 0);
+            LegalMove h = best(probe, view, legal, false, 0.5, 3);
+            LegalMove sh = best(probe, view, legal, true, 0.5, 3);
+            String[] tags = {"base", "S", "H", "SH"};
+            LegalMove[] picks = {base, s, h, sh};
+            for (int i = 0; i < 4; i++) {
+                if (boundHit(picks[i])) add(tags[i] + ".topIsBoundHit");
+                if (glare && picks[i].getCard().getName().equals(GLARE)) add(tags[i] + ".topIsGlare");
+            }
+            if (glare) add("decisionsWithGlareLegal");
+            if (boundHit(base)) {
+                add("baseBoundHitTop");
+                for (int i = 1; i < 4; i++) if (!boundHit(picks[i])) add("baseBoundHitTop.flippedBy." + tags[i]);
+                if (glare) {
+                    add("baseBoundHitTopWithGlareLegal");
+                    for (int i = 1; i < 4; i++) if (picks[i].getCard().getName().equals(GLARE)) add("baseBoundHitTopWithGlareLegal.glareBy." + tags[i]);
+                }
+            }
+        }
+    }
+
+    static Map<String, Object> check(Draft live, Map<String, BotView.CardSeen> catalog, int games, long first, String policy,
+                                     boolean diag, String only) throws Exception {
+        SimulationRunner runner = new SimulationRunner(live, Ruleset.LIVE);
+        int wins = 0, losses = 0, draws = 0, limits = 0, played = 0;
+        Map<String, int[]> byDeck = new TreeMap<>(), byPair = new TreeMap<>();
+        List<Long> dNanos = new ArrayList<>(), nNanos = new ArrayList<>();
+        Map<String, Long> countsD = new TreeMap<>(), countsN = new TreeMap<>();
+        long turns = 0;
+        Map<String, Map<String, Long>> playedD = new TreeMap<>(), playedN = new TreeMap<>(), discD = new TreeMap<>(), discN = new TreeMap<>();
+        for (long seed = first; seed < first + games; seed++) {
+            int k = (int) (seed - first);
+            String a = DECKS[k % 5], b = DECKS[(k / 5) % 5];
+            boolean difficileFirst = (k / 25) % 2 == 0;
+            String dDeck = difficileFirst ? a : b, nDeck = difficileFirst ? b : a;
+            if (only != null && !dDeck.equals(only)) continue;
+            played++;
+            DifficileVariant probe = diag || policy.equals("v") ? new DifficileVariant(sought(style(live, dDeck)), catalog) : null;
+            BotPolicy core = policy.equals("v") ? probe : new DifficilePolicy(sought(style(live, dDeck)), catalog);
+            BotPolicy d = new Recorder(core, dNanos, countsD, dDeck.equals(DECKS[3]),
+                    playedD.computeIfAbsent(dDeck, x -> new TreeMap<>()), discD.computeIfAbsent(dDeck, x -> new TreeMap<>()), diag, probe);
+            BotPolicy n = new Recorder(new LethalAwarePolicy(sought(style(live, nDeck))), nNanos, countsN, nDeck.equals(DECKS[3]),
+                    playedN.computeIfAbsent(nDeck, x -> new TreeMap<>()), discN.computeIfAbsent(nDeck, x -> new TreeMap<>()), false, null);
+            SimulationRunner.Result r = runner.run(seed, new SimulationRunner.Contender(a, difficileFirst ? d : n),
+                    new SimulationRunner.Contender(b, difficileFirst ? n : d));
+            turns += r.turns;
+            int res;
+            switch (r.outcome) {
+                case FIRST_WIN: res = difficileFirst ? 1 : -1; break;
+                case SECOND_WIN: res = difficileFirst ? -1 : 1; break;
+                case DRAW: res = 0; break;
+                default: res = 2;
+            }
+            if (res == 1) wins++; else if (res == -1) losses++; else if (res == 0) draws++; else limits++;
+            int idx = res == 1 ? 0 : res == -1 ? 1 : res == 0 ? 2 : 3;
+            byDeck.computeIfAbsent(dDeck, x -> new int[4])[idx]++;
+            byPair.computeIfAbsent(dDeck + " vs " + nDeck, x -> new int[4])[idx]++;
+        }
+        Map<String, Object> s = new LinkedHashMap<>();
+        s.put("games", played);
+        s.put("seeds", first + "-" + (first + games - 1));
+        s.put("difficileWins", wins); s.put("normaleWins", losses); s.put("draws", draws); s.put("turnLimit", limits);
+        s.put("difficileShareOfDecided", wins + losses == 0 ? 0 : (double) wins / (wins + losses));
+        s.put("meanTurns", played == 0 ? 0 : (double) turns / played);
+        Map<String, Object> deck = new LinkedHashMap<>();
+        byDeck.forEach((k, v) -> deck.put(k, Map.of("difficileWins", v[0], "normaleWins", v[1], "draws", v[2], "limit", v[3])));
+        s.put("byDifficileStarter", deck);
+        Map<String, Object> pairs = new LinkedHashMap<>();
+        byPair.forEach((k, v) -> pairs.put(k, v[0] + "-" + v[1] + "-" + v[2]));
+        s.put("byPairDifficileNormaleDraw", pairs);
+        s.put("difficileCost", Sb30bProbeTest.stats(dNanos));
+        s.put("normaleCost", Sb30bProbeTest.stats(nNanos));
+        s.put("countsDifficile", countsD);
+        s.put("countsNormale", countsN);
+        Map<String, Object> bound = new LinkedHashMap<>();
+        for (String card : List.of(BOUND_SPAZIENZIO, GLARE, SELTZ, POSTO_FISSO)) {
+            long dc = playedD.values().stream().mapToLong(m -> m.getOrDefault(card, 0L)).sum();
+            long nc = playedN.values().stream().mapToLong(m -> m.getOrDefault(card, 0L)).sum();
+            bound.put(card, Map.of("difficile", dc, "normale", nc));
+        }
+        s.put("cardCounts", bound);
+        s.put("playedDifficile", playedD); s.put("playedNormale", playedN);
+        s.put("discardsDifficile", discD); s.put("discardsNormale", discN);
+        return s;
+    }
+}

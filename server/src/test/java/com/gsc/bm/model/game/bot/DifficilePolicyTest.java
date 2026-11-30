@@ -206,14 +206,131 @@ class DifficilePolicyTest {
         assertEquals(0.02, r.values.get("A") - r.values.get("D"), 1e-9);
     }
 
-    /** With the live rules the Difficile is the wrapped style, like the Normale. */
-    @Test void liveRulesPassTheHand() {
+    /**
+     * With the archived 1.13 rules ({@link Ruleset#LEGACY}, archived matches) the Difficile is the wrapped style, like the
+     * Normale. The live rules are the playground's since D50 (B5b2: the test was named after the live rules before).
+     */
+    @Test void archivedRulesPassTheHand() {
         BotView d50 = view(seat("me", Map.of(Resource.HEALTH, 25), List.of()), List.of(hit("A", 10, 2, Map.of())), List.of(),
                 seat("foe", Map.of(), List.of()), List.of());
-        BotView live = new BotView(d50.getTurn(), d50.getSelf(), d50.getOpponents(), d50.getLastRound(), Map.of(), Ruleset.LEGACY);
+        BotView archived = new BotView(d50.getTurn(), d50.getSelf(), d50.getOpponents(), d50.getLastRound(), Map.of(),
+                Ruleset.LEGACY);
         Prefer style = new Prefer("A");
-        assertEquals("A", new DifficilePolicy(style, Map.of()).choose(live, live.legalMoves(), new Random(1)).getCard().getName());
+        assertEquals("A", new DifficilePolicy(style, Map.of()).choose(archived, archived.legalMoves(), new Random(1))
+                .getCard().getName());
         assertEquals(1, style.offered.size());
+    }
+
+    // B5b2 (D220 (1)): hand and discard valued at the horizon; the announced search read from the own view.
+
+    /** A hit whose catalog text gives its nominal damage («HIT n»), as the cards of the set. */
+    static BotView.CardSeen printedHit(String name, String binding, int damage, int priority, Map<Resource, Integer> cost) {
+        return new BotView.CardSeen(name, binding, false, false, false, false, priority, Set.of(Card.CardTarget.OPPONENT), cost,
+                "DAMAGE", "", "HIT", "HIT " + damage, false,
+                new PrintedEffects(List.of(PrintedEffects.damage(true, DamageType.HIT, damage))));
+    }
+
+    /** A character-bound hit: free, it needs the discard of another card (R02) and stays in hand. */
+    static BotView.CardSeen bound(String name, int damage) {
+        return new BotView.CardSeen(name, name, false, false, false, true, 1, Set.of(Card.CardTarget.OPPONENT), Map.of(),
+                "DAMAGE", "", "HIT", "HIT " + damage, false,
+                new PrintedEffects(List.of(PrintedEffects.damage(true, DamageType.HIT, damage))));
+    }
+
+    /** A card without damage that gives its author 10 VIOLENCE. */
+    static BotView.CardSeen stone() {
+        return card("Stone", 0, Map.of(), Set.of(Card.CardTarget.SELF), PrintedEffects.Step.builder()
+                .kind(PrintedEffects.Kind.GAIN).onTarget(false).resource(Resource.VIOLENCE).base(10).build());
+    }
+
+    /** Spazienzio's «PAZIENZA: FINITA», in short: announces Impact or Blow; found +25 V +15 A and a HIT token x1.5, missed +5 +5. */
+    static BotView.CardSeen glare() {
+        return card("Glare", 0, Map.of(), Set.of(Card.CardTarget.SELF), PrintedEffects.Step.builder()
+                .kind(PrintedEffects.Kind.SEARCH).searchedCard("x.Impact").searchedCards(List.of("x.Impact", "x.Blow"))
+                .factor(1.5f).tokenDamage(Set.of(DamageType.HIT))
+                .foundGains(Map.of(Resource.VIOLENCE, 25, Resource.ALERTNESS, 15))
+                .missedGains(Map.of(Resource.VIOLENCE, 5, Resource.ALERTNESS, 5)).build());
+    }
+
+    static final BotView.CardSeen IMPACT = printedHit("Impact", "x.Impact", 35, 0, Map.of(Resource.VIOLENCE, 25));
+    static final BotView.CardSeen BLOW = printedHit("Blow", "x.Blow", 6, 1, Map.of(Resource.VIOLENCE, 10));
+    static final Map<String, BotView.CardSeen> CATALOG = Map.of("x.Impact", IMPACT, "x.Blow", BLOW);
+
+    /** Spazienzio's opening: Smack (bound, 2 HIT), Glare and Stone, no VIOLENCE; {@code inDeck}: the view's announced cards. */
+    static BotView spazienzio(Map<String, BotView.CardSeen> inDeck) {
+        BotView.Seat me = seat("me", Map.of(), List.of());
+        BotView.Self self = new BotView.Self(me, List.of(bound("Smack", 2), glare(), stone()), 10, List.of(), inDeck);
+        return new BotView(4, self, List.of(new BotView.Opponent(seat("foe", Map.of(), List.of()), 5, 10, List.of())),
+                List.of(), Map.of(), Ruleset.D50);
+    }
+
+    static double value(DifficilePolicy d, BotView v, String card, String discard) {
+        return d.values(v, v.legalMoves()).entrySet().stream()
+                .filter(e -> e.getKey().getCard().getName().equals(card) && Objects.equals(e.getKey().getDiscard(), discard))
+                .mapToDouble(Map.Entry::getValue).max().orElseThrow();
+    }
+
+    /**
+     * Spazienzio prepares the big hit instead of the 2 HIT bound. The view knows Impact and Blow in the deck. Glare finds Impact
+     * (the hit payable next turn with the reward, D97): +25 V, and next turn Impact deals 35, more than any line of Smack (2 + 2
+     * over two turns). The style prefers Smack: the Normale plays it, the Difficile is offered only Glare. Before B5b2 the search
+     * counted as missed (+5 V, a draw) and Smack won, as it still does when the view does not know the deck
+     * ({@link #aSearchTheViewKnowsWillSucceed}).
+     */
+    @Test void spazienzioPreparesTheBigHitInsteadOfTheBound() {
+        BotView v = spazienzio(Map.of("x.Impact", IMPACT, "x.Blow", BLOW));
+        Prefer inNormale = new Prefer("Smack"), inDifficile = new Prefer("Smack");
+        DifficilePolicy d = new DifficilePolicy(inDifficile, CATALOG);
+        assertEquals("Smack", new LethalAwarePolicy(inNormale).choose(v, v.legalMoves(), new Random(1)).getCard().getName());
+        LegalMove chosen = d.choose(v, v.legalMoves(), new Random(1));
+        assertEquals("Glare", chosen.getCard().getName());
+        assertEquals("x.Impact", chosen.getSearch());
+        assertEquals(List.of("Glare"), Run.names(inDifficile.offered));
+        // Glare now and Impact next turn: 35. Smack now and Glare next turn: 2 and Impact in hand (17.5), shown (0.03), token.
+        assertEquals(0.39, value(d, v, "Glare", null), 1e-9);
+        assertEquals(0.215, value(d, v, "Smack", "Stone"), 1e-9);
+        // Throwing the preparation away is the worst line: 2 + 2 HIT and only Stone left.
+        assertEquals(0.045, value(d, v, "Smack", "Glare"), 1e-9);
+    }
+
+    /**
+     * A search the view knows will succeed is valued as found; one it does not know keeps the worst case. Same opening as above:
+     * with the announced cards in the view Glare is worth the found line; without them (the deck not known, as for an opponent)
+     * it is the missed line, below Smack, and the Difficile plays Smack although the style prefers Glare.
+     */
+    @Test void aSearchTheViewKnowsWillSucceed() {
+        DifficilePolicy d = new DifficilePolicy(new Prefer("Smack"), CATALOG);
+        BotView known = spazienzio(Map.of("x.Impact", IMPACT, "x.Blow", BLOW)), unknown = spazienzio(Map.of());
+        double glareKnown = value(d, known, "Glare", null), glareUnknown = value(d, unknown, "Glare", null);
+        assertTrue(glareUnknown < value(d, unknown, "Smack", "Stone"));
+        assertTrue(glareKnown > glareUnknown + 0.3);
+        assertEquals("Smack", new DifficilePolicy(new Prefer("Glare"), CATALOG).choose(unknown, unknown.legalMoves(),
+                new Random(1)).getCard().getName());
+    }
+
+    /**
+     * A discard that throws away a useful card. The bound Smack (2 HIT) needs a discard: Strike (a 20 hit the bot cannot pay
+     * within two turns, 30 V), Stone (+10 V) or Jab (5 HIT, free). The style takes the first Smack offered, which throws the
+     * Strike: so does the Normale. Over two turns the Difficile plays Smack and Jab either way; before B5b2 the hand counted
+     * only as cards payable next turn, so keeping the unpayable Strike was worth 0.005 less than keeping the Stone. Now the
+     * hand left at the horizon is worth half a point per point of damage and three points for a card without damage: keeping
+     * the Strike is worth 0.10, the Stone 0.03 and its 0.005 as a payable card, and the Strike is never thrown.
+     */
+    @Test void aDiscardThatThrowsAwayAUsefulCard() {
+        BotView.CardSeen strike = printedHit("Strike", "x.Strike", 20, 2, Map.of(Resource.VIOLENCE, 30));
+        BotView v = view(seat("me", Map.of(), List.of()), List.of(bound("Smack", 2), strike, stone(),
+                printedHit("Jab", "x.Jab", 5, 2, Map.of())), List.of(), seat("foe", Map.of(), List.of()), List.of());
+        Prefer style = new Prefer("Smack");
+        DifficilePolicy d = new DifficilePolicy(style, Map.of());
+        LegalMove normale = new LethalAwarePolicy(new Prefer("Smack")).choose(v, v.legalMoves(), new Random(1));
+        assertEquals("Strike", normale.getDiscard());
+        double keepStrike = value(d, v, "Smack", "Stone"), keepStone = value(d, v, "Smack", "Strike");
+        assertEquals(20 * DifficilePolicy.W_HOLD_DAMAGE - DifficilePolicy.W_HOLD_OTHER - DifficilePolicy.W_PLAYABLE,
+                keepStrike - keepStone, 1e-9);
+        LegalMove chosen = d.choose(v, v.legalMoves(), new Random(1));
+        assertEquals("Smack", chosen.getCard().getName());
+        assertEquals("Stone", chosen.getDiscard());
+        assertTrue(style.offered.stream().noneMatch(m -> "Strike".equals(m.getDiscard())));
     }
 
     /** D94: the searched cards are read in one place, as a list. */
