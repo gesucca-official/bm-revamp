@@ -8,7 +8,13 @@ import {fileURLToPath} from 'node:url';
 // docs/design/client-c4/assets/ with the same SHA-256; no font is distributed and the only families named are Impact and Arial.
 const root=fileURLToPath(new URL('..',import.meta.url));
 const read=(p:string)=>readFileSync(`${root}${p}`,'utf8');
-const inventory=JSON.parse(readFileSync(`${root}../docs/design/client-c4/assets/inventory.json`,'utf8')) as {thirdParty:boolean;files:Record<string,unknown>[];fonts:{distributed:string[]}};
+type FontEntry={file:string;family:string;license:string;licenseFile:string;licenseSha256:string;sha256:string;upstreamSha256:string};
+const inventory=JSON.parse(readFileSync(`${root}../docs/design/client-c4/assets/inventory.json`,'utf8')) as {thirdParty:boolean;files:Record<string,unknown>[];fonts:{distributed:string[];files:FontEntry[]}};
+// CA-0g G2: the career assets (DC9 (4), DC11 (4)) have their own inventory, written by tools/career-assets.mjs.
+type CareerFile={file:string;kind:string;source:string;sourceSha256:string;width:number;height:number;bytes:number;decodedBytes:number;sha256:string;license:string;author:string;modifications:string};
+const careerInventory=JSON.parse(readFileSync(`${root}career-assets/inventory.json`,'utf8')) as {files:CareerFile[];fonts:{file:string;licenseFile:string;sha256:string;licenseSha256:string}[];
+ careers:Record<string,{package:string;nodes:Record<string,string[]>;inheritsScene:string[]}>;sizes:{portraitCanvases:number}};
+const careerShas=new Set([...careerInventory.files,...careerInventory.fonts].map(e=>e.sha256));
 const sha=(path:string)=>createHash('sha256').update(readFileSync(path)).digest('hex');
 const walk=(dir:string,base=dir):string[]=>readdirSync(dir).flatMap(n=>{const p=`${dir}/${n}`;return statSync(p).isDirectory()?walk(p,base):[p.slice(base.length+1)];});
 
@@ -43,17 +49,123 @@ test('C4 rule 10: a file not in the inventory, a different SHA-256, a missing fi
 
 test('C4 rule 10: the built files that are not code (dist/, when built) are the registered ones',()=>{
  const dir=`${root}dist`;if(!existsSync(dir))return;
- const files=walk(dir).filter(f=>f!=='index.html'&&!/^assets\/[^/]+\.(js|css)$/.test(f));
+ // With the careers switch on, dist also has the career assets: they are registered in the careers inventory (same SHA-256).
+ const files=walk(dir).filter(f=>f!=='index.html'&&!/^assets\/[^/]+\.(js|css)$/.test(f)&&!careerShas.has(sha(`${dir}/${f}`)));
  assert.deepEqual(inventoryProblems(inventory.files,Object.fromEntries(files.map(f=>[f,sha(`${dir}/${f}`)]))),[]);
 });
 
-test('C4-3 (D4): no font is distributed, no @font-face, no remote origin in the styles or the page',()=>{
- assert.deepEqual(inventory.fonts.distributed,[]);
- const tree=[...walk(`${root}public`).map(f=>`public/${f}`),...walk(`${root}src`).map(f=>`src/${f}`)];
- assert.deepEqual(tree.filter(f=>/\.(ttf|otf|woff2?|eot)$/i.test(f)),[],'font files');
+/**
+ * DC11 (5) of the CA-0 plan, a client rule that replaces the plain ban of C4-3: a distributed font is allowed only if it is SIL OFL, the
+ * original file unchanged (no subsets: reserved font names), listed in the inventory with licence and hash, with its OFL.txt beside it.
+ * `found`: font files of the client tree and their SHA-256; `licences`: licence files with SHA-256 and text. Pure, so the test can prove it fails.
+ */
+function fontProblems(entries:FontEntry[],found:Record<string,string>,licences:Record<string,{sha:string;text:string}>):string[]{
+ const out:string[]=[];
+ for(const [file,hash] of Object.entries(found)){
+  const e=entries.find(x=>x.file===file);
+  if(!e){out.push(`${file}: font not in the inventory`);continue;}
+  if(!/^SIL Open Font License/.test(e.license))out.push(`${file}: licence «${e.license}» is not OFL`);
+  if(hash!==e.sha256)out.push(`${file}: SHA-256 ${hash} differs from the inventory`);
+  if(e.sha256!==e.upstreamSha256)out.push(`${file}: not the original file (subset or modified)`);
+  const l=licences[e.licenseFile];
+  if(!l)out.push(`${file}: licence file ${e.licenseFile} missing`);
+  else{if(l.sha!==e.licenseSha256)out.push(`${e.licenseFile}: SHA-256 differs from the inventory`);
+   if(!/SIL Open Font License, Version 1\.1/.test(l.text))out.push(`${e.licenseFile}: not the OFL 1.1 text`);}
+ }
+ for(const e of entries)if(!(e.file in found))out.push(`${e.file}: in the inventory but not in the client`);
+ return out;
+}
+const FONT=/\.(ttf|otf|woff2?|eot)$/i;
+
+test('DC11 (5): every font of the client is OFL, original, in the inventory with licence and hash; the normal build distributes none',()=>{
+ assert.deepEqual(inventory.fonts.distributed,[],'the normal build has no font');
+ const tree=[...walk(`${root}public`).map(f=>`public/${f}`),...walk(`${root}src`).map(f=>`src/${f}`),...walk(`${root}career-assets`).map(f=>`career-assets/${f}`)];
+ assert.deepEqual(tree.filter(f=>FONT.test(f)&&!f.startsWith('career-assets/')),[],'fonts only in career-assets/, outside public/ and src/');
+ const found=Object.fromEntries(tree.filter(f=>FONT.test(f)).map(f=>[`client-web/${f}`,sha(`${root}${f}`)]));
+ assert.ok(Object.keys(found).length>0,'the career fonts are there: the test would pass on nothing');
+ const licences=Object.fromEntries(inventory.fonts.files.filter(e=>existsSync(`${root}../${e.licenseFile}`))
+  .map(e=>[e.licenseFile,{sha:sha(`${root}../${e.licenseFile}`),text:read(`../${e.licenseFile}`)}]));
+ assert.deepEqual(fontProblems(inventory.fonts.files,found,licences),[]);
+ // The same fonts with the same hashes in the careers inventory written by the generator.
+ assert.deepEqual(careerInventory.fonts.map(f=>[`client-web/career-assets/${f.file}`,f.sha256,f.licenseSha256]),
+  inventory.fonts.files.map(f=>[f.file,f.sha256,f.licenseSha256]));
+});
+
+test('DC11 (5): a font not listed, changed, a subset, not OFL or without licence is reported',()=>{
+ const e:FontEntry={file:'f.ttf',family:'F',license:'SIL Open Font License 1.1',licenseFile:'OFL.txt',licenseSha256:'l',sha256:'a',upstreamSha256:'a'};
+ const ofl={'OFL.txt':{sha:'l',text:'SIL Open Font License, Version 1.1'}};
+ assert.deepEqual(fontProblems([e],{'f.ttf':'a'},ofl),[]);
+ assert.match(fontProblems([e],{'f.ttf':'a','g.woff2':'b'},ofl).join(),/g\.woff2: font not in the inventory/);
+ assert.match(fontProblems([e],{'f.ttf':'b'},ofl).join(),/differs from the inventory/);
+ assert.match(fontProblems([{...e,sha256:'s',upstreamSha256:'a'}],{'f.ttf':'s'},ofl).join(),/not the original file/);
+ assert.match(fontProblems([{...e,license:'Proprietary'}],{'f.ttf':'a'},ofl).join(),/is not OFL/);
+ assert.match(fontProblems([e],{'f.ttf':'a'},{}).join(),/licence file OFL\.txt missing/);
+ assert.match(fontProblems([e],{'f.ttf':'a'},{'OFL.txt':{sha:'l',text:'other'}}).join(),/not the OFL 1\.1 text/);
+ assert.match(fontProblems([e],{},ofl).join(),/not in the client/);
+});
+
+test('C4-3 (D4), DC11 (5): no @font-face, import or remote origin in the shell styles; the career styles load only inventory fonts, locally',()=>{
  for(const f of ['src/style.css','index.html']){const text=read(f);
   assert.doesNotMatch(text,/@font-face|@import/,`${f}: font-face or import`);
   assert.doesNotMatch(text,/(?:src|href|url\()\s*=?\s*["']?https?:\/\//i,`${f}: a remote origin`);}
+ const listed=new Set(inventory.fonts.files.map(e=>e.file));
+ let faces=0;
+ for(const f of readdirSync(`${root}src/career`).filter(f=>f.endsWith('.css'))){const text=read(`src/career/${f}`);
+  assert.doesNotMatch(text,/@import|https?:\/\//i,`src/career/${f}: import or remote origin`);
+  for(const m of text.matchAll(/url\(\s*['"]?([^'")]+)['"]?\s*\)/g)){
+   if(!FONT.test(m[1]))continue;faces++;
+   const file=new URL(m[1],'file:///r/client-web/src/career/x.css').pathname.replace(/^\/r\//,'');
+   assert.ok(listed.has(file),`src/career/${f}: ${m[1]} is not an inventory font`);}}
+ assert.ok(faces>0,'the scene loads Russo One');
+});
+
+test('DC11 (5): the career styles and scene name only the inventory fonts, the system families of the client and the generic ones',()=>{
+ const allowed=new Set([...inventory.fonts.files.map(e=>e.family.toLowerCase()),'impact','arial','arial narrow','sans-serif']),found=new Set<string>();
+ const add=(list:string)=>{for(const n of list.split(','))found.add(n.trim().replace(/^['"]|['"]$/g,'').toLowerCase());};
+ for(const f of readdirSync(`${root}src/career`)){const text=read(`src/career/${f}`);
+  for(const m of text.matchAll(/font-family:\s*([^;}]+)/g))add(m[1]);
+  for(const m of text.matchAll(/fontFamily:\s*['"]([^'"]+)['"]/g))add(m[1]);}
+ assert.ok(found.has('russo one'),`found ${[...found]}`);
+ assert.deepEqual([...found].filter(n=>!allowed.has(n)),[]);
+});
+
+test('CA-0g G2: every file of career-assets/ is in its inventory with the same SHA-256, from an unchanged source, and nothing is listed by hand',async()=>{
+ const dir=`${root}career-assets`,present=walk(dir).filter(f=>f!=='inventory.json').sort();
+ const listed=[...careerInventory.files.map(f=>f.file),...careerInventory.fonts.flatMap(f=>[f.file,f.licenseFile])].sort();
+ assert.deepEqual(present,listed,'files of the folder and of the inventory');
+ for(const f of careerInventory.files){
+  assert.equal(sha(`${dir}/${f.file}`),f.sha256,`${f.file}: SHA-256`);
+  assert.equal(sha(`${root}../${f.source}`),f.sourceSha256,`${f.source}: the source changed (regenerate with CareerAssets)`);
+  assert.equal(f.decodedBytes,f.width*f.height*4);
+  for(const k of ['author','license','modifications'] as const)assert.ok(f[k].trim(),`${f.file}: ${k}`);
+ }
+ for(const f of careerInventory.fonts)assert.equal(sha(`${dir}/${f.licenseFile}`),f.licenseSha256,`${f.licenseFile}: SHA-256`);
+ // The list comes from the packages and the cast through the same plan the scene uses.
+ const {careerTextures}=await import('../src/career/plan.ts');
+ const cast=JSON.parse(readFileSync(`${root}../tools/carriere/cast.json`,'utf8'));
+ for(const [id,career] of Object.entries(careerInventory.careers)){
+  const pkg=JSON.parse(readFileSync(`${root}../${career.package}`,'utf8'));
+  const nodes=careerTextures(pkg.carriera,cast,(p:string)=>existsSync(`${root}../${cast.radiceAsset}/${p}`));
+  assert.deepEqual(career.nodes,Object.fromEntries(Object.entries(nodes).map(([n,l])=>[n,l.map(x=>`tutorial/${x.path}`)])),`${id}: nodes`);
+ }
+});
+
+test('CA-0g G2 (DC11 (4)): portraits 683x1024, backgrounds 1536x1024, sprites never enlarged; per-screen bound within 32 MiB',async()=>{
+ // The canvases counted by the bound are the ones the scene may hold (plan.ts), not a number copied by hand.
+ const {MAX_PORTRAIT_CANVASES}=await import('../src/career/plan.ts');
+ assert.equal(careerInventory.sizes.portraitCanvases,MAX_PORTRAIT_CANVASES,'portrait canvases of the inventory = scene');
+ for(const f of careerInventory.files){
+  if(f.kind==='portrait')assert.deepEqual([f.width,f.height],[683,1024],f.file);
+  if(f.kind==='background')assert.deepEqual([f.width,f.height],[1536,1024],f.file);
+  if(f.kind==='sprite')assert.ok(f.height<=1024&&f.height>=256,`${f.file}: ${f.height}`);
+ }
+ const by=new Map(careerInventory.files.map(f=>[f.file,f.decodedBytes]));
+ const canvases=careerInventory.sizes.portraitCanvases*Math.max(...careerInventory.files.filter(f=>f.kind==='portrait').map(f=>f.decodedBytes));
+ for(const [id,career] of Object.entries(careerInventory.careers))for(const [node,list] of Object.entries(career.nodes)){
+  assert.equal(career.inheritsScene.includes(node),false,`${id} ${node}: inherits the scene (the bound in Size counts it, this test does not)`);
+  const total=list.reduce((t,f)=>t+by.get(f)!,0)+canvases;
+  assert.ok(total<=32*1024*1024,`${id} ${node}: ${total} bytes of decoded textures`);
+ }
 });
 
 test('C4-3 (D4): the families named are Impact and Arial (Arial Narrow as the fallback of Impact), with the generic sans-serif',()=>{

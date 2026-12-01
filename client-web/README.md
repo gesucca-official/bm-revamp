@@ -84,6 +84,26 @@ Per verificare la variante, usare `-Task Build -Careers`, poi `-Task Size` con `
 Dopo aver tolto `BM_CAREERS` dall'ambiente, `-Task Build` ripristina la build standard in `dist`, che `Serve` usa senza ricompilarla.
 Con l'anteprima della variante attiva, `node client-web/tests/career-browser.mjs` prova i due finali in Edge a 844×390 e 390×844.
 
+### Scena con le immagini (CA-0g G2)
+
+Con la variante accesa la «prova» si gioca nella scena: finestra di due righe a pagine, stacchi, al massimo due in scena, sfondi,
+sprite e Russo One. Le immagini sono derivati ridotti in `client-web/career-assets/`, **fuori da `public/`**: entrano nella build solo
+dal codice delle carriere e solo a interruttore acceso; la build normale non ne contiene nessuno. Si caricano per nodo e si
+rilasciano all'uscita.
+
+- `./client-web/run.ps1 -Task CareerAssets` rigenera derivati, font e `career-assets/inventory.json` da `tools/carriere/cast.json`,
+  dai pacchetti e dalle sorgenti di `docs/design/carriere/asset/` (solo lette); con `-Quick` controlla soltanto che la cartella
+  coincida con quello che si genererebbe. Non si scrivono a mano.
+- `./client-web/run.ps1 -Task VerifyCareers` compila la variante e gioca la seconda traccia di conformità in Edge a 1366×768,
+  844×390 e 390×844 (`-Measures` per cambiarle), con un proprio `vite preview` su `BM_PORT` (4321), senza server di gioco. Rapporto e
+  catture in `BM_OUT`. Usa Playwright: una prova esclusiva alla volta sulla macchina. Dopo, `-Task Build` senza `BM_CAREERS`
+  ripristina la build standard.
+- `-Task Size` sulla build accesa riporta in `careers` il picco di texture decodificate per schermata (tetto 32 MiB, DC11) e il peso
+  da scaricare per carriera; i file delle carriere non entrano nelle somme della build normale, i cui limiti non cambiano.
+- Font: le carriere usano i file OFL originali copiati da `prototipi/carriere/font`, con licenza e impronta nell'inventario
+  (regola in [`docs/design/client-c4/assets/README.md`](../docs/design/client-c4/assets/README.md#font)). La build normale non
+  distribuisce font.
+
 ## Prova su telefono (rete locale)
 
 Il telefono non raggiunge il loopback del PC. Con il server avviato come sopra:

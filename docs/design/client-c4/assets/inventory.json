@@ -1,8 +1,9 @@
 {
-  "version": 4,
-  "date": "2026-11-07",
-  "block": "C4-7-ter",
+  "version": 5,
+  "date": "2026-12-01",
+  "block": "CA-0g G2",
   "rule": "Regola 10 del piano C4: nessun asset senza provenienza e licenza. Ogni file di client-web/public/ ha una voce qui con la stessa impronta SHA-256; tests/assets.test.ts fallisce per un file non registrato o con impronta diversa.",
+  "fontRule": "DC11 (5) del piano CA-0, regola del client (sostituisce il divieto assoluto di C4-3, D4): un font distribuito è ammesso solo se SIL OFL, nel file originale non modificato (niente sottoinsiemi, per i nomi riservati), elencato qui in fonts.files con licenza e impronta e con il suo OFL.txt accanto. La build normale non ne distribuisce nessuno (fonts.distributed); quelli delle carriere arrivano solo con l'interruttore acceso e solo se il CSS delle carriere li usa. tests/assets.test.ts lo controlla.",
   "thirdParty": true,
   "files": [
     {
@@ -250,10 +251,66 @@
       "Impact",
       "Arial"
     ],
-    "note": "Nessun font Ã¨ distribuito nÃ© richiesto in rete (D4 del piano C4). Il tavolo usa Impact con ripiego Arial e poi il sans-serif del dispositivo; la shell usa Arial. Impact puÃ² mancare su iOS: non verificato."
+    "note": "Nessun font Ã¨ distribuito nÃ© richiesto in rete (D4 del piano C4). Il tavolo usa Impact con ripiego Arial e poi il sans-serif del dispositivo; la shell usa Arial. Impact puÃ² mancare su iOS: non verificato. Dal 1 dicembre 2026 (DC11 (5)): «distributed» è la build normale, che resta senza font; i font OFL delle carriere sono in «files».",
+    "files": [
+      {
+        "file": "client-web/career-assets/font/russoone/RussoOne-Regular.ttf",
+        "family": "Russo One",
+        "license": "SIL Open Font License 1.1",
+        "licenseFile": "client-web/career-assets/font/russoone/OFL.txt",
+        "licenseSha256": "3ac1301549523d9861fedca12871f24e575fbd26d520632fc00ba849b471d275",
+        "url": "https://raw.githubusercontent.com/google/fonts/c30b221beb0c1da59d563feb91ec8656a1fa972a/ofl/russoone/RussoOne-Regular.ttf",
+        "upstreamSha256": "bc0abcc660bd8b7ad3000ecb2898a27c58a29a50f7ec81652fa12e75148d09df",
+        "source": "prototipi/carriere/font/russoone/RussoOne-Regular.ttf",
+        "provenance": "docs/design/carriere/prototipo-fase-e.md",
+        "modifications": "nessuna: file originale, senza sottoinsiemi (nomi riservati OFL)",
+        "sha256": "bc0abcc660bd8b7ad3000ecb2898a27c58a29a50f7ec81652fa12e75148d09df",
+        "bytes": 39124,
+        "use": "scena di dialogo (G2): battute, nomi, pulsanti della scena",
+        "distributedIn": "build con l'interruttore delle carriere acceso, solo se il CSS delle carriere lo usa"
+      },
+      {
+        "file": "client-web/career-assets/font/leaguegothic/LeagueGothic-Variabile.ttf",
+        "family": "League Gothic",
+        "license": "SIL Open Font License 1.1",
+        "licenseFile": "client-web/career-assets/font/leaguegothic/OFL.txt",
+        "licenseSha256": "44778c339892f79188c60b7471485dd5af92c59351c7f9629a00fc625c6cae5d",
+        "url": "https://raw.githubusercontent.com/google/fonts/c30b221beb0c1da59d563feb91ec8656a1fa972a/ofl/leaguegothic/LeagueGothic[wdth].ttf",
+        "upstreamSha256": "3b0e998c9a0034222394ffecdd383e6948259ad037b95555b139a217629ce1d0",
+        "source": "prototipi/carriere/font/leaguegothic/LeagueGothic-Variabile.ttf",
+        "provenance": "docs/design/carriere/prototipo-fase-c.md",
+        "modifications": "nessuna: file originale, senza sottoinsiemi (nomi riservati OFL)",
+        "sha256": "3b0e998c9a0034222394ffecdd383e6948259ad037b95555b139a217629ce1d0",
+        "bytes": 65972,
+        "use": "lettere della bacheca (G5); non ancora usato",
+        "distributedIn": "build con l'interruttore delle carriere acceso, solo se il CSS delle carriere lo usa"
+      },
+      {
+        "file": "client-web/career-assets/font/caveatbrush/CaveatBrush-Regular.ttf",
+        "family": "Caveat Brush",
+        "license": "SIL Open Font License 1.1",
+        "licenseFile": "client-web/career-assets/font/caveatbrush/OFL.txt",
+        "licenseSha256": "07d9c4636f2df38321fd3ff02fcedf69cf463f9399d413b02466428ccd2dbbd5",
+        "url": "https://raw.githubusercontent.com/google/fonts/c30b221beb0c1da59d563feb91ec8656a1fa972a/ofl/caveatbrush/CaveatBrush-Regular.ttf",
+        "upstreamSha256": "e565bd7bffd895ca64f8d1cb77c816b9b38d9c010246386a07c9648592f6f282",
+        "source": "prototipi/carriere/font/caveatbrush/CaveatBrush-Regular.ttf",
+        "provenance": "docs/design/carriere/prototipo-fase-h.md",
+        "modifications": "nessuna: file originale, senza sottoinsiemi (nomi riservati OFL)",
+        "sha256": "e565bd7bffd895ca64f8d1cb77c816b9b38d9c010246386a07c9648592f6f282",
+        "bytes": 295568,
+        "use": "cartoncini e post-it della bacheca (G5); non ancora usato",
+        "distributedIn": "build con l'interruttore delle carriere acceso, solo se il CSS delle carriere lo usa"
+      }
+    ]
   },
   "symbols": {
     "origin": "Disegnati dal progetto come dati geometrici in client-web/src/symbols.ts e client-web/src/readability.ts (DAMAGE_SHAPES): 5 risorse, 7 ruoli, 3 tipi di danno e i segni âœ“ e âœ•; nessun file, nessuna icona di terzi (D3 (c) del piano C4: Game-icons solo per lacune reali, nessuna Ã¨ emersa).",
     "license": "Diritti riservati del progetto; nessuna licenza concessa"
+  },
+  "careers": {
+    "inventory": "client-web/career-assets/inventory.json",
+    "rule": "DC9 (4) e DC11 (4) del piano CA-0: gli asset delle carriere stanno in client-web/career-assets/, fuori da public/, e arrivano nel browser solo dal codice delle carriere nella build con l'interruttore acceso; fuori dalla build normale e dai suoi limiti. Derivati ridotti generati da client-web/tools/career-assets.mjs dalle illustrazioni approvate in docs/design/carriere/asset/; ogni file con sorgente, impronta, misura e licenza nell'inventario delle carriere. Size li riporta a parte: peso per carriera e picco di texture decodificate per schermata entro 32 MiB.",
+    "license": "Diritti riservati del progetto (immagini); font SIL OFL 1.1 (fonts.files)",
+    "images": 22
   }
 }

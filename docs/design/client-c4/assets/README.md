@@ -49,6 +49,25 @@ Copertura misurata il 3 novembre 2026 su Windows (tabella `cmap` dei file `impac
 
 Su iOS e macOS la copertura non è misurata: i glifi in testo restano quelli che Arial ha nell'insieme WGL4, ma Impact potrebbe non esserci.
 
+### Font delle carriere (DC11, CA-0g G2)
+
+La regola sopra vale per la build normale, che continua a non distribuire font. Le carriere, solo a interruttore acceso, possono usare
+font **OFL** alle condizioni di DC11 (5) del piano CA-0: file **originali**, non modificati e senza sottoinsiemi (i nomi riservati OFL lo
+vietano), ciascuno con il proprio `OFL.txt` accanto, e una voce in [`inventory.json`](inventory.json) (`fonts.files`) con licenza,
+impronta SHA-256 e provenienza. I file stanno in `client-web/career-assets/font/`, copiati da `prototipi/carriere/font/` da
+`client-web/tools/career-assets.mjs`, che controlla l'impronta contro quella scaricata nel prototipo dal commit fissato di Google Fonts.
+`client-web/tests/assets.test.ts` fa rispettare la regola: ogni `@font-face` punta a un font dell'inventario, ogni famiglia nominata
+negli stili delle carriere è di sistema o dell'inventario.
+
+| Font | Uso | Distribuito |
+|---|---|---|
+| Russo One | scena di dialogo (G2) | con la variante carriere |
+| League Gothic | bacheca (G5) | non ancora: solo nella cartella |
+| Caveat Brush | bacheca (G5) | non ancora: solo nella cartella |
+
+Le immagini delle carriere hanno un inventario proprio, generato: `client-web/career-assets/inventory.json` (sorgente, impronte,
+misure, peso decodificato, nodi che le usano).
+
 ## Simboli
 
 Disegnati dal progetto come dati geometrici in `client-web/src/symbols.ts` (e, per i tipi di danno, `DAMAGE_SHAPES` in `readability.ts`): cinque risorse,

@@ -1,4 +1,4 @@
-// Run against the Careers preview. BM_CAREER_HUB=1 also checks the signed-in route against the seeded local server.
+// Run against the Careers preview (CA-0g G1, adapted to the G2 scene). BM_CAREER_HUB=1 also checks the signed-in route against the seeded local server.
 import {chromium, expect} from '@playwright/test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
@@ -43,7 +43,17 @@ try {
             await button(step.opzioni[action.indice].etichetta).click();
             break;
           }
-          case 'avanti': await button('Avanti').click(); break;
+          case 'avanti': {
+            // G2: the line is written letter by letter over pages and cuts; tap the scene's Avanti until the step changes.
+            const stage = page.locator('.career-stage');
+            const before = await stage.getAttribute('data-step');
+            for (let i = 0; i < 60 && (await stage.getAttribute('data-step').catch(() => null)) === before; i++) {
+              if (await page.locator('.career-next.cut').count()) await page.waitForTimeout(750);
+              await button('Avanti').click();
+              await page.waitForTimeout(60);
+            }
+            break;
+          }
           case 'salta': await button('Salta').click(); break;
           case 'vinci': await button('Vinci').click(); break;
           case 'perdi': await button('Perdi').click(); break;
@@ -61,6 +71,9 @@ try {
       await expect(scene.getByRole('heading', {name: 'Grappino scappa di nuovo'})).toBeVisible();
       await expect(screen.getByText('Finali 2/2 · Achievement 4/4', {exact: false})).toBeVisible();
       await page.reload();
+      await expect(screen.getByText('Finali 2/2 · Achievement 4/4', {exact: false})).toBeVisible();
+      // G2: «Ricomincia da capo» is on the map page; a new run goes back to it and keeps endings and achievements.
+      await button('Nuovo giro').click();
       await expect(screen.getByText('Finali 2/2 · Achievement 4/4', {exact: false})).toBeVisible();
       page.once('dialog', dialog => dialog.accept());
       await screen.getByRole('button', {name: 'Ricomincia da capo'}).click();

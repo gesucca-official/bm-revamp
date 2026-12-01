@@ -3,6 +3,7 @@ import {conNome, finali, indizio} from '../../../tools/carriere/src/gioco/motore
 import {statiMappa} from '../../../tools/carriere/src/gioco/mappa.ts';
 import {PressButton} from '../ui.tsx';
 import {careerHash, careerHubHash} from './route.ts';
+import {CareerStage} from './scene.tsx';
 import {localCareerSource, type CareerAction, type CareerSnapshot, type CareerSource} from './source.ts';
 
 const messageOf = (error: unknown) => error instanceof Error ? error.message : 'Carriera non disponibile.';
@@ -68,29 +69,35 @@ function Encounter({snapshot, send, name}: {snapshot: CareerSnapshot; send: Send
   </article>;
 }
 
-function Scene({snapshot, send, player}: {snapshot: CareerSnapshot; send: Send; player: string}) {
-  const {state, view, cast} = snapshot;
+function MapPanel({snapshot, send}: {snapshot: CareerSnapshot; send: Send}) {
+  const {state} = snapshot;
   const career = snapshot.package.carriera;
+  const map = statiMappa(career, state);
+  const next = career.nodi.filter(node => map[node.id].stato === 'disponibile');
+  return <>
+    <h2>Prossima tappa</h2>
+    <div className="career-actions">{next.map(node => <PressButton className="primary" key={node.id}
+      onClick={() => send({type: 'enter', id: node.id})}>{node.titolo}</PressButton>)}</div>
+    {career.id === 'prova' && !state.account.achievement.includes(boardReward.id) &&
+      <PressButton onClick={() => send({type: 'achievement', id: boardReward.id})}>Rimetti la lettera al suo posto</PressButton>}
+  </>;
+}
+
+/** The views that show a panel over the scene; the lines, the narration and the messages show only the scene and its window. */
+const PANEL_VIEWS = new Set(['fine', 'scelta', 'partita', 'catena', 'sconfitta']);
+
+/** The panels over the scene: choice, encounter, defeat and end (G1 content, now over the images). */
+function Panel({snapshot, send, player}: {snapshot: CareerSnapshot; send: Send; player: string}) {
+  const {view, cast} = snapshot;
   const name = (id: string) => cast.personaggi[id]?.nome ?? id;
   const text = (value: string) => conNome(value, player);
-
   switch (view.tipo) {
-    case 'mappa': {
-      const map = statiMappa(career, state);
-      const next = career.nodi.filter(node => map[node.id].stato === 'disponibile');
-      return <>
-        <h2>Prossima tappa</h2>
-        <div className="career-actions">{next.map(node => <PressButton className="primary" key={node.id}
-          onClick={() => send({type: 'enter', id: node.id})}>{node.titolo}</PressButton>)}</div>
-        {career.id === 'prova' && !state.account.achievement.includes(boardReward.id) &&
-          <PressButton onClick={() => send({type: 'achievement', id: boardReward.id})}>Rimetti la lettera al suo posto</PressButton>}
-      </>;
-    }
     case 'fine':
       return <>
         <p>{view.esito === 'completata' ? 'Giro completato' : 'Giro fallito'}</p>
         <h2>{view.finale.titolo}</h2>
         <PressButton className="primary" onClick={() => send({type: 'newRun'})}>Nuovo giro</PressButton>
+        <Progress snapshot={snapshot}/>
       </>;
     case 'scelta':
       return <>
@@ -106,20 +113,8 @@ function Scene({snapshot, send, player}: {snapshot: CareerSnapshot; send: Send; 
         <h2>Partita persa</h2>
         <PressButton className="primary" onClick={() => send({type: 'retry'})}>Ritenta</PressButton>
       </>;
-    default: {
-      const line = view.tipo === 'battuta' || view.tipo === 'ritento' ? view.battuta : undefined;
-      const speaker = line ? line.nome ?? name(line.chi) : view.tipo === 'messaggio' && view.da ? name(view.da) : undefined;
-      return <>
-        <div className="career-line" aria-live="polite">
-          {speaker && <h2>{speaker}</h2>}
-          <p>{text(view.tipo === 'battuta' || view.tipo === 'ritento' ? view.battuta.testo : view.testo)}</p>
-        </div>
-        <div className="career-actions">
-          <PressButton className="primary" onClick={() => send({type: 'advance'})}>Avanti</PressButton>
-          <PressButton onClick={() => send({type: 'skip'})}>Salta</PressButton>
-        </div>
-      </>;
-    }
+    default:
+      return null;
   }
 }
 
@@ -170,16 +165,30 @@ export function CareerScreen({id, player, signedIn, source}: {
     });
   };
 
+  const exitHref = signedIn ? careerHubHash : '#/';
+  if (snapshot && snapshot.view.tipo !== 'mappa') {
+    return <main className="career-screen with-stage" aria-label="Carriera">
+      <CareerStage snapshot={snapshot} player={player} busy={busy} exitHref={exitHref}
+        onAdvance={() => send({type: 'advance'})} onSkip={() => send({type: 'skip'})}>
+        {error || PANEL_VIEWS.has(snapshot.view.tipo) ? <>
+          {error && <p className="problem" role="alert">{error}</p>}
+          {PANEL_VIEWS.has(snapshot.view.tipo) && <fieldset className="career-scene" aria-label="Scelte" disabled={busy}>
+            <Panel snapshot={snapshot} send={send} player={player}/>
+          </fieldset>}
+        </> : null}
+      </CareerStage>
+    </main>;
+  }
   return <main className="career-screen" aria-label="Carriera">
     <div className="career-content">
       <header className="career-header">
         <h1>{snapshot?.package.carriera.titolo ?? 'Carriera'}</h1>
-        <a href={signedIn ? careerHubHash : '#/'}>Esci</a>
+        <a href={exitHref}>Esci</a>
       </header>
       {error && <p className="problem" role="alert">{error}</p>}
       {snapshot ? <>
         <fieldset className="career-scene" aria-label="Scena" disabled={busy}>
-          <Scene snapshot={snapshot} send={send} player={player}/>
+          <MapPanel snapshot={snapshot} send={send}/>
         </fieldset>
         <Progress snapshot={snapshot}/>
         <PressButton disabled={busy} onClick={() => {

@@ -101,3 +101,241 @@
     padding-inline: 8px;
   }
 }
+
+/* CA-0g G2: the dialogue scene. Russo One (SIL OFL 1.1, original file with its licence in career-assets/font/russoone, DC11 (5)) only
+   here, in the career chunk; the table and the rest of the shell keep Impact and Arial. Geometry from stage.ts, as inline styles. */
+@font-face {
+  font-family: 'Russo One';
+  src: url('../../career-assets/font/russoone/RussoOne-Regular.ttf') format('truetype');
+  font-display: swap;
+}
+
+.career-screen.with-stage {
+  position: fixed;
+  inset: 0;
+  padding: 0;
+  overflow: hidden;
+  background: #000;
+}
+
+.career-stage {
+  --career-ink: #100b08;
+  --career-paper: #f3e7d3;
+  --career-mute: #b8a48a;
+  --career-gold: #e0a43a;
+  --career-wood: #5a4330;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #000;
+  color: var(--career-paper);
+  font-family: 'Russo One', Arial, sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+.career-stage.shake { animation: career-shake 0.45s; }
+@keyframes career-shake {
+  0%, 100% { transform: none; }
+  20% { transform: translate(-12px, 4px); }
+  40% { transform: translate(10px, -6px); }
+  60% { transform: translate(-8px, 2px); }
+  80% { transform: translate(6px, 0); }
+}
+
+.career-bg,
+.career-sprite,
+.career-sign,
+.career-portrait {
+  position: absolute;
+  pointer-events: none;
+}
+
+.career-bg { max-width: none; }
+.career-bg.fade-in { animation: career-fade 180ms linear; }
+@keyframes career-fade { from { opacity: 0; } }
+
+.career-sprite.leaves { animation: career-leaves 1.1s ease-in forwards; }
+@keyframes career-leaves { to { transform: translateX(60vw); opacity: 0; } }
+
+.career-sign {
+  transform: translate(-50%, -50%);
+  text-align: center;
+  font-family: Impact, 'Arial Narrow', sans-serif;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  color: #ffd27a;
+  text-shadow: 0 0 6px #ff9a2a, 0 0 18px #ff7a00;
+}
+.career-sign.off { color: #5a4630; text-shadow: none; }
+
+/* A portrait: a box that moves (transform from motion.ts) with two canvases inside for the cross-fade of expressions. */
+.career-portrait {
+  transform-origin: 50% 100%;
+  will-change: transform, opacity;
+}
+.career-portrait > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.career-where {
+  position: absolute;
+  top: calc(8px + env(safe-area-inset-top));
+  left: calc(8px + env(safe-area-inset-left));
+  z-index: 5;
+  max-width: calc(100% - 200px);
+  margin: 0;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.55);
+  font-size: 0.9rem;
+  font-weight: 400;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.career-loading {
+  position: absolute;
+  left: 50%;
+  top: 45%;
+  transform: translateX(-50%);
+  margin: 0;
+  color: var(--career-mute);
+}
+
+/* The window: always two lines, the body fixed per orientation; longer lines go in pages of two lines. A stroke of the window colour
+   thins the strokes of Russo One («un po' meno grassetto», Phase F of the prototype). */
+.career-dialog {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 4;
+  box-sizing: border-box;
+  border-top: 2px solid var(--career-wood);
+  background: rgba(16, 11, 8, 0.9);
+  cursor: pointer;
+}
+
+.career-name {
+  position: absolute;
+  padding: 2px 16px;
+  border-radius: 10px;
+  background: var(--career-gold);
+  color: #20160e;
+  white-space: nowrap;
+}
+
+.career-text {
+  position: absolute;
+  overflow: hidden;
+  -webkit-text-stroke: 0.03em var(--career-ink);
+  overflow-wrap: break-word;
+}
+.career-text.narration { font-style: italic; color: var(--career-mute); }
+.career-rest { visibility: hidden; }
+.career-measure {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.career-next {
+  position: absolute;
+  right: 3%;
+  bottom: 6px;
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--career-gold);
+  font: inherit;
+  font-size: 20px;
+  opacity: 0;
+  cursor: pointer;
+}
+.career-next.waiting { opacity: 1; animation: career-blink 1s infinite; }
+.career-next.cut { color: var(--career-paper); }
+.career-next:focus-visible { opacity: 1; outline: 3px solid var(--career-gold); }
+@keyframes career-blink { 50% { opacity: 0.2; } }
+
+.career-message {
+  position: absolute;
+  top: 56px;
+  right: 16px;
+  z-index: 4;
+  width: min(380px, 92vw);
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #f4f1ea;
+  color: #1b1410;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  font-family: Arial, sans-serif;
+}
+.career-message .career-next { position: static; color: #1b1410; }
+.career-sender { font-weight: 700; font-size: 0.85em; margin-bottom: 4px; }
+.career-hint { color: #786a58; font-size: 0.8em; margin-top: 6px; }
+
+.career-bar {
+  position: absolute;
+  z-index: 6;
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+.portrait .career-bar { gap: 6px; }
+
+.career-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 48px;
+  padding: 6px 14px;
+  border: 1px solid var(--career-wood);
+  border-radius: 8px;
+  background: rgba(20, 14, 10, 0.75);
+  color: var(--career-paper);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+.portrait .career-dialog ~ .career-bar .career-button { flex: 1; padding: 6px 4px; }
+.career-button:disabled { opacity: 0.5; }
+
+/* Choices, encounter, defeat and end over the scene: a sheet from the bottom in portrait. */
+.career-panel {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 7;
+  transform: translate(-50%, -50%);
+  box-sizing: border-box;
+  width: min(46rem, 94vw);
+  max-height: 90%;
+  overflow: auto;
+  padding: 8px;
+  border-radius: 14px;
+  background: rgba(27, 20, 16, 0.95);
+  border: 1px solid var(--career-wood);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  cursor: default;
+}
+.portrait .career-panel {
+  top: auto;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 100%;
+  max-height: 82%;
+  border-radius: 18px 18px 0 0;
+  padding-bottom: max(8px, env(safe-area-inset-bottom));
+}
