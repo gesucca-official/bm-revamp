@@ -1,6 +1,6 @@
 # SB-30b V3 — Il client per Difficile e Maestro
 
-**Esito: consegnata il 1 dicembre 2026.** Nell'hub di `client-web` il gruppo «Computer» offre Facile, Normale, Difficile e
+**Esito: consegnata il 1 dicembre 2026; accettata lo stesso giorno ([D235](../../set-base-decisioni.md#decisioni-del-proprietario)), domande 1–6 come raccomandato dalla regia.** Nell'hub di `client-web` il gruppo «Computer» offre Facile, Normale, Difficile e
 Maestro (Normale all'inizio, D203 (2)) e manda il nome esatto nell'header `level`, ripetuto da «Nuova partita». Al tavolo, dopo il
 proprio invio contro un Maestro, la riga di stato dice «Mossa ricevuta · Il computer sta pensando» con tre puntini lenti, fino
 all'aggiornamento del turno. Il server mette il livello di ogni computer nella vista (campo additivo `level`), così lo sa anche un
