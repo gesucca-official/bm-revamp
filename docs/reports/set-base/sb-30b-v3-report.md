@@ -14,9 +14,9 @@ Base `dbdbaad`; commit del codice `647394d` (server) e `49fbcdc` (client). Quatt
 pulsanti del gruppo «Computer» stavano su una riga nella colonna dell'hub larga 345 px, si restringevano e tagliavano le parole
 («Facile», «Normale», «Difficile»); la sonda non lo vedeva perché non controllava il testo dei pulsanti. Ora il gruppo è una griglia
 due per due accanto a «Computer:» a ogni misura, e `sb30b-hub.mjs` controlla che nessun pulsante tagli la parola o esca dal gruppo
-(il controllo, provato nel browser, segnala i quattro pulsanti col vecchio stile a 1366×768). Le catture dell'hub qui sotto mostrano
-la riga di prima. Provato nel browser a 1024×768, 1366×768, 1920×1080, 844×390 e 375×812; web `Test` 424/424, `Build`, `Size`
-verdi; la sonda non è stata rieseguita (porta 8080 occupata dal server della partita del proprietario).
+(il controllo, provato nel browser, segnala i quattro pulsanti col vecchio stile a 1366×768). Le catture dell'hub a 1366×768 qui sotto
+sono rifatte con la griglia; le altre mostrano la riga di prima. Provato nel browser a 1024×768, 1366×768, 1920×1080, 844×390 e 375×812; web `Test` 424/424, `Build`, `Size`
+verdi; `sb30b-hub.mjs` rieseguita dopo V4 a 1366×768: verde, col controllo nuovo ([D237](../../set-base-decisioni.md#decisioni-del-proprietario)).
 
 ## Stato per tappe
 
