@@ -184,6 +184,9 @@ export type Cast = {
     ripieghi?: Record<string, string>;
     velocita?: number; ritratto?: string; sprite?: string; inScena?: true; animazione?: AnimazioneCast; bocca?: BoccaCast; stacco?: string;
     verticale?: {alza: number};
+    // CA-0f, F0: l'id dello starter del set che il personaggio usa quando gioca (sets/base.json). Resta fuori da castUsato: non è
+    // della storia, e nessun pacchetto cambia. Lo controlla src/starter.ts.
+    starter?: string;
     // Fase G: per un'espressione consegnata con il fondo sporco, l'espressione dello stesso personaggio da cui prendere la trasparenza.
     alfa?: Record<string, string>;
     // Fase I: quanto vanno veloci le sue animazioni (ondeggiare, maglia, bocca, entrate e uscite), come `velocita` per il testo: 1 normale,

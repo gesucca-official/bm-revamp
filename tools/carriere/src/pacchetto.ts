@@ -78,6 +78,18 @@ export function costruisciPacchetto(md: string, carriera: Carriera, cast: Cast, 
 /** Il testo del file: JSON deterministico (ordine dei campi fisso, indentato di uno spazio), LF e a capo finale. */
 export const serializza = (p: Pacchetto): string => JSON.stringify(p, null, 1) + '\n';
 
+/**
+ * CA-0f, decisione 7: i giri salvati dal server e i diritti dell'account sono per id di nodo. Una versione nuova che toglie un id presente
+ * nel pacchetto committato si avvisa (non è un errore).
+ */
+export function nodiTolti(nuovo: Pacchetto, precedente: Pacchetto | undefined): string | undefined {
+  if (!precedente || nuovo.versione <= precedente.versione) return undefined;
+  const restano = new Set(nuovo.carriera.nodi.map(n => n.id));
+  const tolti = precedente.carriera.nodi.map(n => n.id).filter(id => !restano.has(id));
+  return tolti.length ? `${nuovo.id}: la versione ${nuovo.versione} toglie nodi che la ${precedente.versione} aveva (${tolti.join(', ')}); `
+    + 'i giri salvati e i diritti sono per id di nodo (CA-0f)' : undefined;
+}
+
 /** Un'impronta cambiata a parità di versione è un errore: la versione si alza (F13). `precedente` è il pacchetto committato, se c'è. */
 export function controllaVersione(nuovo: Pacchetto, precedente: Pacchetto | undefined): string | undefined {
   if (!precedente) return undefined;

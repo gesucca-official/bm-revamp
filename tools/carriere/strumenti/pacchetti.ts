@@ -5,7 +5,9 @@ import {leggiCast, leggiManifest, radice} from '../src/serbatoio.ts';
 import {esaminaPacchetti} from '../src/pacchetti.ts';
 import {fontiDisco, CARTELLA_PACCHETTI} from './fonti.ts';
 
-const {errori, scritture} = esaminaPacchetti(fontiDisco(leggiManifest(), leggiCast()), false);
+const {errori, avvisi, scritture} = esaminaPacchetti(fontiDisco(leggiManifest(), leggiCast()), false);
+// CA-0f: gli avvisi si dicono prima di scrivere, quando il pacchetto committato c'è ancora.
+for (const a of avvisi) console.warn(`avviso ${a}`);
 if (errori.length) { console.error(errori.map(e => `ERRORE ${e}`).join('\n')); process.exit(1); }
 const cartella = new URL(CARTELLA_PACCHETTI, radice);
 fs.mkdirSync(cartella, {recursive: true});

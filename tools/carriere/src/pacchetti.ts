@@ -2,7 +2,7 @@
 // scriverebbe oggi si confronta con quello che c'è, in sola lettura. Le letture sono iniettate: le prove lavorano in memoria.
 import {converti} from './converti.ts';
 import {valida} from './valida.ts';
-import {costruisciPacchetto, controllaVersione, serializza, type Pacchetto} from './pacchetto.ts';
+import {costruisciPacchetto, controllaVersione, nodiTolti, serializza, type Pacchetto} from './pacchetto.ts';
 import type {Cast} from './formato.ts';
 import {controllaModificatori, leggiCatalogo} from './modificatori.ts';
 import type {Manifest} from './serbatoio.ts';
@@ -15,14 +15,15 @@ export type Fonti = {
   pacchetto: (id: string) => string | undefined;         // il testo del pacchetto committato, se c'è
   pacchetti: () => string[];                             // gli id dei pacchetti committati
 };
-export type Esito = {errori: string[]; scritture: Record<string, string>};
+export type Esito = {errori: string[]; avvisi: string[]; scritture: Record<string, string>};
 
 /** Che pacchetti si scriverebbero, e perché non si può: errori di conversione, di manifest, versioni non alzate, pacchetti in più o fuori data. */
 export function esaminaPacchetti(f: Fonti, controllaScritti = true): Esito {
   const errori: string[] = [];
+  const avvisi: string[] = [];
   const scritture: Record<string, string> = {};
   const {catalogo, errori: erroriCatalogo} = leggiCatalogo(f.catalogo, f.cast);
-  if (erroriCatalogo.length) return {errori: erroriCatalogo.map(e => `catalogo dei modificatori non valido, nessun pacchetto: ${e}`), scritture};
+  if (erroriCatalogo.length) return {errori: erroriCatalogo.map(e => `catalogo dei modificatori non valido, nessun pacchetto: ${e}`), avvisi, scritture};
   for (const [id, m] of Object.entries(f.manifest)) {
     if (!Number.isInteger(m.versione) || m.versione < 1) { errori.push(`${id}: versione del manifest non valida (${m.versione}), serve un intero da 1`); continue; }
     const md = f.storia(m.storia);
@@ -40,6 +41,9 @@ export function esaminaPacchetti(f: Fonti, controllaScritti = true): Esito {
     }
     const v = controllaVersione(nuovo, vecchio);
     if (v) { errori.push(v); continue; }
+    // CA-0f: si confronta col pacchetto che c'è, quindi l'avviso esce finché la versione nuova non è scritta (Package lo dice prima di scrivere).
+    const tolti = nodiTolti(nuovo, vecchio);
+    if (tolti) avvisi.push(tolti);
     scritture[id] = serializza(nuovo);
     if (controllaScritti) {
       if (testo === undefined) errori.push(`${id}: manca il pacchetto, eseguire -Task Package`);
@@ -47,5 +51,5 @@ export function esaminaPacchetti(f: Fonti, controllaScritti = true): Esito {
     }
   }
   for (const id of f.pacchetti()) if (!(id in f.manifest)) errori.push(`${id}: pacchetto senza voce nel manifest (carriere.json)`);
-  return {errori, scritture};
+  return {errori, avvisi, scritture};
 }

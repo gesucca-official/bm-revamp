@@ -20,6 +20,10 @@ export const CARRIERE: Voce[] = Object.entries(leggiManifest()).map(([id, m]) =>
 export const FILE_CAST = 'tools/carriere/cast.json';
 
 export const leggiCast = (): Cast => JSON.parse(fs.readFileSync(new URL(FILE_CAST, radice), 'utf8')) as Cast;
+// CA-0f, F0: il set vivo, di sola lettura: i suoi mazzi sono gli starter a cui il cast si lega.
+export const FILE_SET = 'server/src/main/resources/sets/base.json';
+export type MazzoSet = {id: string; name: string};
+export const leggiMazziSet = (): MazzoSet[] => (JSON.parse(fs.readFileSync(new URL(FILE_SET, radice), 'utf8')) as {decks: MazzoSet[]}).decks;
 // CA-0e: il catalogo dei modificatori di incontro (formato 0.2, F11), normativo e condiviso fra le carriere.
 export const FILE_CATALOGO = 'docs/carriere/modificatori.md';
 export const testoCatalogo = (): string => fs.readFileSync(new URL(FILE_CATALOGO, radice), 'utf8');

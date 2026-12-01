@@ -74,3 +74,22 @@ test('pacchetti mancanti, in più o con id diverso dal manifest sono errori', ()
   assert.match(esaminaPacchetti(f).errori.join('\n'), /il manifest la chiama «altra»/);
   assert.match(esaminaPacchetti(fonti(mdProva, cast, 0)).errori.join('\n'), /versione del manifest non valida/);
 });
+
+test('una versione nuova che toglie un nodo del pacchetto committato dà un avviso, non un errore', () => {
+  // Il pacchetto committato aveva due nodi che la storia di oggi non ha più.
+  const vecchio = pacchettoDi(mdProva);
+  vecchio.carriera.nodi.push({...vecchio.carriera.nodi[0], id: 'nodo-vecchio'}, {...vecchio.carriera.nodi[0], id: 'nodo-antico'});
+  const committati = {prova: serializza(vecchio)};
+  const su = esaminaPacchetti(fonti(mdProva, cast, 2, committati), false);
+  assert.deepEqual(su.errori, []);
+  assert.equal(su.avvisi.length, 1);
+  assert.match(su.avvisi[0], /^prova: la versione 2 toglie nodi che la 1 aveva \(nodo-vecchio, nodo-antico\)/);
+  assert.equal(JSON.parse(su.scritture.prova).versione, 2, 'il pacchetto si scrive lo stesso');
+  // a parità di versione non è una versione nuova: parlano le impronte, se qualcosa è cambiato
+  assert.deepEqual(esaminaPacchetti(fonti(mdProva, cast, 1, committati), false).avvisi, []);
+  // una versione nuova con gli stessi nodi, o con nodi in più, non dice nulla; senza un pacchetto prima, nemmeno
+  assert.deepEqual(esaminaPacchetti(fonti(mdProva, cast, 2, committato()), false).avvisi, []);
+  const piuPochi = pacchettoDi(mdProva); piuPochi.carriera.nodi.pop();
+  assert.deepEqual(esaminaPacchetti(fonti(mdProva, cast, 2, {prova: serializza(piuPochi)}), false).avvisi, []);
+  assert.deepEqual(esaminaPacchetti(fonti(mdProva, cast, 2), false).avvisi, []);
+});

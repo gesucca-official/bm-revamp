@@ -38,7 +38,9 @@ export function schermata(c: Carriera, s: Stato): Schermata {
   const v = vista(c, s);
   switch (v.tipo) {
     case 'scelta': return {tipo: v.tipo, opzioni: v.opzioni.map(o => o.indice)};
-    case 'partita': return {tipo: v.tipo, modo: v.partita.modo, giocatore: v.giocatore, avversari: v.avversari, sblocchi: v.sblocchi};
+    // CA-0f, F0: «aScelta» c'è solo nelle partite a scelta, la catena solo dove c'è una catena: la «prova» non ha né l'una né l'altra.
+    case 'partita': return {tipo: v.tipo, modo: v.partita.modo, giocatore: v.giocatore, ...(v.aScelta ? {aScelta: v.aScelta} : {}), avversari: v.avversari, sblocchi: v.sblocchi};
+    case 'catena': return {tipo: v.tipo, avversario: v.avversario, giocatori: v.giocatori, fase: v.fase, scelto: v.scelto, sblocchi: v.sblocchi};
     case 'fine': return {tipo: v.tipo, esito: v.esito, finale: v.finale.id};
     default: return {tipo: v.tipo};
   }

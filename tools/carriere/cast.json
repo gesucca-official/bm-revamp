@@ -3,6 +3,7 @@
   "personaggi": {
     "mara": {
       "nome": "Mara",
+      "starter": "starter-mara",
       "espressioni": ["neutra", "agitata", "sospettosa", "illuminata", "pensierosa", "contenta", "seria"],
       "espressioniFuture": ["esasperata"],
       "velocita": 1.2,
@@ -15,6 +16,7 @@
     },
     "spazienzio": {
       "nome": "Spazienzio",
+      "starter": "starter-spazienzio",
       "espressioni": ["furioso", "fumante", "quasi-calmo", "soddisfatto", "serio"],
       "espressioniFuture": ["esasperato"],
       "velocita": 1,
@@ -28,6 +30,7 @@
     },
     "piera": {
       "nome": "Piera",
+      "starter": "starter-pino",
       "espressioni": ["brilla", "offesa", "assonnata", "contenta"],
       "velocita": 0.3,
       "tempoAnimazioni": 0.3,
@@ -38,6 +41,7 @@
     },
     "celestina": {
       "nome": "Celestina",
+      "starter": "starter-tossico",
       "espressioni": ["furba", "assonnata", "contenta", "arrabbiata", "triste"],
       "velocita": 1,
       "ritratto": "ritratti/celestina-{espressione}.webp",
@@ -47,6 +51,7 @@
     },
     "beppe": {
       "nome": "Beppe",
+      "starter": "starter-gigi",
       "espressioni": ["tranquillo", "contento", "pensieroso", "scocciato", "serio"],
       "velocita": 1,
       "ritratto": "ritratti/beppe-{espressione}.webp",
