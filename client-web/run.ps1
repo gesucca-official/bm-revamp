@@ -1,4 +1,4 @@
-param([ValidateSet('Install','Test','Build','Dev','Serve','Physical','Verify','VerifyModes','VerifyLifecycle','VerifyFfa','VerifyDecks','VerifyPublic','VerifyProfile','VerifyResolution','VerifyAim','VerifyLayout','VerifyOutcomeAudio','VerifyAll','Size','Atlas')][string]$Task='Build',[switch]$Offline,[switch]$Quick,[switch]$ReuseJar,[switch]$ReuseClient,[string]$Measures,[string]$Only,[string]$Publish,[ValidateRange(0,8)][int]$Parallel=0,[string]$Split,[string]$Solo)
+param([ValidateSet('Install','Test','Build','Dev','Serve','Physical','Verify','VerifyModes','VerifyLifecycle','VerifyFfa','VerifyDecks','VerifyPublic','VerifyProfile','VerifyResolution','VerifyAim','VerifyLayout','VerifyOutcomeAudio','VerifyAll','Size','Atlas')][string]$Task='Build',[switch]$Offline,[switch]$Quick,[switch]$ReuseJar,[switch]$ReuseClient,[string]$Measures,[string]$Only,[string]$Publish,[ValidateRange(0,8)][int]$Parallel=0,[string]$Split,[string]$Solo,[switch]$Careers)
 $ErrorActionPreference='Stop'
 $repo=Split-Path $PSScriptRoot -Parent
 # Same isolated Node runtime as C0 (./client-c0/run.ps1 -Task Bootstrap); separate dependencies.
@@ -6,6 +6,8 @@ $runtime=Join-Path $repo '.tools/client-c0/node-v24.13.0-win-x64'
 $cache=Join-Path $repo '.tools/client-c0/npm-cache'
 if(!(Test-Path -LiteralPath "$runtime/node.exe")){throw 'Prima predisporre Node: ./client-c0/run.ps1 -Task Bootstrap'}
 $savedWebPath=$env:Path
+$savedCareers=$env:BM_CAREERS
+if($Careers -and $Task -in @('Build','Serve')){$env:BM_CAREERS='1'}
 $env:Path="$runtime;$savedWebPath"
 Push-Location $PSScriptRoot
 try {
@@ -14,7 +16,10 @@ try {
     'Test' {& npm run test}
     'Build' {& npm run build}
     'Dev' {& npm run start}
-    'Serve' {& npm run serve}
+    'Serve' {
+      if($Careers){& npm run build}
+      if(!$Careers -or $LASTEXITCODE -eq 0){& npm run serve}
+    }
     # Build, then serve on the private LAN address with an access code (iPhone test).
     'Physical' {& npm run build;if($LASTEXITCODE -eq 0){$saved=$env:BM_LAN;if(!$env:BM_LAN){$env:BM_LAN='lan'};try{& npm run serve}finally{$env:BM_LAN=$saved}}}
     'Verify' {& npm run verify}
@@ -47,4 +52,4 @@ try {
     'Atlas' {& npm run atlas}
   }
   if($LASTEXITCODE -ne 0){throw "client-web $Task exited with code $LASTEXITCODE"}
-} finally { Pop-Location; $env:Path=$savedWebPath }
+} finally { Pop-Location; $env:Path=$savedWebPath; $env:BM_CAREERS=$savedCareers }

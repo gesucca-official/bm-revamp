@@ -7,6 +7,14 @@ import os from 'node:os';
 const target = process.env.BM_SERVER ?? 'http://127.0.0.1:8080';
 // BM_PORT lets a verification run beside a preview already open on 4320.
 const port = Number(process.env.BM_PORT ?? 4320);
+const careers = process.env.BM_CAREERS === '1';
+
+const validateCareers: Plugin = {
+  name: 'bm-career-packages',
+  async buildStart() {
+    await import('./src/career/packages.ts');
+  },
+};
 
 // Physical device mode (run.ps1 -Task Physical): BM_LAN=lan, or a private IPv4, serves the preview on
 // one private LAN address for a phone. The game server stays on loopback behind the proxy; every
@@ -69,10 +77,10 @@ const accessGate = (): Plugin => ({
 
 export default defineConfig({
   // sockjs-client still reads the Node global in a few browser modules.
-  define: {global: 'globalThis'},
-  plugins: [accessGate()],
+  define: {global: 'globalThis', __BM_CAREERS__: JSON.stringify(careers)},
+  plugins: [accessGate(), ...(careers ? [validateCareers] : [])],
   // The rules are imported from docs/game-rules.md (D10, src/public.tsx) and the texts of the set from the annex docs/rules-catalog.json (src/annex.ts, SB-31 D198 (16)):
   // the dev server may read those files.
-  server: {host: '127.0.0.1', port, strictPort: true, proxy, fs: {allow: ['.', '../docs/game-rules.md', '../docs/rules-catalog.json']}},
+  server: {host: '127.0.0.1', port, strictPort: true, proxy, fs: {allow: ['.', '../docs/game-rules.md', '../docs/rules-catalog.json', ...(careers ? ['../tools/carriere'] : [])]}},
   preview: {host: lanHost ?? '127.0.0.1', port, strictPort: true, proxy}
 });

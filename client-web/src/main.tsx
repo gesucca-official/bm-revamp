@@ -1,4 +1,4 @@
-import React,{useEffect,useRef,useState} from 'react';
+import React,{lazy,Suspense,useEffect,useRef,useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {Session} from './session.ts';
 import {stompConnector} from './net/stomp.ts';
@@ -10,6 +10,10 @@ import {routeOf,type Route} from './signup.ts';
 import {errorReporter,installReporter} from './report.ts';
 import './style.css';
 import {applySafeInsets} from './safe.ts';
+import {careerIdOf} from './career/route.ts';
+
+const CareerRoute=__BM_CAREERS__?lazy(()=>import('./career/screens.tsx')):null;
+if(__BM_CAREERS__)void import('./career/career.css');
 
 // C4-11 d (O28): the shell keeps inside the safe areas that viewport-fit=cover (index.html) opens to the page.
 applySafeInsets(document.documentElement);addEventListener('resize',()=>applySafeInsets(document.documentElement));
@@ -47,8 +51,8 @@ function Lost(){
 
 /** Before the login the hash picks the screen (#/, #/regole, #/accedi, #/registrati); no routing dependency. */
 function useRoute(){
- const [route,setRoute]=useState<Route>(()=>routeOf(location.hash));
- useEffect(()=>{const on=()=>{const next=routeOf(location.hash);setRoute(next);document.querySelector('.sheet')?.scrollTo(0,0);
+ const [route,setRoute]=useState<Route|string>(()=>__BM_CAREERS__&&careerIdOf(location.hash)?location.hash:routeOf(location.hash));
+ useEffect(()=>{const on=()=>{const next=__BM_CAREERS__&&careerIdOf(location.hash)?location.hash:routeOf(location.hash);setRoute(next);document.querySelector('.sheet')?.scrollTo(0,0);
   // Leaving the login form drops its old message; a login error shown on arrival (failed session) stays.
   if(next!=='login'&&session.phase==='login')session.clearMessages();};addEventListener('hashchange',on);return ()=>removeEventListener('hashchange',on);},[]);
  return route;
@@ -69,6 +73,12 @@ function App(){
   <Table key={model.view.gameId} session={session} model={model}/>
   {session.phase!=='game'&&<div className="overlay"><Lost/></div>}
  </>;
+ if(__BM_CAREERS__&&CareerRoute&&(session.phase==='hub'||session.phase==='login')){
+  const id=careerIdOf(route);
+  if(id)return <Suspense fallback={<p role="status">Caricamento della carriera…</p>}>
+   <CareerRoute id={id} user={session.phase==='hub'?session.user:null}/>
+  </Suspense>;
+ }
  const outside=route==='home'?<Home/>:route==='rules'?<Rules/>:route==='signup'?<SignUp/>:<Login/>;
  return <div className="backdrop">{session.phase==='lost'?<Lost/>:session.phase==='hub'||session.phase==='queue'?<Hub session={session}/>:session.phase==='connecting'?<Login/>:outside}</div>;
 }

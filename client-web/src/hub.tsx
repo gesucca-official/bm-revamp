@@ -1,10 +1,11 @@
-import React,{useEffect,useRef,useState} from 'react';
+import React,{lazy,Suspense,useEffect,useRef,useState} from 'react';
 import {CATEGORIES,LEVELS,isQuick,isVsComputer,type Session,type Mode} from './session.ts';
 import {PressButton} from './ui.tsx';
 import {groupKeyDown,tabStop} from './a11y.ts';
 import {Collection} from './collection.tsx';
 import {Profile} from './profile.tsx';
 import {PAGE_SIZES,activityLabel,presencePage,queueNames,type PresenceSort} from './presence.ts';
+import {careerHubHash} from './career/route.ts';
 
 const modes:{id:Mode;label:string;hint:string}[]=[
  {id:'quick/1vCom',label:'Contro il computer',hint:'Partita rapida, subito.'},
@@ -56,23 +57,30 @@ function DeckDialog({session,onClose,onCollection}:{session:Session;onClose:()=>
  </dialog>;
 }
 
-type Tab='play'|'collection'|'profile';
+const CareerHub=__BM_CAREERS__
+ ? lazy(()=>import('./career/screens.tsx').then(module=>({default:module.CareerHub})))
+ : null;
+type Tab='play'|'collection'|'profile'|'career';
 
 /** Hub with the "Gioca", "Collezione" and "Profilo" tabs: mode picker, queue wait with exit, online users; decks and catalog; account and admin panel. */
 export function Hub({session}:{session:Session}){
- const [choice,setChoice]=useState<Mode>(session.mode??'quick/1vCom'),[tab,setTab]=useState<Tab>('play'),[picking,setPicking]=useState(false);
+ const [choice,setChoice]=useState<Mode>(session.mode??'quick/1vCom'),[tab,setTab]=useState<Tab>(__BM_CAREERS__&&location.hash===careerHubHash?'career':'play'),[picking,setPicking]=useState(false);
  const receipt=session.receipt,waiting=session.phase==='queue',queued=session.queued!==null,entering=waiting&&!queued;
  const picked=modes.find(m=>m.id===choice)!;
  // C4-8a (P8): the arrows move along the tabs and the modes, and Tab enters each group once (roving tabindex, ARIA).
- const tabIds:Tab[]=['play','collection','profile'],tabStopAt=tabStop(tabIds.map(t=>t===tab),tabIds.map(t=>!waiting||t===tab));
+ const tabIds:Tab[]=__BM_CAREERS__?['play','collection','profile','career']:['play','collection','profile'],tabStopAt=tabStop(tabIds.map(t=>t===tab),tabIds.map(t=>!waiting||t===tab));
  const tabButton=(id:Tab,label:string)=><button role="tab" aria-selected={tab===id} tabIndex={tabIds.indexOf(id)===tabStopAt?0:-1} data-testid={`tab-${id}`} className={`tab${tab===id?' on':''}`} disabled={waiting&&id!==tab} onClick={()=>{if(id!==tab){session.clearMessages();setTab(id);}}}>{label}</button>;
- return <section className={`sheet hub${tab==='collection'?' wide':''}`} aria-label="Hub">
+ return <section className={`sheet hub${tab==='collection'?' wide':''}${__BM_CAREERS__?' career-enabled':''}`} aria-label="Hub">
   <div className="hub-head"><h1>Ciao, {session.user}</h1>
-   <div role="tablist" aria-label="Sezioni" className="tabs" onKeyDown={e=>groupKeyDown(e,'tab')}>{tabButton('play','Gioca')}{tabButton('collection','Collezione')}{tabButton('profile','Profilo')}</div></div>
+   {__BM_CAREERS__
+    ?<div role="tablist" aria-label="Sezioni" className="tabs" onKeyDown={e=>groupKeyDown(e,'tab')}>{tabButton('play','Gioca')}{tabButton('collection','Collezione')}{tabButton('profile','Profilo')}{tabButton('career','Carriera')}</div>
+    :<div role="tablist" aria-label="Sezioni" className="tabs" onKeyDown={e=>groupKeyDown(e,'tab')}>{tabButton('play','Gioca')}{tabButton('collection','Collezione')}{tabButton('profile','Profilo')}</div>}</div>
   {receipt?.outcome&&<p className="notice" role="status">Pareggio — {receipt.outcome.reason}. La partita precedente è chiusa: puoi iniziarne un’altra.</p>}
   {session.notice&&<p className="notice" role="status">{session.notice}</p>}
   {session.error&&<p className="problem" role="alert">{session.error}</p>}
-  {tab==='collection'?<Collection session={session}/>:tab==='profile'?<Profile session={session}/>:<div className="hub-grid">
+  {tab==='collection'?<Collection session={session}/>:tab==='profile'?<Profile session={session}/>:__BM_CAREERS__&&tab==='career'&&CareerHub
+   ?<Suspense fallback={<p role="status">Caricamento delle carriere…</p>}><CareerHub user={session.user}/></Suspense>
+   :<div className="hub-grid">
    <div className={`play${waiting?' waiting':''}`}>
     <div role="radiogroup" aria-label="Modalità" className="modes" onKeyDown={e=>groupKeyDown(e,'radio')}>{modes.map((m,i)=><PressButton key={m.label} role="radio" aria-checked={m.id===choice} tabIndex={i===tabStop(modes.map(x=>x.id===choice),modes.map(()=>!waiting))?0:-1} disabled={waiting} className={`mode${m.id===choice?' on':''}`} onClick={()=>setChoice(m.id)}>{m.label}</PressButton>)}</div>
     {!waiting&&<p className="small">{picked.hint}{choice==='open/1vCom'?'':' Personaggio assegnato a caso.'}</p>}

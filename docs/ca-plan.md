@@ -5,18 +5,18 @@ Scritto il 20 novembre 2026, a banco fra il proprietario e la regia delle carrie
 regole attive (R00 del [regolamento](game-rules.md)). Il metodo è quello di [orchestrazione-lavoro.md](orchestrazione-lavoro.md); le
 verifiche si scelgono dalla [tabella delle aree](aree-protette.md).
 
-> **Ripartenza** (aggiornata il 30 novembre 2026). La aggiorna chi chiude un blocco e la regia a ogni decisione.
+> **Ripartenza** (aggiornata il 1 dicembre 2026). La aggiorna chi chiude un blocco e la regia a ogni decisione.
 >
 > - **In vigore:** confini di [DC1](#decisioni): niente `client-web` e `server` fino a C5, SB-30 ed EC-0. Regolamento **2.3** con i
 >   modificatori di incontro (R08a) e Set Base 1.0.4 (CA-0e); il [catalogo dei modificatori](carriere/modificatori.md) 0.1 dice quelli
 >   concreti. Nessuna partita li applica fino a CA-0f. Le storie restano nel [serbatoio](design/carriere/README.md), senza valore normativo ([DC4](#decisioni)).
 >   Il [prototipo](design/carriere/prototipo.md) (CA-0a) resta il posto dove provare le storie; il formato è il
 >   [formato delle carriere 0.2](carriere/formato.md) (CA-0b, CA-0e).
-> - **In attesa:** nulla.
+> - **In attesa:** revisione di G1 di CA-0g ([rapporto](reports/ca/ca-0g-g1.md)).
 > - **Prossimo:** la parte di strumento di CA-0 è finita (CA-0c: `tools/carriere/`; CA-0d: pacchetti versionati con impronte in
 >   `tools/carriere/pacchetti/`, [rapporto](reports/ca/ca-0d.md)). **CA-0e chiuso** il 26 novembre 2026 ([DC8](#decisioni)).
 >   CA-0f aspetta SB-30, che nel Set Base viene dopo i lotti di SB-32 e C5, ed EC-0, non ancora partito; CA-0g: proposta decisa il 30
->   novembre 2026 ([DC9](#decisioni)); G0 accettata ([DC10](#decisioni)); prossima G1, mai insieme alla fase di DE-1 su `vite.config.ts` e `main.tsx`, poi G2–G7 coi vincoli di DC9.
+>   novembre 2026 ([DC9](#decisioni)); G0 accettata ([DC10](#decisioni)); dopo la revisione di G1, G2 dopo l'ingresso dei lotti di SB-32 nell'atlante.
 > - **Fuori dal piano, nel serbatoio:** dialoghi della campagna principale completi e mockup alla 0.3.7 sui dialoghi veri
 >   ([riga](product-roadmap.md#lavori-anticipati)); illustrazioni approvate e adottate dal prototipo il 21 novembre 2026, con i
 >   ripieghi dell'[elenco](design/carriere/illustrazioni.md#campagna-principale) per le espressioni che non si generano; secondo giro delle
@@ -55,7 +55,7 @@ contro computer, progressi e achievement salvati lato server. Il tutorial vero �
 | [CA-0d](#ca-0d--pacchetto-delle-carriere) | Pacchetto JSON con versione e impronte, controllato come `check-rules.py` controlla le carte | dopo CA-0c | diretto | **Chiuso** il 21 novembre 2026 ([rapporto](reports/ca/ca-0d.md)) |
 | [CA-0e](#ca-0e--modificatori-di-incontro) | Modificatori di incontro nel regolamento, con la precedenza di R00 | dopo SB-28 | con proposta | Proposta decisa ([DC5](#decisioni)); **Chiuso** il 26 novembre 2026 ([rapporto](reports/ca/ca-0e.md), [DC8](#decisioni)) |
 | CA-0f | Motore lato server: progressi, segni, achievement, ricompense protette dal farming | dopo SB-30 ed EC-0 | con proposta | — |
-| [CA-0g](#ca-0g--client-delle-carriere) | Scena di dialogo e bacheca nella shell React, banco della fluidità nel client | dopo C5 | con proposta, poi a fasi | Proposta decisa il 30 novembre 2026 ([rapporto](reports/ca/ca-0g.md), [DC9](#decisioni)); G0 accettata ([rapporto](reports/ca/ca-0g-g0.md), [DC10](#decisioni)); prossima G1 |
+| [CA-0g](#ca-0g--client-delle-carriere) | Scena di dialogo e bacheca nella shell React, banco della fluidità nel client | dopo C5 | con proposta, poi a fasi | Proposta decisa il 30 novembre 2026 ([rapporto](reports/ca/ca-0g.md), [DC9](#decisioni)); G0 accettata ([rapporto](reports/ca/ca-0g-g0.md), [DC10](#decisioni)); G1 fatta, in revisione ([rapporto](reports/ca/ca-0g-g1.md)) |
 
 ### CA-0b — Formato delle carriere 0.1
 
@@ -137,7 +137,8 @@ novembre 2026), che chiude anche il confine di [DC1](#decisioni) su `client-web`
 build dietro una fonte sostituibile da CA-0f; salvataggio locale provvisorio e partite simulate; regola di `Size` a parte per gli asset
 delle carriere e font OFL solo nella loro parte. Decisa il 30 novembre 2026 con le raccomandazioni ([DC9](#decisioni)); asset e font corretti da [DC11](#decisioni).
 **G0** fatta e accettata il 30 novembre 2026 ([rapporto](reports/ca/ca-0g-g0.md), [DC10](#decisioni)): motore, mappa e cast in `tools/carriere`, tracce di
-conformità della «prova» in `tools/carriere/tracce/`. **Prossimo:** G1.
+conformità della «prova» in `tools/carriere/tracce/`. **G1** fatta il 1 dicembre 2026, in revisione
+([rapporto](reports/ca/ca-0g-g1.md)). **Prossimo:** G2 dopo l'ingresso dei lotti di SB-32 nell'atlante.
 
 ## Decisioni
 

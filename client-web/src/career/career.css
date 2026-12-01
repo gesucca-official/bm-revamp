@@ -1,0 +1,103 @@
+.career-screen {
+  height: 100dvh;
+  overflow: auto;
+  background: var(--bg-sheet);
+  color: var(--text);
+  padding: max(12px, env(safe-area-inset-top)) calc(12px + var(--safe-r))
+    max(12px, env(safe-area-inset-bottom)) calc(12px + var(--safe-l));
+}
+
+.career-content {
+  max-width: 46rem;
+  margin: 0 auto;
+  display: grid;
+  gap: 12px;
+}
+
+.career-header,
+.career-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.career-header {
+  justify-content: space-between;
+}
+
+.career-header h1,
+.career-scene h2,
+.career-progress h2 {
+  margin: 0;
+}
+
+.career-header a,
+.career-list a {
+  color: inherit;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.career-scene {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  min-width: 0;
+  margin: 0;
+  padding: 14px;
+  border: 2px solid var(--border-panel);
+  border-radius: 6px;
+  background: var(--bg-panel);
+}
+
+.career-line p {
+  margin: 4px 0;
+  white-space: pre-line;
+  line-height: 1.5;
+}
+
+.career-encounter dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 14px;
+  margin: 8px 0;
+}
+
+.career-encounter dd {
+  margin: 0;
+}
+
+.career-encounter dt {
+  font-weight: bold;
+}
+
+.career-content > button {
+  justify-self: start;
+}
+
+.career-progress summary {
+  cursor: pointer;
+}
+
+.career-list {
+  margin: 0;
+  padding-inline-start: 1.25rem;
+}
+
+/* This sheet is also used in the ordinary hub. Only wrap the four-tab version. */
+.career-enabled .tabs {
+  flex-wrap: wrap;
+}
+
+@media (max-width: 640px) {
+  .career-enabled .hub-head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .career-enabled .tab {
+    padding-inline: 8px;
+  }
+}
