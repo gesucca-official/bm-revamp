@@ -24,7 +24,7 @@ Ogni match usa il gameId del motore. La sequenza parte da zero e cresce soltanto
 |---|---|
 | INITIAL | Versioni, configurazione e stato dopo la preparazione, prima di qualsiasi comando; conserva anche l'intero ordine regolare **prima della pesca iniziale** |
 | MOVE_ACCEPTED | Scelta umana accettata: autore, gameId, carta, bersaglio e choices, prima che counter/report la mutino |
-| ROUND_READY | Stato con tutte le mosse, umane/automatiche/vuote, prima di rimuovere le vuote, pagare costi e ordinare |
+| ROUND_READY | Stato con tutte le mosse, umane/automatiche/vuote, prima di rimuovere le vuote, pagare costi e ordinare. La mossa di un computer, compreso il Maestro che la presenta dopo aver pensato fuori dal lock (SB-30b V2, [D234](set-base-decisioni.md#decisioni-del-proprietario)), non ha `MOVE_ACCEPTED`: compare qui fra le automatiche |
 | ENGINE_REPORT | Tutte le stringhe del report interno drenato al completamento del round |
 | ROUND_COMMITTED | Stato dopo effetti, scarto/pesca, fasi periodiche e incremento del turno; resolvedMoves in ordine di risoluzione, con void e report |
 | COMMAND_COMMITTED | Stato dopo l'intera catena di risoluzione, incluse eventuali scelte automatiche già pendenti per il turno seguente |

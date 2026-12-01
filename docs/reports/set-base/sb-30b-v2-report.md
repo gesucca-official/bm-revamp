@@ -11,7 +11,7 @@ D229, D231, D232, D233; piano nel §4 della [ripresa](../../design/set-base/sb-3
 - Modifica (passo 2): codice e test scritti, suite completa verde (1.567 test, client 54/54). Trovato che la lista delle misure
   di B6 per Celestina ha 19 regolari invece di 20 («Liste delle misure»).
 - Mutazioni e verifiche: 8 mutanti su 8 rilevati; passo 0 e banco vivo identici; contesto Spring col solo rosso noto R3; tetto
-  dei 2 s rispettato con 8 e 16 partite (massimo 914 ms). **Consegnata, in attesa del proprietario: domande 1–7.**
+  dei 2 s rispettato con 8 e 16 partite (massimo 914 ms). **Consegnata; accettata il 1 dicembre 2026 ([D234](../../set-base-decisioni.md#decisioni-del-proprietario)), domande 1–7 come raccomandato dalla regia.**
 
 ## Progetto (passo 1)
 
