@@ -1,6 +1,6 @@
 # SB-30b — V1: regole di Difficile e Maestro (regolamento 2.4)
 
-Blocco del 30 novembre e 1 dicembre 2026, base `9c16729`. **Esito: consegnato, in attesa della lettura del proprietario.**
+Blocco del 30 novembre e 1 dicembre 2026, base `9c16729`. **Esito: consegnato; accettato il 1 dicembre 2026 ([D233](../../set-base-decisioni.md#decisioni-del-proprietario)).**
 Commit locali: `d28d80d` (primo rapporto, STOP), `d377c29` (D232), `132e6dd` (regole e copie), più quello di questo rapporto.
 
 ## Esito in breve
