@@ -1,7 +1,7 @@
 # CA-0f — Motore delle carriere lato server: proposta
 
-Proposta del 1 dicembre 2026 per [CA-0f](../../ca-plan.md#blocchi) (passo con proposta). **Esito:** proposta pronta, STOP per la
-decisione del proprietario sulle [domande](#10-domande-per-il-proprietario). Solo questo documento; nessun codice, piano, regolamento o
+Proposta del 1 dicembre 2026 per [CA-0f](../../ca-plan.md#blocchi) (passo con proposta). **Esito:** proposta pronta; decisa il 1 dicembre
+2026 con due correzioni della regia ([decisione](#decisione-del-proprietario), DC12 del piano). Solo questo documento; nessun codice, piano, regolamento o
 formato cambiato.
 
 **In breve.** Il motore del giro si porta in Java e diventa l'autorità; il TS resta per vista, strumento e prototipo, e le tracce di
@@ -188,6 +188,22 @@ legge le carriere). **Archivio delle partite:** tipi nuovi e contesto della carr
    `[Tappa: …]` come passo, controllati dallo strumento? **Raccomando:** sì. Sono contenuto, come gli sblocchi.
 9. **Mazzo dell'alleato.** Lo starter dell'alleato, oppure un mazzo salvato di quel personaggio conforme a R02, anche prima del possesso di
    EC-1? **Raccomando:** sì, come in D14 e nel ragionamento della roadmap.
+
+## Decisione del proprietario
+
+1 dicembre 2026, sulla revisione della regia: «Come raccomandi tu». Diventa **DC12** del [piano](../../ca-plan.md#decisioni), che la
+regia registra appena G1 di CA-0g lascia libero il piano.
+
+- **Domande 1, 2, 3, 5, 6, 7, 8 e 9:** come le raccomandazioni del §10.
+- **Domanda 4, corretta:** la «prova» non dà ricompense né sblocchi all'account, ma **non entra mai nella build degli amici**: ha battute
+  segnaposto e non è una storia del gioco. CA-0 si chiude in F6 con la prova del proprietario nell'app vera a interruttore acceso;
+  l'interruttore di build si toglie con CA-1, quando c'è il tutorial vero da offrire. Il punto 2 di DC9 («spento fino a CA-0f») si
+  legge così.
+- **Versioni, corrette (§9):** il regolamento 2.5 di F3 porta con sé il **Set Base 1.0.6**, perché il set dice il regolamento che
+  richiede (`check-rules.py`, come per CA-0e con DC7): file generati dal catalogo del set, copie client, asserzioni di versione nei test
+  e negli script CLI, PDF di stampa. Il perimetro di F3 li comprende; la regia avvisa la regia del Set Base prima di F3, perché
+  `docs/sets/base.md` è suo.
+- **Nota della regia:** fino a EC-1 le carriere non accreditano nulla di concreto; CA-0f registra solo i fatti.
 
 ## Scelte prese
 
