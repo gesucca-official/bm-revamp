@@ -12,6 +12,7 @@ import com.gsc.bm.service.factories.PlayerFactoryService;
 import com.gsc.bm.service.session.GameSessionService;
 import com.gsc.bm.service.session.QueueService;
 import com.gsc.bm.service.session.model.QueuedPlayer;
+import com.gsc.bm.service.view.ViewExtractorService;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -45,7 +46,8 @@ import static org.mockito.Mockito.*;
  * empty: Facile; the name of a level: that level; any other value: refused on {@code /user/queue/game/error} before anything is
  * queued, read or created. The computers added to the FFA play at Normale. The INITIAL event of the archive records the level.
  * Real server, real STOMP client, real factories. SB-30b V2 (R01 and R03 2.4, D233 (3)): DIFFICILE and MAESTRO are levels; the
- * live Maestro presents its move from its own threads, within the 2 seconds of R03.
+ * live Maestro presents its move from its own threads, within the 2 seconds of R03. SB-30b V3 (D234 (5)): the view of the human
+ * carries the level of each computer.
  */
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 @Tag("context")
@@ -60,6 +62,7 @@ class ComLevelContextTest extends SqliteContextSupport {
     @Autowired QueueService queues;
     @Autowired LiveSet live;
     @Autowired ObjectMapper mapper;
+    @Autowired ViewExtractorService views;
     @Autowired @Qualifier("applicationJdbc") JdbcTemplate jdbc;
 
     static final String QUICK = "/app/game/quick/1vCom/join", QUICK_READY = "/user/queue/game/quick/1vCom/ready",
@@ -79,7 +82,7 @@ class ComLevelContextTest extends SqliteContextSupport {
                 byte[] id = ready.poll(4, TimeUnit.SECONDS);
                 assertNotNull(id, c[0]);
                 Game game = sessions.getGame(new String(id, StandardCharsets.UTF_8));
-                assertComputerAt(game, ComLevel.valueOf(c[1]), c[0]);
+                assertComputerAt(game, ComLevel.valueOf(c[1]), c[0], "lvQuick");
                 sessions.leaveGame(game.getGameId(), "lvQuick");
             }
             verify(games, times(3)).craftQuick1vComGame("lvQuick", null, ComLevel.FACILE);
@@ -105,7 +108,7 @@ class ComLevelContextTest extends SqliteContextSupport {
                 byte[] id = ready.poll(4, TimeUnit.SECONDS);
                 assertNotNull(id, c[0]);
                 Game game = sessions.getGame(new String(id, StandardCharsets.UTF_8));
-                assertComputerAt(game, ComLevel.valueOf(c[1]), c[0]);
+                assertComputerAt(game, ComLevel.valueOf(c[1]), c[0], user);
                 sessions.leaveGame(game.getGameId(), user);
             }
             verify(games, times(2)).craftOpen1vComGame(user, "lv-deck", ComLevel.FACILE);
@@ -174,6 +177,10 @@ class ComLevelContextTest extends SqliteContextSupport {
             assertEquals(2, computers.size());
             for (BotPlayer bot : computers) assertEquals(ComLevel.NORMALE, bot.level(), bot.getPlayerId());
             verify(players, times(2)).craftComPlayer(null, ComLevel.NORMALE);
+            // V3 (D234 (5)): the view of the human carries the level of each computer, not its own
+            var seen = mapper.valueToTree(views.extractViewFor(game, "lvFfa")).path("players");
+            for (BotPlayer bot : computers) assertEquals("NORMALE", seen.path(bot.getPlayerId()).path("level").asText());
+            assertFalse(seen.path("lvFfa").has("level"));
 
             var initial = mapper.readTree(new MatchEventRepository(jdbc).read(game.getGameId()).get(0).getJson());
             var recorded = initial.path("data").path("configuration").path("computers");
@@ -189,11 +196,15 @@ class ComLevelContextTest extends SqliteContextSupport {
         } finally { queues.leaveAllQueues(new QueuedPlayer("lvFfa", true)); close(session); client.stop(); }
     }
 
-    private void assertComputerAt(Game game, ComLevel level, String header) throws Exception {
+    private void assertComputerAt(Game game, ComLevel level, String header, String human) throws Exception {
         List<BotPlayer> computers = computers(game);
         assertEquals(1, computers.size(), header);
         BotPlayer bot = computers.get(0);
         assertEquals(level, bot.level(), header);
+        // V3 (D234 (5)): the level in the view of the human, exact upper-case name; never in the own view
+        var view = mapper.valueToTree(views.extractViewFor(game, human)).path("players");
+        assertEquals(level.name(), view.path(bot.getPlayerId()).path("level").asText(), header);
+        assertFalse(view.path(human).has("level"), header);
         assertTrue(bot.getPlayerId().startsWith("ComPlayer_"), bot.getPlayerId());
         assertEquals(java.util.Map.of(ComLevel.FACILE, "RandomPolicy", ComLevel.NORMALE, "LethalAwarePolicy", ComLevel.DIFFICILE,
                 "DifficilePolicy", ComLevel.MAESTRO, "MaestroPolicy").get(level), bot.policyName().replaceAll("\\(.*", ""), header);

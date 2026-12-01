@@ -7,6 +7,7 @@ import com.gsc.bm.model.game.Game;
 import com.gsc.bm.model.game.Move;
 import com.gsc.bm.model.game.Player;
 import com.gsc.bm.model.game.Ruleset;
+import com.gsc.bm.model.game.bot.BotPlayer;
 import com.gsc.bm.model.game.status.Status;
 import com.gsc.bm.service.catalog.CatalogSource;
 import com.gsc.bm.service.view.model.client.*;
@@ -148,6 +149,7 @@ public class ViewExtractorServiceImpl implements ViewExtractorService {
                 .cardsInHand(p.getCardsInHand().size())
                 .revealed(revealed(p, false))
                 .deck(p.getDeck().size())
+                .level(p instanceof BotPlayer ? ((BotPlayer) p).level() : null)
                 .build();
     }
 
