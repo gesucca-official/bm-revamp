@@ -43,10 +43,10 @@ DEFAULT_SET = "server/src/test/resources/set-base/bozza.json"
 DEFAULT_TEXTS = "docs/design/set-base/testi/testi-completi.json"
 DEFAULT_SLOT = "docs/design/set-base/testi/slot.json"
 DEFAULT_OUT = None  # SB-28: the SB-26 candidate folder became the live catalog (--vivo)
-DEFAULT_VERSIONS = {"base": "1.0.4"}
+DEFAULT_VERSIONS = {"base": "1.0.5"}
 # SB-28: the live catalog. The set document says the date and the regulation it requires; every output has its live place.
-LIVE_DATE = "26 novembre 2026"  # CA-0e: date of the live version 1.0.4; the earlier revisions keep their own dates
-LIVE_RULES = "2.3"  # CA-0e (DC7): the live set requires regulation 2.3 (2.2 since SB-30a, D203)
+LIVE_DATE = "1 dicembre 2026"  # SB-30b V1: date of the live version 1.0.5; the earlier revisions keep their own dates
+LIVE_RULES = "2.4"  # SB-30b V1 (D232): the live set requires regulation 2.4 (2.3 since CA-0e, DC7)
 LIVE_SET_FILE = "server/src/main/resources/sets/base.json"
 LIVE_TEST_DECKS = "server/src/test/resources/set-base/mazzi-prova.json"
 LIVE_MANIFEST = "docs/sets/manifest.json"
@@ -559,9 +559,13 @@ def set_document(cat, s):
         note = (" Il generatore dei testi di SB-25 non conosce " + ", ".join(f"`{b}`" for b in from_file)
                 + ": per queste carte testo breve, guadagni, danno nominale e scheda sono il testo del file.")
     if cat.live:
-        out.append(f"- **1.0.4 — {LIVE_DATE}, CA-0e (DC7):** il set richiede il regolamento {LIVE_RULES}, che aggiunge i modificatori "
-                   "di incontro delle partite di carriera (R08a). Nessuna scheda cambia. "
+        out.append(f"- **1.0.5 — {LIVE_DATE}, SB-30b V1 (D232):** il set richiede il regolamento {LIVE_RULES}, che offre i livelli "
+                   "Difficile e Maestro del computer (R01, R03). Nessuna scheda cambia. "
                    f"**Richiede il regolamento {LIVE_RULES}.**")
+        out.append("")
+        out.append("- **1.0.4 — 26 novembre 2026, CA-0e (DC7):** il set richiede il regolamento 2.3, che aggiunge i modificatori "
+                   "di incontro delle partite di carriera (R08a). Nessuna scheda cambia. "
+                   "**Richiedeva il regolamento 2.3.**")
         out.append("")
         out.append("- **1.0.3 — 26 novembre 2026, SB-34 (D210, D213):** i nomi delle classi Java delle carte si allineano ai nomi "
                    "attuali delle carte e i loro identificatori si congelano: l'id di ogni carta, personaggio, token e starter resta "
