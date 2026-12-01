@@ -7,11 +7,12 @@ dalla [tabella delle aree](aree-protette.md).
 
 > **Ripartenza** (aggiornata il 1 dicembre 2026). La aggiorna chi chiude un blocco e la regia a ogni decisione.
 >
-> - **In vigore:** confini di [E3](#decisioni): solo documenti e un simulatore indipendente, niente `server`, `client-web`,
->   regolamento e documenti di set. Nomi delle valute: tappi e denti ([E2](#decisioni)).
-> - **In attesa:** nulla. A2 accettata, scelta la strada a ([E10](#decisioni)).
-> - **Prossimo:** EC-0d, fase B: modello 1.0, consegne a CA-0f ed EC-1, chiusura di EC-0.
-> - **Decisioni da leggere:** E4–E10.
+> - **In vigore:** EC-0 **chiuso** il 1 dicembre 2026: [modello 1.0](economia/modello.md), strada a di [E10](#decisioni),
+>   [consegne](economia/consegne.md) e [rapporto finale](reports/ec/ec-0d.md). EC-0 resta solo progetto e simulatore (E3), senza regole attive.
+> - **In attesa:** revisione del rapporto EC-0d; nessuna decisione economica richiesta per la chiusura.
+> - **Prossimo:** EC-1 (collezione e registro), poi EC-2 (negozio), secondo la [roadmap](product-roadmap.md#ec--economia);
+>   consegna alla regia carriere per CA-0f, ferme le altre dipendenze del suo piano.
+> - **Decisioni da leggere:** E5, E7, E9–E10; requisiti vigenti e punti aperti nel modello 1.0.
 
 ## Obiettivo e chiusura
 
@@ -22,8 +23,10 @@ con la stessa cultura del banco di misura del Set Base: i numeri prima, l'implem
 
 - il **modello dell'economia** ha una versione e dice tutti i numeri: entrate e uscite di tappi e denti, buste, jolly, tetti,
   prezzi, ricompense della carriera e buste speciali di Sergio e Duccio;
-- il **simulatore**, coi parametri del modello, mostra raggiunto l'obiettivo free to play di [E1](#decisioni), con le ipotesi di
-  gioco dichiarate;
+- il **simulatore**, coi parametri del modello, verifica l'obiettivo precisato da [E10](#decisioni): nuovo giocatore nel set in corso
+  entro 14 giorni, rientro per un nuovo set entro quattro settimane senza spendere, con ipotesi dichiarate. Nella 1.0: Base nuovo
+  almeno 80% per ciascuno dei cinque costruiti scelti e rientri sintetici almeno 80% a 28 giorni. Il recupero dei nuovi nei cataloghi
+  futuri resta alla prima espansione reale (E9.3), senza dichiarare raggiunti i 14 giorni in ogni catalogo sintetico;
 - sono scritte le **consegne** a CA-0f (ricompense della carriera e tetti che il motore deve far rispettare) e a EC-1 (che cosa
   il registro dei movimenti deve saper rappresentare).
 
@@ -52,9 +55,9 @@ Non si riscrivono qui: si leggono.
 | Blocco | Cosa | Passo | Stato |
 |---|---|---|---|
 | EC-0a | Confronto dei sistemi di collezione dei giochi di carte digitali | diretto | fatto · [rapporto](reports/ec/ec-0a.md) |
-| EC-0b | Modello dell'economia 0.1 | a banco | fatto · [bozza 0.1](economia/modello.md) |
+| EC-0b | Modello dell'economia 1.0 | a banco | chiuso · [modello 1.0](economia/modello.md) |
 | EC-0c | Simulatore indipendente | diretto | fatto · [rapporto e misure](reports/ec/ec-0c.md) |
-| EC-0d | Taratura coi numeri, consegne a CA-0f ed EC-1, chiusura | con proposta | A2 consegnata · [misure a/b/c, in attesa della scelta](reports/ec/ec-0d-a2.md) |
+| EC-0d | Taratura coi numeri, consegne a CA-0f ed EC-1, chiusura | con proposta | chiuso · [rapporto finale](reports/ec/ec-0d.md), [consegne](economia/consegne.md) |
 
 ### EC-0a — Confronto dei sistemi di collezione
 

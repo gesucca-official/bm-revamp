@@ -1,0 +1,235 @@
+{
+  "modello": {
+    "versione": "1.0",
+    "rarita": {
+      "C": 42,
+      "NC": 56,
+      "R": 19,
+      "P": 7
+    },
+    "regolari_per_mazzo": 20,
+    "copie_utili": 2,
+    "legate_per_mazzo": 2,
+    "starter": [
+      "starter-spazienzio",
+      "starter-mara",
+      "starter-tossico",
+      "starter-pino",
+      "starter-gigi"
+    ],
+    "personaggi_da_busta": [
+      "sergio",
+      "duccio"
+    ],
+    "scambi": false,
+    "buste": {
+      "ordinarie": {
+        "tappi": 1000,
+        "denti": 100
+      },
+      "personaggio": {
+        "tappi": 3000,
+        "denti": 300
+      },
+      "slot": {
+        "C": 3,
+        "NC": 2,
+        "alto": 1
+      },
+      "probabilita_personaggio": [
+        1,
+        10
+      ],
+      "personaggi_senza_doppioni": true,
+      "mazzo_prova_al_personaggio": true
+    },
+    "tappe": {
+      "tutorial": {
+        "jolly": 1
+      },
+      "pvp": {
+        "jolly": 1,
+        "buste": 1
+      },
+      "primo_finale": {
+        "jolly": 1,
+        "buste": 1,
+        "tappi": 500,
+        "denti": 20
+      },
+      "cento_percento": {
+        "jolly": 2,
+        "denti": 50
+      },
+      "superboss": {
+        "denti": 50
+      }
+    },
+    "nodi": {
+      "scelte": 3,
+      "tappi_rivincita": 10
+    },
+    "achievement": {
+      "set_completo_denti": 50
+    },
+    "partite": {
+      "vittorie_tappi": [
+        300,
+        200,
+        100,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "sconfitta_tappi": 25,
+      "tetto_sconfitte": 10,
+      "min_turni": 3,
+      "livello_minimo": "Normale",
+      "normale_tappi_indicativi": 1000,
+      "massimo_tappi": 1500,
+      "massimo_con_arretrati": 2100
+    },
+    "missioni": {
+      "giornaliera": {
+        "tappi": 300,
+        "arretrati_max": 3
+      },
+      "settimanale": {
+        "vittorie": 7,
+        "buste": 1,
+        "denti": 10
+      }
+    },
+    "obiettivo": {
+      "giorni": 14,
+      "rientro_giorni": 28,
+      "soglia_percento": 80
+    },
+    "rivendita_limite_percento": 40,
+    "settimana_giorni": 7,
+    "numeri_tondi": {
+      "tappi_sotto_100": [
+        10,
+        20,
+        25,
+        50
+      ],
+      "tappi_multiplo_da_100": 50,
+      "denti_eccezioni": [
+        1,
+        2
+      ],
+      "denti_multiplo": 5
+    },
+    "profili": {
+      "leggero": {
+        "partite": 4,
+        "vittorie_percento": 45,
+        "missione": true,
+        "salti": 2
+      },
+      "normale": {
+        "partite": 8,
+        "vittorie_percento": 50,
+        "missione": true,
+        "salti": 0
+      },
+      "intenso": {
+        "partite": 20,
+        "vittorie_percento": 55,
+        "missione": true,
+        "salti": 0
+      },
+      "farming": {
+        "partite": 60,
+        "vittorie_percento": 70,
+        "missione": true,
+        "salti": 0
+      }
+    }
+  },
+  "ipotesi EC-0c": {
+    "seme": 20261130,
+    "ripetizioni": 200,
+    "orizzonte_giorni": 60,
+    "giorni_saltati_leggero": [
+      6,
+      7
+    ],
+    "fallback_numero_nodi": 20,
+    "ciclo_rarita_nodi": [
+      "C",
+      "C",
+      "NC",
+      "R"
+    ],
+    "partite_turni": 3,
+    "partite_livello": "Normale",
+    "partite_per_giornaliera": 1
+  },
+  "scenari": {
+    "D": {
+      "modello": {
+        "doppioni_protetti": false,
+        "mercato": {
+          "tappi": {
+            "C": 20,
+            "NC": 50,
+            "R": 200
+          },
+          "denti": {
+            "C": 1,
+            "NC": 2,
+            "R": 10
+          },
+          "tetto_denti": 30
+        }
+      },
+      "ipotesi EC-0c": {
+        "pesi_jolly_per_rarita": {
+          "C": 3,
+          "NC": 2,
+          "R": 1
+        },
+        "valore_unico_rarita": "R"
+      },
+      "varianti": {
+        "a": {
+          "modello": {
+            "tipo": "unico",
+            "N": 10
+          }
+        }
+      }
+    }
+  },
+  "modello 1.0": {
+    "decisioni": [
+      "E2",
+      "E4",
+      "E5",
+      "E6",
+      "E7",
+      "E8",
+      "E9",
+      "E10"
+    ],
+    "personaggi_per_set": true,
+    "valute_contatore_jolly_condivisi": true,
+    "seme": 20261211,
+    "ripetizioni": 240,
+    "orizzonte_giorni": 42,
+    "profili": [
+      "leggero",
+      "normale",
+      "intenso"
+    ],
+    "budget_secondi": 600,
+    "ipotesi": "Stesse liste, primo finale e politica della fase A2, strada a. Profili e ricetta sintetica sono ipotesi di misura, non premi o contenuti futuri decisi.",
+    "acquisti_euro": false
+  }
+}

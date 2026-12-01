@@ -1,0 +1,23 @@
+docs/design/carriere/mockup-principale.md:579: file mancante -> ../../../prototipi/carriere/tests/converti.test.ts
+docs/design/carriere/prototipo-fase-a.md:40: file mancante -> ../../../prototipi/carriere/src/formato.ts
+docs/design/carriere/prototipo-fase-a.md:243: file mancante -> ../../../prototipi/carriere/src/converti.ts
+docs/design/carriere/prototipo-fase-b.md:38: file mancante -> ../../../prototipi/carriere/src/formato.ts
+docs/design/carriere/prototipo-fase-b.md:39: file mancante -> ../../../prototipi/carriere/src/valida.ts
+docs/design/carriere/prototipo-fase-b.md:40: file mancante -> ../../../prototipi/carriere/src/converti.ts
+docs/design/carriere/prototipo-fase-b.md:41: file mancante -> ../../../prototipi/carriere/src/grafo.ts
+docs/design/carriere/prototipo-fase-b.md:41: file mancante -> ../../../prototipi/carriere/strumenti/controlla.ts
+docs/domain-model.md:52: file mancante -> ../server/src/main/java/com/gsc/bm/model/cards/bruiser/character/BigBadBruiser.java
+docs/domain-model.md:53: file mancante -> ../server/src/main/java/com/gsc/bm/model/cards/junkie/character/ToxicJunkie.java
+docs/domain-model.md:59: file mancante -> ../server/src/main/java/com/gsc/bm/model/cards/com/last/Struggle.java
+docs/feature-inventory.md:112: file mancante -> ../server/src/main/java/com/gsc/bm/model/cards/com/Grab.java
+docs/reports/game-rules-audit-2026-10-23.md:59: file mancante -> ../../server/src/main/java/com/gsc/bm/model/cards/bruiser/character/LittleSmack.java
+docs/reports/game-rules-audit-2026-10-23.md:60: file mancante -> ../../server/src/main/java/com/gsc/bm/model/cards/junkie/character/PatheticBlade.java
+docs/reports/game-rules-audit-2026-10-23.md:61: file mancante -> ../../server/src/main/java/com/gsc/bm/model/cards/bruiser/SuperImpact.java
+docs/reports/game-rules-audit-2026-10-23.md:62: file mancante -> ../../server/src/main/java/com/gsc/bm/model/cards/com/last/Struggle.java
+docs/reports/game-rules-audit-2026-10-23.md:65: file mancante -> ../../server/src/main/java/com/gsc/bm/model/cards/com/Grab.java
+docs/reports/game-rules-audit-2026-10-23.md:84: file mancante -> ../../server/src/main/java/com/gsc/bm/model/cards/bruiser/CantFeelAnything.java
+docs/reports/game-rules-audit-2026-10-23.md:89: file mancante -> ../../server/src/main/java/com/gsc/bm/model/cards/junkie/LethalHeroinDose.java
+docs/reports/i11-report.md:13: file mancante -> ../../server/src/main/java/com/gsc/bm/model/cards/bruiser/MadeOfStone.java
+docs/technical-debt.md:58: file mancante -> ../server/src/main/java/com/gsc/bm/model/cards/bruiser/MadeOfStone.java
+docs/technical-debt.md:60: file mancante -> ../server/src/main/java/com/gsc/bm/model/cards/com/Grab.java
+532 file controllati, 22 link rotti

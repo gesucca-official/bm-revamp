@@ -172,7 +172,7 @@ tappi di bottiglia e denti rotti. La valuta forte è l'unica cosa comprabile che
 I soldi veri restano fuori dall'implementazione fino all'apertura al pubblico. Jolly sì, fonti da decidere ([D8](#decisioni-del-proprietario)).
 Cosmetici molto più avanti.
 
-**EC-0 Progetto dell'economia,** solo documenti e simulatore:
+**EC-0 Progetto dell'economia: chiuso il 1 dicembre 2026**, con [modello 1.0](economia/modello.md), [consegne a CA-0f ed EC-1](economia/consegne.md) e [misure di chiusura](reports/ec/ec-0d.md) secondo [E10](ec-plan.md#decisioni); i punti seguenti descrivono il mandato iniziale, precisato e superato dove indicato dal modello:
 
 - **Entrate e uscite** di ogni valuta; prezzi di buste, starter avanzati e jolly.
 - **Buste:** carte per rarità, garanzia minima di rare, due personaggi da booster.
@@ -397,15 +397,14 @@ Del 10 novembre 2026, nella conversazione che ha prodotto questa roadmap, salvo 
 
 1. **Linee guida delle buste prima di SB-24?** Contenuto delle buste per rarità e modo di ottenere i due personaggi da booster, per non
    dover toccare le rarità dopo il congelamento del set. È l'unico punto di questa roadmap che toccherebbe un piano in corso.
-2. **Jolly:** quali delle quattro fonti candidate, e se comprabili con la valuta forte (EC-0).
+2. **Jolly:** deciso nel [modello 1.0, §2](economia/modello.md#2-sistema-scelto-d): unico ogni 10 aperture e dalle tappe, mai personaggi; nessun acquisto diretto di jolly previsto (E5, E10).
 3. **Durata della campagna principale** e del percorso fino allo sblocco del PvP.
 4. **Nomi delle due valute:** decisa il 30 novembre 2026, tappi e denti ([E2 del piano EC-0](ec-plan.md#decisioni)).
 5. **Superboss:** bara apertamente, come raccomanda la regia, o in modo nascosto?
 6. **Soglia di giocatori** per aprire la classifica (PV-2).
 7. **Hosting di DE-1,** scelto all'avvio dopo aver riverificato le offerte gratuite.
-8. **Sergio e Duccio nelle buste:** la direzione per la garanzia è data ([D20](#decisioni-del-proprietario)); resta da decidere in EC-0
-   cosa si riceve col personaggio per giocare subito la sua mini-carriera (CA-5), e il prezzo di quelle buste in ciascuna valuta.
-9. **Achievement:** quali ricompense (valuta una tantum, cosmetici come titoli o dorsi) e se gli indizi sono tutti gratuiti.
+8. **Sergio e Duccio nelle buste:** deciso nel [modello 1.0, §3](economia/modello.md#3-buste-e-personaggi): garantita per set a 3.000 tappi o 300 denti finché manca un P; al primo personaggio il mazzo di prova completo per CA-5 (E7, E9, E10).
+9. **Achievement:** [modello 1.0, §5](economia/modello.md#5-entrate): completamento di ogni set, 50 denti e titolo, una volta per account; indizi gratuiti. Restano aperti premi degli altri achievement, definizione operativa del completamento e forma dei cosmetici.
 
 ## Revisioni
 
