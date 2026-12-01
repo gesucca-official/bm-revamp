@@ -9,8 +9,8 @@ dalla [tabella delle aree](aree-protette.md).
 >
 > - **In vigore:** confini di [E3](#decisioni): solo documenti e un simulatore indipendente, niente `server`, `client-web`,
 >   regolamento e documenti di set. Nomi delle valute: tappi e denti ([E2](#decisioni)).
-> - **In attesa:** nulla. Proposta EC-0d letta: punti 2 e 3 decisi, punto 1 da misurare ([E9](#decisioni)).
-> - **Prossimo:** EC-0d, fase A2: misura del jolly ogni 10 buste, poi decisione del proprietario e fase B.
+> - **In attesa:** scelta del proprietario fra a, b e c del [rapporto EC-0d A2](reports/ec/ec-0d-a2.md), domande 1–2 ([E9](#decisioni)).
+> - **Prossimo:** decisione sui tre percorsi A2, poi fase B con i numeri approvati.
 > - **Decisioni da leggere:** E1, E4–E9.
 
 ## Obiettivo e chiusura
@@ -54,7 +54,7 @@ Non si riscrivono qui: si leggono.
 | EC-0a | Confronto dei sistemi di collezione dei giochi di carte digitali | diretto | fatto · [rapporto](reports/ec/ec-0a.md) |
 | EC-0b | Modello dell'economia 0.1 | a banco | fatto · [bozza 0.1](economia/modello.md) |
 | EC-0c | Simulatore indipendente | diretto | fatto · [rapporto e misure](reports/ec/ec-0c.md) |
-| EC-0d | Taratura coi numeri, consegne a CA-0f ed EC-1, chiusura | con proposta | fase A consegnata · [proposta in attesa di decisione](reports/ec/ec-0d-proposta.md) |
+| EC-0d | Taratura coi numeri, consegne a CA-0f ed EC-1, chiusura | con proposta | A2 consegnata · [misure a/b/c, in attesa della scelta](reports/ec/ec-0d-a2.md) |
 
 ### EC-0a — Confronto dei sistemi di collezione
 
