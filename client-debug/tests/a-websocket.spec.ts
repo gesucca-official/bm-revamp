@@ -113,15 +113,16 @@ tests.push({name: 'open rejection releases loading and subscriptions, retry send
   assert.equal(ready,1); assert.equal(state.queued,false); assert.equal(unsubscribed,4);
 }});
 
-// SB-30a (D203): None preserves the headerless Facile fallback, in both computer modes.
+// SB-30a (D203): None preserves the headerless Facile fallback, in both computer modes. SB-30b V3 (D234): DIFFICILE and MAESTRO too.
 const levelHeaders: [string, object[]][] = [
-  ['quick/1vCom', [{category: 'avanzato'}, {category: 'avanzato', level: 'FACILE'}, {category: 'avanzato', level: 'NORMALE'}]],
-  ['open/1vCom', [{}, {level: 'FACILE'}, {level: 'NORMALE'}]],
-  ['quick/1v1', [{category: 'avanzato'}, {category: 'avanzato'}, {category: 'avanzato'}]],
-  ['quick/ffa', [{category: 'avanzato'}, {category: 'avanzato'}, {category: 'avanzato'}]]
+  ['quick/1vCom', [{category: 'avanzato'}, {category: 'avanzato', level: 'FACILE'}, {category: 'avanzato', level: 'NORMALE'},
+    {category: 'avanzato', level: 'DIFFICILE'}, {category: 'avanzato', level: 'MAESTRO'}]],
+  ['open/1vCom', [{}, {level: 'FACILE'}, {level: 'NORMALE'}, {level: 'DIFFICILE'}, {level: 'MAESTRO'}]],
+  ['quick/1v1', [{category: 'avanzato'}, {category: 'avanzato'}, {category: 'avanzato'}, {category: 'avanzato'}, {category: 'avanzato'}]],
+  ['quick/ffa', [{category: 'avanzato'}, {category: 'avanzato'}, {category: 'avanzato'}, {category: 'avanzato'}, {category: 'avanzato'}]]
 ];
 for (const [mode, expected] of levelHeaders) {
-for (const [index, level] of ([null, 'FACILE', 'NORMALE'] as const).entries()) {
+for (const [index, level] of ([null, 'FACILE', 'NORMALE', 'DIFFICILE', 'MAESTRO'] as const).entries()) {
 tests.push({name: mode + ' sends computer level ' + (level || '(none)'), run: async () => {
   const state = new SessionService();
   assert.equal(state.computerLevel, null);

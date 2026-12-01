@@ -1,4 +1,4 @@
-import type {Account, Card, ResumeState, View, CharacterCard, Presence, FfaEntry, UserGuiDeck} from './contracts.ts';
+import type {Account, Card, ComLevel, ResumeState, View, CharacterCard, Presence, FfaEntry, UserGuiDeck} from './contracts.ts';
 import type {Connector, Link} from './net/link.ts';
 import {Model} from './model.ts';
 import {serverMessage} from './deck.ts';
@@ -9,14 +9,15 @@ export type Mode = 'quick/1vCom' | 'quick/1v1' | 'quick/ffa' | 'open/1vCom';
 export const CATEGORIES: {id: string; label: string}[] = [{id: 'base', label: 'Base'}, {id: 'avanzato', label: 'Avanzato'}];
 export const DEFAULT_CATEGORY = 'base';
 export const isQuick = (mode: Mode) => mode.startsWith('quick/');
-/** SB-30a (D203): the level is a session choice, sent only by the two duels against the computer. */
-export type ComLevel = 'FACILE' | 'NORMALE';
-export const LEVELS: {id: ComLevel; label: string}[] = [{id: 'FACILE', label: 'Facile'}, {id: 'NORMALE', label: 'Normale'}];
+/** SB-30a (D203), SB-30b V3 (R01 and R03 2.4, D234): the level is a session choice, sent only by the two duels against the computer. */
+export type {ComLevel};
+export const LEVELS: {id: ComLevel; label: string}[] = [{id: 'FACILE', label: 'Facile'}, {id: 'NORMALE', label: 'Normale'},
+  {id: 'DIFFICILE', label: 'Difficile'}, {id: 'MAESTRO', label: 'Maestro'}];
 export const isVsComputer = (mode: Mode) => mode === 'quick/1vCom' || mode === 'open/1vCom';
 const FFA_SEATS = 5;
 export type Trace = {at: number; channel: string; body: string};
 export type Timers = {set(fn: () => void, ms: number): number; clear(id: number): void};
-const browserTimers: Timers = {set: (fn, ms) => globalThis.setTimeout(fn, ms) as unknown as number, clear: id => globalThis.clearTimeout(id)};
+export const browserTimers: Timers = {set: (fn, ms) => globalThis.setTimeout(fn, ms) as unknown as number, clear: id => globalThis.clearTimeout(id)};
 const PROFILE_TIMEOUT = 10000, VIEW_TIMEOUT = 5000, ACK_TIMEOUT = 5000;
 
 /**

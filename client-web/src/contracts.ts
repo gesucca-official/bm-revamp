@@ -48,7 +48,13 @@ export interface RevealedCard {copy: number; card: Card; turn: number; slot?: nu
  * the announced names with a copy in the own deck, in printed order (two: the player chooses; one: searched without asking; none:
  * the search will fail). Live games have it (the dialog «Quale carta cerchi?» opens from it in a live game, SB-31 F3); absent in archived games.
  */
-export interface Player {playerId: string; character: Character; cardsInHand: Card[] | number; deck: number; revealed?: RevealedCard[]; lastTokenCopies?: string[]; searchable?: Record<string, string[]>}
+/** SB-30a (D203), SB-30b V3 (R03 2.4, D234 (5)): the four levels of a computer, exact upper-case names as in the header `level`. */
+export type ComLevel = 'FACILE' | 'NORMALE' | 'DIFFICILE' | 'MAESTRO';
+/**
+ * `level`: SB-30b V3 (D234 (5)), opponent view only: the level of a computer of the live game, fixed at the start, so that a client
+ * resuming from another device knows it; absent for humans and computers without a level.
+ */
+export interface Player {playerId: string; character: Character; cardsInHand: Card[] | number; deck: number; revealed?: RevealedCard[]; lastTokenCopies?: string[]; searchable?: Record<string, string[]>; level?: ComLevel}
 export interface Command {
   playedCardName: string; playerId: string; targetId: string; gameId: string;
   choices: Partial<Record<'DISCARD_ONE' | 'TARGET_ITEM', string>> | null;

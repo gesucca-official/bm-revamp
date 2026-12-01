@@ -133,13 +133,22 @@ in verticale, mai la pagina in orizzontale.
 - Modalità: contro il computer, uno contro uno, tutti contro tutti e «Con un tuo
   mazzo» (open 1vCom, C2b-4). «Gioca» entra nella coda scelta; per open apre prima la
   scelta fra i mazzi salvati (nessun mazzo: rimando alla collezione).
-- Nei due duelli contro computer si sceglie «Facile» o «Normale», con Normale
-  selezionato inizialmente (SB-30a, D203). Come «Starter», il gruppo si usa con
-  frecce e un solo ingresso con Tab. La scelta resta nella sessione e «Nuova
-  partita» la ripete: header STOMP `level` (`FACILE` / `NORMALE`). Il livello non
-  compare al tavolo. Uno contro uno e FFA non mandano `level`; i computer della
-  FFA sono sempre Normale sul server. Nel client di debug «None (Facile)» omette
-  l'header, oppure si invia esplicitamente uno dei due livelli.
+- Nei due duelli contro computer si sceglie «Facile», «Normale», «Difficile» o
+  «Maestro», con Normale selezionato inizialmente (SB-30a, D203; SB-30b V3, D234).
+  Come «Starter», il gruppo si usa con frecce e un solo ingresso con Tab; una riga
+  di aiuto riassume i quattro livelli (R03 2.4). La scelta resta nella sessione e
+  «Nuova partita» la ripete: header STOMP `level` (`FACILE` / `NORMALE` /
+  `DIFFICILE` / `MAESTRO`). Il livello non compare al tavolo. Uno contro uno e FFA
+  non mandano `level`; i computer della FFA sono sempre Normale sul server. Nel
+  client di debug «None (Facile)» resta la prima voce e omette l'header, oppure si
+  invia esplicitamente uno dei quattro livelli.
+- «Sta pensando» (SB-30b V3, D85 (4)): dopo il proprio invio, se l'avversario è un
+  computer Maestro, la riga di stato in basso a sinistra diventa «Mossa ricevuta ·
+  Il computer sta pensando» con tre puntini lenti (fermi con movimento ridotto),
+  annunciata con `aria-live="polite"`, fino a `/topic/game/{id}/update`. Nasce
+  dalla vista (`pendingMove`, turno fermo, `level` dell'avversario, che c'è anche
+  dopo un rientro) e compare dopo 300 ms, così non lampeggia quando il Maestro
+  aveva già presentato. Mai per Facile, Normale, Difficile o per gli umani.
 - In coda: «Esci dalla coda» chiede `/app/session/queue/leave` e torna all'hub solo
   all'ACK del server; senza ACK (5 s) resta in coda con un errore e si può riprovare.
   Un ingresso rifiutato (`game/error`) riporta all'hub con il messaggio del server.
@@ -673,6 +682,8 @@ Maven e VerifyAll non insieme sulla stessa macchina. Fuori dal lancio unico, una
 ./client-web/run.ps1 -Task VerifyLayout # scala e spazio del tavolo su partite reali: avvia da sé il server
 ./client-web/run.ps1 -Task VerifyOutcomeAudio # esito sonoro su 1v1 reali (vittoria e sconfitta): avvia da sé il server
 ```
+
+**Sonde dei livelli (SB-30a B3, SB-30b V3).** `node tools/sb30a-hub.mjs` e `node tools/sb30b-hub.mjs` (jar rifatto, porta 8080 libera, `Serve` attivo; `BM_VIEWPORT`, `BM_OUT`) avviano da sé un server su un database temporaneo. `sb30b-hub` prova da tastiera i quattro radio del gruppo «Computer», gli header `level` reali delle quattro quick, nessun indicatore contro Facile, Normale e Difficile, e cattura «sta pensando» in una quick contro il Maestro. Per arrivarci avvia il server con la JVM interpretata (`BM_JVM_ARGS`, default `-Xint`): stesso jar, solo più lento, perché da solo il Maestro decide prima di qualunque invio umano. Non misurano forza né vittorie.
 
 **Sonda audio (C4-7-ter).** `NODE_OPTIONS=--import=./tools/verify-audio-probe.mjs`, `BM_AUDIO_PROBE=on` (oppure `blocked`) e `BM_AUDIO_LOG=<file.jsonl>` aggiungono ai verificatori il tracciamento fetch→decode→start, identità per pagina/colpo/esito, punti raggiunti e pannello DOM. `node tools/check-audio-probe.mjs <file.jsonl> [--blocked] [--require=win,loss,input]` impone un'emissione per evento disponibile, nessun doppione, piano dei colpi coerente coi segni visivi, nessun colpo fuori sequenza, esito col pannello e nessun recupero storico. Restano controllati errori, origini esterne e divieto di HTMLMediaElement. `input` verifica un esito già partito prima della chiusura tramite tocco. `VerifyOutcomeAudio` usa due account su partite vere: lascia scorrere, tocchi fino alla fine o prima del primo colpo, skip e resize (`BM_OUTCOME_MODES`).
 

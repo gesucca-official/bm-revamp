@@ -1,5 +1,6 @@
 // SB-30a B3: level-only hub checks, owner captures and quick join headers on the real client.
 // Both levels are explicitly selected through their radios; each turn-zero game is then abandoned.
+// SB-30b V3 (D234): the group has four radios now; the arrows, Home/End and the hint follow it. The four levels and their headers: sb30b-hub.mjs.
 // Prerequisites: rebuilt jar, port 8080 free, production preview on 4320. BM_VIEWPORT / BM_OUT select the evidence.
 import {chromium} from '@playwright/test';
 import assert from 'node:assert/strict';
@@ -50,20 +51,20 @@ try{
  const group=page.getByRole('radiogroup',{name:'Livello del computer'}),normal=page.getByTestId('level-NORMALE'),easy=page.getByTestId('level-FACILE');
  const check=async level=>{
   assert.equal(await group.count(),1);
-  assert.deepEqual(await group.getByRole('radio').allTextContents(),['Facile','Normale']);
-  assert.deepEqual(await group.getByRole('radio').evaluateAll(rs=>rs.map(r=>[r.getAttribute('aria-checked'),r.tabIndex])),level==='NORMALE'?[['false',-1],['true',0]]:[['true',0],['false',-1]]);
-  assert.equal(await page.locator('#level-hint').innerText(),'Facile: casuale. Normale: segue il personaggio.');
+  assert.deepEqual(await group.getByRole('radio').allTextContents(),['Facile','Normale','Difficile','Maestro']);
+  assert.deepEqual(await group.getByRole('radio').evaluateAll(rs=>rs.map(r=>[r.getAttribute('aria-checked'),r.tabIndex])),['FACILE','NORMALE','DIFFICILE','MAESTRO'].map(l=>l===level?['true',0]:['false',-1]));
+  assert.equal(await page.locator('#level-hint').innerText(),'Facile: casuale. Normale: segue il personaggio. Difficile: prevede due turni. Maestro: immagina le carte nascoste.');
  };
  const shot=async mode=>{
   await page.getByTestId('quick').scrollIntoViewIfNeeded();
   const file=`b3-hub-${mode}-${size}.jpg`;
   await page.screenshot({path:join(out,file),type:'jpeg',quality:80});evidence.screens.push(file);
  };
- await check('NORMALE');await shot('quick');evidence.checks.push('quick default NORMALE, two radios, single Tab stop');
+ await check('NORMALE');await shot('quick');evidence.checks.push('quick default NORMALE, four radios, single Tab stop');
  await normal.focus();await page.keyboard.press('ArrowLeft');await check('FACILE');assert.equal(await easy.evaluate(b=>b===document.activeElement),true);
- await page.keyboard.press('ArrowLeft');await check('NORMALE');
+ await page.keyboard.press('ArrowLeft');await check('MAESTRO');
  await page.keyboard.press('Home');await check('FACILE');
- await page.keyboard.press('End');await check('NORMALE');
+ await page.keyboard.press('End');await check('MAESTRO');
  await page.keyboard.press('Tab');assert.equal(await page.getByTestId('quick').evaluate(b=>b===document.activeElement),true);
  evidence.checks.push('arrows wrap, Home/End select, Tab leaves group');
  await easy.click();
@@ -73,7 +74,7 @@ try{
  evidence.checks.push('no level picker in 1v1 or FFA');
  await page.getByRole('radio',{name:'Con un tuo mazzo',exact:true}).click();await check('FACILE');
  assert.equal(await page.getByRole('radiogroup',{name:'Starter',exact:true}).count(),0);
- await shot('open');await normal.focus();await page.keyboard.press('ArrowRight');await check('FACILE');
+ await shot('open');await normal.focus();await page.keyboard.press('ArrowRight');await check('DIFFICILE');
  await page.keyboard.press('ArrowLeft');await check('NORMALE');
  await page.getByRole('radio',{name:'Contro il computer',exact:true}).click();await check('NORMALE');
  evidence.checks.push('open shares the level with quick and supports the keyboard');

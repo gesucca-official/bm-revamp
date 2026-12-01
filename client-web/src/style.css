@@ -588,6 +588,30 @@ button.primary {
 .hint.pending {
   color: var(--pending-text);
 }
+/* SB-30b V3 (D85 (4)): «sta pensando» of the Maestro, a calm wave of three dots; still with reduced motion. */
+.thinking-dots i {
+  font-style: normal;
+  animation: thinking 1.4s ease-in-out infinite;
+}
+.thinking-dots i:nth-child(2) {
+  animation-delay: .2s;
+}
+.thinking-dots i:nth-child(3) {
+  animation-delay: .4s;
+}
+@keyframes thinking {
+  0%,60%,100% {
+    opacity: .25;
+  }
+  30% {
+    opacity: 1;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .thinking-dots i {
+    animation: none;
+  }
+}
 /* C3-6: the short summary: box, size and clamp come from the layout (clear of every seat); 16 px desktop, 13 px compact. */
 .toast {
   position: absolute;

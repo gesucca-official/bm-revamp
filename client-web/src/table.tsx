@@ -1,6 +1,7 @@
 import {browserSounds,ChoiceSounds,OutcomeSounds} from './sound.ts';
 import React,{useEffect,useLayoutEffect,useRef,useState} from 'react';
-import type {Session} from './session.ts';
+import {browserTimers,type Session} from './session.ts';
+import {ThinkingDelay,maestroThinking} from './thinking.ts';
 import type {Model} from './model.ts';
 import {artCss,artIndex} from './art.ts';
 import {TableScene,subtype,type Hit,type Inspection} from './scene.ts';
@@ -82,6 +83,11 @@ export function Table({session,model}:{session:Session;model:Model}){
  const dead=!view.over&&!!view.players[me]?.character.dead&&!view.forfeits[me],panel=finished&&!held&&!(dead&&watching);
  useLayoutEffect(()=>{if(finished&&!held)outcomeOpened.current=stage;if(!held)audioOutcome.commit(panel);});
  useEffect(()=>{if(!held)return;const t=window.setTimeout(update,wait+20);return()=>clearTimeout(t);});
+ // SB-30b V3 (D85 (4), D232 (2)): «sta pensando» only for a Maestro, after THINKING_DELAY, until the update; no level label otherwise (D203 (6)).
+ const [thinkingDelay]=useState(()=>new ThinkingDelay(browserTimers,update)),thinkingNow=maestroThinking(view,me,model.phase);
+ useEffect(()=>{thinkingDelay.update(thinkingNow);},[thinkingNow]);
+ useEffect(()=>()=>thinkingDelay.dispose(),[]);
+ const thinking=thinkingNow&&thinkingDelay.shown;
  // (i) on the hovered card (mouse), else on the selected or focused hand card (touch, keyboard).
  // Top-left corner: in the fan each card covers the right side of the previous one.
  const infoId=table?.drag||modal?null:overInfo??[hover,model.selected,table?.focused].find(x=>x&&!x.startsWith('status-'))??null,infoHit=hits.find(h=>h.id===infoId&&!h.hidden);
@@ -124,7 +130,7 @@ export function Table({session,model}:{session:Session;model:Model}){
   <div className="brand" aria-hidden="true">BOTTE<br/>MICIDIALI</div>
   <div className="top-actions">{!panel&&away.map(a=><span key={a.id} className="clock away" role="status" aria-label={`${name(a.id)} è fuori linea: rientro entro ${a.seconds} secondi`}>{name(a.id)} fuori linea · {a.seconds} s</span>)}{clock!==null&&!finished&&<span className="clock" aria-label="Tempo indicativo per la mossa">◷ {model.phase==='pending'?'—':`${clock} s`}</span>}<span className="turn" aria-label={`Turno ${view.turn+1}`}>T{view.turn+1}</span><PressButton className="menu-button round" aria-label="Apri menu" onClick={()=>open('menu')}>•••</PressButton></div>
   {!panel&&chosen&&table?.layout&&<p className={`hint confirming ${model.phase}`} role="status" aria-live="polite" style={{maxWidth:confirmTextBox(table.layout,innerHeight).w}}><span><b>{choice!.name}</b> → {targetLabel}</span><span hidden={!!needsDiscard}><em>{choice!.characterBound&&!discardable.length?'Nessuna regolare da scartare':model.message}</em></span></p>}
-  {!panel&&!chosen&&!held&&<p className={`hint ${model.phase}${model.phase==='choose'&&!dead&&/^Scegli /.test(model.message)?' ask':''}`} role="status" aria-live="polite">{dead?'Sei fuori: guardi fino all’esito':model.message}</p>}
+  {!panel&&!chosen&&!held&&<p className={`hint ${model.phase}${model.phase==='choose'&&!dead&&/^Scegli /.test(model.message)?' ask':''}${thinking?' thinking':''}`} role="status" aria-live="polite" data-testid={thinking?'thinking':undefined}>{dead?'Sei fuori: guardi fino all’esito':thinking?<>Mossa ricevuta · Il computer sta pensando<span className="thinking-dots" aria-hidden="true"><i>.</i><i>.</i><i>.</i></span></>:model.message}</p>}
   {discardRow&&<p className="discard-invitation" data-testid="discard-invitation" role="status" aria-live="polite" style={{left:discardRow.center,top:discardRow.y+discardRow.h*.41-1,maxWidth:Math.min(discardRow.w+6*discardRow.step,innerWidth-20)}}>{discardable.length?'Seleziona una carta regolare da scartare':'Nessuna carta regolare da scartare'}</p>}
   {/* C4-10 O29 (owner, 9 November 2026: «Niente, solo tolto»): the short summary of a round is no longer drawn; its text stays for the screen reader.
      C3-6, D4: the note after a jump (turns resolved without a difference) stays visible, in the place the layout keeps for it; «Ultimo turno» is one tap away. */}

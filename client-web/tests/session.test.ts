@@ -559,8 +559,9 @@ test('SB-29: a category that is not in the table is ignored; the open join has n
 });
 
 // SB-30a (D203, D207): explicit level only in duels, repeated by new game; shared errors also reject open joins.
+// SB-30b V3 (D234): the four levels of R03 2.4, each sent with its exact upper-case name.
 for (const mode of ['quick/1vCom', 'open/1vCom'] as const) {
-  for (const level of ['FACILE', 'NORMALE'] as const) {
+  for (const level of ['FACILE', 'NORMALE', 'DIFFICILE', 'MAESTRO'] as const) {
     test(`SB-30a: ${mode} remembers ${level} through new game`, async () => {
       const {session, server} = await inHub();
       assert.equal(session.level, 'NORMALE', 'default Normale');
@@ -606,7 +607,8 @@ for (const mode of ['quick/1v1', 'quick/ffa'] as const) {
 test('SB-30a: unsupported levels are ignored and valid changes notify the hub once', async () => {
   const {session} = await inHub(); let updates = 0;
   session.subscribe(() => updates++);
-  for (const level of ['', 'facile', 'DIFFICILE', 'MAESTRO']) session.setLevel(level);
+  // SB-30b V3: DIFFICILE and MAESTRO are levels now (D234); only exact upper-case names are.
+  for (const level of ['', 'facile', 'difficile', 'Maestro', ' MAESTRO', 'ESPERTO']) session.setLevel(level);
   assert.equal(session.level, 'NORMALE'); assert.equal(updates, 0);
   session.setLevel('FACILE'); session.setLevel('FACILE');
   assert.equal(session.level, 'FACILE'); assert.equal(updates, 1);
