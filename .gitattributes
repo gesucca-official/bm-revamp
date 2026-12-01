@@ -8,3 +8,6 @@ output/** -text
 
 # Keep whitespace checks useful.
 * whitespace=blank-at-eol,blank-at-eof,space-before-tab
+
+# OFL licences of the careers fonts, copied unchanged from Google Fonts (DC11): the trailing spaces are theirs.
+client-web/career-assets/font/**/OFL.txt -whitespace
