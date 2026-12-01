@@ -888,6 +888,19 @@ button.info:hover {
   align-items: center;
   gap: 6px;
 }
+/* SB-30b V4: the four computer levels need about 435 px on one line (360 px with the small buttons of a low screen), more than
+   the hub column gives (345–360 px): two by two beside the label. A button never cuts its word. */
+.sheet.hub .category .modes.levels {
+  display: grid;
+  grid-template-columns: auto 1fr 1fr;
+}
+.sheet.hub .category .modes.levels > span {
+  grid-row: span 2;
+}
+.sheet.hub .category .modes.levels .mode {
+  white-space: nowrap;
+  text-align: center;
+}
 .category p {
   margin: 0;
 }

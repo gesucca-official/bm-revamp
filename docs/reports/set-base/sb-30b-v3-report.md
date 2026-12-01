@@ -10,6 +10,14 @@ turno, prima di qualunque invio umano, quindi in una partita normale l'indicator
 
 Base `dbdbaad`; commit del codice `647394d` (server) e `49fbcdc` (client). Quattro PDF non tracciati in `output/pdf/` appartengono ad altre lavorazioni e non entrano nei commit.
 
+**Correzione dopo l'accettazione** (1 dicembre 2026, regia, segnalata dal proprietario all'inizio di V4): sul PC i quattro
+pulsanti del gruppo «Computer» stavano su una riga nella colonna dell'hub larga 345 px, si restringevano e tagliavano le parole
+(«Facile», «Normale», «Difficile»); la sonda non lo vedeva perché non controllava il testo dei pulsanti. Ora il gruppo è una griglia
+due per due accanto a «Computer:» a ogni misura, e `sb30b-hub.mjs` controlla che nessun pulsante tagli la parola o esca dal gruppo
+(il controllo, provato nel browser, segnala i quattro pulsanti col vecchio stile a 1366×768). Le catture dell'hub qui sotto mostrano
+la riga di prima. Provato nel browser a 1024×768, 1366×768, 1920×1080, 844×390 e 375×812; web `Test` 424/424, `Build`, `Size`
+verdi; la sonda non è stata rieseguita (porta 8080 occupata dal server della partita del proprietario).
+
 ## Stato per tappe
 
 - **Diagnosi:** «sta pensando» si ricava dalla vista (`pendingMove`, turno fermo) più il livello dell'avversario; il livello dopo un

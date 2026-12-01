@@ -81,6 +81,10 @@ try{
   assert.deepEqual(await group.getByRole('radio').evaluateAll(rs=>rs.map(r=>[r.getAttribute('aria-checked'),r.tabIndex,r.dataset.testid])),
    LEVELS.map(l=>l===level?['true',0,`level-${l}`]:['false',-1,`level-${l}`]),`checked ${level}`);
   assert.equal(await page.locator('#level-hint').innerText(),HINT);
+  // SB-30b V4: on the owner's PC the four buttons shrank in one row and cut their words; each word whole and inside the group.
+  const cut=await group.evaluate(g=>{const G=g.getBoundingClientRect();return [...g.querySelectorAll('[role=radio]')].filter(b=>{const r=b.getBoundingClientRect();
+   return b.scrollWidth>b.clientWidth+1||r.left<G.left-1||r.right>G.right+1;}).map(b=>b.textContent);});
+  assert.deepEqual(cut,[],'level buttons with a cut word or outside the group');
  };
  const shot=async name=>{const file=`v3-${name}-${size}.jpg`;await page.screenshot({path:join(out,file),type:'jpeg',quality:80});evidence.screens.push(file);return file;};
  const press=async (key,level)=>{await page.keyboard.press(key);await check(level);assert.equal(await focused(level),true,`${key} focuses ${level}`);};
