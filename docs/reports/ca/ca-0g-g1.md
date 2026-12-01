@@ -1,6 +1,6 @@
 # CA-0g, fase G1 — Ossatura del client
 
-1 dicembre 2026, passo diretto. **Esito: G1 fatta, verifiche concluse, in attesa di revisione.** Con `-Careers`, la «prova» è
+1 dicembre 2026, passo diretto. **Esito: G1 fatta e accettata il 1 dicembre 2026 ([DC13](../../ca-plan.md#decisioni)).** Con `-Careers`, la «prova» è
 giocabile in due giri fino a entrambi i finali e a tutti e quattro gli achievement. La build standard coincide byte per byte
 con quella di partenza. [Proposta](ca-0g.md), [G0](ca-0g-g0.md), [DC9 e DC10](../../ca-plan.md#decisioni).
 
@@ -70,6 +70,13 @@ Maven e Playwright sono stati eseguiti in serie nel turno confermato dal proprie
 - La prova di isolamento da conservare è `Test` in entrambe le configurazioni, insieme al confronto `Size` della build standard,
   come proposto al §8. La resa su un telefono reale e le prove di fluidità fanno parte di G2–G7. Al proprietario resta il giudizio
   sul percorso testuale e sulla facilità con cui si passa da un giro al successivo.
+
+## Decisione del proprietario
+
+1 dicembre 2026, sulla revisione della regia: «Sì, accetta». La regia ha rifatto `client-web` `Test` (433/433) e controllato che
+server, strumento, prototipo e file del tavolo non siano cambiati, che l'interruttore sia una costante di build e che il salvataggio
+passi solo dalla fonte. Corretto nel piano il vincolo di G2: SB-32 è chiuso con l'atlante (D230); G2 aspetta solo F0 di CA-0f, che
+tocca il cast. Da sapere per la regia del client: la build normale è a 46,4 MiB di texture decodificate sul tetto di 48.
 
 ## Stato del lavoro
 

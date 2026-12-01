@@ -191,8 +191,7 @@ legge le carriere). **Archivio delle partite:** tipi nuovi e contesto della carr
 
 ## Decisione del proprietario
 
-1 dicembre 2026, sulla revisione della regia: «Come raccomandi tu». Diventa **DC12** del [piano](../../ca-plan.md#decisioni), che la
-regia registra appena G1 di CA-0g lascia libero il piano.
+1 dicembre 2026, sulla revisione della regia: «Come raccomandi tu». È **DC12** del [piano](../../ca-plan.md#decisioni).
 
 - **Domande 1, 2, 3, 5, 6, 7, 8 e 9:** come le raccomandazioni del §10.
 - **Domanda 4, corretta:** la «prova» non dà ricompense né sblocchi all'account, ma **non entra mai nella build degli amici**: ha battute
