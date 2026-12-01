@@ -35,18 +35,33 @@ public class BotPlayer extends ComPlayer {
     /** SB-30a: the level, for the match archive; null outside the live game. Not a bean property: views never carry it. */
     public ComLevel level() { return level; }
 
+    /** V2: the policy of a live Difficile or Maestro, which the game carries (D229 (4)); null for the other computers. */
+    public LivePolicy livePolicy() { return policy instanceof LivePolicy ? (LivePolicy) policy : null; }
+
+    /**
+     * SB-30b V2 (R03 2.4): the live Maestro takes its time outside the engine: the session service makes it decide on a copy of
+     * the game and submits its move through the same path as a human's. Every other computer, the Maestro of the measures
+     * (no level) included, chooses in line as before.
+     */
+    @Override
+    public boolean choosesInline() { return level != ComLevel.MAESTRO; }
+
     /** The policy's class name, for the match archive (SB-8). Not a bean property: views never carry it. */
     public String policyName() {
+        if (policy instanceof LivePolicy) return ((LivePolicy) policy).archiveName();
         if (policy instanceof LethalAwarePolicy) return ((LethalAwarePolicy) policy).archiveName();
         return policy instanceof SoughtHitPolicy ? ((SoughtHitPolicy) policy).archiveName() : policy.getClass().getSimpleName();
     }
 
     @Override
-    public Move chooseMove(Game game) {
+    public Move chooseMove(Game game) { return chooseMove(game, random()); }
+
+    /** V2: the same choice with the given generator (the live Maestro decides on a copy, with a seed drawn from its own). */
+    public Move chooseMove(Game game, Random random) {
         BotView view = BotView.of(game, getPlayerId());
         List<LegalMove> legal = view.legalMoves();
         if (legal.isEmpty()) return Move.voidMove(getPlayerId());
-        LegalMove chosen = policy.choose(view, legal, random());
+        LegalMove chosen = policy.choose(view, legal, random);
         if (!legal.contains(chosen))
             throw new IllegalStateException(policy.getClass().getSimpleName() + " chose a move that is not legal: " + chosen);
         return chosen.toMove(getPlayerId(), game.getGameId());

@@ -42,9 +42,10 @@ import static org.mockito.Mockito.*;
 
 /**
  * SB-30a B2 (R01 and R03 2.2, D203 (1)(2)): the STOMP header {@code level} of the quick 1vCom and open 1vCom joins. Missing or
- * empty: Facile; FACILE or NORMALE: that level; any other value, reserved levels included: refused on {@code /user/queue/game/error}
- * before anything is queued, read or created. The computers added to the FFA play at Normale. The INITIAL event of the archive
- * records the level. Real server, real STOMP client, real factories.
+ * empty: Facile; the name of a level: that level; any other value: refused on {@code /user/queue/game/error} before anything is
+ * queued, read or created. The computers added to the FFA play at Normale. The INITIAL event of the archive records the level.
+ * Real server, real STOMP client, real factories. SB-30b V2 (R01 and R03 2.4, D233 (3)): DIFFICILE and MAESTRO are levels; the
+ * live Maestro presents its move from its own threads, within the 2 seconds of R03.
  */
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 @Tag("context")
@@ -72,7 +73,8 @@ class ComLevelContextTest extends SqliteContextSupport {
             session = connect(client, "lvQuick");
             BlockingQueue<byte[]> ready = new LinkedBlockingQueue<>();
             subscribe(session, QUICK_READY, ready);
-            for (String[] c : new String[][]{{null, "FACILE"}, {"", "FACILE"}, {"FACILE", "FACILE"}, {"NORMALE", "NORMALE"}}) {
+            for (String[] c : new String[][]{{null, "FACILE"}, {"", "FACILE"}, {"FACILE", "FACILE"}, {"NORMALE", "NORMALE"},
+                    {"DIFFICILE", "DIFFICILE"}, {"MAESTRO", "MAESTRO"}}) {
                 join(session, QUICK, "lvQuick", c[0]);
                 byte[] id = ready.poll(4, TimeUnit.SECONDS);
                 assertNotNull(id, c[0]);
@@ -82,6 +84,8 @@ class ComLevelContextTest extends SqliteContextSupport {
             }
             verify(games, times(3)).craftQuick1vComGame("lvQuick", null, ComLevel.FACILE);
             verify(games).craftQuick1vComGame("lvQuick", null, ComLevel.NORMALE);
+            verify(games).craftQuick1vComGame("lvQuick", null, ComLevel.DIFFICILE);
+            verify(games).craftQuick1vComGame("lvQuick", null, ComLevel.MAESTRO);
         } finally { close(session); client.stop(); }
     }
 
@@ -95,7 +99,8 @@ class ComLevelContextTest extends SqliteContextSupport {
             session = connect(client, user);
             BlockingQueue<byte[]> ready = new LinkedBlockingQueue<>();
             subscribe(session, OPEN_READY, ready);
-            for (String[] c : new String[][]{{null, "FACILE"}, {"FACILE", "FACILE"}, {"NORMALE", "NORMALE"}}) {
+            for (String[] c : new String[][]{{null, "FACILE"}, {"FACILE", "FACILE"}, {"NORMALE", "NORMALE"}, {"DIFFICILE", "DIFFICILE"},
+                    {"MAESTRO", "MAESTRO"}}) {
                 join(session, "/app/game/open/1vCom/join/" + user + "/lv-deck", user, c[0]);
                 byte[] id = ready.poll(4, TimeUnit.SECONDS);
                 assertNotNull(id, c[0]);
@@ -105,6 +110,8 @@ class ComLevelContextTest extends SqliteContextSupport {
             }
             verify(games, times(2)).craftOpen1vComGame(user, "lv-deck", ComLevel.FACILE);
             verify(games).craftOpen1vComGame(user, "lv-deck", ComLevel.NORMALE);
+            verify(games).craftOpen1vComGame(user, "lv-deck", ComLevel.DIFFICILE);
+            verify(games).craftOpen1vComGame(user, "lv-deck", ComLevel.MAESTRO);
         } finally { close(session); client.stop(); }
     }
 
@@ -123,13 +130,13 @@ class ComLevelContextTest extends SqliteContextSupport {
             subscribe(session, QUICK_READY, ready);
             subscribe(session, OPEN_READY, ready);
             clearInvocations(decks);
-            for (String bad : List.of("DIFFICILE", "MAESTRO", "facile", "Normale", " NORMALE", "esperto")) {
+            for (String bad : List.of("difficile", "Maestro", " MAESTRO", "facile", "Normale", " NORMALE", "esperto")) {
                 for (String destination : List.of(QUICK, "/app/game/open/1vCom/join/" + user + "/lv-bad-deck")) {
                     join(session, destination, user, bad);
                     byte[] message = errors.poll(4, TimeUnit.SECONDS);
                     assertNotNull(message, bad + " " + destination);
                     String text = new String(message, StandardCharsets.UTF_8);
-                    assertTrue(text.contains("Livello sconosciuto: " + bad) && text.contains("FACILE, NORMALE"), text);
+                    assertTrue(text.contains("Livello sconosciuto: " + bad) && text.contains("FACILE, NORMALE, DIFFICILE, MAESTRO"), text);
                 }
             }
             assertNull(ready.poll(200, TimeUnit.MILLISECONDS));
@@ -188,7 +195,19 @@ class ComLevelContextTest extends SqliteContextSupport {
         BotPlayer bot = computers.get(0);
         assertEquals(level, bot.level(), header);
         assertTrue(bot.getPlayerId().startsWith("ComPlayer_"), bot.getPlayerId());
-        assertEquals(level == ComLevel.FACILE ? "RandomPolicy" : "LethalAwarePolicy", bot.policyName().replaceAll("\\(.*", ""), header);
+        assertEquals(java.util.Map.of(ComLevel.FACILE, "RandomPolicy", ComLevel.NORMALE, "LethalAwarePolicy", ComLevel.DIFFICILE,
+                "DifficilePolicy", ComLevel.MAESTRO, "MaestroPolicy").get(level), bot.policyName().replaceAll("\\(.*", ""), header);
+        if (level == ComLevel.MAESTRO) {
+            // V2: the live Maestro decides on its own threads; its first move is presented without any human move, within 2 s
+            long until = System.nanoTime() + 2_000_000_000L;
+            boolean presented = false;
+            while (!presented && System.nanoTime() < until) {
+                presented = sessions.snapshotGame(game.getGameId()).getPendingMoves().stream()
+                        .anyMatch(m -> m.getPlayerId().equals(bot.getPlayerId()));
+                if (!presented) Thread.sleep(20);
+            }
+            assertTrue(presented, "the Maestro presented its first move within 2 s");
+        }
         var initial = mapper.readTree(new MatchEventRepository(jdbc).read(game.getGameId()).get(0).getJson());
         var recorded = initial.path("data").path("configuration").path("computers");
         assertEquals(1, recorded.size());

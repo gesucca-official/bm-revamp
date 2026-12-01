@@ -4,8 +4,8 @@ import java.util.Arrays;
 import java.util.stream.Collectors;
 
 /**
- * SB-30a (R01 and R03 2.2, D203): the level of a computer player of the live game. Only {@link #FACILE} and {@link #NORMALE} are
- * offered; {@link #DIFFICILE} and {@link #MAESTRO} are reserved (D85) and a request never chooses them.
+ * SB-30a (R01 and R03 2.2, D203), SB-30b V2 (R01 and R03 2.4, D233): the level of a computer player of the live game. All four
+ * are offered in quick 1vCom and open 1vCom; the FFA computers play at {@link #NORMALE}.
  */
 public enum ComLevel {
     FACILE, NORMALE, DIFFICILE, MAESTRO;
@@ -13,12 +13,12 @@ public enum ComLevel {
     /** The STOMP header of the quick 1vCom and open 1vCom joins (docs/api.md). */
     public static final String HEADER = "level";
 
-    /** A level a request may choose. */
-    public boolean offered() { return this == FACILE || this == NORMALE; }
+    /** A level a request may choose: since V2 (R03 2.4) all four. */
+    public boolean offered() { return true; }
 
     /**
-     * R03 2.2: the level a join asked for. Missing or blank means {@link #FACILE}; the name of an offered level, exact, is that
-     * level; any other value, reserved levels included, is an {@link UnknownLevelException}.
+     * R03 2.4: the level a join asked for. Missing or blank means {@link #FACILE}; the name of an offered level, exact, is that
+     * level; any other value is an {@link UnknownLevelException}.
      */
     public static ComLevel parse(String value) {
         if (value == null || value.isBlank()) return FACILE;

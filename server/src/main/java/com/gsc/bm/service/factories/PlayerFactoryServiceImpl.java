@@ -2,10 +2,17 @@ package com.gsc.bm.service.factories;
 
 import com.gsc.bm.model.Character;
 import com.gsc.bm.model.cards.Card;
+import com.gsc.bm.model.cards.PrintedEffects;
+import com.gsc.bm.model.cards.base.tokens.BrokenBottle;
+import com.gsc.bm.model.game.ComPlayer;
+import com.gsc.bm.model.game.Game;
 import com.gsc.bm.model.game.Player;
 import com.gsc.bm.model.game.bot.BotPlayer;
+import com.gsc.bm.model.game.bot.BotView;
 import com.gsc.bm.model.game.bot.ComLevel;
 import com.gsc.bm.model.game.bot.ComPolicies;
+import com.gsc.bm.model.game.bot.LivePolicy;
+import com.gsc.bm.model.game.bot.StarterList;
 import com.gsc.bm.repo.external.UserDeckRecordKey;
 import com.gsc.bm.repo.external.UserDecksRepository;
 import com.gsc.bm.service.account.DeckRules;
@@ -14,10 +21,15 @@ import com.gsc.bm.sim.DraftSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 /**
@@ -25,6 +37,9 @@ import java.util.stream.Collectors;
  * to every human and to the computer; open plays a deck the account saved. SB-29 (R01 2.1, D190): the human may choose a
  * category of the set document and the starter is drawn inside it; without a category, among all of them. SB-30a (R03 2.2,
  * D203): the computer is a {@link BotPlayer} at the level of the join, with the style of its character's sheet at Normale.
+ * SB-30b V2 (R03 2.4, D229 (4)): Difficile and Maestro too; the public text of every card of the live set and the public lists
+ * (starters, and the part of a custom deck that is public) are read once here, and {@link #attachComputers} recreates their
+ * policies after every copy of a game.
  */
 @Service
 public class PlayerFactoryServiceImpl implements PlayerFactoryService {
@@ -55,7 +70,97 @@ public class PlayerFactoryServiceImpl implements PlayerFactoryService {
         // SB-30a (D203 (4)): every character with a starter has a style in the set file, checked at the start.
         Map<String, String> styles = new LinkedHashMap<>();
         for (String deck : starters) styles.put(set.characterOf(deck), set.characterBotStyle(set.characterOf(deck)));
-        this.policies = new ComPolicies(styles);
+        // SB-30b V2: the public text and lists for Difficile and Maestro, read once from the live set.
+        Map<String, BotView.CardSeen> catalog = catalog();
+        this.policies = new ComPolicies(styles, catalog, starterLists(catalog), customLists(catalog));
+    }
+
+    /**
+     * V2: the public text of every card of the live set by binding, as the bot table reads it (an item with its consumed text),
+     * plus the characters' items and the broken bottle token, built as the measures' catalog (sim/PublicCatalog). Card text is
+     * public: no game or hand enters it.
+     */
+    private Map<String, BotView.CardSeen> catalog() {
+        List<Card> all = new ArrayList<>();
+        for (String binding : set.cardBindings()) all.add(cards.craftCard(binding));
+        for (String id : set.characterIds()) all.addAll(characterFactoryService.craftCharacter(id).getItems());
+        all.add(new BrokenBottle());
+        Map<String, BotView.CardSeen> text = new HashMap<>();
+        for (Card c : all) {
+            BotView.CardSeen seen = BotView.publicText(c);
+            PrintedEffects effects = c.isItem() ? PrintedEffects.consumedText(c) : seen.getEffects();
+            text.putIfAbsent(c.getBindingName(), new BotView.CardSeen(seen.getName(), seen.getBinding(), seen.isItem(),
+                    seen.isBasicAction(), seen.isLastResort(), seen.isCharacterBound(), seen.getPriority(), seen.getCanTarget(),
+                    seen.getCost(), seen.getRole(), seen.getGains(), seen.getDamage(), seen.getDamageAmount(), seen.isLastBlow(), effects));
+        }
+        return Map.copyOf(text);
+    }
+
+    /** V2 (D85 (3)): the public list of every starter by character binding, as the measures build it (sim/PublicLists). */
+    private Map<String, StarterList> starterLists(Map<String, BotView.CardSeen> catalog) {
+        Map<String, StarterList> lists = new LinkedHashMap<>();
+        for (String deck : starters) {
+            Starter s = new Starter(deck);
+            List<BotView.CardSeen> fixed = new ArrayList<>(), regular = new ArrayList<>();
+            fixed.add(text(catalog, s.basic));
+            for (Card c : s.bound) fixed.add(text(catalog, c));
+            for (Card c : s.regular) regular.add(text(catalog, c));
+            regular.sort(Comparator.comparing(BotView.CardSeen::getName));
+            String character = s.character.getBindingName();
+            lists.put(character, new StarterList(character, fixed, text(catalog, s.lastResort), regular));
+        }
+        return lists;
+    }
+
+    /**
+     * V2 (D232 (6)): what a custom deck of each character of the set shows by itself ({@link ComPolicies#customList}): its basic,
+     * its bound cards only when it has exactly two available, no last resort.
+     */
+    private Map<String, StarterList> customLists(Map<String, BotView.CardSeen> catalog) {
+        Map<String, StarterList> lists = new LinkedHashMap<>();
+        for (String id : set.characterIds()) {
+            String basic = set.characterBasic(id);
+            if (basic == null) continue;
+            List<BotView.CardSeen> bound = new ArrayList<>();
+            for (String binding : new java.util.TreeSet<>(set.cardBindings())) {
+                Card c = cards.craftCard(binding);
+                if (c.isCharacterBound() && id.equals(c.getBoundToCharacter())) bound.add(text(catalog, c));
+            }
+            lists.put(id, ComPolicies.customList(id, text(catalog, cards.craftCard(basic)), bound));
+        }
+        return lists;
+    }
+
+    private static BotView.CardSeen text(Map<String, BotView.CardSeen> catalog, Card c) {
+        return catalog.getOrDefault(c.getBindingName(), BotView.publicText(c));
+    }
+
+    /**
+     * V2: recreates the policies of the live Difficile and Maestro of the game. The seats and their characters are public; a seat
+     * plays a custom deck when the mode says so (open: the human), computers always play a starter.
+     */
+    @Override
+    public void attachComputers(Game game, long maestroLimitNanos) {
+        Map<String, String> characters = characters(game);
+        Set<String> custom = customSeats(game);
+        for (Player p : game.getPlayers().values())
+            if (p instanceof BotPlayer && ((BotPlayer) p).livePolicy() != null)
+                policies.attach(((BotPlayer) p).livePolicy(), p.getPlayerId(), characters, custom, maestroLimitNanos);
+    }
+
+    /** V2: the character of every seat, by player id (public). */
+    static Map<String, String> characters(Game game) {
+        Map<String, String> characters = new LinkedHashMap<>();
+        for (Player p : game.getPlayers().values()) characters.put(p.getPlayerId(), p.getCharacter().getBindingName());
+        return characters;
+    }
+
+    /** V2: the seats that play a custom deck: in open the human (the mode is public); computers always play a starter. */
+    static Set<String> customSeats(Game game) {
+        Set<String> custom = new LinkedHashSet<>();
+        for (Player p : game.getPlayers().values())
+            if (!(p instanceof ComPlayer) && "open1vCom".equals(game.getType())) custom.add(p.getPlayerId());
+        return custom;
     }
 
     @Override
@@ -67,7 +172,7 @@ public class PlayerFactoryServiceImpl implements PlayerFactoryService {
     }
 
     /** SB-30a: the policies of the live computers (for the tests). */
-    ComPolicies policies() { return policies; }
+    public ComPolicies policies() { return policies; }
 
     @Override
     public Player craftRandomPlayer(String playerId, String category) {

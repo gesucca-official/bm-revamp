@@ -385,7 +385,7 @@ class DifficilePolicyTest {
                 "(?m)^import .*\\b(Game|Player|ComPlayer|Character|Move);|java\\.lang\\.reflect|\\bClass\\.forName\\b|getDeclared"
                         + "|\\bcom\\.gsc\\.bm\\.model\\.game\\.(Game|Player|ComPlayer|Move)\\b|\\bcom\\.gsc\\.bm\\.model\\.Character\\b");
         for (String name : List.of("ComLevel", "ComPolicies", "RandomPolicy", "LethalAwarePolicy", "SoughtHitPolicy",
-                "AggressivePolicy", "PrudentPolicy", "ResourceAwarePolicy", "StyleSupport", "TurnForecast")) {
+                "AggressivePolicy", "PrudentPolicy", "ResourceAwarePolicy", "StyleSupport", "TurnForecast", "LivePolicy")) {
             String source = Files.readString(root.resolve(name + ".java"));
             assertFalse(banned.matcher(source).find(), name);
         }

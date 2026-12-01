@@ -27,7 +27,8 @@ import java.util.function.LongSupplier;
  * </ol>
  * With the archived 1.13 rules it is the wrapped style, like the Normale and the Difficile. Its inputs are the view, the legal
  * moves, the Random, the public card text and the public starter lists (D85 (3)): no engine type. It holds the catalog's card
- * text, which is not Serializable: like {@link DifficilePolicy} the live wiring (V2) will create it from a factory.
+ * text, which is not Serializable: like {@link DifficilePolicy} the live game (V2) recreates it from the live set after every
+ * copy ({@link LivePolicy}, {@link ComPolicies#attach}).
  */
 public final class MaestroPolicy implements BotPolicy {
 
@@ -48,7 +49,7 @@ public final class MaestroPolicy implements BotPolicy {
     private final BotPolicy normale;
     private final List<BotPolicy> opponentModels;
     private final WorldSampler sampler;
-    private final PublicMemory memory = new PublicMemory();
+    private final PublicMemory memory;
     private final int worlds, horizon;
     private final long limitNanos;
     private final LongSupplier clock;
@@ -79,8 +80,25 @@ public final class MaestroPolicy implements BotPolicy {
         this(inner, catalog, lists, worlds, horizon, 0, System::nanoTime, weights, mix);
     }
 
+    /**
+     * SB-30b V2, the live game (D229 (4), D231 (1)): {@code bySeat} are the public lists by player id, which win over the lists
+     * by character (in open the computer's starter and the human's custom deck may share a character); {@code memory} is the
+     * one the game carries for this player ({@link LivePolicy}); the weights are {@link DifficilePolicy.Weights#LIVE} and the
+     * mix {@link #MIX}.
+     */
+    public MaestroPolicy(BotPolicy inner, Map<String, BotView.CardSeen> catalog, Map<String, StarterList> lists,
+                         Map<String, StarterList> bySeat, PublicMemory memory, int worlds, int horizon, long limitNanos) {
+        this(inner, catalog, lists, bySeat, memory, worlds, horizon, limitNanos, System::nanoTime, DifficilePolicy.Weights.LIVE, MIX);
+    }
+
     private MaestroPolicy(BotPolicy inner, Map<String, BotView.CardSeen> catalog, Map<String, StarterList> lists, int worlds,
                           int horizon, long limitNanos, LongSupplier clock, DifficilePolicy.Weights weights, int[] mix) {
+        this(inner, catalog, lists, Map.of(), new PublicMemory(), worlds, horizon, limitNanos, clock, weights, mix);
+    }
+
+    MaestroPolicy(BotPolicy inner, Map<String, BotView.CardSeen> catalog, Map<String, StarterList> lists,
+                  Map<String, StarterList> bySeat, PublicMemory memory, int worlds, int horizon, long limitNanos,
+                  LongSupplier clock, DifficilePolicy.Weights weights, int[] mix) {
         if (worlds < 1 || horizon < 1) throw new IllegalArgumentException("mondi e orizzonte almeno 1: " + worlds + ", " + horizon);
         this.inner = Objects.requireNonNull(inner);
         this.normale = new LethalAwarePolicy(inner);
@@ -94,7 +112,8 @@ public final class MaestroPolicy implements BotPolicy {
         if (mix.length != 3 || models.isEmpty())
             throw new IllegalArgumentException("miscela: tre pesi non negativi, almeno uno positivo (" + mix.length + " pesi)");
         this.opponentModels = Collections.unmodifiableList(models);
-        this.sampler = new WorldSampler(catalog, lists);
+        this.sampler = new WorldSampler(catalog, lists, bySeat);
+        this.memory = Objects.requireNonNull(memory);
         this.worlds = worlds;
         this.horizon = horizon;
         this.limitNanos = limitNanos;
@@ -107,7 +126,10 @@ public final class MaestroPolicy implements BotPolicy {
     public PublicMemory memory() { return memory; }
 
     /** For the match archive: the wrapped policy's name, worlds and horizon. */
-    public String archiveName() {
+    public String archiveName() { return archiveName(inner, worlds, horizon); }
+
+    /** V2: the archive name of a Maestro wrapping {@code inner}, without building it. */
+    public static String archiveName(BotPolicy inner, int worlds, int horizon) {
         String name = inner instanceof SoughtHitPolicy ? ((SoughtHitPolicy) inner).archiveName() : inner.getClass().getSimpleName();
         return "MaestroPolicy(" + name + ", N=" + worlds + ", H=" + horizon + ")";
     }

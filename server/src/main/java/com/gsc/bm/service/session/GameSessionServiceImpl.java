@@ -1,6 +1,10 @@
 package com.gsc.bm.service.session;
 
 import com.gsc.bm.model.game.*;
+import com.gsc.bm.model.game.bot.BotPlayer;
+import com.gsc.bm.model.game.bot.MaestroPolicy;
+import com.gsc.bm.model.game.bot.PublicMemory;
+import com.gsc.bm.service.factories.PlayerFactoryService;
 import com.gsc.bm.service.session.model.ActionLog;
 import com.gsc.bm.service.view.ViewExtractorService;
 import lombok.extern.log4j.Log4j2;
@@ -8,13 +12,49 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.Map;
+import java.util.Random;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.Executor;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.RejectedExecutionException;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Collectors;
 
+/**
+ * The live matches. SB-30b V2 (R03 2.4, D229 (4)): the live Maestro decides outside this service's lock. When a state commits
+ * and a Maestro of a running match has no move for the turn, a seed is drawn from its generator, the match is copied and the
+ * decision runs on the copy in {@link #THINKING_THREADS} threads; its move then comes back through the same validated submit
+ * path as a human's, if the match still waits for it (same turn, not over, not removed, no move of that player). Its time limit
+ * counts from that moment, queue included. The other computers choose in line, as before.
+ */
 @Service
 @Log4j2
-public class GameSessionServiceImpl implements GameSessionService {
+public class GameSessionServiceImpl implements GameSessionService, org.springframework.beans.factory.DisposableBean {
+
+    /** V2: the threads of the Maestro's decisions: half the processors, between 1 and 8. */
+    public static final int THINKING_THREADS = Math.max(1, Math.min(8, Runtime.getRuntime().availableProcessors() / 2));
+
+    /** V2: one decision of a live Maestro in progress, from the moment the match asked for it. */
+    public static final class Thinking {
+        public final String gameId, playerId;
+        public final int turn;
+        public final long seed, openedNanos;
+
+        Thinking(String gameId, String playerId, int turn, long seed, long openedNanos) {
+            this.gameId = gameId;
+            this.playerId = playerId;
+            this.turn = turn;
+            this.seed = seed;
+            this.openedNanos = openedNanos;
+        }
+    }
+
+    /** V2, for the tests and the measure: how a decision ended (submitted, over, removed, stale, refused, error) and when. */
+    public interface ThinkingListener {
+        void done(Thinking thinking, String outcome, long endedNanos);
+    }
 
     private final Map<Game, Set<String>> _GAMES = new ConcurrentHashMap<>();
 
@@ -29,6 +69,13 @@ public class GameSessionServiceImpl implements GameSessionService {
     private final Set<String> finalized = new java.util.HashSet<>();
     private final Set<String> multiplayer = new java.util.HashSet<>();
     private java.util.function.Consumer<String> updates = id -> {};
+    /** V2: the live factory, which recreates the policies of Difficile and Maestro after a copy; null in some unit tests. */
+    private PlayerFactoryService computers;
+    /** V2: the decisions of the live Maestro in progress, one per match and player. */
+    private final Map<String, Thinking> thinkingNow = new java.util.HashMap<>();
+    private Executor thinking;
+    private ExecutorService ownThinking;
+    private ThinkingListener thinkingListener = (t, outcome, ended) -> {};
 
     public GameSessionServiceImpl(ConnectionsService connections, GameLoggingService logging, ViewExtractorService views) {
         this(connections, logging, views, java.time.Clock.systemUTC());
@@ -37,6 +84,23 @@ public class GameSessionServiceImpl implements GameSessionService {
     @Autowired
     public void notifications(org.springframework.messaging.simp.SimpMessagingTemplate transport) {
         updates = id -> transport.convertAndSend("/topic/game/" + id + "/update", id);
+    }
+
+    /** V2: the live factory, to recreate the policies of Difficile and Maestro after a copy of the match. */
+    @Autowired(required = false)
+    public void computers(PlayerFactoryService players) { this.computers = players; }
+
+    /** V2, for the tests: the executor of the Maestro's decisions (by default {@link #THINKING_THREADS} daemon threads). */
+    public synchronized void thinkingExecutor(Executor executor) { this.thinking = executor; }
+
+    /** V2, for the tests and the measure: told of every Maestro decision that ends. */
+    public synchronized void thinkingListener(ThinkingListener listener) { this.thinkingListener = listener; }
+
+    @Override
+    public void destroy() {
+        ExecutorService own;
+        synchronized (this) { own = ownThinking; }
+        if (own != null) own.shutdownNow();
     }
 
     @Autowired
@@ -67,10 +131,12 @@ public class GameSessionServiceImpl implements GameSessionService {
         for (String user : usersSubscribed) { current.put(user, game.getGameId()); receipts.remove(user); awaitingOutcome.remove(user); }
         if (usersSubscribed.size() >= 2) { multiplayer.add(game.getGameId()); }
         startMoveClocks(game);
+        attach(game);
         log.info("Created Game " + game.getGameId() + " with users subscribed: " + usersSubscribed);
         gameLoggingService.log(
                 game, GameLoggingService.STARTED,
                 new ActionLog("Created Game", viewExtractorService.extractGlobalSlimView(game)));
+        scheduleComputers(game);
 
         return game.getGameId(); // return the id just for convenience
     }
@@ -217,6 +283,7 @@ public class GameSessionServiceImpl implements GameSessionService {
             }
         } catch (RuntimeException failure) {
             game.restoreFrom(beforeResolution);
+            attach(game);
             eventsToRecord.clear();
             log.error("Lifecycle round failed; forfeits retained, round restored for {}", game.getGameId(), failure);
         }
@@ -224,6 +291,7 @@ public class GameSessionServiceImpl implements GameSessionService {
         finalizeOnce(game, reason);
         lifecycle(game, "LIFECYCLE_COMMITTED", game);
         if (game.isOver()) { recordOutcome(game); }
+        scheduleComputers(game);
     }
 
     private void finalizeOnce(Game game, String reason) {
@@ -274,6 +342,11 @@ public class GameSessionServiceImpl implements GameSessionService {
 
     @Override
     public synchronized void submitMoveToGame(Move move, Runnable callback) throws IllegalMoveException {
+        submit(move, callback, true);
+    }
+
+    /** The submit path of every move that is not chosen in line: a human's, or a live Maestro's ({@code human} false). */
+    private void submit(Move move, Runnable callback, boolean human) throws IllegalMoveException {
         expireDue();
         Game game = getGame(move.getGameId());
         if (game.isOver() || game.isEliminated(move.getPlayerId())) {
@@ -285,9 +358,12 @@ public class GameSessionServiceImpl implements GameSessionService {
         boolean archive = (game.getType().startsWith("quick") || game.getType().equals("open1vCom"));
         boolean resolved;
         try {
+            // V2: the line the engine writes for a computer it asks in line (Game.autoSubmitComPlayersMove)
+            if (!human) { game.getLoggedTurnEvents().add("Player " + move.getPlayerId() + " auto submit Move: " + move); }
             game.submitMove(move);
             game.getMoveDeadlines().remove(move.getPlayerId());
-            if (archive) { archiveEvents.add(new ActionLog("MOVE_ACCEPTED", move)); }
+            // MOVE_ACCEPTED is the human choice (docs/match-archive.md); the Maestro's move is in ROUND_READY, as the others' are
+            if (archive && human) { archiveEvents.add(new ActionLog("MOVE_ACCEPTED", move)); }
             resolved = game.isReadyToResolveMoves();
             if (resolved) {
                 game.resolveMoves(g -> {}, (turn, events) -> {
@@ -300,6 +376,8 @@ public class GameSessionServiceImpl implements GameSessionService {
             }
         } catch (RuntimeException failure) {
             game.restoreFrom(before);
+            attach(game);
+            scheduleComputers(game);
             if (failure instanceof IllegalMoveException) { throw failure; }
             log.error("Round resolution failed for game {}", game.getGameId(), failure);
             throw new IllegalMoveException(move.getPlayerId(), "Round resolution failed; state restored, please retry");
@@ -314,7 +392,7 @@ public class GameSessionServiceImpl implements GameSessionService {
                 gameLoggingService.committed(game, archiveEvents);
             }
             gameLoggingService.log(game, GameLoggingService.IN_PROGRESS,
-                    new ActionLog("Human Player " + move.getPlayerId() + " submitted a Move", move));
+                    new ActionLog((human ? "Human" : "Computer") + " Player " + move.getPlayerId() + " submitted a Move", move));
             for (ActionLog event : completedTurns) { gameLoggingService.log(game, GameLoggingService.IN_PROGRESS, event); }
             if (resolved) {
                 gameLoggingService.log(game, GameLoggingService.IN_PROGRESS,
@@ -324,6 +402,105 @@ public class GameSessionServiceImpl implements GameSessionService {
         if (resolved) {
             try { callback.run(); }
             catch (RuntimeException failure) { log.error("Post-commit notification failed for game {}", game.getGameId(), failure); }
+        }
+        scheduleComputers(game);
+    }
+
+    /** V2: recreates the policies of the live Difficile and Maestro of the match (at the start and after a restore). */
+    private void attach(Game game) {
+        if (computers != null) { computers.attachComputers(game, MaestroPolicy.LIVE_LIMIT_NANOS); }
+    }
+
+    private static String thinkingKey(String gameId, String playerId) { return gameId + "\u0000" + playerId; }
+
+    private static boolean hasMove(Game game, String playerId) {
+        return game.getPendingMoves().stream().anyMatch(m -> m.getPlayerId().equals(playerId));
+    }
+
+    /**
+     * V2: under the lock, after a state committed. For every live Maestro of a running match without a move for the turn and
+     * without a decision in progress: a seed from its generator, a copy of the match, a decision on the executor.
+     */
+    private void scheduleComputers(Game game) {
+        if (game.isOver() || !_GAMES.containsKey(game)) { return; }
+        for (Player p : game.getPlayers().values()) {
+            if (!(p instanceof BotPlayer) || ((BotPlayer) p).choosesInline()) { continue; }
+            String id = p.getPlayerId();
+            String key = thinkingKey(game.getGameId(), id);
+            if (game.isEliminated(id) || hasMove(game, id) || thinkingNow.containsKey(key)) { continue; }
+            Thinking t = new Thinking(game.getGameId(), id, game.getTurn(), p.random().nextLong(), System.nanoTime());
+            Game snapshot = copy(game);
+            thinkingNow.put(key, t);
+            try { thinkingExecutor().execute(() -> think(t, snapshot)); }
+            catch (RejectedExecutionException stopped) {
+                thinkingNow.remove(key);
+                log.error("Maestro decision not started for game {} (executor stopped)", game.getGameId(), stopped);
+            }
+        }
+    }
+
+    private Executor thinkingExecutor() {
+        if (thinking == null) {
+            AtomicInteger n = new AtomicInteger();
+            ownThinking = Executors.newFixedThreadPool(THINKING_THREADS, r -> {
+                Thread thread = new Thread(r, "maestro-thinking-" + n.incrementAndGet());
+                thread.setDaemon(true);
+                return thread;
+            });
+            thinking = ownThinking;
+        }
+        return thinking;
+    }
+
+    /**
+     * V2: the Maestro's time limit for a decision the match asked for at {@code openedNanos}: the live limit minus the time already
+     * spent in the queue and in the copy, at least 1 ns (0 would mean no limit): with nothing left it plays the Normale's choice.
+     */
+    public static long thinkingLimit(long openedNanos, long nowNanos) {
+        return Math.max(1, MaestroPolicy.LIVE_LIMIT_NANOS - (nowNanos - openedNanos));
+    }
+
+    /** V2: outside the lock, on the copy: the policy recreated, the time left from the moment the match asked, the choice. */
+    private void think(Thinking t, Game snapshot) {
+        Move move = null;
+        PublicMemory memory = null;
+        try {
+            computers.attachComputers(snapshot, thinkingLimit(t.openedNanos, System.nanoTime()));
+            BotPlayer bot = (BotPlayer) snapshot.getPlayers().get(t.playerId);
+            move = bot.chooseMove(snapshot, new Random(t.seed));
+            memory = bot.livePolicy().memory();
+        } catch (RuntimeException failure) {
+            log.error("Maestro decision failed for game {}, player {}: empty move", t.gameId, t.playerId, failure);
+        }
+        commitThinking(t, move, memory);
+    }
+
+    /**
+     * V2: under the lock, the decision comes back. It is submitted only if it is still the one in progress and the match still
+     * waits for it; otherwise it is dropped (match over, expired or removed, or another turn). The live game keeps the memory of
+     * the copy, which read the turn's view.
+     */
+    synchronized void commitThinking(Thinking t, Move move, PublicMemory memory) {
+        String outcome = "error";
+        try {
+            String key = thinkingKey(t.gameId, t.playerId);
+            if (thinkingNow.get(key) != t) { outcome = "stale"; return; }
+            thinkingNow.remove(key);
+            Game game = _GAMES.keySet().stream().filter(g -> g.getGameId().equals(t.gameId)).findFirst().orElse(null);
+            if (game == null) { outcome = "removed"; return; }
+            expireDue();
+            if (game.isOver() || game.isEliminated(t.playerId)) { outcome = "over"; return; }
+            if (game.getTurn() != t.turn || hasMove(game, t.playerId)) { outcome = "stale"; scheduleComputers(game); return; }
+            BotPlayer live = (BotPlayer) game.getPlayers().get(t.playerId);
+            if (move == null) { move = Move.voidMove(t.playerId); }
+            else if (memory != null) { live.livePolicy().adoptMemory(memory); attach(game); }
+            submit(move, () -> notifyUpdate(game), false);
+            outcome = "submitted";
+        } catch (IllegalMoveException refused) {
+            outcome = "refused";
+            log.error("Maestro move refused for game {}, player {}", t.gameId, t.playerId, refused);
+        } finally {
+            thinkingListener.done(t, outcome, System.nanoTime());
         }
     }
 

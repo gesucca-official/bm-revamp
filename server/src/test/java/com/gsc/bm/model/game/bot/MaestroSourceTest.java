@@ -21,7 +21,7 @@ import static org.junit.jupiter.api.Assertions.*;
  */
 class MaestroSourceTest {
 
-    static final List<String> CLASSES = List.of("PublicMemory", "WorldSampler", "MaestroPolicy", "StarterList");
+    static final List<String> CLASSES = List.of("PublicMemory", "WorldSampler", "MaestroPolicy", "StarterList", "LivePolicy");
     static final Set<String> ALLOWED_IMPORTS = Set.of("java.io.Serializable", "java.util.ArrayList", "java.util.Collections",
             "java.util.HashMap", "java.util.LinkedHashMap", "java.util.List", "java.util.Map", "java.util.Objects",
             "java.util.Random", "java.util.Set", "java.util.TreeMap", "java.util.TreeSet", "java.util.function.LongSupplier");

@@ -40,6 +40,11 @@ import static org.mockito.Mockito.when;
  * opponent has already sent, the generators of the opponents. The views of the deciding computer must be equal, and the
  * {@link Move} of {@link BotPlayer#chooseMove(Game)} must be the same on both copies: for the computer the factory created, and
  * for a computer of the same seat at every level with every style of the live factory's policies.
+ * <p>
+ * SB-30b V2 (R03 and R08 2.4): the same proof for the live Difficile (in line, its policy recreated by the factory on each copy)
+ * and for the live Maestro, on positions taken from matches played through the session service, where it decides on copies and
+ * its memory lives in the game: the copies carry the memory of the turns before, and after the decision the two memories are
+ * equal byte by byte. The Maestro decides here without its time limit (0), so that the choice depends only on the seed.
  */
 class LiveNoHiddenInformationTest {
 
@@ -49,8 +54,12 @@ class LiveNoHiddenInformationTest {
     /** The policies of the live factory, with the styles of the set file. */
     static ComPolicies livePolicies;
 
+    /** V2: the live factory that recreates the Difficile and Maestro policies on each copy. */
+    static PlayerFactoryServiceImpl attacher;
+
     @BeforeAll static void load() throws Exception {
-        livePolicies = players(0).policies();
+        attacher = players(0);
+        livePolicies = attacher.policies();
     }
 
     /** The live factory with a seeded generator (also for {@link ComLevelFactoryTest}). */
@@ -98,11 +107,15 @@ class LiveNoHiddenInformationTest {
     }
 
     /** Two seats: two computers of the live factory, any starter, levels mixed across games. */
-    static List<Point> duelPoints(int wanted, long seed) {
+    static List<Point> duelPoints(int wanted, long seed) { return duelPoints(wanted, seed, false); }
+
+    /** V2: with {@code difficile}, the first seat is always a live Difficile (in line), the second Normale or Facile. */
+    static List<Point> duelPoints(int wanted, long seed, boolean difficile) {
         PlayerFactoryServiceImpl players = players(seed);
         List<Point> points = new ArrayList<>();
         for (int g = 0; points.size() < wanted; g++) {
-            ComLevel a = g % 2 == 0 ? ComLevel.NORMALE : ComLevel.FACILE, b = (g / 2) % 2 == 0 ? ComLevel.NORMALE : ComLevel.FACILE;
+            ComLevel a = difficile ? ComLevel.DIFFICILE : g % 2 == 0 ? ComLevel.NORMALE : ComLevel.FACILE,
+                    b = (g / 2) % 2 == 0 ? ComLevel.NORMALE : ComLevel.FACILE;
             Game game = new Game(List.of(players.craftComPlayer(null, a), players.craftComPlayer(null, b)), "quick1vCom", false);
             if (game.getPlayers().size() < 2) continue; // two equal ids: the factory draws them like the old ComPlayer
             game.useRuleset(Ruleset.LIVE);
@@ -150,6 +163,106 @@ class LiveNoHiddenInformationTest {
     }
 
     @Test
+    void difficileDuelsHiddenChangesLeaveViewAndMoveUnchanged() {
+        Counts c = check(duelPoints(40, 30_300_000L, true), 3_000);
+        System.out.println("sb30b v2 hidden, Difficile: checked " + c.checked + ", covered hand changed " + c.handChanged
+                + ", with shown cards " + c.withShown + ", with two legal moves or more " + c.severalMoves + ", moves compared "
+                + c.choices + ", characters " + c.characters + ", levels " + c.levels);
+        assertEquals(40, c.checked);
+        assertTrue(c.handChanged >= 32, "covered hand changed: " + c.handChanged);
+        assertTrue(c.severalMoves >= 32, "positions with a choice: " + c.severalMoves);
+        assertTrue(c.levels.contains("DIFFICILE"), c.levels.toString());
+        assertEquals(live.starters().stream().map(live.set()::characterOf).collect(Collectors.toCollection(TreeSet::new)),
+                c.characters, "the deciding computers play all five starters");
+    }
+
+    /**
+     * V2: positions where a live Maestro decides, from matches played through the session service (quick and open, the open
+     * mirror included), against a human seat played by a Normale. The game of each position carries the Maestro's memory of the
+     * turns before, through every copy the service made.
+     */
+    static List<Point> maestroPoints(int wanted, long seed) {
+        List<Point> points = new ArrayList<>();
+        for (int g = 0; points.size() < wanted; g++) {
+            // A Maestro that never hands its decision to the executor gives no position: stop instead of playing forever
+            assertTrue(g < 40, "positions of the live Maestro after " + g + " matches: " + points.size());
+            PlayerFactoryServiceImpl players = players(seed + g);
+            MaestroThinkingTest.Manual exec = new MaestroThinkingTest.Manual();
+            var s = new com.gsc.bm.service.session.GameSessionServiceImpl(mock(com.gsc.bm.service.session.ConnectionsService.class),
+                    mock(com.gsc.bm.service.session.GameLoggingService.class), mock(ViewExtractorService.class));
+            s.computers(players);
+            s.thinkingExecutor(exec);
+            Game game = g % 3 == 0 ? games(players).craftQuick1vComGame("umano", null, ComLevel.MAESTRO)
+                    : MaestroThinkingTest.open(players, ComLevel.MAESTRO, g % 3 == 2);
+            String id = s.newGame(game), com = MaestroThinkingTest.computer(game);
+            int taken = 0;
+            for (int step = 0; step < 600; step++) {
+                Game now = s.snapshotGame(id);
+                if (now.isOver()) break;
+                if (!exec.tasks.isEmpty()) {
+                    if (taken < 4 && now.getTurn() % 2 == 1 && points.size() < wanted) { points.add(new Point(bytes(now), com)); taken++; }
+                    exec.runOne();
+                    continue;
+                }
+                if (!MaestroThinkingTest.hasMove(now, "umano"))
+                    s.submitMoveToGame(MaestroThinkingTest.humanMove(now, "umano", 17L * step + g), () -> {});
+            }
+        }
+        return points;
+    }
+
+    @Test
+    void maestroOnTheLivePathWithItsMemoryAcrossCopies() throws Exception {
+        List<Point> points = maestroPoints(24, 30_400_000L);
+        int checked = 0, handChanged = 0, pendingSent = 0, severalMoves = 0, withMemory = 0, open = 0, mirror = 0;
+        Set<String> characters = new TreeSet<>();
+        for (int i = 0; i < points.size(); i++) {
+            Point p = points.get(i);
+            Game same = game(p.game), other = game(p.game);
+            attacher.attachComputers(same, 0);
+            attacher.attachComputers(other, 0);
+            Random random = new Random(4_000 + i);
+            Player foe = other.getOpponents(p.decider).get(0);
+            List<String> before = names(foe.getCardsInHand());
+            swapCoveredHand(foe, random);
+            if (!before.equals(names(foe.getCardsInHand()))) handChanged++;
+            for (Player player : other.getPlayers().values()) Collections.shuffle(player.getDeck(), random);
+            // The human has already sent its move in one copy only
+            if (other.getPendingMoves().stream().noneMatch(m -> m.getPlayerId().equals(foe.getPlayerId()))) {
+                other.submitMove(seat(other, foe.getPlayerId(), livePolicies, ComLevel.NORMALE, i).chooseMove(other));
+                pendingSent++;
+            }
+            for (int k = random.nextInt(50) + 1; k > 0; k--) foe.random().nextInt();
+
+            BotView v1 = BotView.of(same, p.decider), v2 = BotView.of(other, p.decider);
+            assertEquals(v1, v2, "la vista pubblica deve restare la stessa, punto " + i);
+            if (v1.legalMoves().size() >= 2) severalMoves++;
+            BotPlayer m1 = (BotPlayer) same.getPlayers().get(p.decider), m2 = (BotPlayer) other.getPlayers().get(p.decider);
+            assertEquals(ComLevel.MAESTRO, m1.level());
+            if (m1.livePolicy().memory().lastTurn() >= 0) withMemory++;
+            if (same.getType().equals("open1vCom")) {
+                open++;
+                if (foe.getCharacter().getBindingName().equals(m1.getCharacter().getBindingName())) mirror++;
+            }
+            characters.add(m1.getCharacter().getBindingName());
+            assertEquals(key(m1.chooseMove(same, new Random(9_000 + i))), key(m2.chooseMove(other, new Random(9_000 + i))),
+                    "Maestro, punto " + i);
+            assertArrayEquals(MaestroThinkingTest.bytes(m1.livePolicy().memory()), MaestroThinkingTest.bytes(m2.livePolicy().memory()),
+                    "la memoria resta la stessa, punto " + i);
+            checked++;
+        }
+        System.out.println("sb30b v2 hidden, Maestro: checked " + checked + ", covered hand changed " + handChanged
+                + ", human move already sent " + pendingSent + ", with two legal moves or more " + severalMoves
+                + ", with a memory of earlier turns " + withMemory + ", open " + open + " (mirror " + mirror + "), characters " + characters);
+        assertEquals(24, checked);
+        assertTrue(handChanged >= 18, "covered hand changed: " + handChanged);
+        assertTrue(pendingSent >= 12, "human move already sent: " + pendingSent);
+        assertTrue(severalMoves >= 18, "positions with a choice: " + severalMoves);
+        assertEquals(24, withMemory, "every position after turn 1 carries the memory of the turns before");
+        assertTrue(open >= 8 && mirror >= 1, "open " + open + ", mirror " + mirror);
+    }
+
+    @Test
     void ffaHiddenChangesLeaveViewAndMoveUnchanged() {
         Counts c = check(ffaPoints(20, 30_200_000L), 2_000);
         System.out.println("sb30a hidden, three seats: checked " + c.checked + ", covered hand changed " + c.handChanged
@@ -168,6 +281,8 @@ class LiveNoHiddenInformationTest {
         for (int i = 0; i < points.size(); i++) {
             Point p = points.get(i);
             Game same = game(p.game), other = game(p.game);
+            attacher.attachComputers(same, 0); // V2: the live Difficile's policy is recreated on each copy
+            attacher.attachComputers(other, 0);
             Random random = new Random(salt + i);
             List<Player> foes = other.getOpponents(p.decider).stream().filter(f -> !other.isEliminated(f.getPlayerId()))
                     .collect(Collectors.toList());
@@ -202,9 +317,11 @@ class LiveNoHiddenInformationTest {
             c.choices++;
             // The same seat at every level, with every style of the live factory's policies.
             String character = created.getCharacter().getBindingName();
-            for (ComLevel level : List.of(ComLevel.FACILE, ComLevel.NORMALE)) {
+            for (ComLevel level : List.of(ComLevel.FACILE, ComLevel.NORMALE, ComLevel.DIFFICILE)) {
                 for (String style : level == ComLevel.FACILE ? List.of("-") : STYLES) {
-                    ComPolicies policies = level == ComLevel.FACILE ? livePolicies : new ComPolicies(Map.of(character, style));
+                    ComPolicies policies = level == ComLevel.FACILE ? livePolicies : level == ComLevel.NORMALE
+                            ? new ComPolicies(Map.of(character, style))
+                            : new ComPolicies(Map.of(character, style), livePolicies.catalog(), livePolicies.starters(), livePolicies.custom());
                     long seed = 42L * i + STYLES.indexOf(style) + 7L * level.ordinal();
                     Move m1 = seat(same, p.decider, policies, level, seed).chooseMove(same);
                     Move m2 = seat(other, p.decider, policies, level, seed).chooseMove(other);

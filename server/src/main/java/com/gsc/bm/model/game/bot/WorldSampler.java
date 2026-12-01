@@ -34,11 +34,22 @@ public final class WorldSampler {
 
     private final Map<String, BotView.CardSeen> catalog;
     private final Map<String, StarterList> lists;
+    /** SB-30b V2: lists by player id, which win over {@link #lists}; empty in the measures. */
+    private final Map<String, StarterList> bySeat;
 
     /** {@code lists} by character binding; {@code catalog} the public text by binding, for the table. */
     public WorldSampler(Map<String, BotView.CardSeen> catalog, Map<String, StarterList> lists) {
+        this(catalog, lists, Map.of());
+    }
+
+    /**
+     * SB-30b V2: with lists by player id too. In open the computer's starter and the human's custom deck may share a character:
+     * a list by seat keeps them apart, and a seat without one falls back to the list of its character.
+     */
+    public WorldSampler(Map<String, BotView.CardSeen> catalog, Map<String, StarterList> lists, Map<String, StarterList> bySeat) {
         this.catalog = Map.copyOf(catalog);
         this.lists = Map.copyOf(lists);
+        this.bySeat = Map.copyOf(bySeat);
     }
 
     /** The hidden part of a world: hands, decks (top last) and last resorts, by seat. */
@@ -59,7 +70,7 @@ public final class WorldSampler {
         World w = new World();
         BotView.Self self = view.getSelf();
         String me = self.getSeat().getPlayerId();
-        StarterList own = list(self.getSeat().getCharacter());
+        StarterList own = list(me, self.getSeat().getCharacter());
         w.hands.put(me, new ArrayList<>(self.getHand()));
         List<BotView.CardSeen> pool = pool(own, memory, me, self.getSeat());
         removeEach(pool, self.getHand());
@@ -70,18 +81,22 @@ public final class WorldSampler {
         return w;
     }
 
-    private StarterList list(String character) { return lists.get(character); }
+    private StarterList list(String seat, String character) {
+        StarterList bySeatList = bySeat.get(seat);
+        return bySeatList != null ? bySeatList : lists.get(character);
+    }
 
     private void opponent(World w, BotView.Opponent o, PublicMemory memory, Random random) {
         String id = o.getSeat().getPlayerId();
-        StarterList list = list(o.getSeat().getCharacter());
+        StarterList list = list(id, o.getSeat().getCharacter());
+        BotView.CardSeen lastResort = lastResort(list, memory, id);
         List<BotView.CardSeen> known = new ArrayList<>();
-        if (list != null) known.addAll(list.getFixed());
+        if (list != null) known.addAll(fixed(list, memory, id));
         List<BotView.CardSeen> shown = new ArrayList<>();
         for (BotView.RevealedSeen r : o.getRevealed()) shown.add(r.getCard());
         known.addAll(shown);
-        if (list != null && list.getLastResort() != null && o.getDeckSize() == 0 && known.size() < o.getHandSize())
-            known.add(list.getLastResort());
+        if (list != null && lastResort != null && o.getDeckSize() == 0 && known.size() < o.getHandSize())
+            known.add(lastResort);
         List<BotView.CardSeen> pool = pool(list, memory, id, o.getSeat());
         removeEach(pool, shown);
         int hidden = Math.max(0, o.getHandSize() - known.size());
@@ -107,7 +122,41 @@ public final class WorldSampler {
         }
         w.hands.put(id, hand);
         w.decks.put(id, deck);
-        if (list != null) w.lastResorts.put(id, list.getLastResort());
+        if (list != null) w.lastResorts.put(id, lastResort);
+    }
+
+    /**
+     * The cards of the character always in hand. A starter: its list. A custom deck (V2, D232 (6)): the public part of its list
+     * (the basic, the bound cards only when the character has exactly two) plus the bound cards seen played from that seat,
+     * which stay in hand.
+     */
+    private List<BotView.CardSeen> fixed(StarterList list, PublicMemory memory, String seat) {
+        if (!list.isCustom()) return list.getFixed();
+        List<BotView.CardSeen> fixed = new ArrayList<>(list.getFixed());
+        for (String name : memory.played(seat).keySet()) {
+            BotView.CardSeen c = seen(name, BotView.CardSeen::isCharacterBound);
+            if (c != null && fixed.stream().noneMatch(f -> f.getName().equals(name))) fixed.add(c);
+        }
+        return fixed;
+    }
+
+    /** A starter: its last resort. A custom deck (V2, D232 (6)): its own if the list has it, otherwise the one seen played. */
+    private BotView.CardSeen lastResort(StarterList list, PublicMemory memory, String seat) {
+        if (list == null) return null;
+        if (!list.isCustom() || list.getLastResort() != null) return list.getLastResort();
+        for (String name : memory.played(seat).keySet()) {
+            BotView.CardSeen c = seen(name, BotView.CardSeen::isLastResort);
+            if (c != null) return c;
+        }
+        return null;
+    }
+
+    /** The catalog's text of a card seen by name, if it is of the kind asked; the lowest binding wins, for repeatability. */
+    private BotView.CardSeen seen(String name, java.util.function.Predicate<BotView.CardSeen> kind) {
+        BotView.CardSeen found = null;
+        for (BotView.CardSeen c : catalog.values())
+            if (c.getName().equals(name) && kind.test(c) && (found == null || c.getBinding().compareTo(found.getBinding()) < 0)) found = c;
+        return found;
     }
 
     /** The seat's list minus what the memory saw leave hand or deck; for a custom deck, the cards seen from that seat. */

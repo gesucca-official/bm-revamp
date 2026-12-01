@@ -22,7 +22,8 @@ import static org.mockito.Mockito.*;
 
 /**
  * SB-30a B2 (R01 and R03 2.2, D203): the level of the live computer, the per-player factory of its policy and the three ways a
- * computer enters a live game (quick 1vCom and open 1vCom at the level asked for, FFA at Normale).
+ * computer enters a live game (quick 1vCom and open 1vCom at the level asked for, FFA at Normale). SB-30b V2 (R01 and R03 2.4,
+ * D233 (3)): the four levels are offered; Difficile and Maestro with the parameters of B6 (D231 (1)).
  */
 class ComLevelFactoryTest {
 
@@ -36,11 +37,16 @@ class ComLevelFactoryTest {
         assertEquals(ComLevel.FACILE, ComLevel.parse("  "));
         assertEquals(ComLevel.FACILE, ComLevel.parse("FACILE"));
         assertEquals(ComLevel.NORMALE, ComLevel.parse("NORMALE"));
-        for (String bad : List.of("DIFFICILE", "MAESTRO", "facile", "Normale", " NORMALE", "NORMALE ", "esperto")) {
+        // V2 (R03 2.4, D233 (3)): Difficile and Maestro are offered
+        assertEquals(ComLevel.DIFFICILE, ComLevel.parse("DIFFICILE"));
+        assertEquals(ComLevel.MAESTRO, ComLevel.parse("MAESTRO"));
+        for (String bad : List.of("difficile", "Maestro", " MAESTRO", "DIFFICILE ", "facile", "Normale", " NORMALE", "NORMALE ",
+                "esperto", "ESPERTO", "MAESTRO_")) {
             ComLevel.UnknownLevelException refused = assertThrows(ComLevel.UnknownLevelException.class, () -> ComLevel.parse(bad), bad);
-            assertTrue(refused.getMessage().contains(bad) && refused.getMessage().contains("FACILE, NORMALE"), refused.getMessage());
+            assertTrue(refused.getMessage().contains(bad) && refused.getMessage().contains("FACILE, NORMALE, DIFFICILE, MAESTRO"),
+                    refused.getMessage());
         }
-        assertEquals(List.of(ComLevel.FACILE, ComLevel.NORMALE),
+        assertEquals(List.of(ComLevel.FACILE, ComLevel.NORMALE, ComLevel.DIFFICILE, ComLevel.MAESTRO),
                 Arrays.stream(ComLevel.values()).filter(ComLevel::offered).collect(java.util.stream.Collectors.toList()));
     }
 
@@ -71,9 +77,29 @@ class ComLevelFactoryTest {
             // The chain of BozzaDraft.newPolicy() and of the Set Base measures (D74, D76, D77).
             assertEquals("LethalAwarePolicy(SoughtHitPolicy(ALWAYS," + names.get(policies.styleOf(character)) + "))",
                     ((LethalAwarePolicy) normale).archiveName(), character);
-            for (ComLevel reserved : List.of(ComLevel.DIFFICILE, ComLevel.MAESTRO))
-                assertThrows(IllegalArgumentException.class, () -> policies.policyFor(reserved, character), reserved.name());
+            // V2 (D231 (1)): Difficile and Maestro around the sheet style as the ladder wraps it, a new instance per player
+            String sought = "SoughtHitPolicy(ALWAYS," + names.get(policies.styleOf(character)) + ")";
+            LivePolicy difficile = (LivePolicy) policies.policyFor(ComLevel.DIFFICILE, character);
+            assertEquals(ComLevel.DIFFICILE, difficile.level());
+            assertTrue(difficile.isAttached(), "the Difficile needs no seat: attached at once");
+            assertNull(difficile.memory());
+            assertEquals("DifficilePolicy(" + sought + ")", difficile.archiveName());
+            assertNotSame(difficile, policies.policyFor(ComLevel.DIFFICILE, character));
+            LivePolicy maestro = (LivePolicy) policies.policyFor(ComLevel.MAESTRO, character);
+            assertEquals(ComLevel.MAESTRO, maestro.level());
+            assertFalse(maestro.isAttached(), "the Maestro is attached once the game knows its seats");
+            assertNotNull(maestro.memory());
+            assertEquals("MaestroPolicy(" + sought + ", N=50, H=3)", maestro.archiveName());
+            LivePolicy other = (LivePolicy) policies.policyFor(ComLevel.MAESTRO, character);
+            assertNotSame(maestro.memory(), other.memory(), "one memory per computer player (D91 (4))");
+            // Without the live set's text a factory of styles only refuses them
+            for (ComLevel level : List.of(ComLevel.DIFFICILE, ComLevel.MAESTRO))
+                assertThrows(IllegalStateException.class,
+                        () -> new ComPolicies(Map.of(character, policies.styleOf(character))).policyFor(level, character), level.name());
         }
+        assertEquals(MaestroPolicy.WORLDS, 50, "B6, D231 (1)");
+        assertEquals(MaestroPolicy.HORIZON, 3, "B6, D231 (1)");
+        assertEquals(800_000_000L, MaestroPolicy.LIVE_LIMIT_NANOS, "the time limit of the live game (V1 report, B5c)");
     }
 
     @Test void aStarterWithoutStyleOrWithAnUnknownOneStopsTheStart() {
@@ -98,20 +124,22 @@ class ComLevelFactoryTest {
     @Test void theLiveFactoryCreatesABotPlayerAtTheLevelWithAComPlayerId() {
         PlayerFactoryServiceImpl players = LiveNoHiddenInformationTest.players(3);
         for (int i = 0; i < 40; i++) {
-            for (ComLevel level : List.of(ComLevel.FACILE, ComLevel.NORMALE)) {
+            for (ComLevel level : ComLevel.values()) {
                 Player p = players.craftComPlayer(null, level);
                 assertEquals(BotPlayer.class, p.getClass());
                 BotPlayer bot = (BotPlayer) p;
                 assertTrue(bot.getPlayerId().matches("ComPlayer_\\d{1,4}"), bot.getPlayerId()); // client-web/src/session.ts
                 assertEquals(level, bot.level());
                 String style = players.policies().styleOf(bot.getCharacter().getBindingName());
-                assertEquals(level == ComLevel.FACILE ? "RandomPolicy"
-                        : "LethalAwarePolicy(SoughtHitPolicy(ALWAYS," + ComPolicies.STYLES.get(style).get().getClass().getSimpleName() + "))",
-                        bot.policyName());
+                String sought = "SoughtHitPolicy(ALWAYS," + ComPolicies.STYLES.get(style).get().getClass().getSimpleName() + ")";
+                assertEquals(Map.of(ComLevel.FACILE, "RandomPolicy", ComLevel.NORMALE, "LethalAwarePolicy(" + sought + ")",
+                        ComLevel.DIFFICILE, "DifficilePolicy(" + sought + ")", ComLevel.MAESTRO, "MaestroPolicy(" + sought + ", N=50, H=3)")
+                        .get(level), bot.policyName());
+                // V2: only the live Maestro chooses outside the engine
+                assertEquals(level != ComLevel.MAESTRO, bot.choosesInline(), level.name());
+                assertEquals(level == ComLevel.DIFFICILE || level == ComLevel.MAESTRO, bot.livePolicy() != null, level.name());
             }
         }
-        for (ComLevel reserved : List.of(ComLevel.DIFFICILE, ComLevel.MAESTRO))
-            assertThrows(ComLevel.UnknownLevelException.class, () -> players.craftComPlayer(null, reserved));
     }
 
     @Test void theSameSeedGivesTheSameComputers() {
@@ -127,7 +155,7 @@ class ComLevelFactoryTest {
     @Test void quickAndOpenGiveTheComputerTheLevelAskedForAndTheFfaNormale() {
         PlayerFactoryServiceImpl real = LiveNoHiddenInformationTest.players(5);
         GameFactoryServiceImpl games = LiveNoHiddenInformationTest.games(real);
-        for (ComLevel level : List.of(ComLevel.FACILE, ComLevel.NORMALE)) {
+        for (ComLevel level : ComLevel.values()) {
             Game game = games.craftQuick1vComGame("umano", null, level);
             assertEquals(List.of(level), computers(game).stream().map(BotPlayer::level).collect(java.util.stream.Collectors.toList()));
         }
@@ -142,7 +170,7 @@ class ComLevelFactoryTest {
         when(stub.craftComPlayer(any(), any())).thenAnswer(i -> real.craftComPlayer(i.getArgument(0), i.getArgument(1)));
         GameFactoryServiceImpl open = new GameFactoryServiceImpl(new MockEnvironment(), stub,
                 new StaticListableBeanFactory().getBeanProvider(BozzaDraft.class));
-        for (ComLevel level : List.of(ComLevel.FACILE, ComLevel.NORMALE)) {
+        for (ComLevel level : ComLevel.values()) {
             assertEquals(level, computers(open.craftOpen1vComGame("umano", "mazzo", level)).get(0).level());
             verify(stub).craftComPlayer(null, level);
         }

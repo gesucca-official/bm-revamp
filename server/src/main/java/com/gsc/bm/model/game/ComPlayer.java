@@ -19,6 +19,9 @@ public class ComPlayer extends Player {
         super(id, character, basicActionCard, characterBoundCards, lastResortCard, deck, rng);
     }
 
+    /** SB-30b V2: whether the engine asks this computer for its move in line (all but the live Maestro, see BotPlayer). */
+    public boolean choosesInline() { return true; }
+
     public Move chooseMove(Game game) {
         List<Card> availableCards = new ArrayList<>(getCardsInHand());
         Collections.shuffle(availableCards, random());

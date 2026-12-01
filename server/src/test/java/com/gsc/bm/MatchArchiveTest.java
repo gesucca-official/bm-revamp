@@ -180,6 +180,25 @@ class MatchArchiveTest {
         assertEquals(0, none.path("computers").size());
         assertTrue(none.path("computers").isArray());
     }
+    /** SB-30b V2: Difficile and Maestro are recorded by level and by policy name, without attaching their policy. */
+    @Test void initialRecordsTheDifficileAndTheMaestroByName() throws Exception {
+        var repo = new MatchEventRepository(jdbc(directory.resolve("computers-v2.sqlite"))); var archive = archive(repo);
+        String starter = LiveFixtures.set().starters().get(0);
+        String character = LiveFixtures.set().characterOf(starter);
+        var policies = new com.gsc.bm.model.game.bot.ComPolicies(java.util.Map.of(character, "prudente"), java.util.Map.of(),
+                java.util.Map.of(), java.util.Map.of());
+        var difficile = bot("ComPlayer_55", starter, policies.policyFor(com.gsc.bm.model.game.bot.ComLevel.DIFFICILE, character),
+                com.gsc.bm.model.game.bot.ComLevel.DIFFICILE);
+        var maestro = bot("ComPlayer_66", starter, policies.policyFor(com.gsc.bm.model.game.bot.ComLevel.MAESTRO, character),
+                com.gsc.bm.model.game.bot.ComLevel.MAESTRO);
+        var game = LiveFixtures.live(new Game(List.of(player("a"), difficile, maestro), "quickFFA", false));
+        archive.start(game);
+        var configuration = mapper.readTree(repo.read(game.getGameId()).get(0).getJson()).path("data").path("configuration");
+        assertEquals("DifficilePolicy(SoughtHitPolicy(ALWAYS,PrudentPolicy))", configuration.path("botPolicy").asText());
+        assertEquals(mapper.readTree("[{\"playerId\":\"ComPlayer_55\",\"level\":\"DIFFICILE\",\"policy\":\"DifficilePolicy(SoughtHitPolicy(ALWAYS,PrudentPolicy))\"},"
+                + "{\"playerId\":\"ComPlayer_66\",\"level\":\"MAESTRO\",\"policy\":\"MaestroPolicy(SoughtHitPolicy(ALWAYS,PrudentPolicy), N=50, H=3)\"}]"),
+                configuration.path("computers"));
+    }
     static com.gsc.bm.model.game.bot.BotPlayer bot(String id, String starter, com.gsc.bm.model.game.bot.BotPolicy policy,
                                                   com.gsc.bm.model.game.bot.ComLevel level) {
         var set = LiveFixtures.set();

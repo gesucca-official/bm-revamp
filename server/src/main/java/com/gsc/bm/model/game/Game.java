@@ -478,8 +478,9 @@ public class Game implements Serializable {
 
     private void autoSubmitComPlayersMove() {
         // is a player is an AI player, automatically submit its move
+        // SB-30b V2: except the live Maestro, whose move the session service submits after it decided outside the lock
         for (Player p : getPlayers().values())
-            if (p instanceof ComPlayer && !isEliminated(p.getPlayerId()) && pendingMoves.stream().noneMatch(m -> m.getPlayerId().equals(p.getPlayerId()))) {
+            if (p instanceof ComPlayer && ((ComPlayer) p).choosesInline() && !isEliminated(p.getPlayerId()) && pendingMoves.stream().noneMatch(m -> m.getPlayerId().equals(p.getPlayerId()))) {
                 Move comMove = ((ComPlayer) p).chooseMove(this);
                 loggedTurnEvents.add("Player " + p.getPlayerId() + " auto submit Move: " + comMove);
                 submitMove(comMove);
