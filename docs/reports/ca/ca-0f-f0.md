@@ -1,7 +1,7 @@
 # CA-0f, fase F0 — Contratto
 
 1 dicembre 2026, passo diretto, dalla [proposta](ca-0f.md) (§1 riga F0, §2–§4) e dalla sua
-[decisione](ca-0f.md#decisione-del-proprietario). **Esito: fatta, in attesa di revisione.** Ci sono le tracce di tutorial e principale, il
+[decisione](ca-0f.md#decisione-del-proprietario). **Esito: fatta e accettata il 1 dicembre 2026 ([DC14](../../ca-plan.md#decisioni)).** Ci sono le tracce di tutorial e principale, il
 legame personaggio → starter in `cast.json` con il suo controllo, e l'avviso sui nodi tolti da una versione nuova. Tutte le verifiche sono
 verdi; il controllo delle carriere dà gli stessi numeri più tre righe sugli starter. Il piano non è toccato.
 
@@ -134,6 +134,13 @@ Niente da guardare o giocare. Resta da decidere solo quanto sta nelle domande.
    `Check` e `Test` delle carriere».
 2. **Avviso dopo `Package`.** Basta che esca quando si genera la versione nuova, o lo si vuole confrontato con l'ultimo commit?
    **Raccomando:** basta così; leggere git renderebbe lo strumento dipendente dallo stato del checkout.
+
+## Decisione del proprietario
+
+1 dicembre 2026, sulla revisione della regia: «Sì, accetta». La regia ha rifatto strumento `Test` (67/67) e `Check` (stessi numeri,
+più i due avvisi attesi su Sergio e Duccio), prototipo `Test` (107/107) e client `Test` (433/433), e controllato che pacchetti,
+`carriere.json`, storie e `tracce/prova.json` non siano cambiati. Domande 1 e 2 come raccomandato; la riga della tabella delle aree la
+scrive la regia. Per F1: la prova propria della catena senza lo starter del giro, e le condizioni `perso`, `achievement` e `uno`.
 
 ## Stato del lavoro
 

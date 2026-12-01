@@ -16,7 +16,7 @@ verifiche si scelgono dalla [tabella delle aree](aree-protette.md).
 >   spento, che si toglie con CA-1; la «prova» non entra mai nella build degli amici ([DC12](#decisioni)).
 > - **In attesa:** CA-0f F0 in corso (tracce in più, legame personaggio → starter, avviso sugli id di nodo tolti).
 > - **Prossimo:** CA-0g: proposta decisa ([DC9](#decisioni), [DC11](#decisioni)), G0 e G1 accettate ([DC10](#decisioni),
->   [DC13](#decisioni)); prossima G2 dopo F0, perché entrambe toccano il cast. CA-0f: proposta decisa ([DC12](#decisioni)), fasi
+>   [DC13](#decisioni)); prossima G2. CA-0f: proposta decisa ([DC12](#decisioni)), F0 accettata ([DC14](#decisioni)), prossima F1; fasi
 >   F0 → F1 → F2 → F3 → F5 → F4 → F6; prima di F3 si avvisa la regia del Set Base (regolamento 2.5 e Set Base 1.0.6). La proposta di
 >   EC-1 può partire dopo F2. Verifiche esclusive (Maven, jar, porte, Playwright, banco) una alla volta sul portatile, mai durante
 >   una misura del Set Base.
@@ -25,7 +25,7 @@ verifiche si scelgono dalla [tabella delle aree](aree-protette.md).
 >   ripieghi dell'[elenco](design/carriere/illustrazioni.md#campagna-principale) per le espressioni che non si generano; secondo giro delle
 >   bocche adottato. Restano aperti la prova del prototipo su un telefono vero e l'idea, non decisa, di rinominare il nodo F1
 >   ([prossimi passi](design/carriere/principale.md#prossimi-passi)).
-> - **Decisioni da leggere:** DC1–DC13 (DC11 corregge i punti 4 e 5 di DC9; DC12 legge il punto 2 di DC9).
+> - **Decisioni da leggere:** DC1–DC14 (DC11 corregge i punti 4 e 5 di DC9; DC12 legge il punto 2 di DC9).
 
 ## Obiettivo e chiusura
 
@@ -57,8 +57,8 @@ contro computer, progressi e achievement salvati lato server. Il tutorial vero �
 | [CA-0c](#ca-0c--strumento-delle-carriere) | Strumento: convertitore, validazione, controllo del grafo | dopo CA-0b | diretto | **Chiuso** il 21 novembre 2026 ([rapporto](reports/ca/ca-0c.md)) |
 | [CA-0d](#ca-0d--pacchetto-delle-carriere) | Pacchetto JSON con versione e impronte, controllato come `check-rules.py` controlla le carte | dopo CA-0c | diretto | **Chiuso** il 21 novembre 2026 ([rapporto](reports/ca/ca-0d.md)) |
 | [CA-0e](#ca-0e--modificatori-di-incontro) | Modificatori di incontro nel regolamento, con la precedenza di R00 | dopo SB-28 | con proposta | Proposta decisa ([DC5](#decisioni)); **Chiuso** il 26 novembre 2026 ([rapporto](reports/ca/ca-0e.md), [DC8](#decisioni)) |
-| [CA-0f](#ca-0f--motore-delle-carriere-lato-server) | Motore lato server: progressi, segni, achievement, ricompense protette dal farming | dopo SB-30 ed EC-0 | con proposta, poi a fasi | Proposta decisa il 1 dicembre 2026 ([rapporto](reports/ca/ca-0f.md), [DC12](#decisioni)); F0 in corso |
-| [CA-0g](#ca-0g--client-delle-carriere) | Scena di dialogo e bacheca nella shell React, banco della fluidità nel client | dopo C5 | con proposta, poi a fasi | Proposta decisa il 30 novembre 2026 ([rapporto](reports/ca/ca-0g.md), [DC9](#decisioni)); G0 accettata ([rapporto](reports/ca/ca-0g-g0.md), [DC10](#decisioni)); G1 accettata ([rapporto](reports/ca/ca-0g-g1.md), [DC13](#decisioni)); prossima G2 dopo F0 di CA-0f |
+| [CA-0f](#ca-0f--motore-delle-carriere-lato-server) | Motore lato server: progressi, segni, achievement, ricompense protette dal farming | dopo SB-30 ed EC-0 | con proposta, poi a fasi | Proposta decisa il 1 dicembre 2026 ([rapporto](reports/ca/ca-0f.md), [DC12](#decisioni)); F0 accettata ([rapporto](reports/ca/ca-0f-f0.md), [DC14](#decisioni)); prossima F1 |
+| [CA-0g](#ca-0g--client-delle-carriere) | Scena di dialogo e bacheca nella shell React, banco della fluidità nel client | dopo C5 | con proposta, poi a fasi | Proposta decisa il 30 novembre 2026 ([rapporto](reports/ca/ca-0g.md), [DC9](#decisioni)); G0 accettata ([rapporto](reports/ca/ca-0g-g0.md), [DC10](#decisioni)); G1 accettata ([rapporto](reports/ca/ca-0g-g1.md), [DC13](#decisioni)); prossima G2 |
 
 ### CA-0b — Formato delle carriere 0.1
 
@@ -142,7 +142,7 @@ delle carriere e font OFL solo nella loro parte. Decisa il 30 novembre 2026 con 
 **G0** fatta e accettata il 30 novembre 2026 ([rapporto](reports/ca/ca-0g-g0.md), [DC10](#decisioni)): motore, mappa e cast in `tools/carriere`, tracce di
 conformità della «prova» in `tools/carriere/tracce/`. **G1** fatta e accettata il 1 dicembre 2026
 ([rapporto](reports/ca/ca-0g-g1.md), [DC13](#decisioni)): scheda «Carriera» e «prova» di solo testo a interruttore acceso, build
-normale identica. **Prossimo:** G2, dopo F0 di CA-0f (SB-32 è chiuso con l'atlante, D230).
+normale identica. **Prossimo:** G2 (SB-32 è chiuso con l'atlante, D230; F0 di CA-0f accettata, [DC14](#decisioni)).
 
 ### CA-0f — Motore delle carriere lato server
 
@@ -151,7 +151,8 @@ motore TS, giro e fatti dell'account salvati in SQLite, partite di carriera vere
 registrati una volta per account che EC-1 trasformerà in movimenti e saldi. Con la prova del proprietario sulla «prova» chiude CA-0.
 
 **Stato:** proposta del 1 dicembre 2026 ([rapporto](reports/ca/ca-0f.md)), decisa lo stesso giorno con due correzioni della regia
-([DC12](#decisioni)). Fasi F0 → F1 → F2 → F3 → F5 → F4 → F6; i modificatori in un blocco a sé dopo CA-0, prima di CA-2. **In corso:** F0.
+([DC12](#decisioni)). Fasi F0 → F1 → F2 → F3 → F5 → F4 → F6; i modificatori in un blocco a sé dopo CA-0, prima di CA-2. **F0** fatta e accettata il 1 dicembre 2026 ([rapporto](reports/ca/ca-0f-f0.md),
+[DC14](#decisioni)). **Prossimo:** F1, il motore Java.
 
 ## Decisioni
 
@@ -170,3 +171,4 @@ registrati una volta per account che EC-1 trasformerà in movimenti e saldi. Con
 | DC11 | 30 novembre 2026 | Correzione dei punti 4 e 5 di [DC9](#decisioni), dopo un ragionamento a banco con la regia. (4) Il peso scaricato e la memoria sono due cose diverse: il peso conta finché si gioca dal browser e si risolve caricando gli asset di una carriera solo quando la si apre, con la cache; la memoria delle texture decodificate conta anche nelle app (Capacitor e Tauri sono WebView). Per le carriere: asset caricati per carriera, fuori dal caricamento iniziale; **tetto di 32 MiB di texture decodificate per schermata** (una scena o la bacheca); peso scaricato per carriera solo riportato; derivati ridotti alla misura con cui si disegnano, anche per la qualità (niente mipmap). La build normale e i suoi limiti non cambiano. Alla regia del client si segnala che la somma di tutti i raster di `size.mjs` andrà sostituita da una misura per schermata anche per le carte, quando servirà. (5) Non un'eccezione per le carriere ma una **regola del client**: i font distribuiti sono ammessi se OFL, nei file originali non modificati (niente sottoinsiemi, per i nomi riservati), nell'inventario con licenza e impronta; C4-3 e la sua prova in `assets.test.ts` si aggiornano in G2. Le carriere usano Russo One, League Gothic e Caveat Brush; se usarne uno anche per il tavolo (Impact potrebbe mancare su iOS, D4 di C4) lo decide la regia del client | Proprietario: «Sì, correggi DC9 così» |
 | DC12 | 1 dicembre 2026 | Proposta di CA-0f approvata ([rapporto](reports/ca/ca-0f.md#decisione-del-proprietario)): domande 1, 2, 3, 5, 6, 7, 8 e 9 come le raccomandazioni (fasi F0–F6 e modificatori in un blocco a sé dopo CA-0; motore in Java con le tracce come contratto e il server come autorità; partite di carriera a Normale fisso col regolamento 2.5; 10 tappi per una ripetizione vinta entro 950 tappi di vittorie al giorno, pareggio come sconfitta, giorno e settimana da mezzanotte di Roma; CA-0f registra i fatti ed EC-1 li accredita; versione salita: si riprende dall'inizio del nodo, diritti né revocati né rinnovati; rarità del nodo e tappe nel formato 0.3; alleato con lo starter o un mazzo salvato conforme a R02). Due correzioni della regia: (a) la «prova» non entra mai nella build degli amici; CA-0 si chiude a interruttore acceso e l'interruttore si toglie con CA-1; (b) il regolamento 2.5 di F3 porta il Set Base 1.0.6, con file generati, copie client, asserzioni di versione e PDF di stampa nel perimetro di F3, avvisando prima la regia del Set Base | Proprietario: «Come raccomandi tu» |
 | DC13 | 1 dicembre 2026 | G1 di CA-0g accettata dopo la revisione della regia ([rapporto](reports/ca/ca-0g-g1.md#decisione-del-proprietario)) | Proprietario: «Sì, accetta» |
+| DC14 | 1 dicembre 2026 | F0 di CA-0f accettata dopo la revisione della regia ([rapporto](reports/ca/ca-0f-f0.md#decisione-del-proprietario)): tracce di tutorial e principale, legame personaggio → starter in `cast.json` controllato sui mazzi del set, avviso sui nodi tolti. Domande: (1) la riga «Carriere» della tabella delle aree aggiunge i mazzi del set fra ciò che fa girare `Check` e `Test` delle carriere (scritta dalla regia); (2) l'avviso sui nodi tolti basta quando si genera la versione nuova | Proprietario: «Sì, accetta» |
