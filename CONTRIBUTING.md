@@ -47,6 +47,13 @@ Per le carriere (storie, cast, formato o strumento, [tabella delle aree](docs/ar
 `Check` converte e controlla ogni storia del serbatoio e la prova del prototipo contro il cast: per storia nodi, stati, finali, errori
 e avvisi (esce con 1 se c'è un errore) e confronta i pacchetti JSON committati (`tools/carriere/pacchetti/`) con quelli che si genererebbero: dopo una modifica a una storia o al cast che usa, alzare la `versione` in `tools/carriere/carriere.json` e rigenerarli con `-Task Package`. Per le sole prove del prototipo: `./prototipi/carriere/run.ps1 -Task Test`.
 
+Il motore delle carriere del server (CA-0f) ripete le tracce di conformità (`tools/carriere/tracce/`) sui pacchetti del jar; la sola
+prova di conformità, dalla radice (con `-Dtest=Career*Test` tutte le prove delle carriere del server; Maven è una verifica esclusiva):
+
+```powershell
+$env:JAVA_HOME = "$PWD/.tools/zulu11.84.17-ca-jdk11.0.29-win_x64"; ./.tools/apache-maven-3.6.3/bin/mvn.cmd -f server/pom.xml -s scripts/maven-settings.xml "-Dmaven.repo.local=$PWD/.tools/m2" -B -o test "-Dtest=CareerConformanceTest"
+```
+
 Per l’economia ([tabella delle aree](docs/aree-protette.md#economia)):
 
 ```powershell

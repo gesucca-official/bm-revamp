@@ -127,7 +127,20 @@
                 <directory>../docs</directory><targetPath>analysis</targetPath>
                 <includes><include>game-rules.md</include><include>rules-catalog.json</include><include>sets/*.md</include></includes>
             </resource>
+            <!-- CA-0f, F1: the career packages, read from their only place (tools/carriere/pacchetti). -->
+            <resource>
+                <directory>../tools/carriere/pacchetti</directory><targetPath>careers</targetPath>
+                <includes><include>*.json</include></includes>
+            </resource>
         </resources>
+        <testResources>
+            <testResource><directory>src/test/resources</directory></testResource>
+            <!-- CA-0f, F1: the conformance traces of the round engine (tools/carriere/tracce), replayed by CareerConformanceTest. -->
+            <testResource>
+                <directory>../tools/carriere/tracce</directory><targetPath>career-traces</targetPath>
+                <includes><include>*.json</include></includes>
+            </testResource>
+        </testResources>
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
