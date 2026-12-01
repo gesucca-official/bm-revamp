@@ -148,6 +148,8 @@ class Giocatore:
         self.rng = rng
         self.modello = regole.modello
         self.mercato = regole.scenario_modello.get("mercato")
+        self.pool_buste = dati.pool
+        self.pool_nodi = dati.pool
         self.possedute = Counter()
         self.rarita = {c: r for r, carte in dati.pool.items() for c in carte}
         self.eccedenti = Counter()
@@ -230,7 +232,7 @@ class Giocatore:
 
     def nuovo_pacco(self, tipo, valuta=None):
         regole = self.modello["buste"]
-        carte = apri_busta(self.rng, self.dati.pool, self.possedute, regole, tipo == "personaggio")
+        carte = apri_busta(self.rng, self.pool_buste, self.possedute, regole, tipo == "personaggio")
         if valuta:
             prezzo = regole[tipo][valuta]
             self.saldo[valuta] -= prezzo
@@ -292,7 +294,7 @@ class Giocatore:
             self.consegna_mazzo(mazzo)
         per_nodo = self.modello["nodi"]["scelte"]
         for _, rarita in zip(self.dati.nodi, cycle(self.regole.ipotesi["ciclo_rarita_nodi"])):
-            offerte = self.rng.sample(self.dati.pool[rarita], per_nodo)
+            offerte = self.rng.sample(self.pool_nodi[rarita], per_nodo)
             possibili = self.ammessi()
             mancanti = possibili[0][2] if possibili else Counter()
             scelta = self.carta_preferita(mancanti, offerte)

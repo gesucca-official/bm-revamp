@@ -5,12 +5,12 @@ Scritto il 30 novembre 2026, a banco fra il proprietario e la regia dell'economi
 [regolamento](game-rules.md)). Il metodo è quello di [orchestrazione-lavoro.md](orchestrazione-lavoro.md); le verifiche si scelgono
 dalla [tabella delle aree](aree-protette.md).
 
-> **Ripartenza** (aggiornata il 30 novembre 2026). La aggiorna chi chiude un blocco e la regia a ogni decisione.
+> **Ripartenza** (aggiornata il 1 dicembre 2026). La aggiorna chi chiude un blocco e la regia a ogni decisione.
 >
 > - **In vigore:** confini di [E3](#decisioni): solo documenti e un simulatore indipendente, niente `server`, `client-web`,
 >   regolamento e documenti di set. Nomi delle valute: tappi e denti ([E2](#decisioni)).
-> - **In attesa:** nulla. EC-0c accettato dalla regia; le sue domande 1–3 hanno risposta in [E8](#decisioni).
-> - **Prossimo:** EC-0d, Fase A: proposta di taratura con l'obiettivo di [E8](#decisioni) e la prova di durata su set sintetici.
+> - **In attesa:** decisione del proprietario sulla [proposta EC-0d](reports/ec/ec-0d-proposta.md), domande 1–3.
+> - **Prossimo:** EC-0d, fase B dopo la decisione, con aggiornamento del modello e consegne a CA-0f ed EC-1.
 > - **Decisioni da leggere:** E1, E4–E8.
 
 ## Obiettivo e chiusura
@@ -54,7 +54,7 @@ Non si riscrivono qui: si leggono.
 | EC-0a | Confronto dei sistemi di collezione dei giochi di carte digitali | diretto | fatto · [rapporto](reports/ec/ec-0a.md) |
 | EC-0b | Modello dell'economia 0.1 | a banco | fatto · [bozza 0.1](economia/modello.md) |
 | EC-0c | Simulatore indipendente | diretto | fatto · [rapporto e misure](reports/ec/ec-0c.md) |
-| EC-0d | Taratura coi numeri, consegne a CA-0f ed EC-1, chiusura | con proposta | prossimo |
+| EC-0d | Taratura coi numeri, consegne a CA-0f ed EC-1, chiusura | con proposta | fase A consegnata · [proposta in attesa di decisione](reports/ec/ec-0d-proposta.md) |
 
 ### EC-0a — Confronto dei sistemi di collezione
 
