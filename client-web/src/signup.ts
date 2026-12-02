@@ -73,6 +73,9 @@ export async function register(api: Api, form: SignUpForm): Promise<Outcome> {
 
 /** Pre-login screens behind the hash (#/, #/regole, #/accedi, #/registrati); anything else is the home. */
 export type Route = 'home' | 'rules' | 'login' | 'signup';
-const routes: Record<string, Route> = {'#/regole': 'rules', '#/accedi': 'login', '#/registrati': 'signup'};
+// DE-1c: with BM_SIGNUP=0 the build has no registration route: #/registrati is the home like any unknown hash.
+// `typeof` keeps the unit tests, which run without Vite's define, on the normal (open) behaviour.
+const signupOpen = typeof __BM_SIGNUP__ === 'undefined' || __BM_SIGNUP__;
+const routes: Record<string, Route> = {'#/regole': 'rules', '#/accedi': 'login', ...(signupOpen ? {'#/registrati': 'signup' as Route} : {})};
 export const routeOf = (hash: string): Route => routes[hash.split('?')[0]] ?? 'home';
 export const hashOf = (route: Route) => route === 'home' ? '#/' : Object.keys(routes).find(k => routes[k] === route)!;

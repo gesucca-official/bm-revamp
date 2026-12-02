@@ -155,7 +155,9 @@ in verticale, mai la pagina in orizzontale.
   gli stessi collegamenti del debug (`href` identici a `home.component.{ts,html}`:
   Instagram, YouTube, GitHub profilo e due repository, email, PayPal). Testo dei diritti
   come README e CONTRIBUTING: tutti i diritti riservati, nessuna licenza open source.
-  Nessuna immagine sponsor.
+  Nessuna immagine sponsor. Sopra i diritti, in entrambe le build, una riga dichiara che le
+  illustrazioni sono state create con l’aiuto di strumenti di intelligenza artificiale
+  generativa (DE-1c, `data-testid="ai-note"`, corpo 14 px come le altre note).
 - **Regole**: `docs/game-rules.md` e, dal regolamento 1.13, il documento del set `docs/sets/base.md`
   importati al build (`?raw`, D10) e mostrati sulla stessa pagina, nessuna terza copia.
   `src/rules.ts` legge solo il sottoinsieme usato (titoli, paragrafi, elenchi, tabelle,
@@ -179,6 +181,23 @@ in verticale, mai la pagina in orizzontale.
 
   Dopo ogni errore il modulo torna attivo. Un invio riuscito (solo con SMTP) blocca un
   nuovo invio per 15 s, come il debug.
+
+- **Build online, registrazione chiusa (DE-1c).** La variabile di build `BM_SIGNUP` vale `0`
+  **esattamente** per chiudere la registrazione; qualunque altro valore, o nessuno, è la build di
+  sempre. Come `__BM_CAREERS__`, il valore entra nel bundle con un `define` (`__BM_SIGNUP__`): chiusa,
+  non c'è il pulsante «Registrati» nella home, né la riga «Non hai un account?» nell'accesso, `#/registrati`
+  mostra la home (come ogni hash sconosciuto), non parte alcuna richiesta a `/rest/sign-up`, e il modulo,
+  le sue regole, i messaggi e l'endpoint **non sono nel bundle** (`tests/signup-bundle.test.ts` costruisce
+  le due varianti e lo prova, qualunque sia `BM_SIGNUP` della corsa). Chiude solo il client: la
+  chiusura che conta resta quella del server (profilo `online`, DE-1b).
+
+  ```powershell
+  $env:BM_SIGNUP='0'; ./client-web/run.ps1 -Task Build     # build online
+  Remove-Item Env:BM_SIGNUP; ./client-web/run.ps1 -Task Build   # poi ripristina la build normale in dist
+  ```
+
+  `dist` è condivisa: dopo una prova sulla build online, ricostruire senza `BM_SIGNUP`. `VerifyPublic`,
+  `Test` e `Size` si lanciano con la stessa variabile impostata (vedi «Verifiche»).
 
 ## Hub «Gioca» (C2b-1, C2b-3)
 
@@ -779,6 +798,14 @@ indietro del browser) → accesso → hub → esci → home, la registrazione (d
 nome nuovo libero, «Invia codice» indisponibile, codice errato, nessun account creato) e,
 a server fermo, errore di rete su registrazione e login; in più home, regole,
 registrazione e accesso in portrait 390×844. Gli altri script entrano da `#/accedi`.
+Dal DE-1c `VerifyPublic` ha **due modalità dichiarate**, stampate all'avvio e scritte nel JSON (`mode`):
+*normale* (predefinita: i casi sopra) e *online* (`BM_SIGNUP=0`, con la build fatta con la stessa
+variabile): nell'online prova che nella home restano «Accedi» e «Regole», che nell'accesso non c'è
+la riga della registrazione, che `#/registrati` mostra la home senza modulo, che non parte alcuna
+richiesta a `/rest/sign-up` (e che gli script serviti non contengono l'endpoint), poi regole e accesso
+come nel normale; evidenze e catture online hanno il prefisso `public-online`. In entrambe le modalità
+la build servita deve corrispondere a quella dichiarata, e la riga sulle illustrazioni generate è
+controllata (testo, corpo ≥ 13 px, dentro il foglio, non tagliata, nulla sopra).
 `VerifyProfile` prepara un ambiente di prova (D5) su database temporaneo: aggiunge un
 account sintetico `ADMIN` e tre righe sintetiche al log delle partite, e avvia il server
 prima senza e poi con HTTP Basic da variabili d'ambiente (`HTTP_AUTH_USERNAME`,

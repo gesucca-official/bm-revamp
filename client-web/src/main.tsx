@@ -34,7 +34,7 @@ function Login(){
   <label>Password<input type="password" autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)} required disabled={busy}/></label>
   {session.error&&<p className="problem" role="alert">{session.error}</p>}
   <PressButton type="submit" disabled={busy||!user.trim()||!password}>{busy?'Mi siedo…':'Siediti al tavolo'}</PressButton>
-  <p className="small">Non hai un account? <PressButton type="button" className="link" disabled={busy} onClick={()=>go('signup')}>Registrati</PressButton></p>
+  {__BM_SIGNUP__&&<p className="small">Non hai un account? <PressButton type="button" className="link" disabled={busy} onClick={()=>go('signup')}>Registrati</PressButton></p>}
  </form>;
 }
 
@@ -79,7 +79,7 @@ function App(){
    <CareerRoute id={id} user={session.phase==='hub'?session.user:null}/>
   </Suspense>;
  }
- const outside=route==='home'?<Home/>:route==='rules'?<Rules/>:route==='signup'?<SignUp/>:<Login/>;
+ const outside=route==='home'?<Home/>:route==='rules'?<Rules/>:__BM_SIGNUP__&&route==='signup'?<SignUp/>:<Login/>;
  return <div className="backdrop">{session.phase==='lost'?<Lost/>:session.phase==='hub'||session.phase==='queue'?<Hub session={session}/>:session.phase==='connecting'?<Login/>:outside}</div>;
 }
 

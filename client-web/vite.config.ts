@@ -8,6 +8,8 @@ const target = process.env.BM_SERVER ?? 'http://127.0.0.1:8080';
 // BM_PORT lets a verification run beside a preview already open on 4320.
 const port = Number(process.env.BM_PORT ?? 4320);
 const careers = process.env.BM_CAREERS === '1';
+// DE-1c: exactly BM_SIGNUP=0 closes the registration (online build); anything else, or unset, is the normal build.
+const signup = process.env.BM_SIGNUP !== '0';
 
 const validateCareers: Plugin = {
   name: 'bm-career-packages',
@@ -77,7 +79,7 @@ const accessGate = (): Plugin => ({
 
 export default defineConfig({
   // sockjs-client still reads the Node global in a few browser modules.
-  define: {global: 'globalThis', __BM_CAREERS__: JSON.stringify(careers)},
+  define: {global: 'globalThis', __BM_CAREERS__: JSON.stringify(careers), __BM_SIGNUP__: JSON.stringify(signup)},
   plugins: [accessGate(), ...(careers ? [validateCareers] : [])],
   // The rules are imported from docs/game-rules.md (D10, src/public.tsx) and the texts of the set from the annex docs/rules-catalog.json (src/annex.ts, SB-31 D198 (16)):
   // the dev server may read those files.

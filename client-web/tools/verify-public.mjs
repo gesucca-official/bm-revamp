@@ -4,6 +4,10 @@
 // (href only, never opened). The local profile has no SMTP (app.mail.enabled false): the code cannot be sent, and the
 // script checks the explicit "not available" message and that no account is created.
 // Prerequisites: port 8080 free (no other server), ./client-web/run.ps1 -Task Serve running, server jar built.
+// DE-1c: two declared modes, printed at the start and written in the evidence. Normal (default): the cases above, sign-up included.
+// Online (BM_SIGNUP=0, the build made with the same variable): the registration is closed: no button on the home, no line on the login,
+// #/registrati is the home, no request to /rest/sign-up, and the served script does not contain the endpoint; rules and login as in normal.
+// In both modes the served build must match the declared mode, and the home carries the line on the generated illustrations.
 import {checkTouchControls,requireTouchControls} from './controls-checks.mjs';
 import {chromium} from '@playwright/test';
 import {spawn,execFileSync} from 'node:child_process';
@@ -17,8 +21,12 @@ const repo=resolve(import.meta.dirname,'../..');
 const url=process.env.BM_CLIENT??'http://127.0.0.1:4320';
 const out=process.env.BM_OUT??'../docs/reports/client-c2/c2b-5';
 const [vw,vh]=(process.env.BM_VIEWPORT??'1366x768').split('x').map(Number),tag=`-${vw}x${vh}`;
+// DE-1c: the mode is declared by BM_SIGNUP like the build; online evidence and screenshots have their own names.
+const online=process.env.BM_SIGNUP==='0',mode=online?'online':'normal',pre=online?'public-online':'public';
+console.log(`verify-public: mode ${mode.toUpperCase()} (BM_SIGNUP=${process.env.BM_SIGNUP??'unset'}), build served at ${url}`);
 await mkdir(`${out}/screens`,{recursive:true});
-const evidence={date:new Date().toISOString(),url,viewport:{width:vw,height:vh},kind:'automated browser run on PC (Edge via Playwright) against the local server started by this script on a temporary database; not a physical device',checks:{},errors:[]};
+const aiLine='Le illustrazioni di questo gioco sono state create con l’aiuto di strumenti di intelligenza artificiale generativa.';
+const evidence={date:new Date().toISOString(),mode,url,viewport:{width:vw,height:vh},kind:'automated browser run on PC (Edge via Playwright) against the local server started by this script on a temporary database; not a physical device',checks:{},errors:[]};
 const step=(name,data)=>{evidence.checks[name]=data;console.log(new Date().toISOString().slice(11,19),name,JSON.stringify(data).slice(0,600));};
 
 // --- Server on a temporary database (same command as scripts/dev.ps1 -Task Server -SeedAccounts) ---
@@ -74,7 +82,7 @@ const rest=[],entries=new Map();
 page.on('request',r=>{const u=new URL(r.url());if(!u.pathname.startsWith('/rest/'))return;const e={path:decodeURIComponent(u.pathname),method:r.method(),status:null};entries.set(r,e);rest.push(e);});
 page.on('response',r=>{const e=entries.get(r.request());if(e)e.status=r.status();});
 page.on('requestfailed',r=>{const e=entries.get(r);if(e)e.failure=r.failure()?.errorText;});
-const shot=async(n,p=page,t=tag)=>{const c=await checkTouchControls(p,n);if(c)(evidence.touchControls??=[]).push(c);requireTouchControls(c);return p.screenshot({path:`${out}/screens/public-${n}${t}.jpg`,type:'jpeg',quality:70});};
+const shot=async(n,p=page,t=tag)=>{const c=await checkTouchControls(p,n);if(c)(evidence.touchControls??=[]).push(c);requireTouchControls(c);return p.screenshot({path:`${out}/screens/${pre}-${n}${t}.jpg`,type:'jpeg',quality:70});};
 const hash=()=>page.evaluate(()=>location.hash);
 // No horizontal scroll of the page; the sheet scrolls only vertically. Rule tables may scroll inside their own box.
 const layout=(p=page)=>p.evaluate(()=>{const s=document.querySelector('.sheet');const r=s?.getBoundingClientRect();
@@ -87,7 +95,12 @@ async function homeChecks(p,label){
  await p.getByTestId('home').waitFor();
  const links=await p.locator('[data-testid=home] a').evaluateAll(as=>as.map(a=>({id:a.dataset.link,href:a.getAttribute('href'),target:a.target,rel:a.rel,text:a.textContent})));
  const home=await p.evaluate(()=>{const h=document.querySelector('[data-testid=home]');return {text:h.innerText,images:h.querySelectorAll('img').length,backgroundImages:[...h.querySelectorAll('*')].filter(e=>getComputedStyle(e).backgroundImage!=='none').length};});
- return {label,links,rights:(await p.getByTestId('rights').innerText()).trim(),images:home.images,backgroundImages:home.backgroundImages,
+ // DE-1c: the line on the generated illustrations: exact text, readable size, inside the sheet, not clipped, nothing on top of it.
+ const note=p.getByTestId('ai-note');await note.scrollIntoViewIfNeeded();
+ const ai=await note.evaluate(e=>{const r=e.getBoundingClientRect(),s=e.closest('.sheet').getBoundingClientRect(),top=document.elementFromPoint(r.left+r.width/2,r.top+Math.min(r.height/2,10));
+  return {text:e.innerText.trim(),fontPx:parseFloat(getComputedStyle(e).fontSize),inside:r.left>=s.left-.5&&r.right<=s.right+.5&&r.top>=s.top-.5&&r.bottom<=s.bottom+.5&&r.right<=innerWidth+.5&&r.bottom<=innerHeight+.5,
+   clipped:e.scrollWidth>e.clientWidth||e.scrollHeight>e.clientHeight+1,onTop:top===e||e.contains(top)};});
+ return {label,ai,links,rights:(await p.getByTestId('rights').innerText()).trim(),images:home.images,backgroundImages:home.backgroundImages,
   sponsor:/sponsor/i.test(home.text),openSourceClaim:/\bopen source\b/i.test(home.text.replace(/Non è concessa alcuna licenza open source/,'')),buttons:await p.locator('[data-testid=home] button').allInnerTexts()};
 }
 const assertHome=h=>{
@@ -96,13 +109,21 @@ const assertHome=h=>{
  for(const l of h.links)if(l.href.startsWith('http'))assert.ok(l.target==='_blank'&&l.rel.includes('noopener'),l.href);
  assert.match(h.rights,/^Tutti i diritti riservati\. Non è concessa alcuna licenza open source/);
  assert.equal(h.images,0);assert.equal(h.backgroundImages,0);assert.equal(h.sponsor,false);assert.equal(h.openSourceClaim,false);
- assert.deepEqual(h.buttons,['Accedi','Registrati','Regole']);
+ assert.deepEqual(h.buttons,online?['Accedi','Regole']:['Accedi','Registrati','Regole']);
+ assert.equal(h.ai.text,aiLine);assert.ok(h.ai.fontPx>=13,`ai line readable: ${h.ai.fontPx}px`);assert.ok(h.ai.inside,'ai line inside the sheet and the viewport');
+ assert.equal(h.ai.clipped,false,'ai line not clipped');assert.ok(h.ai.onTop,'nothing covers the ai line');
 };
 
 try{
  await startServer();
  // --- P01, P02: home with presentation, links and rights ---
  await page.goto(url);
+ // DE-1c: the build under test is the declared mode. The served scripts are read as the browser gets them: the sign-up endpoint is in the normal one only.
+ const index=await (await fetch(url)).text(),scripts=[...index.matchAll(/(?:src|href)="(\/assets\/[^"]+\.js)"/g)].map(m=>m[1]);
+ const served=(await Promise.all(scripts.map(async s=>(await fetch(new URL(s,url))).text()))).join('\n');
+ step('servedBuild',{mode,scripts:scripts.length,hasSignUpEndpoint:served.includes('/rest/sign-up')});
+ assert.ok(scripts.length>0,'the served index names its scripts');
+ assert.equal(served.includes('/rest/sign-up'),!online,online?'online build: the served scripts must not contain the sign-up endpoint (build with BM_SIGNUP=0)':'normal build: the served scripts contain the sign-up endpoint (do not build with BM_SIGNUP=0)');
  const home=await homeChecks(page,'start');
  step('home',{...home,hash:await hash(),debugLinks,layout:await layout()});
  assertHome(home);okLayout(await layout());
@@ -175,6 +196,9 @@ try{
  // --- P04 path from the home: login -> hub -> exit -> home ---
  await page.getByTestId('go-login').click();await page.getByLabel('Nome').waitFor();assert.equal(await hash(),'#/accedi');
  okLayout(await layout());await shot('04-login');
+ // DE-1c: the line that offers the registration is on the login page in the normal build and absent in the online one.
+ const loginEntry={line:await page.getByText('Non hai un account?').count(),button:await page.getByRole('button',{name:'Registrati',exact:true}).count()};
+ step('loginEntry',loginEntry);assert.deepEqual(loginEntry,online?{line:0,button:0}:{line:1,button:1});
  await page.getByLabel('Nome').fill('devAlice');await page.getByLabel('Password').fill('local-alice');
  await page.getByRole('button',{name:'Siediti al tavolo'}).click();
  await page.getByTestId('quick').waitFor({timeout:15000});
@@ -189,9 +213,23 @@ try{
  step('loginPath',{hub,afterExit:'#/',refused});
  assert.equal(hub,'Ciao, devAlice');assert.equal(refused.hash,'#/accedi');assert.match(refused.message,/Credenziali errate/);
 
+ let mark=rest.length,send=null,reg=null,fresh=null;
+ if(online){
+  // --- DE-1c, online build: no way into the registration. The hash shows the home, the form is not rendered, nothing is asked of /rest/sign-up. ---
+  await page.getByTestId('home').waitFor();
+  const homeButtons=await page.locator('[data-testid=home] button').allInnerTexts();
+  await page.goto(`${url}#/registrati`);await page.getByTestId('home').waitFor();
+  const closedRoute={homeButtons,goSignup:await page.getByTestId('go-signup').count(),signupForm:await page.getByTestId('signup').count(),signupHeading:await page.getByRole('heading',{name:'Registrati'}).count(),
+   homeShown:await page.getByTestId('home').isVisible(),hash:await hash()};
+  await shot('05-registrati-shows-home');
+  step('signupClosed',closedRoute);
+  assert.deepEqual(closedRoute.homeButtons,['Accedi','Regole']);assert.equal(closedRoute.goSignup,0);assert.equal(closedRoute.signupForm,0);
+  assert.equal(closedRoute.signupHeading,0);assert.ok(closedRoute.homeShown,'#/registrati shows the home page');
+  await page.goBack().catch(()=>{});await page.goto(`${url}#/`);await page.getByTestId('home').waitFor();
+ }else{
  // --- P07, P08: sign-up on the local profile (no SMTP) ---
  await page.getByTestId('go-signup').click();await page.getByTestId('signup').waitFor();assert.equal(await hash(),'#/registrati');
- const send=page.getByTestId('send-code'),reg=page.getByTestId('register');
+ send=page.getByTestId('send-code');reg=page.getByTestId('register');
  const initial={send:await send.isEnabled(),register:await reg.isEnabled()};
  await page.getByTestId('signup-username').fill('a b');await page.getByTestId('signup-email').fill('non-una-email');
  const invalid={errors:await page.locator('.field-error').allInnerTexts(),send:await send.isEnabled()};
@@ -199,7 +237,7 @@ try{
  step('signupInvalid',{initial,...invalid});
  assert.deepEqual(initial,{send:false,register:false});assert.equal(invalid.send,false);assert.equal(invalid.errors.length,2);
  // devAlice is taken: one availability request, no verify.
- let mark=rest.length;
+ mark=rest.length;
  await page.getByTestId('signup-username').fill('devAlice');await page.getByTestId('signup-email').fill('c2b5@example.com');
  await send.click();await page.getByTestId('signup-message').waitFor();
  const taken={message:await msg(),requests:rest.slice(mark),sendEnabled:await send.isEnabled()};
@@ -208,7 +246,7 @@ try{
  assert.deepEqual(taken.requests.map(r=>`${r.method} ${r.path} ${r.status}`),['GET /rest/sign-up/users/devAlice/available 200']);
  assert.ok(taken.sendEnabled);
  // A new name: name and email available, then "send code" fails on the local profile with the explicit message.
- const fresh=`nuovo${Date.now()%100000}`;
+ fresh=`nuovo${Date.now()%100000}`;
  const availableBefore=await (await fetch(`${api}/sign-up/users/${fresh}/available`)).json();
  mark=rest.length;
  await page.getByTestId('signup-username').fill(fresh);
@@ -243,15 +281,20 @@ try{
  // Sign-up -> login link and back home.
  await page.getByRole('button',{name:'Accedi',exact:true}).click();await page.getByLabel('Nome').waitFor();
  await page.getByRole('button',{name:'Registrati',exact:true}).click();await page.getByTestId('signup').waitFor();
+ }
 
  // --- Server stopped: network errors, no endless spinner ---
  await stopServer();
+ let downSignup=null;
+ if(!online){
  const t0=Date.now();mark=rest.length;
  await page.getByTestId('signup-username').fill(`${fresh}x`);await page.getByTestId('signup-email').fill('c2b5@example.com');await send.click();
  await page.waitForFunction(()=>/non raggiungibile/.test(document.querySelector('[data-testid=signup-message]')?.textContent??''),null,{timeout:15000});
- const downSignup={ms:Date.now()-t0,message:await msg(),requests:rest.slice(mark),sendEnabled:await send.isEnabled()};
+ downSignup={ms:Date.now()-t0,message:await msg(),requests:rest.slice(mark),sendEnabled:await send.isEnabled()};
  await shot('08-signup-server-down');
- await page.getByTestId('back-home').click();await page.getByTestId('go-login').click();
+ await page.getByTestId('back-home').click();
+ }
+ await page.getByTestId('go-login').click();
  const t1=Date.now();
  await page.getByLabel('Nome').fill('devAlice');await page.getByLabel('Password').fill('local-alice');
  await page.getByRole('button',{name:'Siediti al tavolo'}).click();await page.getByRole('alert').waitFor({timeout:15000});
@@ -259,8 +302,10 @@ try{
  await page.getByTestId('back-home').click();await page.getByTestId('go-rules').click();await page.getByTestId('rules-text').waitFor();
  const rulesOffline=(await page.locator('.rules-text h2').count())>0;
  step('serverDown',{signup:downSignup,login:downLogin,rulesOffline});
- assert.equal(downSignup.message,'Server non raggiungibile. Riprova tra poco.');assert.ok(downSignup.sendEnabled);
- assert.deepEqual(downSignup.requests.map(r=>`${r.method} ${r.path} ${r.status}`),[`GET /rest/sign-up/users/${fresh}x/available 502`]);
+ if(!online){
+  assert.equal(downSignup.message,'Server non raggiungibile. Riprova tra poco.');assert.ok(downSignup.sendEnabled);
+  assert.deepEqual(downSignup.requests.map(r=>`${r.method} ${r.path} ${r.status}`),[`GET /rest/sign-up/users/${fresh}x/available 502`]);
+ }
  assert.equal(downLogin.message,'Server non raggiungibile. Riprova tra poco.');assert.ok(downLogin.submitEnabled);
  assert.ok(rulesOffline,'the rules need no server');
 
@@ -268,18 +313,23 @@ try{
  const portrait=await (await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true})).newPage();
  portrait.on('pageerror',e=>evidence.errors.push(`portrait: ${e}`));
  const shots={};
- for(const [route,ready,name] of [['#/','home','home'],['#/regole','rules-text','rules'],['#/registrati','signup','signup'],['#/accedi',null,'login']]){
+ // Online: #/registrati is the home page; the shot keeps the name «signup» so the four screens stay comparable.
+ for(const [route,ready,name] of [['#/','home','home'],['#/regole','rules-text','rules'],['#/registrati',online?'home':'signup','signup'],['#/accedi',null,'login']]){
   await portrait.goto(`${url}${route}`);if(ready)await portrait.getByTestId(ready).waitFor();else await portrait.getByLabel('Nome').waitFor();
   shots[name]=await layout(portrait);okLayout(shots[name]);await shot(`09-portrait-${name}`,portrait,'-390x844');}
  await portrait.goto(`${url}#/`);const portraitHome=await homeChecks(portrait,'portrait');assertHome(portraitHome);
  step('portrait',shots);
 
  assert.deepEqual(evidence.errors,[],'no page errors');
+ // DE-1c: whole run, both contexts: the online build never asks anything of /rest/sign-up.
+ const signUpRequests=rest.filter(r=>r.path.startsWith('/rest/sign-up'));
+ step('signUpRequests',{mode,count:signUpRequests.length});
+ if(online)assert.equal(signUpRequests.length,0,'online build: no request to /rest/sign-up');
  evidence.ok=true;
 }catch(e){evidence.ok=false;evidence.failure=String(e?.stack??e);console.error(e);await shot('failure').catch(()=>{});}
 finally{
  evidence.rest=rest;
- await writeFile(`${out}/public${tag}.json`,JSON.stringify(evidence,null,1));
+ await writeFile(`${out}/${pre}${tag}.json`,JSON.stringify(evidence,null,1));
  await browser.close().catch(()=>{});
  await stopServer();
  await rm(data,{recursive:true,force:true}).catch(()=>{});
