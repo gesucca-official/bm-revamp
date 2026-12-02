@@ -8,8 +8,10 @@ della roadmap del prodotto. **Solo piano:** non introduce regole attive (R00 del
 >
 > - **In vigore:** piano e [proposta tecnica](reports/de/de-1.md) approvati ([DP3](#decisioni)); finora solo documenti. Nessun servizio esposto, nessun codice cambiato. Host scelto: Oracle Cloud «Always Free»
 >   ([DP1](#decisioni)).
-> - **In attesa:** accettazione di CA-0f F2 da parte della regia carriere. Inviti agli amici dopo SB-33 ([DP2](#decisioni)).
-> - **Prossimo:** dopo F2, DE-1a (Spring Boot 2.7.18), poi DE-1b.
+> - **In attesa:** DE-1a, prompt consegnato il 2 dicembre 2026 (F2 accettata, DC19 del [piano CA-0](ca-plan.md#decisioni)). Niente push da
+>   questa macchina finché SB-33 non è chiuso (DC19); inviti agli amici dopo SB-33 ([DP2](#decisioni)).
+> - **Prossimo:** revisione di DE-1a, **prima di F3** (entrambi toccano `server/pom.xml`), poi DE-1b, che deve anche provare che il profilo
+>   `online` nasconde la «prova» (DC19, punto 2). Dopo l'unione con SB-33, `Test`, `TestServerContext` e manifest sullo stato comune.
 > - **Decisioni da leggere:** DP1–DP3.
 
 ## Obiettivo e chiusura
@@ -23,8 +25,7 @@ stati provati. La prova umana del client e O19 seguono le prime partite con gli 
 
 ## Confini e dipendenze
 
-- **Dipende da:** C5 (chiusa). Il codice parte dopo F2, che ha modifiche non committate su `application*.yml` e
-  `DestinationPolicy.java`. Da preferire dopo SB-33: gli amici provano il set consolidato.
+- **Dipende da:** C5 (chiusa) e CA-0f F2 (accettata). Inviti da preferire dopo SB-33: gli amici provano il set consolidato.
 - **Non dipende da** ST-1, DE-2, DE-3.
 - **Carriere:** build senza `BM_CAREERS`; la «prova» resta nascosta sul server (DC12, DC17 del [piano CA-0](ca-plan.md#decisioni)).
 - **Con CA-0f:** nessun blocco di codice DE-1 insieme a una fase di CA-0f che tocca gli stessi file. **Con CA-0g:** `main.tsx`,
@@ -37,7 +38,7 @@ stati provati. La prova umana del client e O19 seguono le prime partite con gli 
 | Blocco | Contenuto | Perimetro indicativo | Stato |
 |---|---|---|---|
 | **DE-1p** | Questo piano e la [proposta tecnica](reports/de/de-1.md) | documenti | **Approvato** (DP3) |
-| **DE-1a** | Aggiornamento di Spring Boot a 2.7.18 | `server/pom.xml` e adattamenti | Da avviare |
+| **DE-1a** | Aggiornamento di Spring Boot a 2.7.18 | `server/pom.xml` e adattamenti | Pronto, prompt consegnato |
 | **DE-1b** | Server: profilo `online`, registrazione chiusa, tentativi di accesso, log del client, strumento degli account | `server/` | Da avviare |
 | **DE-1c** | Client: registrazione nascosta nella build online, dichiarazione sulle immagini generate | `client-web/` | Da avviare |
 | **DE-1d** | Immagini, Caddy, rilascio, ritorno, backup | `deploy/`, documenti | Da avviare |
