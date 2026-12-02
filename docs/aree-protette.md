@@ -148,6 +148,17 @@ la stessa cosa di prima.
 **Obblighi:** passo «con proposta»; il rapporto ha una sezione per le altre macchine; lo strumento si pusha prima del blocco che lo
 usa altrove.
 
+## Istanza privata
+
+**Percorsi:** `deploy/`. **Protetto:** il server mai pubblicato e le sole tre vie inoltrate; niente si perde senza un flag esplicito; nessun segreto, nome o
+indirizzo vero in git.
+
+| Se cambia | Esegui | Prosegui se |
+|---|---|---|
+| uno script o `lib.sh` | `bash -n` sugli script e `python deploy/prove/prova.py` | 20 casi verdi (o di più) |
+| Dockerfile, `compose.yml`, `Caddyfile`, unità systemd | la prova di DE-1e corrispondente, sulla VM | come dice la tabella in [deploy/README.md](../deploy/README.md#prove-di-de-1e) |
+| le risorse di `server/pom.xml`, gli import del client fuori da `client-web`, una migrazione | controllare l'elenco dei file in `rilascia.sh` e nei `.dockerignore` | tutto ciò che la build legge è nel contesto |
+
 ## Fuori dal repository
 
 Istanze online, account, credenziali, DNS, spese, pubblicazioni: nessuna prova è possibile dal repository. Le azioni le fa il

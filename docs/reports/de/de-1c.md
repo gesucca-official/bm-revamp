@@ -1,6 +1,6 @@
 # DE-1c — Client: registrazione chiusa nella build online
 
-**Esito: consegnato, in revisione (2 dicembre 2026).** Con `BM_SIGNUP=0` la registrazione non si raggiunge e non viaggia nel bundle; la build
+**Esito: accettato il 2 dicembre 2026 ([decisione](#decisione-del-proprietario)).** Con `BM_SIGNUP=0` la registrazione non si raggiunge e non viaggia nel bundle; la build
 normale cambia solo per la riga sulle illustrazioni, uguale nelle due build. Tutte le verifiche richieste verdi su **entrambe** le build, nessun
 rosso nuovo, nessun atteso né soglia cambiati, nessuno STOP. Nessun push.
 
@@ -114,3 +114,7 @@ Nessuna voce aggiunta a `rossi-noti.md`.
 - Strumento condiviso: `verify-public.mjs` va **pushato prima** del blocco che lo usa altrove (DE-1e prova la build online con `BM_SIGNUP=0`).
 - `client-web/dist` è condivisa: dopo una prova sulla build online, ricostruire senza `BM_SIGNUP` (`Remove-Item Env:BM_SIGNUP; ./client-web/run.ps1 -Task Build`). `VerifyAll` ricostruisce da sé la normale.
 - Dopo il pull: `./client-web/run.ps1 -Task Test` deve dare 460/460.
+
+## Decisione del proprietario
+
+2 dicembre 2026, «Sì, accetto entrambe» ([DP7](../../de-plan.md#decisioni)). Apostrofo tipografico (domanda 1) e riga in fondo, vicino ai diritti (domanda 2).

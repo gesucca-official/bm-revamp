@@ -6,15 +6,13 @@ della roadmap del prodotto. **Solo piano:** non introduce regole attive (R00 del
 
 > **Ripartenza** (aggiornata il 2 dicembre 2026). La aggiorna chi chiude un blocco e la regia a ogni decisione.
 >
-> - **In vigore:** piano e [proposta tecnica](reports/de/de-1.md) approvati ([DP3](#decisioni)). Nessun servizio esposto. DE-1a ([DP5](#decisioni)) e DE-1b ([DP6](#decisioni)) accettate. Host scelto: Oracle Cloud «Always Free»
+> - **In vigore:** piano e [proposta tecnica](reports/de/de-1.md) approvati ([DP3](#decisioni)). Nessun servizio esposto. DE-1a ([DP5](#decisioni)), DE-1b ([DP6](#decisioni)), DE-1c e DE-1d ([DP7](#decisioni)) accettate. Host scelto: Oracle Cloud «Always Free»
 >   ([DP1](#decisioni)).
-> - **In attesa:** DE-1c e DE-1d, prompt consegnati il 2 dicembre 2026. SB-33 è chiuso (D238) e unito in `dc3c244`; le verifiche sullo stato comune
+> - **In attesa:** il proprietario per DE-1e (VM, chiave SSH, nome DuckDNS, push di `main`), prompt consegnato il 2 dicembre 2026. SB-33 è chiuso (D238) e unito in `dc3c244`; le verifiche sullo stato comune
 >   chieste da DC19 sono in [DE-1b](reports/de/de-1b.md#verifiche). Il push resta solo su comando del proprietario.
-> - **In attesa (DE-1c):** revisione del [rapporto](reports/de/de-1c.md), domande 1–2 (apostrofo e posto della riga sulle illustrazioni). Consegnato il 2 dicembre 2026.
-> - **In attesa (DE-1d):** revisione del [rapporto](reports/de/de-1d.md), nessuna domanda; le prove sulla VM sono elencate per DE-1e. Consegnato il 2 dicembre 2026.
-> - **Prossimo:** revisione di DE-1c e DE-1d, poi DE-1e.
+> - **Prossimo:** DE-1e, con le [prove sulla VM](../deploy/README.md#prove-di-de-1e); nella prova 4 anche percorsi anomali su `/ws`.
 >   I due commit di DE-1a si pushano insieme; le altre macchine fanno poi una build Maven online ([rapporto](reports/de/de-1a.md#per-le-altre-macchine)).
-> - **Decisioni da leggere:** DP1–DP6.
+> - **Decisioni da leggere:** DP1–DP7.
 
 ## Obiettivo e chiusura
 
@@ -42,9 +40,9 @@ stati provati. La prova umana del client e O19 seguono le prime partite con gli 
 | **DE-1p** | Questo piano e la [proposta tecnica](reports/de/de-1.md) | documenti | **Approvato** (DP3) |
 | **DE-1a** | Aggiornamento di Spring Boot a 2.7.18 | `server/pom.xml` e adattamenti | **Accettato** (DP5, [rapporto](reports/de/de-1a.md)) |
 | **DE-1b** | Server: profilo `online`, registrazione chiusa, tentativi di accesso, log del client, strumento degli account | `server/` | **Accettato** (DP6, [rapporto](reports/de/de-1b.md)) |
-| **DE-1c** | Client: registrazione nascosta nella build online, dichiarazione sulle immagini generate | `client-web/` | Consegnato, in revisione ([rapporto](reports/de/de-1c.md)) |
-| **DE-1d** | Immagini, Caddy, rilascio, ritorno, backup | `deploy/`, documenti | Consegnato, in revisione ([rapporto](reports/de/de-1d.md)) |
-| **DE-1e** | VM, prima installazione, prove in rete, amici | fuori dal repository: azioni del proprietario | Da avviare |
+| **DE-1c** | Client: registrazione nascosta nella build online, dichiarazione sulle immagini generate | `client-web/` | **Accettato** (DP7, [rapporto](reports/de/de-1c.md)) |
+| **DE-1d** | Immagini, Caddy, rilascio, ritorno, backup | `deploy/`, documenti | **Accettato** (DP7, [rapporto](reports/de/de-1d.md)) |
+| **DE-1e** | VM, prima installazione, prove in rete, amici | fuori dal repository: azioni del proprietario | Pronto, prompt consegnato |
 
 DE-1a è separato da DE-1b perché un rosso dell'aggiornamento si attribuisca da solo. DE-1c e DE-1d possono andare in parallelo fra
 loro. DE-1e viene per ultimo e apre le porte al pubblico solo dopo le prove attraverso un tunnel SSH.
@@ -59,3 +57,4 @@ loro. DE-1e viene per ultimo e apre le porte al pubblico solo dopo le prove attr
 | DP4 | 2 dicembre 2026 | Domanda 1 di DE-1a: `client-web/tools/verify-profile.mjs` entra nel perimetro, solo la regex dei jar in `bcrypt()` e il suo commento, perché nella 2.7 BCrypt sta in `spring-security-crypto`. Il commit dello strumento precede l'aggiornamento e si pushano insieme | Proprietario: «Sì, autorizzo» |
 | DP5 | 2 dicembre 2026 | DE-1a accettata dopo la revisione della regia ([rapporto](reports/de/de-1a.md#decisione-del-proprietario)): Spring Boot 2.7.18, OAuth tolta, `"message":""` conservato. ARM64 e `-Xmx1g` si provano in DE-1e. Nessun push | Proprietario: «Sì, accetto DE-1a», alla domanda «Accetti DE-1a?» |
 | DP6 | 2 dicembre 2026 | DE-1b accettata dopo la revisione della regia ([rapporto](reports/de/de-1b.md#decisione-del-proprietario)). Domanda 1: il freno resta spento fuori da `online`. Provata anche la «prova» nascosta in `online` (DC19, punto 2) | Proprietario: «Sì, accetto DE-1b», alla domanda «Accetti DE-1b, col freno spento in `local`?» |
+| DP7 | 2 dicembre 2026 | DE-1c e DE-1d accettate dopo la revisione della regia ([DE-1c](reports/de/de-1c.md#decisione-del-proprietario), [DE-1d](reports/de/de-1d.md#decisione-del-proprietario)). DE-1c: apostrofo tipografico; la riga sulle immagini resta in fondo alla home, vicino ai diritti. DE-1d: riga «Istanza privata» nella [tabella delle aree](aree-protette.md#istanza-privata) | Proprietario: «Sì, accetto entrambe», alla domanda «Accetti DE-1c e DE-1d, con le due risposte raccomandate?» |

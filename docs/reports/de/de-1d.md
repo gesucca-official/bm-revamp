@@ -1,6 +1,6 @@
 # DE-1d — Immagini, Caddy, rilascio, ritorno, backup
 
-**Esito: consegnato, in revisione (2 dicembre 2026).** `deploy/` contiene tutto ciò che serve a installare, rilasciare, tornare indietro, copiare e ripristinare
+**Esito: accettato il 2 dicembre 2026 ([decisione](#decisione-del-proprietario)).** `deploy/` contiene tutto ciò che serve a installare, rilasciare, tornare indietro, copiare e ripristinare
 sulla VM, con le [istruzioni](../../../deploy/README.md). Logica degli script provata qui con controfigure; **Docker, Caddy, Linux, ARM64 e systemd non
 provati**: elenco in [Non verificato](#non-verificato). Nessuno STOP: nessun cambiamento a server o client. Nessun push.
 
@@ -119,3 +119,7 @@ controllato leggendo le risorse di `pom.xml`. `Test` del server non richiesto: n
 ## Domande
 
 Nessuna che blocchi.
+
+## Decisione del proprietario
+
+2 dicembre 2026, «Sì, accetto entrambe» ([DP7](../../de-plan.md#decisioni)). La riga proposta è scritta in [aree-protette.md](../../aree-protette.md#istanza-privata).
