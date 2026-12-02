@@ -18,6 +18,16 @@ Per ogni personaggio, il Set deve contenere almeno tre carte legate a loro e alt
 
 Provare a creare tutte le carte e poi playtestare estensivamente per rendere il gioco il quanto più possibile bilanciato?
 
+### Lasciato dal Set Base per dopo
+
+Raccolto in SB-33 (2 dicembre 2026); l'elenco completo con le fonti e una proposta per voce è nel [rapporto di SB-33](docs/reports/set-base/sb-33-report.md#cosa-resta-aperto). Nessuna di queste voci è un requisito.
+
+- Bot: un Difficile più forte, il Difficile di Celestina, «Posto Fisso» del Normale di Piera, la prova alla cieca dei livelli, l'indicatore «sta pensando» (D237 (3)).
+- Editor dei mazzi: vista compatta, pannello del mazzo affiancato, «parti da uno starter», togliere carte dal riepilogo (O16, O17 del client; D199 (21), (25); D202).
+- Partita: testo dei rifiuti del server in italiano (oggi «cant be cast with current resources»); pannello d'esito che non copra la sede avversaria a 844×390; un «×1,5» visibile sui colpi amplificati (Q10).
+- Prova con una persona fuori dal progetto (Q12), con le partite con gli amici dopo DE-1.
+- Campo `set` delle carte e filtro del set quando arriva la prima espansione (D199 (24)); per le illustrazioni, il metodo di D230 (4).
+
 ## Idee già recepite nella base o nella roadmap
 
 - Client desktop e mobile wrappando il client web, deploy, tavolo in verticale, economia, carriera e classifiche: [roadmap del prodotto](docs/product-roadmap.md) del 10 novembre 2026, dopo C5 e il Set Base.
