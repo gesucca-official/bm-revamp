@@ -1,0 +1,514 @@
+{
+ "block": "SB-33",
+ "head": "5ba723c",
+ "runs": [
+  {
+   "run": "parallelo: VerifyAll -Parallel 4 -Split resolution,ffa (build unica)",
+   "folder": "%TEMP%/bm-verify-all-2026-12-02T11-00-51-258Z-XnJdyL",
+   "date": "2026-12-02T12:07:57.611Z",
+   "parallel": {
+    "slots": 4,
+    "solo": [
+     "aim",
+     "layout"
+    ],
+    "split": [
+     "resolution",
+     "ffa"
+    ],
+    "partTimeoutMin": 15,
+    "poolSeconds": 2596,
+    "soloSeconds": 1306,
+    "ports": [
+     {
+      "server": 18080,
+      "client": 14320
+     },
+     {
+      "server": 18081,
+      "client": 14321
+     },
+     {
+      "server": 18082,
+      "client": 14322
+     },
+     {
+      "server": 18083,
+      "client": 14323
+     }
+    ],
+    "wallSeconds": 4026,
+    "note": "C4-1c: official up to 4 slots, aim and layout alone after 15 s quiet"
+   },
+   "build": {
+    "head": "5ba723c0e5c840418f9502d0b563573e6ba6e80a",
+    "dirtyPaths": [],
+    "jar": {
+     "path": "server/target/bm-server-0.0.1-SNAPSHOT.jar",
+     "modified": "2026-12-02T11:01:56.961Z",
+     "bytes": 51184992,
+     "sha256_16": "600239587e29d3b2",
+     "rebuilt": true
+    },
+    "dist": {
+     "files": 30,
+     "sha256_16": "38c1c4c5f9fe8cf2"
+    }
+   },
+   "green": 10,
+   "total": 25,
+   "results": [
+    {
+     "name": "test",
+     "measure": "—",
+     "ok": false,
+     "seconds": 20,
+     "problems": 0
+    },
+    {
+     "name": "build",
+     "measure": "—",
+     "ok": true,
+     "seconds": 18,
+     "problems": 0
+    },
+    {
+     "name": "size",
+     "measure": "—",
+     "ok": true,
+     "seconds": 1,
+     "problems": 0
+    },
+    {
+     "name": "lifecycle",
+     "measure": "1366x768",
+     "ok": false,
+     "seconds": 170,
+     "problems": 0
+    },
+    {
+     "name": "lifecycle",
+     "measure": "844x390",
+     "ok": false,
+     "seconds": 177,
+     "problems": 0
+    },
+    {
+     "name": "verify",
+     "measure": "1366x768",
+     "ok": true,
+     "seconds": 350,
+     "problems": 0
+    },
+    {
+     "name": "modes",
+     "measure": "1366x768",
+     "ok": true,
+     "seconds": 83,
+     "problems": 0
+    },
+    {
+     "name": "verify",
+     "measure": "844x390",
+     "ok": true,
+     "seconds": 265,
+     "problems": 0
+    },
+    {
+     "name": "modes",
+     "measure": "844x390",
+     "ok": false,
+     "seconds": 114,
+     "problems": 0
+    },
+    {
+     "name": "verify",
+     "measure": "1920x1080",
+     "ok": true,
+     "seconds": 226,
+     "problems": 0
+    },
+    {
+     "name": "profile",
+     "measure": "1366x768",
+     "ok": false,
+     "seconds": 205,
+     "problems": 0
+    },
+    {
+     "name": "profile",
+     "measure": "844x390",
+     "ok": false,
+     "seconds": 207,
+     "problems": 0
+    },
+    {
+     "name": "decks",
+     "measure": "844x390",
+     "ok": false,
+     "seconds": 108,
+     "problems": 0
+    },
+    {
+     "name": "decks",
+     "measure": "1366x768",
+     "ok": true,
+     "seconds": 324,
+     "problems": 0
+    },
+    {
+     "name": "public",
+     "measure": "1366x768",
+     "ok": true,
+     "seconds": 56,
+     "problems": 0
+    },
+    {
+     "name": "public",
+     "measure": "844x390",
+     "ok": true,
+     "seconds": 56,
+     "problems": 0
+    },
+    {
+     "name": "aim",
+     "measure": "1366x768",
+     "ok": false,
+     "seconds": 271,
+     "problems": 1
+    },
+    {
+     "name": "layout",
+     "measure": "1366x768",
+     "ok": false,
+     "seconds": 283,
+     "problems": 4
+    },
+    {
+     "name": "aim",
+     "measure": "844x390",
+     "ok": true,
+     "seconds": 281,
+     "problems": 0
+    },
+    {
+     "name": "layout",
+     "measure": "844x390",
+     "ok": false,
+     "seconds": 237,
+     "problems": 1
+    },
+    {
+     "name": "layout",
+     "measure": "1920x1080",
+     "ok": false,
+     "seconds": 234,
+     "problems": 4
+    },
+    {
+     "name": "resolution",
+     "measure": "844x390",
+     "ok": false,
+     "seconds": 2645,
+     "problems": 0
+    },
+    {
+     "name": "resolution",
+     "measure": "1366x768",
+     "ok": false,
+     "seconds": 2272,
+     "problems": 0
+    },
+    {
+     "name": "ffa",
+     "measure": "844x390",
+     "ok": false,
+     "seconds": 1402,
+     "problems": 0
+    },
+    {
+     "name": "ffa",
+     "measure": "1366x768",
+     "ok": false,
+     "seconds": 1612,
+     "problems": 0
+    }
+   ],
+   "warnings": [
+    "lifecycle-1366x768.json: evidence says ok=false",
+    "lifecycle-844x390.json: evidence says ok=false",
+    "VACUOUS? verify-1366x768.json: .checks.c2a.unpayableSeen = 0",
+    "VACUOUS? verify-1920x1080.json: .checks.c2a.unpayableSeen = 0",
+    "profile-1366x768.json: evidence says ok=false",
+    "profile-844x390.json: evidence says ok=false",
+    "decks-844x390.json: evidence says ok=false",
+    "aim-1366x768.json: evidence says ok=false",
+    "layout-1366x768.json: evidence says ok=false",
+    "layout-844x390.json: evidence says ok=false",
+    "layout-1920x1080.json: evidence says ok=false",
+    "resolution-844x390.json: evidence says ok=false",
+    "resolution-1366x768.json: evidence says ok=false",
+    "ffa-844x390.json: evidence says ok=false",
+    "ffa-1366x768.json: evidence says ok=false"
+   ]
+  },
+  {
+   "run": "serie: VerifyAll -ReuseJar -Only test,build,size,lifecycle,modes,profile,decks,resolution,ffa,aim,layout",
+   "folder": "%TEMP%/bm-verify-all-2026-12-02T12-09-35-305Z-hQWdin",
+   "date": "2026-12-02T13:58:36.992Z",
+   "parallel": null,
+   "build": {
+    "head": "5ba723c0e5c840418f9502d0b563573e6ba6e80a",
+    "dirtyPaths": [],
+    "jar": {
+     "path": "server/target/bm-server-0.0.1-SNAPSHOT.jar",
+     "modified": "2026-12-02T11:01:56.961Z",
+     "bytes": 51184992,
+     "sha256_16": "600239587e29d3b2",
+     "rebuilt": false
+    },
+    "dist": {
+     "files": 30,
+     "sha256_16": "38c1c4c5f9fe8cf2"
+    }
+   },
+   "green": 14,
+   "total": 20,
+   "results": [
+    {
+     "name": "test",
+     "measure": "—",
+     "ok": true,
+     "seconds": 15,
+     "problems": 0
+    },
+    {
+     "name": "build",
+     "measure": "—",
+     "ok": true,
+     "seconds": 7,
+     "problems": 0
+    },
+    {
+     "name": "size",
+     "measure": "—",
+     "ok": true,
+     "seconds": 1,
+     "problems": 0
+    },
+    {
+     "name": "modes",
+     "measure": "1366x768",
+     "ok": true,
+     "seconds": 67,
+     "problems": 0
+    },
+    {
+     "name": "modes",
+     "measure": "844x390",
+     "ok": true,
+     "seconds": 36,
+     "problems": 0
+    },
+    {
+     "name": "lifecycle",
+     "measure": "1366x768",
+     "ok": true,
+     "seconds": 250,
+     "problems": 0
+    },
+    {
+     "name": "ffa",
+     "measure": "1366x768",
+     "ok": false,
+     "seconds": 300,
+     "problems": 0
+    },
+    {
+     "name": "decks",
+     "measure": "1366x768",
+     "ok": true,
+     "seconds": 100,
+     "problems": 0
+    },
+    {
+     "name": "profile",
+     "measure": "1366x768",
+     "ok": true,
+     "seconds": 76,
+     "problems": 0
+    },
+    {
+     "name": "resolution",
+     "measure": "1366x768",
+     "ok": true,
+     "seconds": 1848,
+     "problems": 0
+    },
+    {
+     "name": "aim",
+     "measure": "1366x768",
+     "ok": false,
+     "seconds": 336,
+     "problems": 2
+    },
+    {
+     "name": "layout",
+     "measure": "1366x768",
+     "ok": false,
+     "seconds": 176,
+     "problems": 3
+    },
+    {
+     "name": "lifecycle",
+     "measure": "844x390",
+     "ok": true,
+     "seconds": 216,
+     "problems": 0
+    },
+    {
+     "name": "ffa",
+     "measure": "844x390",
+     "ok": false,
+     "seconds": 367,
+     "problems": 0
+    },
+    {
+     "name": "decks",
+     "measure": "844x390",
+     "ok": true,
+     "seconds": 159,
+     "problems": 0
+    },
+    {
+     "name": "profile",
+     "measure": "844x390",
+     "ok": true,
+     "seconds": 83,
+     "problems": 0
+    },
+    {
+     "name": "resolution",
+     "measure": "844x390",
+     "ok": false,
+     "seconds": 1796,
+     "problems": 0
+    },
+    {
+     "name": "aim",
+     "measure": "844x390",
+     "ok": true,
+     "seconds": 253,
+     "problems": 0
+    },
+    {
+     "name": "layout",
+     "measure": "844x390",
+     "ok": true,
+     "seconds": 195,
+     "problems": 0
+    },
+    {
+     "name": "layout",
+     "measure": "1920x1080",
+     "ok": false,
+     "seconds": 241,
+     "problems": 4
+    }
+   ],
+   "warnings": [
+    "ffa-1366x768.json: evidence says ok=false",
+    "aim-1366x768.json: evidence says ok=false",
+    "layout-1366x768.json: evidence says ok=false",
+    "ffa-844x390.json: evidence says ok=false",
+    "resolution-844x390.json: evidence says ok=false",
+    "layout-1920x1080.json: evidence says ok=false"
+   ]
+  },
+  {
+   "run": "da soli: VerifyAll -ReuseJar -Only test,build,size,aim,layout",
+   "folder": "%TEMP%/bm-verify-all-2026-12-02T16-33-05-302Z-wOItTb",
+   "date": "2026-12-02T16:53:44.966Z",
+   "parallel": null,
+   "build": {
+    "head": "5ba723c0e5c840418f9502d0b563573e6ba6e80a",
+    "dirtyPaths": [],
+    "jar": {
+     "path": "server/target/bm-server-0.0.1-SNAPSHOT.jar",
+     "modified": "2026-12-02T11:01:56.961Z",
+     "bytes": 51184992,
+     "sha256_16": "600239587e29d3b2",
+     "rebuilt": false
+    },
+    "dist": {
+     "files": 30,
+     "sha256_16": "38c1c4c5f9fe8cf2"
+    }
+   },
+   "green": 6,
+   "total": 8,
+   "results": [
+    {
+     "name": "test",
+     "measure": "—",
+     "ok": true,
+     "seconds": 13,
+     "problems": 0
+    },
+    {
+     "name": "build",
+     "measure": "—",
+     "ok": true,
+     "seconds": 14,
+     "problems": 0
+    },
+    {
+     "name": "size",
+     "measure": "—",
+     "ok": true,
+     "seconds": 1,
+     "problems": 0
+    },
+    {
+     "name": "aim",
+     "measure": "1366x768",
+     "ok": true,
+     "seconds": 316,
+     "problems": 0
+    },
+    {
+     "name": "layout",
+     "measure": "1366x768",
+     "ok": false,
+     "seconds": 216,
+     "problems": 4
+    },
+    {
+     "name": "aim",
+     "measure": "844x390",
+     "ok": true,
+     "seconds": 248,
+     "problems": 0
+    },
+    {
+     "name": "layout",
+     "measure": "844x390",
+     "ok": true,
+     "seconds": 192,
+     "problems": 0
+    },
+    {
+     "name": "layout",
+     "measure": "1920x1080",
+     "ok": false,
+     "seconds": 239,
+     "problems": 5
+    }
+   ],
+   "warnings": [
+    "layout-1366x768.json: evidence says ok=false",
+    "layout-1920x1080.json: evidence says ok=false"
+   ]
+  }
+ ]
+}
