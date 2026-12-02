@@ -1,0 +1,55 @@
+# Piano DE-1 — Istanza privata per gli amici
+
+Scritto il 2 dicembre 2026 dalla regia e approvato dal proprietario lo stesso giorno («Sì, approvo», [DP3](#decisioni)). È il piano di [DE-1](product-roadmap.md#de--deploy-per-giocare-con-gli-amici)
+della roadmap del prodotto. **Solo piano:** non introduce regole attive (R00 del [regolamento](game-rules.md)). Il metodo è quello di
+[orchestrazione-lavoro.md](orchestrazione-lavoro.md); le verifiche si scelgono dalla [tabella delle aree](aree-protette.md).
+
+> **Ripartenza** (aggiornata il 2 dicembre 2026). La aggiorna chi chiude un blocco e la regia a ogni decisione.
+>
+> - **In vigore:** piano e [proposta tecnica](reports/de/de-1.md) approvati ([DP3](#decisioni)); finora solo documenti. Nessun servizio esposto, nessun codice cambiato. Host scelto: Oracle Cloud «Always Free»
+>   ([DP1](#decisioni)).
+> - **In attesa:** accettazione di CA-0f F2 da parte della regia carriere. Inviti agli amici dopo SB-33 ([DP2](#decisioni)).
+> - **Prossimo:** dopo F2, DE-1a (Spring Boot 2.7.18), poi DE-1b.
+> - **Decisioni da leggere:** DP1–DP3.
+
+## Obiettivo e chiusura
+
+Il proprietario e gli amici su invito giocano da browser, in HTTPS, a un indirizzo che resta, a costo zero (D2, D3 della
+[roadmap](product-roadmap.md#decisioni-del-proprietario)).
+
+**Criterio di chiusura di DE-1:** due persone da reti diverse finiscono una partita sull'istanza; i controlli di sicurezza di DE-1b
+hanno un'evidenza ciascuno; un backup è stato ripristinato su una copia; un rilascio e un ritorno alla versione precedente sono
+stati provati. La prova umana del client e O19 seguono le prime partite con gli amici.
+
+## Confini e dipendenze
+
+- **Dipende da:** C5 (chiusa). Il codice parte dopo F2, che ha modifiche non committate su `application*.yml` e
+  `DestinationPolicy.java`. Da preferire dopo SB-33: gli amici provano il set consolidato.
+- **Non dipende da** ST-1, DE-2, DE-3.
+- **Carriere:** build senza `BM_CAREERS`; la «prova» resta nascosta sul server (DC12, DC17 del [piano CA-0](ca-plan.md#decisioni)).
+- **Con CA-0f:** nessun blocco di codice DE-1 insieme a una fase di CA-0f che tocca gli stessi file. **Con CA-0g:** `main.tsx`,
+  `vite.config.ts` e `package.json` non in parallelo a una fase che li scrive.
+- **Con EC-1:** la creazione degli account deve passare dal punto in cui EC-1 assegnerà la dotazione iniziale.
+- **Verifiche esclusive** a turno, come per gli altri filoni.
+
+## Blocchi
+
+| Blocco | Contenuto | Perimetro indicativo | Stato |
+|---|---|---|---|
+| **DE-1p** | Questo piano e la [proposta tecnica](reports/de/de-1.md) | documenti | **Approvato** (DP3) |
+| **DE-1a** | Aggiornamento di Spring Boot a 2.7.18 | `server/pom.xml` e adattamenti | Da avviare |
+| **DE-1b** | Server: profilo `online`, registrazione chiusa, tentativi di accesso, log del client, strumento degli account | `server/` | Da avviare |
+| **DE-1c** | Client: registrazione nascosta nella build online, dichiarazione sulle immagini generate | `client-web/` | Da avviare |
+| **DE-1d** | Immagini, Caddy, rilascio, ritorno, backup | `deploy/`, documenti | Da avviare |
+| **DE-1e** | VM, prima installazione, prove in rete, amici | fuori dal repository: azioni del proprietario | Da avviare |
+
+DE-1a è separato da DE-1b perché un rosso dell'aggiornamento si attribuisca da solo. DE-1c e DE-1d possono andare in parallelo fra
+loro. DE-1e viene per ultimo e apre le porte al pubblico solo dopo le prove attraverso un tunnel SSH.
+
+## Decisioni
+
+| # | Data | Decisione | Fonte |
+|---|---|---|---|
+| DP1 | 2 dicembre 2026 | Si apre DE-1 con la sola proposta tecnica. (1) Host: account Oracle Cloud già creato dal proprietario, uso del solo livello sempre gratuito. (2) Lettura della regia, da confermare con l'approvazione del piano: la proposta procede in deroga al limite di due filoni attivi insieme della roadmap, come la regia aveva chiesto; il codice non è ancora autorizzato | Proprietario: «ok, apri DE-1 con la proposta tecnica»; «ho fatto account us Oracle Cloud per usare il tier sempre gratis» |
+| DP2 | 2 dicembre 2026 | Risposte alle domande 2–5 della [proposta](reports/de/de-1.md#7-domande); la 1 e l'approvazione restano aperte. (2) Regione di casa Oracle: **Italy North**; «us» era un refuso. (3) Repository pubblico per ora, da rendere privato: conseguenza tratta dalla regia, la VM usa dall'inizio una chiave di sola lettura, così il cambio non tocca il rilascio. (4) SB-33 prima degli inviti, già in corso su un'altra macchina. (5) Testo sulle immagini approvato come provvisorio, da rivedere con l'app e il client definitivo | Proprietario: «è un tipo, l'account l'ho fatto su italy north»; «repo pubblico per ora, ma lo vorrei rendere privato»; «sì, lo sto guà facendo su un'altra macchina»; «sì, intanto mettiamoci questo poi lo sistemerò quando si uscirà per davvero con app e client definitivo» |
+| DP3 | 2 dicembre 2026 | Piano DE-1 e [proposta tecnica](reports/de/de-1.md) approvati, scelte prese comprese. (1) Domanda 1: Spring Boot 2.7.18 nel blocco a sé DE-1a, prima di esporre. (2) Confermata la deroga al limite dei due filoni attivi (DP1, punto 2). (3) Il codice parte solo dopo l'accettazione di CA-0f F2 | Proprietario: «Sì, approvo», alla domanda «Approvi piano e proposta, con Spring Boot 2.7.18?» e alla nota che con l'approvazione confermava la deroga |

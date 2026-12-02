@@ -92,6 +92,8 @@ di casi visti e un difetto introdotto apposta ancora rilevato.
 
 ## DE — Deploy per giocare con gli amici
 
+Piano di DE-1: [de-plan.md](de-plan.md) (approvato il 2 dicembre 2026).
+
 Pubblico: il proprietario e amici su invito ([D2](#decisioni-del-proprietario)). Costo zero, anche con un indirizzo provvisorio senza dominio ([D3](#decisioni-del-proprietario)).
 
 **DE-1 Istanza privata.** Un container con server e client web statico; SQLite su un volume persistente; HTTPS; account creati dal
@@ -402,7 +404,7 @@ Del 10 novembre 2026, nella conversazione che ha prodotto questa roadmap, salvo 
 4. **Nomi delle due valute:** decisa il 30 novembre 2026, tappi e denti ([E2 del piano EC-0](ec-plan.md#decisioni)).
 5. **Superboss:** bara apertamente, come raccomanda la regia, o in modo nascosto?
 6. **Soglia di giocatori** per aprire la classifica (PV-2).
-7. **Hosting di DE-1,** scelto all'avvio dopo aver riverificato le offerte gratuite.
+7. **Hosting di DE-1:** Oracle Cloud «Always Free» ([DP1](de-plan.md#decisioni)); il resto è nella [proposta](reports/de/de-1.md).
 8. **Sergio e Duccio nelle buste:** deciso nel [modello 1.0, §3](economia/modello.md#3-buste-e-personaggi): garantita per set a 3.000 tappi o 300 denti finché manca un P; al primo personaggio il mazzo di prova completo per CA-5 (E7, E9, E10).
 9. **Achievement:** [modello 1.0, §5](economia/modello.md#5-entrate): completamento di ogni set, 50 denti e titolo, una volta per account; indizi gratuiti. Il completamento è una copia di ogni carta, personaggi compresi e token escluso ([E11](ec-plan.md#decisioni)). Restano aperti premi degli altri achievement e forma dei cosmetici.
 
