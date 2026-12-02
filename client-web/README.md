@@ -104,6 +104,19 @@ rilasciano all'uscita.
   (regola in [`docs/design/client-c4/assets/README.md`](../docs/design/client-c4/assets/README.md#font)). La build normale non
   distribuisce font.
 
+### Banco della fluidità (CA-0g G3)
+
+`./client-web/run.ps1 -Task CareerBench` compila la variante accesa, registra la prima scena della «prova» (Piera con gli stacchi, Mara,
+Spazienzio) in Edge a 1366×768 e 390×844 con la CPU a 1× e a 4×, e alla fine ricompila la build standard in `dist`. Ospite, nessun server
+di gioco, anteprima propria su `BM_PORT` (4322). Conta i difetti del banco del prototipo con le stesse soglie: ritratti vuoti, lampeggi,
+salti, veli; a parte i fotogrammi lunghi (oltre 50 ms), che dipendono dalla macchina. **Bocche (G4) e bacheca (G5, G6) sono «non coperte»**,
+non zero. Esce rosso con un difetto visibile o un giro non valido.
+
+- In `BM_OUT` (`%TEMP%m-career-bench`): `bench.md`, `bench.json` e i fotogrammi dei difetti. `BM_BENCH=v-4x` fa solo i giri il cui nome lo contiene.
+- `BM_DEFECT=1` introduce i difetti di prova: un ritratto nascosto per un fotogramma nei quattro giri, poi un caso per ciascun altro
+  rilevatore. Esce verde solo se li rileva tutti.
+- È una **misura esclusiva**: gira da sola sulla macchina, mai con Maven, altri Playwright o `VerifyAll`.
+
 ## Prova su telefono (rete locale)
 
 Il telefono non raggiunge il loopback del PC. Con il server avviato come sopra:

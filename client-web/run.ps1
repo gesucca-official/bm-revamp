@@ -1,4 +1,4 @@
-param([ValidateSet('Install','Test','Build','Dev','Serve','Physical','Verify','VerifyModes','VerifyLifecycle','VerifyFfa','VerifyDecks','VerifyPublic','VerifyProfile','VerifyResolution','VerifyAim','VerifyLayout','VerifyOutcomeAudio','VerifyAll','Size','Atlas','CareerAssets','VerifyCareers')][string]$Task='Build',[switch]$Offline,[switch]$Quick,[switch]$ReuseJar,[switch]$ReuseClient,[string]$Measures,[string]$Only,[string]$Publish,[ValidateRange(0,8)][int]$Parallel=0,[string]$Split,[string]$Solo,[switch]$Careers)
+param([ValidateSet('Install','Test','Build','Dev','Serve','Physical','Verify','VerifyModes','VerifyLifecycle','VerifyFfa','VerifyDecks','VerifyPublic','VerifyProfile','VerifyResolution','VerifyAim','VerifyLayout','VerifyOutcomeAudio','VerifyAll','Size','Atlas','CareerAssets','VerifyCareers','CareerBench')][string]$Task='Build',[switch]$Offline,[switch]$Quick,[switch]$ReuseJar,[switch]$ReuseClient,[string]$Measures,[string]$Only,[string]$Publish,[ValidateRange(0,8)][int]$Parallel=0,[string]$Split,[string]$Solo,[switch]$Careers)
 $ErrorActionPreference='Stop'
 $repo=Split-Path $PSScriptRoot -Parent
 # Same isolated Node runtime as C0 (./client-c0/run.ps1 -Task Bootstrap); separate dependencies.
@@ -7,7 +7,7 @@ $cache=Join-Path $repo '.tools/client-c0/npm-cache'
 if(!(Test-Path -LiteralPath "$runtime/node.exe")){throw 'Prima predisporre Node: ./client-c0/run.ps1 -Task Bootstrap'}
 $savedWebPath=$env:Path
 $savedCareers=$env:BM_CAREERS
-if(($Careers -and $Task -in @('Build','Serve')) -or $Task -eq 'VerifyCareers'){$env:BM_CAREERS='1'}
+if(($Careers -and $Task -in @('Build','Serve')) -or $Task -in @('VerifyCareers','CareerBench')){$env:BM_CAREERS='1'}
 $env:Path="$runtime;$savedWebPath"
 Push-Location $PSScriptRoot
 try {
@@ -54,6 +54,15 @@ try {
     'CareerAssets' {$a=@('tools/career-assets.mjs');if($Quick){$a+='--check'};& node @a}
     # CA-0g G2: build with the careers switch on, then the «prova» in Edge on its own preview (BM_PORT, default 4321), no game server; Playwright, exclusive.
     'VerifyCareers' {& npm run build;if($LASTEXITCODE -eq 0){$saved=$env:BM_MEASURES;if($Measures){$env:BM_MEASURES=$Measures};try{& node tests/career-verify.mjs}finally{$env:BM_MEASURES=$saved}}}
+    # CA-0g G3: build with the careers switch on, the fluidity bench on its own preview (BM_PORT, default 4322; BM_DEFECT=1 injects the test defects), then the standard build again in dist. A measure: exclusive, alone on the machine.
+    'CareerBench' {
+      & npm run build
+      if($LASTEXITCODE -eq 0){& node tools/career-bench.mjs}
+      $bench=$LASTEXITCODE
+      $env:BM_CAREERS=$null
+      & npm run build
+      if($bench -ne 0){$global:LASTEXITCODE=$bench}
+    }
   }
   if($LASTEXITCODE -ne 0){throw "client-web $Task exited with code $LASTEXITCODE"}
 } finally { Pop-Location; $env:Path=$savedWebPath; $env:BM_CAREERS=$savedCareers }
