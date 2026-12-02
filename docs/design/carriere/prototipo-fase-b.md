@@ -35,10 +35,10 @@ Gli altri comandi: `Test` (prove unitarie), `Convert` (markdown → `dati/genera
 
 | Pezzo | Dove | Note |
 |---|---|---|
-| Formato dei dati | [`src/formato.ts`](../../../prototipi/carriere/src/formato.ts) | come nella proposta, con le piccole aggiunte di P7 e P8 (sotto); il cast ha in più la posizione degli sprite e l'insegna |
-| Controllo di validità | [`src/valida.ts`](../../../prototipi/carriere/src/valida.ts) | scritto a mano (T1): forma, campi sconosciuti, riferimenti a nodi, finali, personaggi, espressioni, sfondi, varianti, sprite, pose e achievement; ogni errore dice il percorso del campo (`nodi[1].uscita.verso.nodo: nodo sconosciuto: nodo-z`). Gira anche nel browser, al caricamento |
-| Convertitore | [`src/converti.ts`](../../../prototipi/carriere/src/converti.ts), [`strumenti/converti.ts`](../../../prototipi/carriere/strumenti/converti.ts) | quello della Fase A; `--tutti` scrive `dati/generati/` (ignorato da git, T2) |
-| Controllo del grafo | [`src/grafo.ts`](../../../prototipi/carriere/src/grafo.ts), [`strumenti/controlla.ts`](../../../prototipi/carriere/strumenti/controlla.ts) | esplorazione degli stati (T6), sotto |
+| Formato dei dati | [`src/formato.ts`](../../../tools/carriere/src/formato.ts) | come nella proposta, con le piccole aggiunte di P7 e P8 (sotto); il cast ha in più la posizione degli sprite e l'insegna |
+| Controllo di validità | [`src/valida.ts`](../../../tools/carriere/src/valida.ts) | scritto a mano (T1): forma, campi sconosciuti, riferimenti a nodi, finali, personaggi, espressioni, sfondi, varianti, sprite, pose e achievement; ogni errore dice il percorso del campo (`nodi[1].uscita.verso.nodo: nodo sconosciuto: nodo-z`). Gira anche nel browser, al caricamento |
+| Convertitore | [`src/converti.ts`](../../../tools/carriere/src/converti.ts), [`strumenti/converti.ts`](../../../prototipi/carriere/strumenti/converti.ts) | quello della Fase A; `--tutti` scrive `dati/generati/` (ignorato da git, T2) |
+| Controllo del grafo | [`src/grafo.ts`](../../../tools/carriere/src/grafo.ts), [`strumenti/controlla.ts`](../../../tools/carriere/strumenti/controlla.ts) | esplorazione degli stati (T6), sotto |
 | Giro, account, condizioni | [`src/motore.ts`](../../../tools/carriere/src/gioco/motore.ts) | funzioni pure: le usano l'interfaccia e le prove |
 | Mappa | [`src/mappa.ts`](../../../tools/carriere/src/gioco/mappa.ts) | archi, colonne e righe, stato di ogni casella, nodi e finali |
 | Interfaccia | [`src/ui/`](../../../prototipi/carriere/src/ui/App.tsx) | React 19, senza librerie in più |

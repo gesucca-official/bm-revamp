@@ -37,7 +37,7 @@
 
 ### Schema
 
-Lo schema leggibile sono i tipi di [`src/formato.ts`](../../../prototipi/carriere/src/formato.ts); in Fase B diventano anche un controllo di
+Lo schema leggibile sono i tipi di [`src/formato.ts`](../../../tools/carriere/src/formato.ts); in Fase B diventano anche un controllo di
 validità con messaggi per percorso (domanda T1).
 
 | Oggetto | Campi | Note |
@@ -240,7 +240,7 @@ dell'espressione per una voce senza ritratto.
 
 ### La prova sul tutorial
 
-L'abbozzo ([`src/converti.ts`](../../../prototipi/carriere/src/converti.ts)) legge
+L'abbozzo ([`src/converti.ts`](../../../tools/carriere/src/converti.ts)) legge
 [tutorial-dialoghi.md](tutorial-dialoghi.md) così com'è: 6 nodi, 44 battute, 2 partite riconosciute su 3, 17 note di regia. I 14
 errori sono le informazioni che il testo oggi non dice:
 

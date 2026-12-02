@@ -49,14 +49,14 @@ classDiagram
 
 | Classe | HEALTH | ALERTNESS | Risorsa aggiuntiva | Capacità oggetti | Immunità iniziale |
 |---|---:|---:|---|---:|---|
-| [BigBadBruiser](../server/src/main/java/com/gsc/bm/model/cards/bruiser/character/BigBadBruiser.java) | 100 | 20 | VIOLENCE 25 | 1 | Nessuna |
-| [ToxicJunkie](../server/src/main/java/com/gsc/bm/model/cards/junkie/character/ToxicJunkie.java) | 100 | 35 | TOXICITY 10 | 3 | TOXICITY |
+| [BigBadBruiser](../server/src/test/java/com/gsc/bm/model/cards/bruiser/character/BigBadBruiser.java) | 100 | 20 | VIOLENCE 25 | 1 | Nessuna |
+| [ToxicJunkie](../server/src/test/java/com/gsc/bm/model/cards/junkie/character/ToxicJunkie.java) | 100 | 35 | TOXICITY 10 | 3 | TOXICITY |
 
 **V:** sono gli unici personaggi nel catalogo `CRD003_CHARACTERS`, e `PlayerFactoryServiceImpl.randomPlayer` sceglie soltanto fra questi due. I nomi visualizzati provengono da SQLite, non dai nomi Java.
 
 ## Tipi di carta e caricamento
 
-**V:** `AbstractCharacterBoundCard` scarta la carta indicata da `DISCARD_ONE` e poi risolve gli effetti. `AbstractItemCard` imposta item, bersaglio SELF e costo vuoto; `Player.drawCard` sposta gli item sul campo. `BruiserGrab`/`ToxicGrab` sono basic action; `Struggle` è last resort. [Classi base](../server/src/main/java/com/gsc/bm/model/cards/AbstractCharacterBoundCard.java), [Struggle](../server/src/main/java/com/gsc/bm/model/cards/com/last/Struggle.java).
+**V:** `AbstractCharacterBoundCard` scarta la carta indicata da `DISCARD_ONE` e poi risolve gli effetti. `AbstractItemCard` imposta item, bersaglio SELF e costo vuoto; `Player.drawCard` sposta gli item sul campo. `BruiserGrab`/`ToxicGrab` sono basic action; `Struggle` è last resort. [Classi base](../server/src/main/java/com/gsc/bm/model/cards/AbstractCharacterBoundCard.java), [Struggle](../server/src/test/java/com/gsc/bm/model/cards/com/last/Struggle.java).
 
 **V:** `bindingName` è il nome della classe relativo a `com.gsc.bm.model.cards.`; le factory usano `Class.forName` e un costruttore vuoto. Effetti, costi e priorità risiedono nel codice Java; nomi, descrizioni e immagini sono nel catalogo SQLite. Non esiste un interprete generico delle descrizioni delle carte. [CardFactoryServiceImpl](../server/src/main/java/com/gsc/bm/service/factories/CardFactoryServiceImpl.java).
 

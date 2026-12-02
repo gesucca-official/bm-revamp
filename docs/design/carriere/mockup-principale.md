@@ -576,7 +576,7 @@ come erano.
   F1, F2 e F3 sono scene (nell'ordine del file); la sconfitta della catena va al nodo F3, che dà «Sedici euro» e chiude con il finale;
   la cordicella rossa visibile su una bacheca nuova è III5 → F3; le piste di II1 si scelgono con le etichette del testo; il rientro dopo
   lo sgombero si legge dai segni `chiave` e `via-atto-3` (il segnaposto aveva un segno `rientro` che il testo non usa).
-- **Il tutorial:** [`tests/converti.test.ts`](../../../prototipi/carriere/tests/converti.test.ts) conta 49 battute (erano 44: le cinque
+- **Il tutorial:** [`tests/converti.test.ts`](../../../tools/carriere/tests/converti.test.ts) conta 49 battute (erano 44: le cinque
   della combriccola nell'epilogo); [`tests/motore.test.ts`](../../../tools/carriere/tests/motore.test.ts) legge le battute
   dell'epilogo prima dell'achievement. Attesi cambiati per il commit `1040bdc`.
 - **Le catture:** [`strumenti/catture-principale.mjs`](../../../prototipi/carriere/strumenti/catture-principale.mjs) usa le etichette del

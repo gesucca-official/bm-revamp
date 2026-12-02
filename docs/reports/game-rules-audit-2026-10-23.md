@@ -56,13 +56,13 @@ Le righe seguenti riportano gli effetti del codice, non dedotti dai nomi; le qua
 
 | Carta / metodo | Comportamento verificato |
 |---|---|
-| [LittleSmack](../../server/src/main/java/com/gsc/bm/model/cards/bruiser/character/LittleSmack.java), hook self/target | +5 ALERTNESS a sé, 5 HIT al bersaglio; richiede scarto tramite classe base |
-| [PatheticBlade](../../server/src/main/java/com/gsc/bm/model/cards/junkie/character/PatheticBlade.java) | +5 TOXICITY a sé; 5 CUT e +5 TOXICITY al target |
-| [SuperImpact](../../server/src/main/java/com/gsc/bm/model/cards/bruiser/SuperImpact.java) | Costo 25 VIOLENCE, priorità 0, 40 HIT |
-| [Struggle](../../server/src/main/java/com/gsc/bm/model/cards/com/last/Struggle.java) | Costo vuoto, 5 HIT a sé e 10 HIT al bersaglio |
+| [LittleSmack](../../server/src/test/java/com/gsc/bm/model/cards/bruiser/character/LittleSmack.java), hook self/target | +5 ALERTNESS a sé, 5 HIT al bersaglio; richiede scarto tramite classe base |
+| [PatheticBlade](../../server/src/test/java/com/gsc/bm/model/cards/junkie/character/PatheticBlade.java) | +5 TOXICITY a sé; 5 CUT e +5 TOXICITY al target |
+| [SuperImpact](../../server/src/test/java/com/gsc/bm/model/cards/bruiser/SuperImpact.java) | Costo 25 VIOLENCE, priorità 0, 40 HIT |
+| [Struggle](../../server/src/test/java/com/gsc/bm/model/cards/com/last/Struggle.java) | Costo vuoto, 5 HIT a sé e 10 HIT al bersaglio |
 | [YouStop](../../server/src/main/java/com/gsc/bm/model/cards/base/spazienzio/ThatsEnough.java) | Costo 5 VIOLENCE, priorità 2; rende void una mossa successiva del target e gli dà 10 ALERTNESS se trovata |
 | [AmphetamineReflexes](../../server/src/main/java/com/gsc/bm/model/cards/base/celestina/SpeedBoostedReflexes.java) | Costo 10 TOXICITY, priorità 2; annulla mosse successive che bersagliano il lanciatore |
-| [Grab](../../server/src/main/java/com/gsc/bm/model/cards/com/Grab.java) | Rimuove l'item vicino e chiama gli hook self/target dell'item; non ne chiama l'hook di logica aggiuntiva |
+| [Grab](../../server/src/test/java/com/gsc/bm/model/cards/com/Grab.java) | Rimuove l'item vicino e chiama gli hook self/target dell'item; non ne chiama l'hook di logica aggiuntiva |
 | [Steal](../../server/src/main/java/com/gsc/bm/model/cards/base/common/SleightOfHandTheft.java) | Costo 10 ALERTNESS, priorità 0; sposta l'item dal target al lanciatore se ancora presente |
 | [AnotherRottenBeer](../../server/src/main/java/com/gsc/bm/model/cards/base/items/DiscountDoubleMalt.java) | +10 ALCOHOL e aggiunta del token BrokenBeerBottle |
 | [MarvelousCocktail](../../server/src/main/java/com/gsc/bm/model/cards/base/items/LethalMix.java) | +20 ALCOHOL/TOXICITY, immunità a entrambi; timer 5 che svuota immunità e stati e infligge 20 POISON |
@@ -81,12 +81,12 @@ Le righe seguenti riportano gli effetti del codice, non dedotti dai nomi; le qua
 | [rules.md](../../client-debug/src/assets/docs/rules.md), sezione Resources | Dice HEALTH sotto 0; il codice usa <= 0. |
 | Stesso regolamento, Moves Resolution | Descrive ALERTNESS, ma il codice ordina prima per priorità e paga prima tutti i costi. |
 | Stesso regolamento, Regular Action Cards | Dice che hanno sempre un costo; `Glare`, `MadeOfStone` e altre hanno costo vuoto. |
-| SQLite `CRD001_GUI`, chiave `bruiser.CantFeelAnything`; [classe](../../server/src/main/java/com/gsc/bm/model/cards/bruiser/CantFeelAnything.java) | Testo dice danno dimezzato; codice moltiplica per 0,35 e aggiunge 10 ALERTNESS. |
+| SQLite `CRD001_GUI`, chiave `bruiser.CantFeelAnything`; [classe](../../server/src/test/java/com/gsc/bm/model/cards/bruiser/CantFeelAnything.java) | Testo dice danno dimezzato; codice moltiplica per 0,35 e aggiunge 10 ALERTNESS. |
 | SQLite `junkie.AmphetamineReflexes`; classe sopra | Testo promette +5 ALERTNESS, assente dal codice. |
 | SQLite `com.items.RottenBeer`; [RottenBeer](../../server/src/main/java/com/gsc/bm/model/cards/base/items/WarmBlonde66.java) e Grab | L'equip è aggiunto nell'hook che Grab non chiama: il percorso di consumo non lo applica. |
 | [GoingBerserk](../../server/src/test/java/com/gsc/bm/model/cards/junkie/GoingBerserk.java) | Due `setCost` successivi: il costo effettivo è solo ALCOHOL 10; non si sommano i costi. |
 | [ToxicBloodDrain](../../server/src/main/java/com/gsc/bm/model/cards/base/celestina/DragIntoTheTunnel.java) | Rimuove immunità al target, ma aggiunge al lanciatore il timer che la ripristina. |
-| [LethalHeroinDose](../../server/src/main/java/com/gsc/bm/model/cards/junkie/LethalHeroinDose.java) e `gainResource` | Con TOXICITY t, aggiunge abs(t−30); per t>=30 non si limita a portarla a 30. |
+| [LethalHeroinDose](../../server/src/test/java/com/gsc/bm/model/cards/junkie/LethalHeroinDose.java) e `gainResource` | Con TOXICITY t, aggiunge abs(t−30); per t>=30 non si limita a portarla a 30. |
 | [Status.invertViewPoint](../../server/src/main/java/com/gsc/bm/model/game/status/Status.java) | `ALL.containsAll(s)` restituisce ALL anche per sottoinsiemi validi: il filtraggio degli stati sul target non segue un'inversione selettiva. |
 
 **M:** da chiarire ordine in caso di parità, valori negativi, stack degli stati, durata effettiva single-use, risoluzione dopo morte, effetti sui morti, target divenuto invalido, immobilità senza carte giocabili, resa/timeout e limiti di composizione mazzo. I comportamenti osservati sopra non sostituiscono queste decisioni del proprietario.
