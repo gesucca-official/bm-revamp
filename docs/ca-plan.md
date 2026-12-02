@@ -19,8 +19,10 @@ verifiche si scelgono dalla [tabella delle aree](aree-protette.md).
 > - **Prossimo:** CA-0g: proposta decisa ([DC9](#decisioni), [DC11](#decisioni)), G0, G1 e G2 accettate ([DC10](#decisioni),
 >   [DC13](#decisioni), [DC15](#decisioni)), G3 accettata ([DC18](#decisioni)); G4 accettata ([DC21](#decisioni)); prossima G5, col ritmo delle bocche. CA-0f: proposta decisa ([DC12](#decisioni)), F0 e F1 accettate
 >   ([DC14](#decisioni), [DC16](#decisioni)), F2 accettata ([DC19](#decisioni)); prossima F3, dopo SB-33; fasi
->   F0 → F1 → F2 → F3 → F5 → F4 → F6; prima di F3 si avvisa la regia del Set Base (regolamento 2.5 e Set Base 1.0.6). La proposta di
->   EC-1 e DE-1a possono partire. Verifiche esclusive (Maven, jar, porte, Playwright, banco) una alla volta sul portatile, mai durante
+>   F0 → F1 → F2 → F3 → F5 → F4 → F6; prima di F3 si avvisa la regia del Set Base (regolamento 2.5 e Set Base 1.0.6). I prompt
+>   di F3 e F5 portano le richieste del §9 di [EC-1](reports/ec/ec-1.md) (E12). Da decidere all'avvio: in F3 una migrazione V006 («dà premi» sulla
+>   riga, esito scritto una volta; attesi da 5 a 6) e `GameLoggingServiceImpl` nel perimetro, poi V007 in F5 ed EC-1a in coda; in F5 la validità
+>   di una catena, i fatti di PvP, 100%, Sergio e Duccio, il posto del calendario di Roma. Verifiche esclusive (Maven, jar, porte, Playwright, banco) una alla volta sul portatile, mai durante
 >   una misura del Set Base.
 > - **Fuori dal piano, nel serbatoio:** dialoghi della campagna principale completi e mockup alla 0.3.7 sui dialoghi veri
 >   ([riga](product-roadmap.md#lavori-anticipati)); illustrazioni approvate e adottate dal prototipo il 21 novembre 2026, con i
