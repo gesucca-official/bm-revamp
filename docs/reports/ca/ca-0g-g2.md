@@ -1,6 +1,6 @@
 # CA-0g, fase G2 — Scena con le immagini
 
-1 dicembre 2026, passo diretto. **Esito: G2 fatta, in attesa del giudizio del proprietario sulle catture.** Con `-Careers` la «prova»
+1 dicembre 2026, passo diretto. **Esito: G2 fatta e accettata il 2 dicembre 2026 ([DC15](../../ca-plan.md#decisioni)).** Con `-Careers` la «prova»
 si gioca nella scena vera: finestra di due righe a pagine, stacchi, al massimo due in scena, sfondi con varianti, sprite, ripieghi
 come nel prototipo, Russo One. La build standard coincide byte per byte con quella di partenza e non contiene nessun asset delle
 carriere. [Proposta](ca-0g.md), [G1](ca-0g-g1.md), [DC9–DC14](../../ca-plan.md#decisioni), [specifica](../../design/carriere/specifica-asset.md).
@@ -136,6 +136,14 @@ della scena. Ora il pannello compare solo per scelte, incontri, sconfitta e fine
 ## Domande
 
 1. Le misure dei derivati (ritratti 683×1024, sprite al doppio) vanno bene sulle [catture](ca-0g-g2/)?
+
+## Decisione del proprietario
+
+2 dicembre 2026, sulla revisione della regia: «Sì, accetta». Domanda 1: misure dei derivati come consegnate. La regia ha rifatto client
+`Test` (447/447), `CareerAssets -Quick`, strumento `Test` (67/67) e `Check`, link e regole, e controllato che `main.tsx`, `hub.tsx`,
+`vite.config.ts` e `public/` non siano cambiati e che la `dist` spenta (30 file) non contenga asset delle carriere. Non ha rifatto
+`VerifyCareers` né il confronto byte per byte della build. Correzione: `git diff --check` sul commit segnalava gli spazi a fine riga dei
+tre `OFL.txt` originali, che la tabella delle verifiche dava puliti; l'eccezione è ora in `.gitattributes` (`34d8ebe`).
 
 ## Stato del lavoro
 

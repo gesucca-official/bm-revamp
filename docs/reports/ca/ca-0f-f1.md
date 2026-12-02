@@ -1,6 +1,6 @@
 # CA-0f, F1 — Motore delle carriere in Java
 
-**Esito: fatto.** `com.gsc.bm.career` legge i pacchetti (forma 2, formato 0.2, SHA-256 del file; uno non valido si registra nel log e
+**Esito: fatto e accettato il 2 dicembre 2026 ([DC16](../../ca-plan.md#decisioni)).** `com.gsc.bm.career` legge i pacchetti (forma 2, formato 0.2, SHA-256 del file; uno non valido si registra nel log e
 non si offre, il server parte comunque) e ha il motore del giro e la mappa come funzioni pure su oggetti Jackson immutabili, con la
 stessa forma JSON di `Giro` e `Account` del TS. La prova JUnit ripete tutti gli 8 casi delle tracce (550 mosse) con stato intero,
 eventi e schermata uguali dopo ogni mossa; prove proprie coprono catena senza starter, `perso`, `achievement` e `uno`. Sette mutazioni
@@ -129,3 +129,9 @@ Niente da guardare o giocare: il motore non è ancora usato dal server.
    fino a F4; se pesa, lo strumento può scrivere un file di attesi della mappa accanto alle tracce, in un blocco degli strumenti.
 3. **Tabella delle aree.** Il motore Java ora legge `tools/carriere/pacchetti` e `tracce`: un cambio lì dovrebbe far girare anche le
    prove delle carriere del server. **Raccomando:** aggiungerlo alla riga «Carriere» (fuori dal mio perimetro).
+
+## Decisione del proprietario
+
+2 dicembre 2026, sulla revisione della regia: «Sì, accetta». Domande 1, 2 e 3 come raccomandato; la riga della tabella delle aree la
+scrive la regia. La regia ha rifatto strumento `Test` (67/67) e `Check`, link e regole, letto `pom.xml` e `CareerPackages` e controllato
+che modello, servizi, API, risorse del server, regolamento e set non siano cambiati. Non ha rifatto le verifiche Maven, esclusive.
