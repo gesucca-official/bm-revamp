@@ -2,6 +2,8 @@
 // the build with the switch on (DC9 (2) and (4), DC11 (4)): with the switch off neither the code nor the files are in dist. Vite hashes and
 // emits the derivatives of client-web/career-assets/ (tools/career-assets.mjs) at their URL.
 import type {Has} from './plan.ts';
+import type {ZonaBocca} from '../../../tools/carriere/src/formato.ts';
+import {mouths} from '../../career-assets/inventory.json';
 
 const urls = import.meta.glob('../../career-assets/tutorial/**/*.webp', {eager: true, query: '?url', import: 'default'}) as Record<string, string>;
 const PREFIX = '../../career-assets/tutorial/';
@@ -13,3 +15,7 @@ export function assetUrl(path: string): string {
   return url;
 }
 export const hasAsset: Has = path => PREFIX + path in urls;
+
+type MouthMetadata = {x: number; y: number; zone: ZonaBocca; alignment: number} | {fallback: string; alignment: number | null};
+const mouthInventory: Record<string, MouthMetadata> = mouths;
+export const mouthAsset = (path: string): MouthMetadata | undefined => mouthInventory[path];

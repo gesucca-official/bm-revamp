@@ -1,16 +1,20 @@
 // CA-0g G2 (DC11 (4)): the career images are loaded per node and released when the node is left; scene and table are never on screen
-// together. The store keeps the decoded images of the node in view and the canvases of the portraits, and counts their decoded bytes
-// (RGBA, 4 bytes a pixel) for VerifyCareers: the per-screen peak must stay within 32 MiB. A missing image is logged and skipped (the
+// together. The store counts decoded images, 2D canvases, WebGL textures, RGBA drawing buffers and mesh buffers for VerifyCareers: the per-screen peak must stay within 32 MiB. A missing image is logged and skipped (the
 // generator already fails on it); a fallback used is a console warning and a line of the report, not a defect (proposal §5).
 import {assetUrl} from './assets.ts';
+import {Mesh} from './mesh.ts';
 
-export type TextureStats = {node: string | null; images: number; canvases: number; total: number; peak: number; peakNode: string | null;
-  loads: number; fallbacks: string[]};
+export type MemoryUse = {images: number; canvases: number; textures: number; drawingBuffers: number; buffers: number; contexts: number; total: number};
+export type TextureStats = MemoryUse & {node: string | null; peak: number; peakNode: string | null; peakContexts: number;
+  screens: Record<string, MemoryUse>; loads: number; fallbacks: string[]};
 
 export class TextureStore {
   private images = new Map<string, HTMLImageElement>();
   private pending = new Map<string, Promise<HTMLImageElement | null>>();
   private canvases = new Set<HTMLCanvasElement>();
+  private meshes = new Set<Mesh>();
+  private screens: Record<string, MemoryUse> = {};
+  private peakContexts = 0;
   private generation = 0;
   private node: string | null = null;
   private peak = 0;
@@ -21,6 +25,8 @@ export class TextureStore {
   /** Leaves the node in view: its images and its canvases go. */
   release() {
     this.generation++;
+    for (const mesh of this.meshes) mesh.close();
+    this.meshes.clear();
     for (const image of this.images.values()) image.src = '';
     this.images.clear();
     this.pending.clear();
@@ -60,6 +66,7 @@ export class TextureStore {
       return image;
     })();
     this.pending.set(path, loading);
+    void loading.then(() => { if (this.pending.get(path) === loading) this.pending.delete(path); });
     return loading;
   }
 
@@ -68,10 +75,36 @@ export class TextureStore {
   /** A canvas of a portrait: its pixels count while it lives. */
   hold(canvas: HTMLCanvasElement) { this.canvases.add(canvas); this.measure(); }
   drop(canvas: HTMLCanvasElement) { this.canvases.delete(canvas); canvas.width = 0; canvas.height = 0; }
-  /** Call after resizing a held canvas. */
+  makeMesh(canvas: HTMLCanvasElement): Mesh | null {
+    if (this.meshes.size >= 2) throw new Error('più di due contesti WebGL per la scena');
+    const mesh = Mesh.create(canvas);
+    if (mesh) {
+      this.meshes.add(mesh);
+      this.measure();
+    }
+    return mesh;
+  }
+
+  dropMesh(mesh: Mesh) {
+    this.meshes.delete(mesh);
+    mesh.close();
+  }
+
+  /** A strip for high-quality downsampling, live only during this upload. */
+  withScratch(size: {width: number; height: number}, paint: (canvas: HTMLCanvasElement) => void) {
+    const canvas = document.createElement('canvas');
+    canvas.width = size.width;
+    canvas.height = size.height;
+    this.hold(canvas);
+    try { paint(canvas); } finally { this.drop(canvas); }
+  }
+
+  /** Call after allocating or resizing a held resource. */
   measure() {
-    const total = this.stats().total;
-    if (total > this.peak) { this.peak = total; this.peakNode = this.node; }
+    const counts = this.memory();
+    if (counts.total > this.peak) { this.peak = counts.total; this.peakNode = this.node; }
+    this.peakContexts = Math.max(this.peakContexts, counts.contexts);
+    if (this.node && counts.total > (this.screens[this.node]?.total ?? 0)) this.screens[this.node] = counts;
   }
 
   fallback(what: string) {
@@ -80,11 +113,23 @@ export class TextureStore {
     console.warn(`Ripiego della scena: ${what}`);
   }
 
-  stats(): TextureStats {
+  private memory(): MemoryUse {
     const images = [...this.images.values()].reduce((sum, image) => sum + image.naturalWidth * image.naturalHeight * 4, 0);
     const canvases = [...this.canvases].reduce((sum, canvas) => sum + canvas.width * canvas.height * 4, 0);
-    return {node: this.node, images, canvases, total: images + canvases, peak: this.peak, peakNode: this.peakNode, loads: this.loads,
-      fallbacks: [...this.fallbacks]};
+    let textures = 0, drawingBuffers = 0, buffers = 0;
+    for (const mesh of this.meshes) {
+      const use = mesh.memory();
+      textures += use.textures;
+      drawingBuffers += use.drawingBuffers;
+      buffers += use.buffers;
+    }
+    return {images, canvases, textures, drawingBuffers, buffers, contexts: this.meshes.size,
+      total: images + canvases + textures + drawingBuffers + buffers};
+  }
+
+  stats(): TextureStats {
+    return {node: this.node, ...this.memory(), peak: this.peak, peakNode: this.peakNode,
+      peakContexts: this.peakContexts, screens: {...this.screens}, loads: this.loads, fallbacks: [...this.fallbacks]};
   }
 }
 

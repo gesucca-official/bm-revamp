@@ -1,6 +1,6 @@
 {
-  "version": 1,
-  "block": "CA-0g G2",
+  "version": 2,
+  "block": "CA-0g G4",
   "rule": "DC9 (4) e DC11 (4)-(5) del piano CA-0: asset delle carriere fuori da public/ e dalla build normale, caricati per carriera solo a interruttore acceso; derivati ridotti alla misura con cui si disegnano; font OFL nei file originali con licenza e impronta. Generato da client-web/tools/career-assets.mjs: non si scrive a mano.",
   "tool": "client-web/tools/career-assets.mjs, src/career/plan.ts; sharp 0.35.5, libvips 8.18.7, libwebp 1.6.0",
   "sizes": {
@@ -8,7 +8,9 @@
     "backgroundHeight": 1024,
     "spriteDensity": 2,
     "quality": 90,
-    "portraitCanvases": 4
+    "portraitCanvases": 4,
+    "uploadRows": 128,
+    "meshBufferBytes": 7824
   },
   "careers": {
     "prova": {
@@ -17,6 +19,9 @@
       "inheritsScene": [],
       "nodes": {
         "nodo-a": [
+          "tutorial/bocche/mara-illuminata.webp",
+          "tutorial/bocche/piera-offesa.webp",
+          "tutorial/bocche/spazienzio-serio.webp",
           "tutorial/ritratti/mara-esasperata.webp",
           "tutorial/ritratti/mara-illuminata.webp",
           "tutorial/ritratti/piera-offesa.webp",
@@ -25,6 +30,9 @@
           "tutorial/sfondi/s2-interno.webp"
         ],
         "nodo-b": [
+          "tutorial/bocche/mara-agitata.webp",
+          "tutorial/bocche/mara-sospettosa.webp",
+          "tutorial/bocche/spazienzio-fumante.webp",
           "tutorial/ritratti/mara-agitata.webp",
           "tutorial/ritratti/mara-sospettosa.webp",
           "tutorial/ritratti/spazienzio-fumante.webp",
@@ -32,11 +40,17 @@
           "tutorial/sprite/bici-mara.webp"
         ],
         "nodo-c": [
+          "tutorial/bocche/mara-agitata.webp",
+          "tutorial/bocche/spazienzio-furioso.webp",
           "tutorial/ritratti/mara-agitata.webp",
           "tutorial/ritratti/spazienzio-furioso.webp",
           "tutorial/sfondi/s2-interno.webp"
         ],
         "nodo-d": [
+          "tutorial/bocche/piera-assonnata.webp",
+          "tutorial/bocche/piera-brilla.webp",
+          "tutorial/bocche/piera-contenta.webp",
+          "tutorial/bocche/piera-offesa.webp",
           "tutorial/ritratti/piera-assonnata.webp",
           "tutorial/ritratti/piera-brilla.webp",
           "tutorial/ritratti/piera-contenta.webp",
@@ -44,17 +58,24 @@
           "tutorial/sfondi/s2-interno-disordine.webp"
         ],
         "nodo-e": [
+          "tutorial/bocche/spazienzio-quasi-calmo.webp",
+          "tutorial/bocche/spazienzio-serio.webp",
           "tutorial/ritratti/spazienzio-quasi-calmo.webp",
           "tutorial/ritratti/spazienzio-serio.webp",
           "tutorial/sfondi/s2-interno-disordine.webp"
         ],
         "nodo-f": [
+          "tutorial/bocche/spazienzio-quasi-calmo.webp",
+          "tutorial/bocche/spazienzio-soddisfatto.webp",
           "tutorial/ritratti/spazienzio-quasi-calmo.webp",
           "tutorial/ritratti/spazienzio-soddisfatto.webp",
           "tutorial/sfondi/s1-esterno-insegna-spenta.webp",
           "tutorial/sprite/grappino-russa.webp"
         ],
         "nodo-g": [
+          "tutorial/bocche/mara-sospettosa.webp",
+          "tutorial/bocche/piera-contenta.webp",
+          "tutorial/bocche/spazienzio-soddisfatto.webp",
           "tutorial/ritratti/mara-sospettosa.webp",
           "tutorial/ritratti/piera-contenta.webp",
           "tutorial/ritratti/spazienzio-soddisfatto.webp",
@@ -62,6 +83,9 @@
           "tutorial/sprite/grappino-seduto.webp"
         ],
         "nodo-h": [
+          "tutorial/bocche/mara-agitata.webp",
+          "tutorial/bocche/mara-contenta.webp",
+          "tutorial/bocche/spazienzio-fumante.webp",
           "tutorial/ritratti/mara-agitata.webp",
           "tutorial/ritratti/mara-contenta.webp",
           "tutorial/ritratti/spazienzio-fumante.webp",
@@ -69,6 +93,40 @@
           "tutorial/sprite/bici-mara.webp",
           "tutorial/sprite/grappino-seduto.webp"
         ]
+      },
+      "mesh": {
+        "nodo-a": {
+          "contexts": 2,
+          "textures": 2
+        },
+        "nodo-b": {
+          "contexts": 1,
+          "textures": 2
+        },
+        "nodo-c": {
+          "contexts": 1,
+          "textures": 2
+        },
+        "nodo-d": {
+          "contexts": 1,
+          "textures": 2
+        },
+        "nodo-e": {
+          "contexts": 1,
+          "textures": 2
+        },
+        "nodo-f": {
+          "contexts": 1,
+          "textures": 2
+        },
+        "nodo-g": {
+          "contexts": 1,
+          "textures": 2
+        },
+        "nodo-h": {
+          "contexts": 1,
+          "textures": 2
+        }
       }
     }
   },
@@ -424,6 +482,227 @@
       "author": "imagegen, illustrazioni del tutorial delle carriere approvate dal proprietario (registro in docs/design/carriere/asset/tutorial/registro.md)",
       "license": "Diritti riservati del progetto",
       "modifications": "ridotto a 349x349 (lanczos3, alfa premoltiplicato), WebP qualità 90, alfa 100, effort 6, smartSubsample; metadati rimossi"
+    },
+    {
+      "file": "tutorial/bocche/mara-agitata.webp",
+      "kind": "mouth",
+      "portrait": "tutorial/ritratti/mara-agitata.webp",
+      "source": "docs/design/carriere/asset/tutorial/ritratti/mara-agitata-bocca.webp",
+      "sourceSha256": "d7516d1b838d59e3123682319bb5fae371c55369d64261326c6056843291b966",
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "width": 202,
+      "height": 164,
+      "bytes": 36734,
+      "decodedBytes": 132512,
+      "sha256": "798dce79f329212ad70154fffbb4378010b5e3444bbbdac7d8cd6fe0ad13e634",
+      "author": "imagegen, bocca approvata dal proprietario (registro in docs/design/carriere/asset/tutorial/registro.md)",
+      "license": "Diritti riservati del progetto",
+      "modifications": "ritaglio del solo colore della bocca, allineamento sulla griglia 128×192, ellisse sfumata e maschera erosa di 2 px; WebP senza perdita"
+    },
+    {
+      "file": "tutorial/bocche/mara-contenta.webp",
+      "kind": "mouth",
+      "portrait": "tutorial/ritratti/mara-contenta.webp",
+      "source": "docs/design/carriere/asset/tutorial/ritratti/mara-contenta-bocca.webp",
+      "sourceSha256": "fb97715fa621e8aceb7f34c77708e86b3ee9708609451c23d6c7b3ac7818dbd2",
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "width": 186,
+      "height": 163,
+      "bytes": 35546,
+      "decodedBytes": 121272,
+      "sha256": "cd8cf2a0de16f3e47f6d79be5d84fe10e1e0e5a5172a9c2be9b00e45ef384703",
+      "author": "imagegen, bocca approvata dal proprietario (registro in docs/design/carriere/asset/tutorial/registro.md)",
+      "license": "Diritti riservati del progetto",
+      "modifications": "ritaglio del solo colore della bocca, allineamento sulla griglia 128×192, ellisse sfumata e maschera erosa di 2 px; WebP senza perdita"
+    },
+    {
+      "file": "tutorial/bocche/mara-illuminata.webp",
+      "kind": "mouth",
+      "portrait": "tutorial/ritratti/mara-illuminata.webp",
+      "source": "docs/design/carriere/asset/tutorial/ritratti/mara-illuminata-bocca.webp",
+      "sourceSha256": "e6c4f3c77c87555b6001fb055ca784100a03ce9bb61711fc595516d9cc068b96",
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "width": 149,
+      "height": 164,
+      "bytes": 27672,
+      "decodedBytes": 97744,
+      "sha256": "43067a2d12e7e8cc5f18abfb5d476997cb22ada6dc96a157d0199ca6536f7e7a",
+      "author": "imagegen, bocca approvata dal proprietario (registro in docs/design/carriere/asset/tutorial/registro.md)",
+      "license": "Diritti riservati del progetto",
+      "modifications": "ritaglio del solo colore della bocca, allineamento sulla griglia 128×192, ellisse sfumata e maschera erosa di 2 px; WebP senza perdita"
+    },
+    {
+      "file": "tutorial/bocche/mara-sospettosa.webp",
+      "kind": "mouth",
+      "portrait": "tutorial/ritratti/mara-sospettosa.webp",
+      "source": "docs/design/carriere/asset/tutorial/ritratti/mara-sospettosa-bocca.webp",
+      "sourceSha256": "a0c8fb4240e34e3f1ed87d138f1c32226a3323721fc8f6284a9bb1a71131eff5",
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "width": 73,
+      "height": 65,
+      "bytes": 5844,
+      "decodedBytes": 18980,
+      "sha256": "d5fbfc86626aea98a1d65cf171efdc33b71a220ebe4081da4d5860a5f250aa6c",
+      "author": "imagegen, bocca approvata dal proprietario (registro in docs/design/carriere/asset/tutorial/registro.md)",
+      "license": "Diritti riservati del progetto",
+      "modifications": "ritaglio del solo colore della bocca, allineamento sulla griglia 128×192, ellisse sfumata e maschera erosa di 2 px; WebP senza perdita"
+    },
+    {
+      "file": "tutorial/bocche/piera-assonnata.webp",
+      "kind": "mouth",
+      "portrait": "tutorial/ritratti/piera-assonnata.webp",
+      "source": "docs/design/carriere/asset/tutorial/ritratti/piera-assonnata-bocca.webp",
+      "sourceSha256": "7a8421c7ba4c322004c27391f441ef9d0c5896b5d8447ef1bdcf6c8948c50a23",
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "width": 171,
+      "height": 171,
+      "bytes": 28062,
+      "decodedBytes": 116964,
+      "sha256": "116178a7ab06c29881276db325dacbaeb1e95ed6e5c3c69516fe64da6377d3d7",
+      "author": "imagegen, bocca approvata dal proprietario (registro in docs/design/carriere/asset/tutorial/registro.md)",
+      "license": "Diritti riservati del progetto",
+      "modifications": "ritaglio del solo colore della bocca, allineamento sulla griglia 128×192, ellisse sfumata e maschera erosa di 2 px; WebP senza perdita"
+    },
+    {
+      "file": "tutorial/bocche/piera-brilla.webp",
+      "kind": "mouth",
+      "portrait": "tutorial/ritratti/piera-brilla.webp",
+      "source": "docs/design/carriere/asset/tutorial/ritratti/piera-brilla-bocca.webp",
+      "sourceSha256": "0bffb3a246eeab73e390ebee5d2fcc15436b1bed4857b4653c4fd8ec63df6c25",
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "width": 156,
+      "height": 164,
+      "bytes": 26340,
+      "decodedBytes": 102336,
+      "sha256": "4954a9c2036ed830e117fe91524edffad5cd09adb59ad5b7d8049727915c7367",
+      "author": "imagegen, bocca approvata dal proprietario (registro in docs/design/carriere/asset/tutorial/registro.md)",
+      "license": "Diritti riservati del progetto",
+      "modifications": "ritaglio del solo colore della bocca, allineamento sulla griglia 128×192, ellisse sfumata e maschera erosa di 2 px; WebP senza perdita"
+    },
+    {
+      "file": "tutorial/bocche/piera-contenta.webp",
+      "kind": "mouth",
+      "portrait": "tutorial/ritratti/piera-contenta.webp",
+      "source": "docs/design/carriere/asset/tutorial/ritratti/piera-contenta-bocca.webp",
+      "sourceSha256": "b593a9d5a4a2742b3968972be5dca39e081e3f8de5169ca8aaaca750935371e8",
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "width": 103,
+      "height": 111,
+      "bytes": 14004,
+      "decodedBytes": 45732,
+      "sha256": "6aa44428ca95ecdf3e85e1eae75e20dc0a30a337e6b1717746a9abf5771cc754",
+      "author": "imagegen, bocca approvata dal proprietario (registro in docs/design/carriere/asset/tutorial/registro.md)",
+      "license": "Diritti riservati del progetto",
+      "modifications": "ritaglio del solo colore della bocca, allineamento sulla griglia 128×192, ellisse sfumata e maschera erosa di 2 px; WebP senza perdita"
+    },
+    {
+      "file": "tutorial/bocche/piera-offesa.webp",
+      "kind": "mouth",
+      "portrait": "tutorial/ritratti/piera-offesa.webp",
+      "source": "docs/design/carriere/asset/tutorial/ritratti/piera-offesa-bocca.webp",
+      "sourceSha256": "aedb40565663e963cc29bf6bfee998d33918dd3689d007923ac17a0d9e0478e8",
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "width": 110,
+      "height": 134,
+      "bytes": 15916,
+      "decodedBytes": 58960,
+      "sha256": "e3203d606363374a979101e2f85cb775678f4dbc3d13848b605bf09acd0cd159",
+      "author": "imagegen, bocca approvata dal proprietario (registro in docs/design/carriere/asset/tutorial/registro.md)",
+      "license": "Diritti riservati del progetto",
+      "modifications": "ritaglio del solo colore della bocca, allineamento sulla griglia 128×192, ellisse sfumata e maschera erosa di 2 px; WebP senza perdita"
+    },
+    {
+      "file": "tutorial/bocche/spazienzio-fumante.webp",
+      "kind": "mouth",
+      "portrait": "tutorial/ritratti/spazienzio-fumante.webp",
+      "source": "docs/design/carriere/asset/tutorial/ritratti/spazienzio-fumante-bocca.webp",
+      "sourceSha256": "2bd0638c47bef11163fd6f867a83a891d03cb73bb351f3dfc73916256e8bf046",
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "width": 171,
+      "height": 134,
+      "bytes": 30068,
+      "decodedBytes": 91656,
+      "sha256": "3baa86dd4ba0d5925846d9a53dfdd4b5a302434fe8dca839c671925fd3333a02",
+      "author": "imagegen, bocca approvata dal proprietario (registro in docs/design/carriere/asset/tutorial/registro.md)",
+      "license": "Diritti riservati del progetto",
+      "modifications": "ritaglio del solo colore della bocca, allineamento sulla griglia 128×192, ellisse sfumata e maschera erosa di 2 px; WebP senza perdita"
+    },
+    {
+      "file": "tutorial/bocche/spazienzio-furioso.webp",
+      "kind": "mouth",
+      "portrait": "tutorial/ritratti/spazienzio-furioso.webp",
+      "source": "docs/design/carriere/asset/tutorial/ritratti/spazienzio-furioso-bocca.webp",
+      "sourceSha256": "a077c2ca5e29fe5acfedff1993e56dc3950790a94205eec8d43a24528b345b81",
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "width": 231,
+      "height": 224,
+      "bytes": 70848,
+      "decodedBytes": 206976,
+      "sha256": "a48c7c970a0969090563cbbae423bfba5a10541941e2d9002ab472f33b400523",
+      "author": "imagegen, bocca approvata dal proprietario (registro in docs/design/carriere/asset/tutorial/registro.md)",
+      "license": "Diritti riservati del progetto",
+      "modifications": "ritaglio del solo colore della bocca, allineamento sulla griglia 128×192, ellisse sfumata e maschera erosa di 2 px; WebP senza perdita"
+    },
+    {
+      "file": "tutorial/bocche/spazienzio-quasi-calmo.webp",
+      "kind": "mouth",
+      "portrait": "tutorial/ritratti/spazienzio-quasi-calmo.webp",
+      "source": "docs/design/carriere/asset/tutorial/ritratti/spazienzio-quasi-calmo-bocca.webp",
+      "sourceSha256": "c875e3155dc625397feb8786b2d91d170dcbd6d87abcefbc121e174f357e9327",
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "width": 104,
+      "height": 43,
+      "bytes": 5788,
+      "decodedBytes": 17888,
+      "sha256": "53bd387084dcda5687daee44c970407b8ae877b8fae8ff85cd80ab5756124599",
+      "author": "imagegen, bocca approvata dal proprietario (registro in docs/design/carriere/asset/tutorial/registro.md)",
+      "license": "Diritti riservati del progetto",
+      "modifications": "ritaglio del solo colore della bocca, allineamento sulla griglia 128×192, ellisse sfumata e maschera erosa di 2 px; WebP senza perdita"
+    },
+    {
+      "file": "tutorial/bocche/spazienzio-serio.webp",
+      "kind": "mouth",
+      "portrait": "tutorial/ritratti/spazienzio-serio.webp",
+      "source": "docs/design/carriere/asset/tutorial/ritratti/spazienzio-serio-bocca.webp",
+      "sourceSha256": "f0d5abe5df7ced2c61278383abc6f848e777c19007fa19e32e106bc7ca57a154",
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "width": 149,
+      "height": 119,
+      "bytes": 21082,
+      "decodedBytes": 70924,
+      "sha256": "8883d0ac3b00f8b2f0a1b03afffcd0f7582c46cecdfff8182caa5c69fc81c7b0",
+      "author": "imagegen, bocca approvata dal proprietario (registro in docs/design/carriere/asset/tutorial/registro.md)",
+      "license": "Diritti riservati del progetto",
+      "modifications": "ritaglio del solo colore della bocca, allineamento sulla griglia 128×192, ellisse sfumata e maschera erosa di 2 px; WebP senza perdita"
+    },
+    {
+      "file": "tutorial/bocche/spazienzio-soddisfatto.webp",
+      "kind": "mouth",
+      "portrait": "tutorial/ritratti/spazienzio-soddisfatto.webp",
+      "source": "docs/design/carriere/asset/tutorial/ritratti/spazienzio-soddisfatto-bocca.webp",
+      "sourceSha256": "9819df92a4d9f36fbbd8148efc6f092fc5ccd257ded62f08fb79d2e44b7626a0",
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "width": 164,
+      "height": 178,
+      "bytes": 34662,
+      "decodedBytes": 116768,
+      "sha256": "aa965d4c7e1db79ca93e45a2cd10fd8fcd15e25c8719cb2754697a7dd3da926b",
+      "author": "imagegen, bocca approvata dal proprietario (registro in docs/design/carriere/asset/tutorial/registro.md)",
+      "license": "Diritti riservati del progetto",
+      "modifications": "ritaglio del solo colore della bocca, allineamento sulla griglia 128×192, ellisse sfumata e maschera erosa di 2 px; WebP senza perdita"
     }
   ],
   "fonts": [
@@ -475,5 +754,150 @@
       "modifications": "nessuna: file originale, senza sottoinsiemi (nomi riservati OFL)",
       "use": "cartoncini e post-it della bacheca (G5); non ancora usato"
     }
-  ]
+  ],
+  "mouths": {
+    "bocche/mara-agitata.webp": {
+      "x": 337,
+      "y": 257,
+      "zone": {
+        "u": 0.640625,
+        "v": 0.33072916666666663,
+        "ru": 0.14591929320049757,
+        "rv": 0.07886528970693205
+      },
+      "alignment": 0.0007613891121356965
+    },
+    "bocche/mara-contenta.webp": {
+      "x": 324,
+      "y": 263,
+      "zone": {
+        "u": 0.609375,
+        "v": 0.3359375,
+        "ru": 0.13487074974445776,
+        "rv": 0.078865289706932
+      },
+      "alignment": 0
+    },
+    "bocche/mara-illuminata.webp": {
+      "x": 350,
+      "y": 257,
+      "zone": {
+        "u": 0.62109375,
+        "v": 0.33072916666666663,
+        "ru": 0.10724939110435826,
+        "rv": 0.07886528970693205
+      },
+      "alignment": 0
+    },
+    "bocche/mara-sospettosa.webp": {
+      "x": 410,
+      "y": 288,
+      "zone": {
+        "u": 0.65234375,
+        "v": 0.3125,
+        "ru": 0.05200667382415922,
+        "rv": 0.030988268064092904
+      },
+      "alignment": 0
+    },
+    "bocche/piera-assonnata.webp": {
+      "x": 283,
+      "y": 192,
+      "zone": {
+        "u": 0.5390625,
+        "v": 0.2708333333333333,
+        "ru": 0.12382220628841796,
+        "rv": 0.08254813752561195
+      },
+      "alignment": 0.003074849416621035
+    },
+    "bocche/piera-brilla.webp": {
+      "x": 328,
+      "y": 193,
+      "zone": {
+        "u": 0.59375,
+        "v": 0.2682291666666667,
+        "ru": 0.11277366283237815,
+        "rv": 0.07886528970693203
+      },
+      "alignment": 0.0003369697990817573
+    },
+    "bocche/piera-contenta.webp": {
+      "x": 325,
+      "y": 228,
+      "zone": {
+        "u": 0.55078125,
+        "v": 0.27604166666666663,
+        "ru": 0.07410376073623884,
+        "rv": 0.053085354976172484
+      },
+      "alignment": 0
+    },
+    "bocche/piera-offesa.webp": {
+      "x": 335,
+      "y": 192,
+      "zone": {
+        "u": 0.5703125,
+        "v": 0.25260416666666663,
+        "ru": 0.07962803246425874,
+        "rv": 0.06413389843221229
+      },
+      "alignment": 0
+    },
+    "bocche/spazienzio-fumante.webp": {
+      "x": 235,
+      "y": 224,
+      "zone": {
+        "u": 0.46875,
+        "v": 0.28385416666666663,
+        "ru": 0.12382220628841796,
+        "rv": 0.06413389843221229
+      },
+      "alignment": 0.00037897928246589187
+    },
+    "bocche/spazienzio-furioso.webp": {
+      "x": 200,
+      "y": 318,
+      "zone": {
+        "u": 0.4609375,
+        "v": 0.41927083333333337,
+        "ru": 0.1680163801125772,
+        "rv": 0.1083280722563715
+      },
+      "alignment": 0
+    },
+    "bocche/spazienzio-quasi-calmo.webp": {
+      "x": 250,
+      "y": 232,
+      "zone": {
+        "u": 0.44140625,
+        "v": 0.24739583333333331,
+        "ru": 0.07410376073623884,
+        "rv": 0.01993972460805308
+      },
+      "alignment": 0
+    },
+    "bocche/spazienzio-serio.webp": {
+      "x": 265,
+      "y": 269,
+      "zone": {
+        "u": 0.49609375,
+        "v": 0.3203125,
+        "ru": 0.10724939110435826,
+        "rv": 0.0567682027948524
+      },
+      "alignment": 0.00008421761832575375
+    },
+    "bocche/spazienzio-soddisfatto.webp": {
+      "x": 236,
+      "y": 197,
+      "zone": {
+        "u": 0.46484375,
+        "v": 0.2786458333333333,
+        "ru": 0.11829793456039805,
+        "rv": 0.08623098534429191
+      },
+      "alignment": 0.0004631969007916456
+    }
+  }
 }

@@ -17,7 +17,7 @@ verifiche si scelgono dalla [tabella delle aree](aree-protette.md).
 > - **In attesa:** la chiusura di SB-33, in corso su un'altra macchina su una build senza F2: fino ad allora **niente push** da qui e F3 non parte
 >   ([DC19](#decisioni)). Dopo l'unione dei due rami: jar, `Test`, `TestServerContext` e manifest sullo stato comune. Nessun esecutore in corso.
 > - **Prossimo:** CA-0g: proposta decisa ([DC9](#decisioni), [DC11](#decisioni)), G0, G1 e G2 accettate ([DC10](#decisioni),
->   [DC13](#decisioni), [DC15](#decisioni)), G3 accettata ([DC18](#decisioni)); prossima G4. CA-0f: proposta decisa ([DC12](#decisioni)), F0 e F1 accettate
+>   [DC13](#decisioni), [DC15](#decisioni)), G3 accettata ([DC18](#decisioni)); G4 consegnata, in attesa del [giudizio dal vivo](reports/ca/ca-0g-g4.md). CA-0f: proposta decisa ([DC12](#decisioni)), F0 e F1 accettate
 >   ([DC14](#decisioni), [DC16](#decisioni)), F2 accettata ([DC19](#decisioni)); prossima F3, dopo SB-33; fasi
 >   F0 → F1 → F2 → F3 → F5 → F4 → F6; prima di F3 si avvisa la regia del Set Base (regolamento 2.5 e Set Base 1.0.6). La proposta di
 >   EC-1 e DE-1a possono partire. Verifiche esclusive (Maven, jar, porte, Playwright, banco) una alla volta sul portatile, mai durante
@@ -60,7 +60,7 @@ contro computer, progressi e achievement salvati lato server. Il tutorial vero �
 | [CA-0d](#ca-0d--pacchetto-delle-carriere) | Pacchetto JSON con versione e impronte, controllato come `check-rules.py` controlla le carte | dopo CA-0c | diretto | **Chiuso** il 21 novembre 2026 ([rapporto](reports/ca/ca-0d.md)) |
 | [CA-0e](#ca-0e--modificatori-di-incontro) | Modificatori di incontro nel regolamento, con la precedenza di R00 | dopo SB-28 | con proposta | Proposta decisa ([DC5](#decisioni)); **Chiuso** il 26 novembre 2026 ([rapporto](reports/ca/ca-0e.md), [DC8](#decisioni)) |
 | [CA-0f](#ca-0f--motore-delle-carriere-lato-server) | Motore lato server: progressi, segni, achievement, ricompense protette dal farming | dopo SB-30 ed EC-0 | con proposta, poi a fasi | Proposta decisa il 1 dicembre 2026 ([rapporto](reports/ca/ca-0f.md), [DC12](#decisioni)); F0 accettata ([rapporto](reports/ca/ca-0f-f0.md), [DC14](#decisioni)); F1 accettata ([rapporto](reports/ca/ca-0f-f1.md), [DC16](#decisioni)); F2 accettata ([rapporto](reports/ca/ca-0f-f2.md), [DC19](#decisioni)); prossima F3 |
-| [CA-0g](#ca-0g--client-delle-carriere) | Scena di dialogo e bacheca nella shell React, banco della fluidità nel client | dopo C5 | con proposta, poi a fasi | Proposta decisa il 30 novembre 2026 ([rapporto](reports/ca/ca-0g.md), [DC9](#decisioni)); G0 accettata ([rapporto](reports/ca/ca-0g-g0.md), [DC10](#decisioni)); G1 accettata ([rapporto](reports/ca/ca-0g-g1.md), [DC13](#decisioni)); G2 accettata ([rapporto](reports/ca/ca-0g-g2.md), [DC15](#decisioni)); G3 accettata ([rapporto](reports/ca/ca-0g-g3.md), [DC18](#decisioni)); prossima G4 |
+| [CA-0g](#ca-0g--client-delle-carriere) | Scena di dialogo e bacheca nella shell React, banco della fluidità nel client | dopo C5 | con proposta, poi a fasi | Proposta decisa il 30 novembre 2026 ([rapporto](reports/ca/ca-0g.md), [DC9](#decisioni)); G0 accettata ([rapporto](reports/ca/ca-0g-g0.md), [DC10](#decisioni)); G1 accettata ([rapporto](reports/ca/ca-0g-g1.md), [DC13](#decisioni)); G2 accettata ([rapporto](reports/ca/ca-0g-g2.md), [DC15](#decisioni)); G3 accettata ([rapporto](reports/ca/ca-0g-g3.md), [DC18](#decisioni)); G4 consegnata, in attesa del giudizio dal vivo ([rapporto](reports/ca/ca-0g-g4.md), [DC20](#decisioni)) |
 
 ### CA-0b — Formato delle carriere 0.1
 
@@ -147,7 +147,9 @@ conformità della «prova» in `tools/carriere/tracce/`. **G1** fatta e accettat
 normale identica. **G2** accettata il 2 dicembre 2026 ([rapporto](reports/ca/ca-0g-g2.md), [DC15](#decisioni)): la «prova» nella scena
 vera con immagini e Russo One, picco di texture 30,01 MiB su 32. **G3** accettata
 il 2 dicembre 2026 ([rapporto](reports/ca/ca-0g-g3.md), [DC18](#decisioni)): `CareerBench`, zero difetti visibili sulla prima scena della «prova», difetto di
-prova rilevato. **Prossimo:** G4.
+prova rilevato. **G4** consegnata il 2 dicembre 2026. Ritratti animati nella «prova», picco statico 30,74 MiB su 32.
+Dopo il raccordo di [DC20](#decisioni), due giri validi a zero difetti visibili e 12/12 iniezioni rilevate.
+In attesa del giudizio dal vivo. [Rapporto e catture](reports/ca/ca-0g-g4.md)
 
 ### CA-0f — Motore delle carriere lato server
 

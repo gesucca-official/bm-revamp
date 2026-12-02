@@ -1,4 +1,4 @@
-// CA-0g G2, VerifyCareers: the «prova» with the real scene in Edge, at 1366x768, 844x390 and 390x844 (BM_MEASURES to change them), as a guest
+// CA-0g G2–G4, VerifyCareers: the «prova» with the real scene in Edge, at 1366x768, 844x390 and 390x844 (BM_MEASURES to change them), as a guest
 // and with no game server. It serves dist (built with -Careers by run.ps1) with its own `vite preview` on BM_PORT (default 4321), plays the
 // second conformity trace of G0 (all eight nodes, both endings) through the visible controls, and checks on the way the scene measures
 // (window of two lines, portrait heights, two on stage), the texture peak per screen (32 MiB, DC11 (4)), that leaving a node releases its
@@ -23,6 +23,192 @@ const MiB = 1024 * 1024, CEILING = 32 * MiB;
 const PANEL_VIEWS = new Set(['fine', 'scelta', 'partita', 'catena', 'sconfitta']);
 // Captures for the owner: the first line of node A (Piera alone), a cut of node A (two on stage), node B with the bike, node F at night.
 const CAPTURES = {'nodo-a': 'a-piera', 'nodo-b': 'b-bici', 'nodo-f': 'f-vicolo'};
+
+const stillVisible = el => [...el.querySelectorAll('canvas, img')].some(child =>
+  getComputedStyle(child).visibility === 'visible' && (child.tagName === 'CANVAS' ? child.width > 0 : child.naturalWidth > 0));
+
+async function openTrial(page) {
+  await page.goto(`${base}/#/carriera/prova`);
+  await page.getByRole('button', {name: trial.nodi[0].titolo, exact: true}).first().click();
+  await page.locator('.career-stage[data-ready=yes]').waitFor();
+}
+
+async function captureExpression(page, advance, label, result, check) {
+  const button = name => page.getByRole('button', {name, exact: true}).first();
+  const gotoNode = async index => {
+    await button(trial.nodi[index].titolo).click();
+    await page.locator('.career-stage[data-ready=yes]').waitFor();
+  };
+  const until = async wanted => {
+    for (let attempt = 0; attempt < 40 && !await wanted.isVisible(); attempt++) await advance();
+    await wanted.waitFor();
+  };
+  const mara = button('con Mara');
+  await until(mara);
+  await mara.click();
+  await gotoNode(1);
+  const win = button('Vinci');
+  await until(win);
+  await win.click();
+  await gotoNode(3);
+
+  const portrait = page.locator('[data-testid=career-portrait][data-who=piera]');
+  const before = portrait.and(page.locator('[data-src="piera-contenta.webp"][data-moving=no]'));
+  await before.waitFor();
+  const photo = async (moment, data) => {
+    const file = `${label}-nodo-d-${moment}.jpg`;
+    if (data) await writeFile(join(out, file), Buffer.from(data, 'base64'));
+    else await page.screenshot({path: join(out, file), type: 'jpeg', quality: 68});
+    result.captures.push(file);
+  };
+  await photo('prima');
+
+  const session = await page.context().newCDPSession(page);
+  const frames = [];
+  session.on('Page.screencastFrame', frame => {
+    frames.push({data: frame.data, time: frame.metadata.timestamp * 1000});
+    session.send('Page.screencastFrameAck', {sessionId: frame.sessionId}).catch(() => {});
+  });
+  let samples;
+  try {
+    await session.send('Page.startScreencast', {format: 'jpeg', quality: 68, everyNthFrame: 1});
+    await page.evaluate(() => {
+      window.__careerExpressionFrames = [];
+      const sample = now => {
+        const portrait = document.querySelector('[data-testid=career-portrait][data-who=piera]');
+        if (portrait?.dataset.src === 'piera-brilla.webp') {
+          const fade = Number(portrait.dataset.fade);
+          window.__careerExpressionFrames.push({fade, time: performance.timeOrigin + now});
+          if (fade === 1) return;
+        }
+        requestAnimationFrame(sample);
+      };
+      requestAnimationFrame(sample);
+    });
+    const after = portrait.and(page.locator('[data-src="piera-brilla.webp"]'));
+    await until(after);
+    await after.and(page.locator('[data-fade="1.000"]')).waitFor();
+    samples = await page.evaluate(() => window.__careerExpressionFrames);
+    await session.send('Page.stopScreencast');
+  } finally { await session.detach(); }
+
+  const candidates = samples.filter(sample => sample.fade >= 0.3 && sample.fade <= 0.7)
+    .map(sample => {
+      const closest = frames.reduce((best, frame) => !best || Math.abs(frame.time - sample.time) < Math.abs(best.time - sample.time) ? frame : best, null);
+      return {sample, closest, distance: closest ? Math.abs(closest.time - sample.time) : Infinity};
+    }).filter(item => item.distance <= 25);
+  candidates.sort((a, b) => Math.abs(a.sample.fade - 0.5) - Math.abs(b.sample.fade - 0.5) || a.distance - b.distance);
+  const middle = candidates[0];
+  check(middle, 'node D: captured a frame during the dissolve');
+  await photo('durante', middle.closest.data);
+  await photo('dopo');
+  result.expressionCapture = {fade: middle.sample.fade, distanceMs: middle.distance};
+}
+
+async function motionChecks(browser, width, height, result, check) {
+  const viewport = {width, height};
+  const label = `${width}x${height}`;
+  const capture = width === 1366 || width === 390;
+  const page = await browser.newPage({viewport});
+  const first = who => page.locator(`[data-testid=career-portrait][data-who=${who}]`);
+  const waitMouth = (who, mouth, timeout = 10000) => page.waitForFunction(({who, mouth}) => {
+    const portrait = document.querySelector(`[data-testid=career-portrait][data-who=${who}]`);
+    return portrait?.dataset.mouth === mouth && Number(getComputedStyle(portrait).opacity) > 0.94;
+  }, {who, mouth}, {timeout});
+  const frame = async name => {
+    if (!capture) return;
+    const file = `${label}-${name}.jpg`;
+    await page.screenshot({path: join(out, file), type: 'jpeg', quality: 68});
+    result.captures.push(file);
+  };
+  const advance = async () => {
+    if (await page.locator('.career-next.cut').count()) await page.waitForTimeout(750);
+    await page.getByRole('button', {name: 'Avanti', exact: true}).click();
+  };
+  try {
+    await openTrial(page);
+    await page.locator('.career-next.cut').waitFor();
+    await waitMouth('piera', 'closed');
+    const listener = page.getByTestId('career-portrait-reacts');
+    await listener.waitFor();
+    check(await first('piera').getAttribute('data-mode') === 'maglia', 'Piera uses the mesh');
+    check(await first('piera').getAttribute('data-tempo') === '0.3', 'Piera uses her cast clock');
+    check(await listener.getAttribute('data-mouth') === 'closed', 'the listener is silent at the cut');
+    await frame('piera-ferma');
+    await page.waitForTimeout(500);
+    await frame('due-in-scena');
+    let opens = false;
+    for (let i = 0; i < 4 && !opens; i++) {
+      await advance();
+      opens = await waitMouth('piera', 'open', 1350).then(() => true, () => false);
+    }
+    check(opens, 'Piera opens her mouth while reading');
+
+    check(await listener.getAttribute('data-mouth') === 'closed', 'Piera speaks while the other portrait is silent');
+    await frame('piera-aperta');
+    for (const who of ['mara', 'spazienzio']) {
+      for (let i = 0; i < 40 && !await first(who).count(); i++) await advance();
+      await waitMouth(who, 'open');
+      check(await first(who).getAttribute('data-mode') === 'maglia', `${who} uses the mesh while speaking`);
+      await frame(`${who}-aperta`);
+      await waitMouth(who, 'closed');
+      await frame(`${who}-ferma`);
+    }
+    const triggered = await first('spazienzio').locator('canvas').evaluate(canvas => {
+      const ext = canvas.getContext('webgl')?.getExtension('WEBGL_lose_context');
+      ext?.loseContext();
+      return !!ext;
+    });
+    check(triggered, 'WebGL context loss can be induced');
+    await page.waitForFunction(() => document.querySelector('[data-testid=career-portrait]')?.dataset.mode === 'still');
+    check(await first('spazienzio').evaluate(stillVisible), 'a decoded portrait remains visible on context loss');
+    check((await page.evaluate(() => window.__bmCareerTextures())).contexts === 0, 'context loss releases the mesh');
+    if (capture) await captureExpression(page, advance, label, result, check);
+  } finally { await page.close(); }
+
+  const highDpr = await browser.newPage({viewport, deviceScaleFactor: 2});
+  try {
+    await openTrial(highDpr);
+    await highDpr.getByTestId('career-portrait-reacts').waitFor();
+    await highDpr.waitForFunction(() => window.__bmCareerTextures().contexts === 2);
+    result.dpr2 = await highDpr.evaluate(() => window.__bmCareerTextures());
+    check(result.dpr2.peak > 0 && result.dpr2.peak <= CEILING, 'DPR 2: two portraits stay within 32 MiB');
+  } finally { await highDpr.close(); }
+
+  for (const mode of ['reduced', 'no-webgl']) {
+    const isolated = await browser.newPage({viewport, reducedMotion: mode === 'reduced' ? 'reduce' : 'no-preference'});
+    try {
+      if (mode === 'no-webgl') await isolated.addInitScript(() => {
+        const getContext = HTMLCanvasElement.prototype.getContext;
+        HTMLCanvasElement.prototype.getContext = function(type, ...args) {
+          return /^webgl/.test(type) ? null : getContext.call(this, type, ...args);
+        };
+      });
+      else await isolated.addInitScript(() => {
+        window.__careerDraws = 0;
+        const drawElements = WebGLRenderingContext.prototype.drawElements;
+        WebGLRenderingContext.prototype.drawElements = function(...args) {
+          window.__careerDraws++;
+          return drawElements.apply(this, args);
+        };
+      });
+      await openTrial(isolated);
+      const frozen = isolated.locator('[data-testid=career-portrait][data-mode=still]');
+      await frozen.waitFor();
+      check(await frozen.evaluate(stillVisible), `${mode}: the still portrait is visible`);
+      check(await frozen.getAttribute('data-mouth') === 'closed', `${mode}: the mouth stays still`);
+      const number = await isolated.evaluate(() => window.__bmCareerTextures().contexts);
+      check(number === 0, `${mode}: no live WebGL contexts`);
+      if (mode === 'reduced') {
+        const transform = await frozen.evaluate(el => el.style.transform);
+        await isolated.waitForTimeout(200);
+        check(await frozen.evaluate((el, before) => el.dataset.moving === 'no' && el.style.transform === before, transform),
+          'reduced motion: no geometry animation');
+        check(await isolated.evaluate(() => window.__careerDraws) === 0, 'reduced motion: no WebGL draw loop');
+      }
+    } finally { await isolated.close(); }
+  }
+}
 
 await mkdir(out, {recursive: true});
 const preview = spawn(process.execPath, ['node_modules/vite/bin/vite.js', 'preview', '--port', String(port), '--strictPort'],
@@ -50,7 +236,7 @@ try {
       if (message.type() === 'warning' && /Ripiego/.test(message.text())) warnings.push(message.text());
     });
     page.on('request', request => { if (/^\/(rest|ws)\//.test(new URL(request.url()).pathname)) serverRequests.push(request.url()); });
-    const result = {checks: 0, steps: 0, geometry: [], peak: 0, peakNode: null, released: [], fallbacks: [], captures: []};
+    const result = {checks: 0, steps: 0, geometry: [], peak: 0, peakNode: null, peakContexts: 0, screens: {}, released: [], fallbacks: [], captures: []};
     const check = (ok, message) => { result.checks++; assert.ok(ok, `${label}: ${message}`); };
     try {
       await page.goto(`${base}/#/carriera/prova`);
@@ -119,8 +305,17 @@ try {
         await page.screenshot({path: join(out, file), type: 'jpeg', quality: 72});
         result.captures.push(file);
       };
-      const step = () => stage.getAttribute('data-step').catch(() => null);
-      const view = () => stage.getAttribute('data-view').catch(() => 'mappa');
+      const stageAttribute = name => page.evaluate(name => document.querySelector('.career-stage')?.getAttribute(name) ?? null, name);
+      const step = () => stageAttribute('data-step');
+      const view = async () => (await stageAttribute('data-view')) ?? 'mappa';
+      const observeMemory = now => {
+        if (!now) return;
+        result.peakContexts = Math.max(result.peakContexts, now.peakContexts);
+        for (const [node, memory] of Object.entries(now.screens)) {
+          if (memory.total > (result.screens[node]?.total ?? 0)) result.screens[node] = memory;
+        }
+        if (now.peak > result.peak) { result.peak = now.peak; result.peakNode = now.peakNode; }
+      };
 
       await click('Rimetti la lettera al suo posto');
       const moves = traces.casi[1].mosse;
@@ -181,23 +376,29 @@ try {
         } else {
           // On the map: the scene is gone and so are its images and canvases.
           const now = await stats();
-          if (now) check(now.images === 0 && now.canvases === 0, `map after ${lastNode}: textures released (${now.images} + ${now.canvases})`);
+          if (now) {
+            check(now.node === null && now.total === 0 && now.contexts === 0, `map after ${lastNode}: all resources released (${now.total}, ${now.contexts} contexts)`);
+            result.released.push({from: lastNode, to: 'mappa', bytes: now.total, contexts: now.contexts});
+          }
           await scene.first().waitFor();
         }
-        const now = await stats();
-        if (now && now.peak > result.peak) { result.peak = now.peak; result.peakNode = now.peakNode; }
+        observeMemory(await stats());
       }
       await page.getByRole('heading', {name: 'Grappino scappa di nuovo'}).waitFor();
       await capture('fine');
       check(await page.getByText('Finali 2/2 · Achievement 4/4', {exact: false}).isVisible(), 'both endings and four achievements');
       const final = await stats();
-      result.peak = Math.max(result.peak, final?.peak ?? 0);
+      observeMemory(final);
       result.fallbacks = [...new Set([...(final?.fallbacks ?? []), ...warnings])];
       check(result.peak > 0 && result.peak <= CEILING, `texture peak ${(result.peak / MiB).toFixed(2)} MiB within 32 MiB`);
+      check(result.peakContexts === 2, `at most two live contexts and both seen (${result.peakContexts})`);
       check(errors.length === 0, `no errors: ${errors.join(' | ')}`);
       check(serverRequests.length === 0, 'no request to the game server');
       await page.getByRole('link', {name: 'Esci', exact: true}).first().click();
       await page.getByTestId('home').waitFor();
+      const afterExit = await stats();
+      check(afterExit?.total === 0 && afterExit.contexts === 0, 'route exit also releases the images and WebGL objects');
+      await motionChecks(browser, width, height, result, check);
       result.peakMiB = +(result.peak / MiB).toFixed(2);
       console.log(`${label}: ${result.steps} moves, ${result.checks} checks, peak ${result.peakMiB} MiB (${result.peakNode}), fallbacks ${result.fallbacks.length}, captures ${result.captures.length}`);
     } catch (error) {

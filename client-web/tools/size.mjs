@@ -20,7 +20,15 @@ const careerInventory=JSON.parse(await readFile('career-assets/inventory.json','
 const careerEntries=new Map([...careerInventory.files,...careerInventory.fonts].map(e=>[e.sha256,e]));
 const files=[],textures=[],careerFiles=[];
 async function walk(dir){for(const d of await readdir(dir,{withFileTypes:true})){const p=`${dir}/${d.name}`;if(d.isDirectory())await walk(p);else{const data=await readFile(p),sha256=createHash('sha256').update(data).digest('hex'),entry={file:p.slice(5),bytes:data.length,gzip:gzipSync(data,{level:9}).length,sha256};
- if(careerEntries.has(sha256)){careerFiles.push({...entry,asset:careerEntries.get(sha256).file});continue;}
+ if(careerEntries.has(sha256)){
+  const asset=careerEntries.get(sha256);
+  if(asset.decodedBytes!==undefined){
+   const {w,h}=imageSize(data,p);
+   assert.deepEqual([w,h,w*h*4],[asset.width,asset.height,asset.decodedBytes],`Misure dell'inventario: ${asset.file}`);
+  }
+  careerFiles.push({...entry,asset:asset.file});
+  continue;
+ }
  if(RASTER.test(p)){const {w,h}=imageSize(data,p);textures.push({file:p.slice(5),width:w,height:h,decodedBytes:w*h*4});}files.push(entry);}}}
 await walk('dist');files.sort((a,b)=>a.file.localeCompare(b.file));const js=files.filter(f=>f.file.endsWith('.js')).reduce((s,f)=>s+f.gzip,0),total=files.reduce((s,f)=>s+f.gzip,0);
 const textureBytes=textures.reduce((t,x)=>t+x.decodedBytes,0),atlases=textures.filter(t=>t.file!=='art/table.webp');
@@ -32,6 +40,8 @@ const careers=careerFiles.length?careerReport():null;
 function careerReport(){
  const CEILING=32*MB,shipped=new Set(careerFiles.map(f=>f.asset)),byFile=new Map(careerInventory.files.map(f=>[f.file,f]));
  const canvases=careerInventory.sizes.portraitCanvases,largestPortrait=Math.max(...careerInventory.files.filter(f=>f.kind==='portrait').map(f=>f.decodedBytes));
+ const portraitWidth=Math.max(...careerInventory.files.filter(f=>f.kind==='portrait').map(f=>f.width));
+ const {uploadRows,meshBufferBytes}=careerInventory.sizes;
  const largest=kind=>Math.max(0,...careerInventory.files.filter(f=>f.kind===kind).map(f=>f.decodedBytes));
  const perCareer={},missing=[];let peak={career:null,node:null,bytes:0};
  for(const [id,career] of Object.entries(careerInventory.careers)){
@@ -41,13 +51,23 @@ function careerReport(){
    // A node that shows something before setting its own background keeps the previous scene: the largest background and every sprite count too.
    const inherited=career.inheritsScene.includes(node)?largest('background')+careerInventory.files.filter(f=>f.kind==='sprite').reduce((t,f)=>t+f.decodedBytes,0):0;
    const images=list.reduce((t,f)=>t+byFile.get(f).decodedBytes,0)+inherited;
-   return [node,{images,canvases:canvases*largestPortrait,total:images+canvases*largestPortrait}];}));
+   const {contexts,textures:layers}=career.mesh[node];
+   const crops=list.map(f=>byFile.get(f)).filter(f=>f.kind==='mouth').sort((a,b)=>b.decodedBytes-a.decodedBytes);
+   const patchTextures=crops.slice(0,contexts).reduce((total,f)=>total+f.decodedBytes,0);
+   const still={images,canvases:canvases*largestPortrait,textures:0,drawingBuffers:0,buffers:0,contexts:0};
+   const animated={images,canvases:contexts?uploadRows*portraitWidth*4:0,textures:layers*largestPortrait+patchTextures,
+    drawingBuffers:contexts*largestPortrait,buffers:contexts*meshBufferBytes,contexts};
+   const total=use=>use.images+use.canvases+use.textures+use.drawingBuffers+use.buffers;
+   const modes={still:{...still,total:total(still)},animated:{...animated,total:total(animated)}};
+   const bound=modes.animated.total>modes.still.total?modes.animated:modes.still;
+   return [node,{...bound,modes}];
+  }));
   for(const [node,s] of Object.entries(screens))if(s.total>peak.bytes)peak={career:id,node,bytes:s.total};
   const downloaded=careerFiles.filter(f=>own.includes(f.asset)||fonts.some(x=>x.file===f.asset));
   perCareer[id]={downloadBytes:downloaded.reduce((t,f)=>t+f.bytes,0),downloadGzip:downloaded.reduce((t,f)=>t+f.gzip,0),files:downloaded.length,screens};
  }
  return {source:'DC11 (4) del piano CA-0: asset delle carriere fuori dalla build normale e dai suoi limiti; tetto di 32 MiB di texture decodificate per schermata (un nodo della scena), peso scaricato per carriera solo riportato',
-  method:`per nodo: immagini decodificate del nodo (inventario di career-assets, RGBA 4 byte) più ${canvases} tele di ritratto alla misura del ritratto più grande; nessuna mipmap`,
+  method:`per nodo: immagini e ritagli RGBA decodificati, massimo fra ${canvases} tele ferme e maglia WebGL (tele di riduzione a strisce, texture e ritagli, buffer di disegno RGBA e buffer della maglia); nessuna mipmap`,
   ceiling:CEILING,peak,margin:CEILING-peak.bytes,pass:peak.bytes<=CEILING&&missing.length===0,missing,perCareer,
   files:careerFiles.sort((a,b)=>a.file.localeCompare(b.file))};
 }

@@ -173,10 +173,12 @@ test('canvases: the device ratio capped at 2 and never larger than the image (a 
 
 test('the images of each node of the «prova» come from the package and the cast; the fallbacks are the prototype ones', () => {
   const has = () => true;
-  const a = nodeTextures(trial, cast, 'nodo-a', has).map(item => item.path);
+  const a = nodeTextures(trial, cast, 'nodo-a', has);
   // Piera speaks, Mara and Spazienzio react with the exasperated expressions of the cast.
-  assert.deepEqual(a, ['ritratti/mara-esasperata.webp', 'ritratti/mara-illuminata.webp', 'ritratti/piera-offesa.webp',
+  assert.deepEqual(a.filter(item => item.kind !== 'mouth').map(item => item.path), ['ritratti/mara-esasperata.webp', 'ritratti/mara-illuminata.webp', 'ritratti/piera-offesa.webp',
     'ritratti/spazienzio-esasperato.webp', 'ritratti/spazienzio-serio.webp', 'sfondi/s2-interno.webp']);
+  assert.deepEqual(a.filter(item => item.kind === 'mouth').map(item => item.path),
+    ['bocche/mara-illuminata.webp', 'bocche/piera-offesa.webp', 'bocche/spazienzio-serio.webp']);
   const h = nodeTextures(trial, cast, 'nodo-h', has).map(item => item.path);
   assert.ok(h.includes('sprite/bici-mara.webp') && h.includes('sprite/grappino-seduto.webp') && h.includes('sfondi/s1-esterno.webp'));
   assert.ok(nodeTextures(trial, cast, 'nodo-d', has).some(item => item.path === 'ritratti/piera-assonnata.webp'), 'retry lines too');

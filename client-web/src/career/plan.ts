@@ -5,9 +5,10 @@
 // the converter with the cast fallback; the expression of whoever listens during a cut is the cast «stacco» if its portrait exists,
 // otherwise the one written in the story; a background variant without an image shows the base image; a sprite pose without an image
 // shows the first pose. `has` says whether an image exists (the sources for the generator, the derivatives for the scene).
-import type {Battuta, Carriera, Cast, Passo} from '../../../tools/carriere/src/formato.ts';
+import type {Battuta, Carriera, Cast, Passo, ZonaBocca} from '../../../tools/carriere/src/formato.ts';
+import {mouthZone} from './mouth.ts';
 
-export type TextureKind = 'portrait' | 'background' | 'sprite';
+export type TextureKind = 'portrait' | 'background' | 'sprite' | 'mouth';
 /**
  * How many portrait canvases a screen can hold at once, each at most as large as the portrait image: two on stage, one more while an
  * expression fades into another (scene.tsx draws the new one on a second canvas and empties the old one afterwards) and one leaving.
@@ -26,6 +27,17 @@ const portraitOf = (character: Character | undefined, expression?: string): stri
 /** The portrait of a character with an expression; null for shadow figures and for whoever has no portrait. */
 export function portrait(cast: Cast, who: string, expression?: string): string | null {
   return portraitOf(cast.personaggi[who], expression);
+}
+
+export type MouthPlan = {path: string; source: string; portrait: string; zone: ZonaBocca};
+
+/** The source alternate and its derived colour crop, in the same cast coordinate space as the portrait. */
+export function mouthFor(cast: Cast, who: string, expression?: string): MouthPlan | null {
+  const character = cast.personaggi[who];
+  const base = portraitOf(character, expression);
+  if (!base || !character?.bocca) return null;
+  return {path: `bocche/${base.split('/').pop()}`, source: base.replace(/\.webp$/, '-bocca.webp'),
+    portrait: base, zone: mouthZone(character.bocca, expression)};
 }
 
 /** The expression of whoever listens during a cut: the cast «stacco» (the exasperated one) if its portrait exists, else the written one. */
@@ -66,7 +78,7 @@ function lines(step: Passo): Battuta[] {
   return [];
 }
 
-export type NodeTexture = {path: string; kind: TextureKind};
+export type NodeTexture = {path: string; kind: TextureKind; mouth?: MouthPlan};
 
 /**
  * Every image a node can draw, whatever the conditions: all the portraits of its lines (cuts and retry lines included), every background
@@ -76,12 +88,16 @@ export type NodeTexture = {path: string; kind: TextureKind};
 export function nodeTextures(career: Carriera, cast: Cast, nodeId: string, has: Has): NodeTexture[] {
   const node = career.nodi.find(item => item.id === nodeId);
   if (!node) throw new Error(`Nodo sconosciuto: ${nodeId}`);
-  const out = new Map<string, TextureKind>();
-  const add = (path: string | null, kind: TextureKind) => { if (path) out.set(path, kind); };
+  const out = new Map<string, NodeTexture>();
+  const add = (path: string | null, kind: TextureKind) => { if (path) out.set(path, {path, kind}); };
   let current: string | undefined;
   for (const step of node.passi) {
     for (const line of lines(step)) {
-      if (!line.fuoriCampo) add(portrait(cast, line.chi, line.espressione), 'portrait');
+      if (!line.fuoriCampo) {
+        add(portrait(cast, line.chi, line.espressione), 'portrait');
+        const mouth = mouthFor(cast, line.chi, line.espressione);
+        if (mouth && has(mouth.path)) out.set(mouth.path, {path: mouth.path, kind: 'mouth', mouth});
+      }
       const shadow = speakingShadow(cast, line.chi);
       if (shadow) add(sprite(cast, shadow, undefined).path, 'sprite');
       for (const cut of line.stacchi ?? []) add(portrait(cast, cut.chi, cutExpression(cast, cut.chi, cut.espressione, has).expression), 'portrait');
@@ -90,7 +106,29 @@ export function nodeTextures(career: Carriera, cast: Cast, nodeId: string, has: 
     if (step.tipo === 'effetto' && step.effetto === 'sfarfallio' && current) add(background(cast, current, step.variante, has).path, 'background');
     if (step.tipo === 'sprite' && step.azione !== 'esce') add(sprite(cast, step.sprite, step.posa).path, 'sprite');
   }
-  return [...out].map(([path, kind]) => ({path, kind})).sort((a, b) => a.path.localeCompare(b.path));
+  return [...out.values()].sort((a, b) => a.path.localeCompare(b.path));
+}
+
+/**
+ * Full-size WebGL resources that can coexist in a node. At most two active portraits, never an outgoing one.
+ * A single portrait can hold the old and new texture during its expression fade. If the only line with cuts is the
+ * first rendered portrait line and each listener keeps its expression, two portraits cannot coexist with a fade.
+ */
+export function nodeMeshShape(career: Carriera, cast: Cast, nodeId: string, has: Has) {
+  const node = career.nodi.find(item => item.id === nodeId);
+  if (!node) throw new Error(`Nodo sconosciuto: ${nodeId}`);
+  const onStage = node.passi.flatMap(lines).map(line => ({
+    speaker: line.fuoriCampo ? null : portrait(cast, line.chi, line.espressione),
+    listeners: (line.stacchi ?? []).filter(cut => cut.chi !== line.chi)
+      .map(cut => ({who: cut.chi, path: portrait(cast, cut.chi, cutExpression(cast, cut.chi, cut.espressione, has).expression)}))
+      .filter(cut => cut.path),
+  })).filter(line => line.speaker || line.listeners.length);
+  if (!onStage.length) return {contexts: 0, textures: 0};
+  if (onStage.every(line => !line.speaker || !line.listeners.length)) return {contexts: 1, textures: 2};
+  const onlyFirstHasCuts = onStage.slice(1).every(line => line.listeners.length === 0);
+  const first = onStage[0].listeners;
+  const fixedListeners = first.every(cut => first.every(other => cut.who !== other.who || cut.path === other.path));
+  return {contexts: 2, textures: onlyFirstHasCuts && fixedListeners ? 2 : 4};
 }
 
 /** The images of a scene already set (background, variant and sprites): a node that does not set its own keeps the previous one. */

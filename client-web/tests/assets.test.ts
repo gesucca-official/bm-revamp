@@ -11,9 +11,11 @@ const read=(p:string)=>readFileSync(`${root}${p}`,'utf8');
 type FontEntry={file:string;family:string;license:string;licenseFile:string;licenseSha256:string;sha256:string;upstreamSha256:string};
 const inventory=JSON.parse(readFileSync(`${root}../docs/design/client-c4/assets/inventory.json`,'utf8')) as {thirdParty:boolean;files:Record<string,unknown>[];fonts:{distributed:string[];files:FontEntry[]}};
 // CA-0g G2: the career assets (DC9 (4), DC11 (4)) have their own inventory, written by tools/career-assets.mjs.
-type CareerFile={file:string;kind:string;source:string;sourceSha256:string;width:number;height:number;bytes:number;decodedBytes:number;sha256:string;license:string;author:string;modifications:string};
+type CareerFile={file:string;kind:string;source:string;sourceSha256:string;width:number;height:number;bytes:number;decodedBytes:number;sha256:string;license:string;author:string;modifications:string;portrait?:string};
 const careerInventory=JSON.parse(readFileSync(`${root}career-assets/inventory.json`,'utf8')) as {files:CareerFile[];fonts:{file:string;licenseFile:string;sha256:string;licenseSha256:string}[];
- careers:Record<string,{package:string;nodes:Record<string,string[]>;inheritsScene:string[]}>;sizes:{portraitCanvases:number}};
+ careers:Record<string,{package:string;nodes:Record<string,string[]>;inheritsScene:string[];mesh:Record<string,{contexts:number;textures:number}>}>;
+ sizes:{portraitCanvases:number;uploadRows:number;meshBufferBytes:number};
+ mouths:Record<string,{x:number;y:number;alignment:number}|{fallback:string;alignment:number|null}>};
 const careerShas=new Set([...careerInventory.files,...careerInventory.fonts].map(e=>e.sha256));
 const sha=(path:string)=>createHash('sha256').update(readFileSync(path)).digest('hex');
 const walk=(dir:string,base=dir):string[]=>readdirSync(dir).flatMap(n=>{const p=`${dir}/${n}`;return statSync(p).isDirectory()?walk(p,base):[p.slice(base.length+1)];});
@@ -145,7 +147,7 @@ test('CA-0g G2: every file of career-assets/ is in its inventory with the same S
  const cast=JSON.parse(readFileSync(`${root}../tools/carriere/cast.json`,'utf8'));
  for(const [id,career] of Object.entries(careerInventory.careers)){
   const pkg=JSON.parse(readFileSync(`${root}../${career.package}`,'utf8'));
-  const nodes=careerTextures(pkg.carriera,cast,(p:string)=>existsSync(`${root}../${cast.radiceAsset}/${p}`));
+  const nodes=careerTextures(pkg.carriera,cast,(p:string)=>p.startsWith('bocche/')?listed.includes(`tutorial/${p}`):existsSync(`${root}../${cast.radiceAsset}/${p}`));
   assert.deepEqual(career.nodes,Object.fromEntries(Object.entries(nodes).map(([n,l])=>[n,l.map(x=>`tutorial/${x.path}`)])),`${id}: nodes`);
  }
 });
@@ -165,6 +167,43 @@ test('CA-0g G2 (DC11 (4)): portraits 683x1024, backgrounds 1536x1024, sprites ne
   assert.equal(career.inheritsScene.includes(node),false,`${id} ${node}: inherits the scene (the bound in Size counts it, this test does not)`);
   const total=list.reduce((t,f)=>t+by.get(f)!,0)+canvases;
   assert.ok(total<=32*1024*1024,`${id} ${node}: ${total} bytes of decoded textures`);
+ }
+});
+
+test('CA-0g G4: cropped mouths and all simultaneous WebGL resources fit within 32 MiB per screen',async()=>{
+ const {nodeMeshShape}=await import('../src/career/plan.ts');
+ const {UPLOAD_ROWS,MESH_BUFFER_BYTES}=await import('../src/career/mesh.ts');
+ assert.equal(careerInventory.sizes.uploadRows,UPLOAD_ROWS);
+ assert.equal(careerInventory.sizes.meshBufferBytes,MESH_BUFFER_BYTES);
+ const files=new Map(careerInventory.files.map(file=>[file.file,file]));
+ const has=(path:string)=>files.has(`tutorial/${path}`);
+ const cast=JSON.parse(readFileSync(`${root}../tools/carriere/cast.json`,'utf8'));
+ const crops=careerInventory.files.filter(file=>file.kind==='mouth');
+ assert.ok(crops.length>0,'the checks see generated mouth crops');
+ for(const [path,mouth] of Object.entries(careerInventory.mouths)){
+  if('fallback' in mouth){
+   assert.ok(mouth.fallback.trim());
+   assert.equal(has(path),false,`${path}: the rejected alternate is absent`);
+   continue;
+  }
+  const file=files.get(`tutorial/${path}`)!;
+  const portrait=files.get(file.portrait!)!;
+  assert.ok(mouth.x>=0&&mouth.y>=0&&mouth.x+file.width<=portrait.width&&mouth.y+file.height<=portrait.height);
+  assert.ok(file.width<portrait.width&&file.height<portrait.height&&mouth.alignment<=0.01,path);
+ }
+ for(const [id,career] of Object.entries(careerInventory.careers)){
+  const pkg=JSON.parse(readFileSync(`${root}../${career.package}`,'utf8'));
+  for(const [node,list] of Object.entries(career.nodes)){
+   const shape=nodeMeshShape(pkg.carriera,cast,node,has);
+   assert.deepEqual(career.mesh[node],shape,`${id} ${node}: inventory uses the stage's resource shape`);
+   const assets=list.map(path=>files.get(path)!);
+   const images=assets.reduce((sum,file)=>sum+file.decodedBytes,0);
+   const patches=assets.filter(file=>file.kind==='mouth').sort((a,b)=>b.decodedBytes-a.decodedBytes);
+   const patchTextures=patches.slice(0,shape.contexts).reduce((sum,file)=>sum+file.decodedBytes,0);
+   const base=683*1024*4;
+   const bytes=images+(shape.contexts?683*UPLOAD_ROWS*4:0)+base*(shape.textures+shape.contexts)+patchTextures+shape.contexts*MESH_BUFFER_BYTES;
+   assert.ok(shape.contexts<=2&&bytes<=32*1024*1024,`${id} ${node}: ${bytes} bytes with WebGL`);
+  }
  }
 });
 

@@ -1,7 +1,7 @@
 // CA-0g G2 (DC9 (4), DC11 (4) and (5)): the reduced derivatives of the career scenes and the three OFL fonts, in client-web/career-assets/
 // (outside public/, so the normal build never sees them), with their inventory. The list comes from the packages and the scene cast through
 // src/career/plan.ts, the same function the scene uses: nothing is listed by hand. The sources in docs/design/carriere/asset/ are only read.
-// An image the plan asks for without a source is an error: the run stops (proposal §5).
+// A missing scene image stops the build. An absent, misaligned or unusable alternate mouth is recorded and uses the approved portrait.
 // Sizes (to be confirmed on the captures): portraits 1024 px high (683x1024 from 1024x1536, 2.7 MiB decoded instead of 6), backgrounds
 // 1024 px high (the 1536x1024 sources are copied unchanged), sprites twice the height they take on a 1024 px background, never enlarged.
 // Fonts: the original files of prototipi/carriere/font, unchanged, no subsets (reserved font names), each with its OFL.txt.
@@ -13,7 +13,9 @@ import {mkdir, readFile, readdir, rm, writeFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {dirname, join, relative} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {careerTextures, inheritsScene, MAX_PORTRAIT_CANVASES} from '../src/career/plan.ts';
+import {careerTextures, inheritsScene, MAX_PORTRAIT_CANVASES, nodeMeshShape} from '../src/career/plan.ts';
+import {findMouthZone, mouthAlignment, MOUTH_ALIGNMENT_LIMIT, mouthCrop, mouthDifference} from '../src/career/mouth.ts';
+import {MESH_BUFFER_BYTES, UPLOAD_ROWS} from '../src/career/mesh.ts';
 
 const sharp = createRequire(import.meta.url)('../../client-c0/revision/node_modules/sharp');
 const client = fileURLToPath(new URL('..', import.meta.url));
@@ -41,14 +43,16 @@ const sourceRoot = join(repo, cast.radiceAsset);
 const imageRoot = slash(cast.radiceAsset).split('/').filter(Boolean).at(-1);  // «tutorial»
 const has = path => existsSync(join(sourceRoot, path));
 
-const careers = {}, wanted = new Map();
+const careers = {}, packages = new Map(), wanted = new Map(), candidates = new Map();
 for (const id of CAREERS) {
   const pkg = await json(join(repo, `tools/carriere/pacchetti/${id}.json`));
-  const nodes = careerTextures(pkg.carriera, cast, has);
-  for (const list of Object.values(nodes)) for (const {path, kind} of list) wanted.set(path, kind);
-  careers[id] = {package: `tools/carriere/pacchetti/${id}.json`, version: pkg.versione,
-    inheritsScene: pkg.carriera.nodi.filter(node => inheritsScene(pkg.carriera, node.id)).map(node => node.id),
-    nodes: Object.fromEntries(Object.entries(nodes).map(([node, list]) => [node, list.map(item => `${imageRoot}/${item.path}`)]))};
+  packages.set(id, pkg);
+  // This pass asks the very same plan for candidate crops, including absent sources so they are reported.
+  const nodes = careerTextures(pkg.carriera, cast, path => path.startsWith('bocche/') || has(path));
+  for (const list of Object.values(nodes)) for (const {path, kind, mouth} of list) {
+    if (mouth) candidates.set(path, mouth);
+    else wanted.set(path, kind);
+  }
 }
 const missing = [...wanted.keys()].filter(path => !has(path));
 if (missing.length) throw new Error(`Immagini senza sorgente in ${cast.radiceAsset}: ${missing.join(', ')}`);
@@ -81,6 +85,58 @@ for (const [path, kind] of [...wanted].sort(([a], [b]) => a.localeCompare(b))) {
       : `ridotto a ${out.width}x${out.height} (lanczos3, alfa premoltiplicato), WebP qualità ${QUALITY}, alfa 100, effort 6, smartSubsample; metadati rimossi`});
 }
 
+const mouths = {};
+const raw = (data, width, height, kernel) =>
+  sharp(data).resize({width, height, fit: 'fill', kernel}).toColourspace('srgb').ensureAlpha().raw().toBuffer();
+for (const [path, {source: pathSource, portrait, zone: castZone}] of [...candidates].sort(([a], [b]) => a.localeCompare(b))) {
+  const reject = (fallback, alignment = null) => {
+    mouths[path] = {fallback, alignment};
+    console.warn(`Ripiego della scena: ${portrait} → bocca ferma (${fallback})`);
+  };
+  if (!has(pathSource)) { reject('sorgente della bocca assente'); continue; }
+  const source = await readFile(join(sourceRoot, pathSource));
+  const approved = await readFile(join(sourceRoot, portrait));
+  const derived = produced.get(`${imageRoot}/${portrait}`);
+  const original = await sharp(source).metadata();
+  const reference = await sharp(approved).metadata();
+  if (original.width !== reference.width || original.height !== reference.height) {
+    reject(`misura ${original.width}×${original.height} diversa dal ritratto approvato ${reference.width}×${reference.height}`);
+    continue;
+  }
+  const gridWidth = 128, gridHeight = 192;
+  const [closedSmall, openSmall] = await Promise.all([approved, source].map(data => raw(data, gridWidth, gridHeight, 'linear')));
+  const diff = mouthDifference(closedSmall, openSmall);
+  const alignment = mouthAlignment(diff, gridWidth, gridHeight, castZone);
+  if (alignment === null || alignment > MOUTH_ALIGNMENT_LIMIT) {
+    reject(alignment === null ? 'griglia di allineamento senza punti' : `allineamento: ${(100 * alignment).toFixed(2)}% fuori zona, massimo 1%`, alignment);
+    continue;
+  }
+  const zone = findMouthZone(diff, gridWidth, gridHeight, castZone);
+  if (!zone) { reject('nessuna differenza nella zona del cast', alignment); continue; }
+  const {width, height} = await sharp(derived).metadata();
+  const [closed, open] = await Promise.all([derived, source].map(data => raw(data, width, height, 'lanczos3')));
+  const crop = mouthCrop(closed, open, width, height, zone);
+  if (!crop.pixels.some((alpha, i) => i % 4 === 3 && alpha !== 0)) { reject('nessun colore utilizzabile a due pixel dal contorno', alignment); continue; }
+  const data = await sharp(Buffer.from(crop.pixels), {raw: {width: crop.width, height: crop.height, channels: 4}}).webp({lossless: true}).toBuffer();
+  const file = `${imageRoot}/${path}`;
+  produced.set(file, data);
+  mouths[path] = {x: crop.x, y: crop.y, zone, alignment};
+  files.push({file, kind: 'mouth', portrait: `${imageRoot}/${portrait}`,
+    source: slash(join(cast.radiceAsset, pathSource)), sourceSha256: sha(source), sourceWidth: original.width, sourceHeight: original.height,
+    width: crop.width, height: crop.height, bytes: data.length, decodedBytes: crop.width * crop.height * 4, sha256: sha(data),
+    author: 'imagegen, bocca approvata dal proprietario (registro in docs/design/carriere/asset/tutorial/registro.md)',
+    license: 'Diritti riservati del progetto',
+    modifications: 'ritaglio del solo colore della bocca, allineamento sulla griglia 128×192, ellisse sfumata e maschera erosa di 2 px; WebP senza perdita'});
+}
+const hasDerived = path => produced.has(`${imageRoot}/${path}`);
+for (const [id, pkg] of packages) {
+  const nodes = careerTextures(pkg.carriera, cast, hasDerived);
+  careers[id] = {package: `tools/carriere/pacchetti/${id}.json`, version: pkg.versione,
+    inheritsScene: pkg.carriera.nodi.filter(node => inheritsScene(pkg.carriera, node.id)).map(node => node.id),
+    nodes: Object.fromEntries(Object.entries(nodes).map(([node, list]) => [node, list.map(item => `${imageRoot}/${item.path}`)])),
+    mesh: Object.fromEntries(pkg.carriera.nodi.map(node => [node.id, nodeMeshShape(pkg.carriera, cast, node.id, hasDerived)]))};
+}
+
 const fonts = [];
 for (const font of FONTS) {
   const from = `prototipi/carriere/font/${font.dir}`;
@@ -97,11 +153,12 @@ for (const font of FONTS) {
 }
 
 const inventory = {
-  version: 1, block: 'CA-0g G2',
+  version: 2, block: 'CA-0g G4',
   rule: 'DC9 (4) e DC11 (4)-(5) del piano CA-0: asset delle carriere fuori da public/ e dalla build normale, caricati per carriera solo a interruttore acceso; derivati ridotti alla misura con cui si disegnano; font OFL nei file originali con licenza e impronta. Generato da client-web/tools/career-assets.mjs: non si scrive a mano.',
   tool: `client-web/tools/career-assets.mjs, src/career/plan.ts; sharp ${sharp.versions?.sharp ?? '?'}, libvips ${sharp.versions?.vips ?? '?'}, libwebp ${sharp.versions?.webp ?? '?'}`,
-  sizes: {portraitHeight: PORTRAIT_HEIGHT, backgroundHeight: BACKGROUND_HEIGHT, spriteDensity: SPRITE_DENSITY, quality: QUALITY, portraitCanvases: MAX_PORTRAIT_CANVASES},
-  careers, files, fonts,
+  sizes: {portraitHeight: PORTRAIT_HEIGHT, backgroundHeight: BACKGROUND_HEIGHT, spriteDensity: SPRITE_DENSITY, quality: QUALITY, portraitCanvases: MAX_PORTRAIT_CANVASES,
+    uploadRows: UPLOAD_ROWS, meshBufferBytes: MESH_BUFFER_BYTES},
+  careers, files, fonts, mouths,
 };
 produced.set('inventory.json', Buffer.from(`${JSON.stringify(inventory, null, 2)}\n`));
 

@@ -171,12 +171,13 @@
 }
 .career-sign.off { color: #5a4630; text-shadow: none; }
 
-/* A portrait: a box that moves (transform from motion.ts) with two canvases inside for the cross-fade of expressions. */
+/* A portrait: a moving box with a WebGL surface and a decoded still fallback. */
 .career-portrait {
   transform-origin: 50% 100%;
   will-change: transform, opacity;
 }
-.career-portrait > canvas {
+.career-portrait > canvas,
+.career-portrait > img {
   position: absolute;
   inset: 0;
   width: 100%;

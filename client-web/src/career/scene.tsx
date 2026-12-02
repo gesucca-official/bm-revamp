@@ -1,17 +1,18 @@
 // CA-0g G2: the dialogue scene with the images, from the prototype reader (prototipi/carriere/src/ui/Gioco.tsx and Ritratto.tsx) rewritten
 // in the client: background with variants, sprites, at most two on stage (the speaker in focus, whoever reacts smaller, darker and to the
-// side), entrances from the side, still portraits (mesh and mouths are G4), the two-line window with pages and cuts, Russo One. The
+// side), entrances from the side, the portrait rig and mouths, the two-line window with pages and cuts, Russo One. The
 // geometry is stage.ts; the images are loaded per node by textures.ts and scaled down to the canvas before drawing (no mipmaps: the ink
 // lines would shimmer). Choices, encounters, defeat and end stay the G1 panels, over the scene.
 import React, {useEffect, useLayoutEffect, useMemo, useRef, useState} from 'react';
 import {conNome, nodo, type Evento} from '../../../tools/carriere/src/gioco/motore.ts';
 import type {Cast} from '../../../tools/carriere/src/formato.ts';
 import {assetUrl, hasAsset} from './assets.ts';
-import {appearance, approach, DISSOLVE, ENTRANCE, ON_STAGE, REACTS, reactingScale, sideOf, SLIDE, type Place} from './motion.ts';
+import {DISSOLVE, ENTRANCE, reactingScale} from './motion.ts';
+import {Portrait, type Seen} from './portrait.tsx';
 import {background, cutExpression, nodeTextures, portrait, sceneTextures, speakingShadow, sprite} from './plan.ts';
-import {canvasSize, figureBox, liftOf, spriteBox, stageLayout, type Insets, type StageLayout} from './stage.ts';
+import {liftOf, spriteBox, stageLayout, type Insets} from './stage.ts';
 import {pages, useText} from './text.ts';
-import {createTextureStore, type TextureStore} from './textures.ts';
+import {createTextureStore} from './textures.ts';
 import type {CareerSnapshot} from './source.ts';
 
 export function useReducedMotion(): boolean {
@@ -38,115 +39,6 @@ function readInsets(): Insets {
 
 const headOf = (cast: Cast, who: string) => cast.personaggi[who]?.animazione?.maglia?.testa.raggio;
 const timeOf = (cast: Cast, who: string) => cast.personaggi[who]?.tempoAnimazioni ?? 1;
-
-type FigureProps = {store: TextureStore; path: string; who: string; name: string; layout: StageLayout; place: Place; scale: number;
-  lift: number; time: number; reduced: boolean; leaving?: boolean; testid: string};
-
-/**
- * A still portrait on two canvases: the image is drawn scaled down to the canvas with the browser's best filter, and a new expression
- * fades in over the old one (180 ms) instead of blinking. It enters from its side when its image is ready, slides to its place and into
- * the shade without jumps; leaving, it goes out from its side. With reduced motion it just changes.
- */
-function Portrait({store, path, who, name, layout, place, scale, lift, time, reduced, leaving = false, testid}: FigureProps) {
-  const box = useRef<HTMLDivElement>(null);
-  const canvases = [useRef<HTMLCanvasElement>(null), useRef<HTMLCanvasElement>(null)];
-  const front = useRef(0);
-  const [shown, setShown] = useState<number | null>(null);  // when the first image was drawn
-  const {box: frame} = figureBox(layout, {place, scale: 1, lift});
-  const focus = place !== 'reacts';
-  const wanted = {offset: frame.left, light: focus ? 1 : REACTS.light, scale: focus ? 1 : scale};
-  const live = useRef(wanted);
-  const target = useRef(wanted);
-  target.current = wanted;
-
-  useEffect(() => {
-    const drawn = canvases.map(ref => ref.current!);
-    for (const canvas of drawn) store.hold(canvas);
-    return () => { for (const canvas of drawn) store.drop(canvas); };
-  }, [store]);
-
-  // The image, scaled down to the canvas before it is drawn; a change of expression fades in on the other canvas.
-  useEffect(() => {
-    let current = true;
-    void store.ensure(path).then(image => {
-      if (!current || !image) return;
-      const next = shown === null ? front.current : 1 - front.current;
-      const canvas = canvases[next].current!, other = canvases[1 - next].current!;
-      const size = canvasSize({width: layout.figureWidth, height: layout.figureHeight}, window.devicePixelRatio || 1,
-        {width: image.naturalWidth, height: image.naturalHeight});
-      canvas.width = size.width; canvas.height = size.height;
-      const g = canvas.getContext('2d')!;
-      g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
-      g.drawImage(image, 0, 0, size.width, size.height);
-      store.measure();
-      canvas.dataset.src = path.split('/').pop();
-      if (next !== front.current) {
-        canvas.style.transition = reduced ? 'none' : `opacity ${DISSOLVE}ms linear`;
-        canvas.style.opacity = '1';
-        canvas.style.zIndex = '2'; other.style.zIndex = '1';
-        // After the cross-fade the old canvas is emptied: only one canvas per portrait holds pixels outside a change.
-        window.setTimeout(() => { if (front.current !== next) return; other.style.opacity = '0'; other.width = 0; other.height = 0; store.measure(); },
-          reduced ? 0 : DISSOLVE);
-        front.current = next;
-      } else {
-        canvas.style.opacity = '1';
-      }
-      box.current!.dataset.src = path.split('/').pop();
-      setShown(value => value ?? performance.now());
-    });
-    return () => { current = false; };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [store, path, layout.figureWidth, layout.figureHeight]);
-
-  // Entrance (or exit), place, light and scale, frame by frame until they settle.
-  useEffect(() => {
-    const element = box.current;
-    if (!element) return;
-    element.style.zIndex = focus ? '3' : '2';
-    const apply = (seen: {dx: number; opacity: number}) => {
-      const now = live.current;
-      element.style.transform = `translateX(${(now.offset + seen.dx * layout.figureWidth).toFixed(1)}px) scale(${now.scale.toFixed(4)})`;
-      element.style.opacity = seen.opacity.toFixed(3);
-      element.style.filter = now.light < 0.995 ? `brightness(${now.light.toFixed(3)})` : '';
-    };
-    if (reduced) {
-      live.current = target.current;
-      apply(shown === null || leaving ? {dx: 0, opacity: shown === null ? 0 : leaving ? 0 : 1} : ON_STAGE);
-      element.dataset.moving = 'no';
-      return;
-    }
-    let id = 0, last = performance.now();
-    const side = sideOf(place, leaving ? 'leave' : 'enter');
-    const start = leaving ? performance.now() : shown;
-    const step = () => {
-      const now = performance.now(), dt = (now - last) / 1000;
-      last = now;
-      const tau = SLIDE / time, was = live.current, want = target.current;
-      live.current = {offset: approach(was.offset, want.offset, dt, tau), light: approach(was.light, want.light, dt, tau),
-        scale: approach(was.scale, want.scale, dt, tau)};
-      const seen = start === null ? {dx: 0, opacity: 0} : appearance(leaving ? 'leave' : 'enter', ((now - start) / 1000) * time, side);
-      apply(seen);
-      const settled = start !== null && (leaving ? seen.opacity <= 0 : seen === ON_STAGE)
-        && Math.abs(live.current.offset - want.offset) < 0.3 && Math.abs(live.current.light - want.light) < 0.002
-        && Math.abs(live.current.scale - want.scale) < 0.001;
-      element.dataset.moving = settled ? 'no' : 'yes';
-      if (settled) { live.current = want; apply(leaving ? {dx: 0, opacity: 0} : ON_STAGE); return; }
-      id = requestAnimationFrame(step);
-    };
-    id = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(id);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [reduced, shown, leaving, place, scale, lift, time, layout.figureWidth, layout.figureHeight, layout.centre, layout.height, focus]);
-
-  return <div ref={box} className="career-portrait" role={leaving ? undefined : 'img'} aria-label={leaving ? undefined : name}
-    aria-hidden={leaving || undefined} data-testid={testid} data-who={who} data-place={place} data-focus={focus ? 'yes' : 'no'}
-    style={{left: 0, top: frame.top, width: frame.width, height: frame.height, opacity: 0}}>
-    <canvas ref={canvases[0]} style={{opacity: 0}}/>
-    <canvas ref={canvases[1]} style={{opacity: 0}}/>
-  </div>;
-}
-
-type Seen = {who: string; path: string; place: Place; scale: number; lift: number};
 
 function parts(text: string) {
   const out: React.ReactNode[] = [];
@@ -256,6 +148,9 @@ export function CareerStage({snapshot, player, busy, exitHref, onAdvance, onSkip
     onInterrupted: onAdvance,
   });
 
+  const written = Math.floor(text.written);
+  const speech = {line: key, writing: text.writing, last: fullText[written - 1],
+    words: fullText.slice(0, written).match(/\S+/g)?.length ?? 0};
   const readable = view.tipo === 'battuta' || view.tipo === 'ritento' || view.tipo === 'narrazione' || view.tipo === 'messaggio';
   const tap = () => {
     if (!readable || busy || !shown) return;
@@ -275,19 +170,19 @@ export function CareerStage({snapshot, player, busy, exitHref, onAdvance, onSkip
   const figures: Seen[] = [];
   if (speaker && shown) {
     const path = portrait(cast, speaker.who, speaker.expression);
-    if (path && hasAsset(path)) figures.push({who: speaker.who, path, place: beside ? 'speaks' : 'alone', scale: 1,
+    if (path && hasAsset(path)) figures.push({who: speaker.who, path, expression: speaker.expression, place: beside ? 'speaks' : 'alone', scale: 1,
       lift: liftOf(layout, cast.personaggi[speaker.who]?.verticale?.alza)});
   }
   if (beside && shown) {
     const path = portrait(cast, beside.who, beside.expression);
-    if (path && hasAsset(path)) figures.push({who: beside.who, path, place: 'reacts',
+    if (path && hasAsset(path)) figures.push({who: beside.who, path, expression: beside.expression, place: 'reacts',
       scale: reactingScale(speaker ? headOf(cast, speaker.who) : undefined, headOf(cast, beside.who)),
       lift: liftOf(layout, cast.personaggi[beside.who]?.verticale?.alza)});
   }
   // Whoever leaves the stage goes out from the side, from where it stood; not when the whole scene changes.
   const before = useRef<{scene: string; figures: Seen[]}>({scene: sceneKey, figures: []});
   const [leaving, setLeaving] = useState<(Seen & {id: number})[]>([]);
-  const whoNow = figures.map(figure => `${figure.who}:${figure.place}`).join(',');
+  const whoNow = figures.map(figure => `${figure.who}:${figure.place}:${figure.path}`).join(',');
   useLayoutEffect(() => {
     if (before.current.scene === sceneKey && !reduced) for (const was of before.current.figures) {
       if (figures.some(figure => figure.who === was.who)) continue;
@@ -334,11 +229,13 @@ export function CareerStage({snapshot, player, busy, exitHref, onAdvance, onSkip
       return <img key={item.id} className="career-sprite leaves" src={assetUrl(sprite(cast, item.sprite, item.pose || undefined).path)} alt=""
         style={{left: place.left, top: place.top, width: place.width, height: place.height}}/>;
     })}
-    {shown && leaving.map(item => <Portrait key={`leave-${item.id}`} store={store} path={item.path} who={item.who} name="" layout={layout}
-      place={item.place} scale={item.scale} lift={item.lift} time={timeOf(cast, item.who)} reduced={reduced} leaving testid="career-portrait-leaving"/>)}
-    {figures.map(figure => <Portrait key={`${sceneKey}:${figure.who}`} store={store} path={figure.path} who={figure.who}
-      name={cast.personaggi[figure.who]?.nome ?? figure.who} layout={layout} place={figure.place} scale={figure.scale} lift={figure.lift}
-      time={timeOf(cast, figure.who)} reduced={reduced} testid={figure.place === 'reacts' ? 'career-portrait-reacts' : 'career-portrait'}/>)}
+    {shown && !reduced && leaving.filter(item => !figures.some(figure => figure.who === item.who)).map(item =>
+      <Portrait key={`leave-${item.id}`} store={store} cast={cast} {...item} name="" layout={layout}
+        time={timeOf(cast, item.who)} reduced={false} leaving testid="career-portrait-leaving"/>)}
+    {figures.map(figure => <Portrait key={`${sceneKey}:${figure.who}`} store={store} cast={cast} {...figure}
+      name={cast.personaggi[figure.who]?.nome ?? figure.who} layout={layout}
+      time={timeOf(cast, figure.who)} reduced={reduced} speech={figure.place === 'reacts' ? undefined : speech}
+      testid={figure.place === 'reacts' ? 'career-portrait-reacts' : 'career-portrait'}/>)}
 
     <div className="career-where">{career.titolo}{node ? ` · ${node.titolo || node.etichetta}` : ''}</div>
     {!shown && <p className="career-loading" role="status">Caricamento della scena…</p>}

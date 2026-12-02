@@ -84,38 +84,46 @@ Per verificare la variante, usare `-Task Build -Careers`, poi `-Task Size` con `
 Dopo aver tolto `BM_CAREERS` dall'ambiente, `-Task Build` ripristina la build standard in `dist`, che `Serve` usa senza ricompilarla.
 Con l'anteprima della variante attiva, `node client-web/tests/career-browser.mjs` prova i due finali in Edge a 844×390 e 390×844.
 
-### Scena con le immagini (CA-0g G2)
+### Scena con le immagini (CA-0g G2–G4)
 
 Con la variante accesa la «prova» si gioca nella scena: finestra di due righe a pagine, stacchi, al massimo due in scena, sfondi,
 sprite e Russo One. Le immagini sono derivati ridotti in `client-web/career-assets/`, **fuori da `public/`**: entrano nella build solo
 dal codice delle carriere e solo a interruttore acceso; la build normale non ne contiene nessuno. Si caricano per nodo e si
 rilasciano all'uscita.
 
+I ritratti seguono la maglia e il ritmo del prototipo. Si muove solo la bocca di chi parla mentre scorre il testo. Il cast
+regola il tempo del personaggio, con Piera a 0,3. Con movimento ridotto si vede la scena ferma di G2. Senza WebGL, o se
+il contesto si perde, resta visibile il ritratto già decodificato.
+Il cambio d'espressione raccorda l'ultima posa disegnata alla nuova durante i 180 ms reali della dissolvenza (DC20).
+
 - `./client-web/run.ps1 -Task CareerAssets` rigenera derivati, font e `career-assets/inventory.json` da `tools/carriere/cast.json`,
   dai pacchetti e dalle sorgenti di `docs/design/carriere/asset/` (solo lette); con `-Quick` controlla soltanto che la cartella
-  coincida con quello che si genererebbe. Non si scrivono a mano.
+  coincida con quello che si genererebbe. L'inventario registra i ritagli delle bocche, l'allineamento al ritratto e ogni
+  ripiego a bocca ferma.
 - `./client-web/run.ps1 -Task VerifyCareers` compila la variante e gioca la seconda traccia di conformità in Edge a 1366×768,
   844×390 e 390×844 (`-Measures` per cambiarle), con un proprio `vite preview` su `BM_PORT` (4321), senza server di gioco. Rapporto e
   catture in `BM_OUT`. Usa Playwright: una prova esclusiva alla volta sulla macchina. Dopo, `-Task Build` senza `BM_CAREERS`
   ripristina la build standard.
-- `-Task Size` sulla build accesa riporta in `careers` il picco di texture decodificate per schermata (tetto 32 MiB, DC11) e il peso
-  da scaricare per carriera; i file delle carriere non entrano nelle somme della build normale, i cui limiti non cambiano.
+- `-Task Size` sulla build accesa riporta in `careers` il picco per schermata (tetto 32 MiB, DC11) e il peso
+  da scaricare per carriera. Il picco conta immagini decodificate, tele, texture WebGL, buffer di disegno e buffer della maglia.
 - Font: le carriere usano i file OFL originali copiati da `prototipi/carriere/font`, con licenza e impronta nell'inventario
   (regola in [`docs/design/client-c4/assets/README.md`](../docs/design/client-c4/assets/README.md#font)). La build normale non
   distribuisce font.
 
-### Banco della fluidità (CA-0g G3)
+### Banco della fluidità (CA-0g G3–G4)
 
-`./client-web/run.ps1 -Task CareerBench` compila la variante accesa, registra la prima scena della «prova» (Piera con gli stacchi, Mara,
-Spazienzio) in Edge a 1366×768 e 390×844 con la CPU a 1× e a 4×, e alla fine ricompila la build standard in `dist`. Ospite, nessun server
-di gioco, anteprima propria su `BM_PORT` (4322). Conta i difetti del banco del prototipo con le stesse soglie: ritratti vuoti, lampeggi,
-salti, veli; a parte i fotogrammi lunghi (oltre 50 ms), che dipendono dalla macchina. **Bocche (G4) e bacheca (G5, G6) sono «non coperte»**,
-non zero. Esce rosso con un difetto visibile o un giro non valido.
+`./client-web/run.ps1 -Task CareerBench` compila la variante accesa e registra in Edge a 1366×768 e 390×844, CPU 1× e 4×,
+la prima scena della «prova» e il cambio d'espressione di Piera al nodo D. Alla fine ricompila la build standard in `dist`.
+Si usa da ospite con anteprima su `BM_PORT` (4322). Controlla ritratti vuoti, lampeggi, salti, veli, bocche in battuta e
+continuità durante il cambio d'espressione. Controlla bordo e zona dei ritagli consegnati a WebGL. I fotogrammi oltre 50 ms
+sono riportati a parte. La bacheca resta «non coperta» (G5–G6). Un difetto visibile o un giro non valido fa fallire il banco.
+Nel nodo D il confronto di Piera include i campioni a cavallo del cambio d'immagine, entro 40 ms e con soglia del 3%.
+Il rapporto dà quanti confronti sono utili e indica «non coperto» dove mancano.
 
 - In `BM_OUT` (`%TEMP%\bm-career-bench`): `bench.md`, `bench.json` e i fotogrammi dei difetti. `BM_BENCH=v-4x` fa solo i giri il cui nome lo contiene.
-- `BM_DEFECT=1` introduce i difetti di prova: un ritratto nascosto per un fotogramma nei quattro giri, poi un caso per ciascun altro
-  rilevatore. Esce verde solo se li rileva tutti.
-- È una **misura esclusiva**: gira da sola sulla macchina, mai con Maven, altri Playwright o `VerifyAll`.
+- `BM_DEFECT=1` verifica il vuoto nei quattro giri e gli altri rilevatori con un difetto mirato, compresi il cambio d'espressione
+  e i ritagli della bocca. Esce verde solo se li rileva tutti.
+- È una **misura esclusiva** con un limite di 15 minuti per giro completo. Gira da sola sulla macchina, senza build o altre verifiche.
 
 ## Prova su telefono (rete locale)
 
