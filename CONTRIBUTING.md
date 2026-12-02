@@ -54,6 +54,13 @@ prova di conformità, dalla radice (con `-Dtest=Career*Test` tutte le prove dell
 $env:JAVA_HOME = "$PWD/.tools/zulu11.84.17-ca-jdk11.0.29-win_x64"; ./.tools/apache-maven-3.6.3/bin/mvn.cmd -f server/pom.xml -s scripts/maven-settings.xml "-Dmaven.repo.local=$PWD/.tools/m2" -B -o test "-Dtest=CareerConformanceTest"
 ```
 
+Lo scenario del giro salvato (CA-0f, F2) gioca la «prova» sugli endpoint veri fino a un finale e la ritrova dopo il riavvio del server;
+è una prova di contesto, quindi gira con `TestServerContext` oppure da sola:
+
+```powershell
+$env:JAVA_HOME = "$PWD/.tools/zulu11.84.17-ca-jdk11.0.29-win_x64"; ./.tools/apache-maven-3.6.3/bin/mvn.cmd -f server/pom.xml -s scripts/maven-settings.xml "-Dmaven.repo.local=$PWD/.tools/m2" -B -o -Pcontext-tests test "-Dtest=CareerContextTest"
+```
+
 Per l’economia ([tabella delle aree](docs/aree-protette.md#economia)):
 
 ```powershell

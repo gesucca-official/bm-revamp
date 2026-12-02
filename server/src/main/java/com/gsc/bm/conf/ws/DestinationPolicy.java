@@ -11,6 +11,9 @@ import java.util.Set;
 
 @Component
 public class DestinationPolicy {
+    /** CA-0f, F2: the only career commands; the id has the shape of a package id. */
+    private static final java.util.regex.Pattern CAREER_COMMAND =
+            java.util.regex.Pattern.compile("/app/career/(list|[a-z0-9]+(-[a-z0-9]+)*/(open|act))");
     private final GameSessionService games;
     private final ObjectMapper mapper;
     @org.springframework.beans.factory.annotation.Autowired
@@ -29,7 +32,8 @@ public class DestinationPolicy {
             if (Set.of("/topic/connections/users", "/user/queue/game/quick/1v1/ready",
                     "/user/queue/game/quick/ffa/ready", "/topic/game/quick/ffa/joined",
                     "/user/queue/game/error", "/user/queue/session/resume", "/user/queue/session/logout", "/user/queue/session/queue/leave", "/user/queue/account/data", "/user/queue/account/error", "/user/queue/illegalMove",
-                    "/user/queue/game/quick/1vCom/ready", "/user/queue/game/open/1vCom/ready", "/user/queue/game/open/1vCom/error").contains(destination)) { return; }
+                    "/user/queue/game/quick/1vCom/ready", "/user/queue/game/open/1vCom/ready", "/user/queue/game/open/1vCom/error",
+                    "/user/queue/career/list", "/user/queue/career/state").contains(destination)) { return; }
             String[] p = destination.split("/");
             if (p.length == 6 && p[1].equals("user") && p[2].equals("queue") && p[3].equals("archive") && p[5].equals("export")) {
                 archives.requireExport(p[4], user); return;
@@ -43,6 +47,7 @@ public class DestinationPolicy {
             }
         } else {
             if (Set.of("/app/session/resume", "/app/session/logout", "/app/session/queue/leave", "/app/connections/users/tell/me", "/app/game/quick/ffa/join/com", "/app/game/quick/ffa/start").contains(destination)) { return; }
+            if (CAREER_COMMAND.matcher(destination).matches()) { return; }
             String body = payload instanceof byte[] ? new String((byte[]) payload, StandardCharsets.UTF_8) : String.valueOf(payload);
             if (Set.of("/app/game/quick/1vCom/join", "/app/game/quick/1v1/join", "/app/game/quick/ffa/join").contains(destination)) {
                 require(user.equals(body)); return;

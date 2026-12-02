@@ -140,6 +140,53 @@ Tutti i comandi sotto riportati richiedono il prefisso `/app`. Le destinazioni `
 
 **V:** `IllegalMoveException` nei metodi di `GameController` viene inviata a user `/illegalMove` come testo. Le eccezioni generiche non hanno un contratto applicativo uniforme. I metodi delle code possono restituire null quando non c'è una partita pronta; non sono risposte JSON con stato formalizzato.
 
+## Carriere
+
+Contratto di CA-0f F2 ([DC12 e DC17](ca-plan.md#decisioni)). Il server è l'autorità sul giro: il client manda azioni e riceve lo stato salvato.
+Il nome dell'account è sempre quello del principal, mai del percorso o del corpo. Fonti:
+[CareerController](../server/src/main/java/com/gsc/bm/api/ws/CareerController.java),
+[CareerService](../server/src/main/java/com/gsc/bm/career/CareerService.java), tabella `CAR001_PROGRESS`
+([V005](../server/src/main/resources/db/application/V005__careers.sql)).
+
+| SEND | Corpo | Risposta privata |
+|---|---|---|
+| `/app/career/list` | ignorato | `/user/queue/career/list`: `[{id, titolo, versione}]` |
+| `/app/career/{id}/open` | ignorato | `/user/queue/career/state` |
+| `/app/career/{id}/act` | `{"revision": n, "azione": {"tipo": …}}` | `/user/queue/career/state` |
+
+Queste cinque destinazioni sono le sole aperte; `{id}` ha solo minuscole, cifre e trattini singoli. Ogni altra destinazione sotto
+`career`, comprese `play` e gli esiti, è rifiutata come le altre non previste.
+
+**Risposta di `state`:** `{carriera, versione, impronta, revision, stato, eventi}`. `impronta` è lo SHA-256 del file del pacchetto: il pacchetto
+non si trasmette, il client lo ha dalla build. `stato` è `{giro, account}` e `eventi` l'elenco della mossa, con la forma del motore
+([tracce](../tools/carriere/tracce/README.md)); la schermata si calcola dal pacchetto e dallo stato.
+
+**Azioni** (nomi e campi delle tracce): `nuovoGiro`, `entra` (`nodo`), `avanti`, `salta`, `scegli` (`indice`), `scegliGiocatore` e
+`scegliCatena` (`chi`), `ritenta`, `achievement` (`id`, solo quelli dell'interfaccia: oggi `al-suo-posto`). `vinci` e `perdi` non esistono
+per il client: l'esito di una partita lo registra il server.
+
+**Revisione.** La prima apertura crea il giro a `revision` 1; ogni azione accettata la aumenta di uno, anche se non cambia la schermata. Un'azione
+con un'altra revisione (vecchia, doppia, insieme a un'altra) è un conflitto e non cambia nulla: il client riapre.
+
+**Errore**, sullo stesso canale: `{carriera, errore: {codice, motivo}}`; lo stato salvato non cambia.
+
+| Codice | Quando |
+|---|---|
+| `non-disponibile` | carriera che non c'è o nascosta |
+| `non-aperta` | `act` prima del primo `open` |
+| `conflitto` | revisione diversa da quella salvata, o giro salvato con un'altra versione del pacchetto: si riapre |
+| `richiesta` | corpo o azione malformati, azione sconosciuta (`vinci` e `perdi` comprese) |
+| `rifiutata` | mossa non lecita in questo stato, achievement non dell'interfaccia |
+| `errore` | guasto del server, per esempio il database |
+
+**Versione salita.** `open` porta il giro salvato con un'altra versione (o impronta) del pacchetto a quella corrente, alza `revision` e lo registra
+nel log: riprende dall'inizio del nodo corrente, con segni, visti, vinti e persi filtrati agli id che esistono; se il nodo non c'è più torna
+alla mappa con le destinazioni salvate ancora valide; se non ce ne sono comincia un giro nuovo. Un giro finito resta finito; i fatti
+dell'account non si toccano. `eventi` può portare ciò che annunciano i passi prima della prima schermata del nodo.
+
+**«Prova».** La carriera `prova` non è nell'elenco ed è `non-disponibile` finché `app.careers.prova-visible` non è `true`: lo è nei profili
+`local` e `test`, altrove no (DC17).
+
 ## Flusso ordinario ricostruito
 
 **V:** `SignInComponent` verifica via REST → `WebsocketService.connect` apre STOMP → sottoscrive presenza/account e richiede dati → `joinGame` sottoscrive ready e invia join → riceve gameId → `subToGame` sottoscrive move/update/view/illegalMove → richiede vista → invia mossa → dopo update richiede nuovamente la vista completa. Non riceve patch incrementali né un numero di versione. Fonti: [SignInComponent](../client-debug/src/app/connection/sign-in/sign-in.component.ts), [WebsocketService](../client-debug/src/app/service/websocket.service.ts).

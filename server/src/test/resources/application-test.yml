@@ -5,5 +5,7 @@ stomp:
 app:
   mail:
     enabled: false
+  careers:
+    prova-visible: true
 log:
   db: N

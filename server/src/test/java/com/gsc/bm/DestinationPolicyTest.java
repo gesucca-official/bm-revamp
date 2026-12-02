@@ -83,6 +83,40 @@ class DestinationPolicyTest {
         assertThrows(AccessDeniedException.class, () -> p.check("alice", "/topic/connections/users", false, ""));
         assertThrows(AccessDeniedException.class, () -> p.check(null, "/app/user/alice/account", false, ""));
     }
+    @Test void careersOpenExactlyTheirThreeCommandsAndTwoAnswers() {
+        DestinationPolicy p = policy();
+        for (String path : new String[]{"/app/career/list", "/app/career/prova/open", "/app/career/la-mia-2/act"}) {
+            assertDoesNotThrow(() -> p.check("alice", path, false, "{}"));
+            assertThrows(AccessDeniedException.class, () -> p.check(null, path, false, "{}"), path);
+            assertThrows(AccessDeniedException.class, () -> p.check("alice", path, true, ""), path);
+        }
+        for (String path : new String[]{"/user/queue/career/list", "/user/queue/career/state"}) {
+            assertDoesNotThrow(() -> p.check("alice", path, true, ""));
+            assertThrows(AccessDeniedException.class, () -> p.check(null, path, true, ""), path);
+            assertThrows(AccessDeniedException.class, () -> p.check("alice", path, false, ""), path);
+        }
+        for (String path : new String[]{"/app/career", "/app/career/", "/app/career/list/", "/app/career/prova", "/app/career/prova/play",
+                "/app/career/prova/vinci", "/app/career/prova/open/", "/app/career/prova/open/x", "/app/career//open", "/app/career/Prova/open",
+                "/app/career/../open", "/app/career/pro va/act", "/app/career/prova-/act", "/app/career/-prova/act", "/app/career/a--b/act",
+                "/app/career/*/open", "/app/career/{id}/open", "/app/career/prova%2e/open", "/app/career/prova/open\n", "x/app/career/list"}) {
+            assertThrows(AccessDeniedException.class, () -> p.check("alice", path, false, "{}"), path);
+        }
+        for (String path : new String[]{"/user/queue/career", "/user/queue/career/ready", "/user/queue/career/*", "/user/bob/queue/career/state",
+                "/queue/career/state", "/queue/career/state-user123", "/topic/career/state"}) {
+            assertThrows(AccessDeniedException.class, () -> p.check("alice", path, true, ""), path);
+        }
+    }
+    @Test void careerCommandsRequireAnAuthenticatedSession() {
+        var interceptor = new AuthChannelInterceptorAdapter(mock(com.gsc.bm.service.session.AuthService.class), new ActiveSessions(), policy());
+        for (var command : new org.springframework.messaging.simp.stomp.StompCommand[]{
+                org.springframework.messaging.simp.stomp.StompCommand.SEND, org.springframework.messaging.simp.stomp.StompCommand.SUBSCRIBE}) {
+            var headers = org.springframework.messaging.simp.stomp.StompHeaderAccessor.create(command);
+            headers.setSessionId("anonymous");
+            headers.setDestination(command == org.springframework.messaging.simp.stomp.StompCommand.SEND ? "/app/career/list" : "/user/queue/career/list");
+            var message = org.springframework.messaging.support.MessageBuilder.createMessage(new byte[0], headers.getMessageHeaders());
+            assertThrows(AccessDeniedException.class, () -> interceptor.preSend(message, mock(org.springframework.messaging.MessageChannel.class)));
+        }
+    }
     @Test void simultaneousClaimsHaveOneWinnerAndStaleDisconnectCannotReleaseReplacement() throws Exception {
         ActiveSessions sessions = new ActiveSessions();
         var pool = Executors.newFixedThreadPool(2);

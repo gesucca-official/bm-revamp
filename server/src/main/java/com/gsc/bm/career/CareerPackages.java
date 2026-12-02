@@ -22,7 +22,7 @@ import static java.util.Collections.unmodifiableMap;
 /**
  * CA-0f, F1: the career packages the server offers. They come from the jar resources under {@value #LOCATION} (pom.xml copies them from
  * tools/carriere/pacchetti, the only place they live). Read once at start: a package that cannot be read is logged and not offered,
- * and the server starts anyway. In F1 nothing asks for them yet (F2 adds the service).
+ * and the server starts anyway. {@link CareerService} offers them.
  */
 @Component
 public class CareerPackages {

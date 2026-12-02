@@ -16,6 +16,7 @@ verifiche si scelgono dalla [tabella delle aree](aree-protette.md).
 >   spento, che si toglie con CA-1; la «prova» non entra mai nella build degli amici ([DC12](#decisioni)).
 > - **In attesa:** G3 e F2, via dato insieme il 2 dicembre 2026 ([DC17](#decisioni)); turno delle verifiche esclusive prima a G3, poi a F2.
 >   G3 consegnata il 2 dicembre 2026: in attesa della revisione del [rapporto](reports/ca/ca-0g-g3.md), nessuna domanda; turno a F2.
+>   F2 consegnata il 2 dicembre 2026: in attesa della revisione del [rapporto](reports/ca/ca-0f-f2.md), domande 1–2; turno libero.
 > - **Prossimo:** CA-0g: proposta decisa ([DC9](#decisioni), [DC11](#decisioni)), G0, G1 e G2 accettate ([DC10](#decisioni),
 >   [DC13](#decisioni), [DC15](#decisioni)); prossima G3. CA-0f: proposta decisa ([DC12](#decisioni)), F0 e F1 accettate
 >   ([DC14](#decisioni), [DC16](#decisioni)); prossima F2 (perimetro e «prova» in [DC17](#decisioni)); fasi
@@ -59,7 +60,7 @@ contro computer, progressi e achievement salvati lato server. Il tutorial vero �
 | [CA-0c](#ca-0c--strumento-delle-carriere) | Strumento: convertitore, validazione, controllo del grafo | dopo CA-0b | diretto | **Chiuso** il 21 novembre 2026 ([rapporto](reports/ca/ca-0c.md)) |
 | [CA-0d](#ca-0d--pacchetto-delle-carriere) | Pacchetto JSON con versione e impronte, controllato come `check-rules.py` controlla le carte | dopo CA-0c | diretto | **Chiuso** il 21 novembre 2026 ([rapporto](reports/ca/ca-0d.md)) |
 | [CA-0e](#ca-0e--modificatori-di-incontro) | Modificatori di incontro nel regolamento, con la precedenza di R00 | dopo SB-28 | con proposta | Proposta decisa ([DC5](#decisioni)); **Chiuso** il 26 novembre 2026 ([rapporto](reports/ca/ca-0e.md), [DC8](#decisioni)) |
-| [CA-0f](#ca-0f--motore-delle-carriere-lato-server) | Motore lato server: progressi, segni, achievement, ricompense protette dal farming | dopo SB-30 ed EC-0 | con proposta, poi a fasi | Proposta decisa il 1 dicembre 2026 ([rapporto](reports/ca/ca-0f.md), [DC12](#decisioni)); F0 accettata ([rapporto](reports/ca/ca-0f-f0.md), [DC14](#decisioni)); F1 accettata ([rapporto](reports/ca/ca-0f-f1.md), [DC16](#decisioni)); prossima F2 |
+| [CA-0f](#ca-0f--motore-delle-carriere-lato-server) | Motore lato server: progressi, segni, achievement, ricompense protette dal farming | dopo SB-30 ed EC-0 | con proposta, poi a fasi | Proposta decisa il 1 dicembre 2026 ([rapporto](reports/ca/ca-0f.md), [DC12](#decisioni)); F0 accettata ([rapporto](reports/ca/ca-0f-f0.md), [DC14](#decisioni)); F1 accettata ([rapporto](reports/ca/ca-0f-f1.md), [DC16](#decisioni)); F2 fatta, in attesa della revisione ([rapporto](reports/ca/ca-0f-f2.md)) |
 | [CA-0g](#ca-0g--client-delle-carriere) | Scena di dialogo e bacheca nella shell React, banco della fluidità nel client | dopo C5 | con proposta, poi a fasi | Proposta decisa il 30 novembre 2026 ([rapporto](reports/ca/ca-0g.md), [DC9](#decisioni)); G0 accettata ([rapporto](reports/ca/ca-0g-g0.md), [DC10](#decisioni)); G1 accettata ([rapporto](reports/ca/ca-0g-g1.md), [DC13](#decisioni)); G2 accettata ([rapporto](reports/ca/ca-0g-g2.md), [DC15](#decisioni)); G3 fatta, in attesa della revisione ([rapporto](reports/ca/ca-0g-g3.md)) |
 
 ### CA-0b — Formato delle carriere 0.1
@@ -157,7 +158,8 @@ registrati una volta per account che EC-1 trasformerà in movimenti e saldi. Con
 **Stato:** proposta del 1 dicembre 2026 ([rapporto](reports/ca/ca-0f.md)), decisa lo stesso giorno con due correzioni della regia
 ([DC12](#decisioni)). Fasi F0 → F1 → F2 → F3 → F5 → F4 → F6; i modificatori in un blocco a sé dopo CA-0, prima di CA-2. **F0** fatta e accettata il 1 dicembre 2026 ([rapporto](reports/ca/ca-0f-f0.md),
 [DC14](#decisioni)). **F1** accettata il 2 dicembre 2026 ([rapporto](reports/ca/ca-0f-f1.md), [DC16](#decisioni)): lettore dei pacchetti
-e motore del giro in Java, uguali al TS sulle tracce. **Prossimo:** F2.
+e motore del giro in Java, uguali al TS sulle tracce. **F2** fatta, in attesa della revisione ([rapporto](reports/ca/ca-0f-f2.md)): giro salvato con revisione, comandi
+STOMP, la «prova» giocata fino al finale e ritrovata dopo il riavvio. **Prossimo:** F3.
 
 ## Decisioni
 

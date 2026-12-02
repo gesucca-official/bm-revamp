@@ -42,7 +42,7 @@ public final class Motore {
         }
     }
 
-    private enum Modo { NORMALE, SALTA, SCELTA }
+    enum Modo { NORMALE, SALTA, SCELTA }
 
     private static final Set<String> MOSTRATI = Set.of("battuta", "narrazione", "messaggio");
 
@@ -308,7 +308,7 @@ public final class Motore {
      * {@code assesta}: moves the node on to a screen to show. NORMALE stops at lines, choices and matches; SALTA passes lines,
      * narrations and messages too; SCELTA passes matches as well (already played), for the return to the choice.
      */
-    private static void assesta(Carriera c, Lavoro s, List<Evento> eventi, Modo modo) {
+    static void assesta(Carriera c, Lavoro s, List<Evento> eventi, Modo modo) {
         while (vero(s.nodo)) {
             Nodo n = c.nodo(s.nodo);
             Passo p = passoAt(n, s.passo);

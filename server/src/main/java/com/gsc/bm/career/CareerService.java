@@ -1,0 +1,171 @@
+package com.gsc.bm.career;
+
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.gsc.bm.career.engine.Account;
+import com.gsc.bm.career.engine.Motore;
+import com.gsc.bm.career.engine.Ripresa;
+import com.gsc.bm.career.engine.Stato;
+import com.gsc.bm.career.model.Carriera;
+import com.gsc.bm.career.model.Pacchetto;
+import com.gsc.bm.repo.external.CareerProgressRecord;
+import com.gsc.bm.repo.external.CareerProgressRepository;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+import java.util.Optional;
+import java.util.Set;
+import java.util.function.BiFunction;
+import java.util.stream.Collectors;
+
+/**
+ * CA-0f, F2: the saved run of a career. The server is the authority: the engine decides the move and one conditional write keeps it, so a
+ * request with an old revision (stale, doubled, concurrent) is a conflict and changes nothing. The outcome of a match comes only from
+ * {@link #esito}, which no endpoint reaches: F3 calls it when the match ends.
+ */
+@Service
+public class CareerService {
+
+    /** DC12, DC17: the trial career. Hidden and refused unless {@code app.careers.prova-visible} is on. */
+    static final String PROVA = "prova";
+    /** The achievements the interface declares, not the story (DC12); they are never rewarded. */
+    private static final Set<String> ACHIEVEMENT_INTERFACCIA = Set.of("al-suo-posto");
+    private static final Logger LOG = LoggerFactory.getLogger(CareerService.class);
+
+    private final CareerPackages packages;
+    private final CareerProgressRepository progress;
+    private final boolean provaVisible;
+
+    public CareerService(CareerPackages packages, CareerProgressRepository progress,
+                         @Value("${app.careers.prova-visible:false}") boolean provaVisible) {
+        this.packages = packages;
+        this.progress = progress;
+        this.provaVisible = provaVisible;
+    }
+
+    /** A career of the list; whether it can be played is F3's (DC17 (5)). */
+    @JsonPropertyOrder({"id", "titolo", "versione"})
+    public static final class Voce {
+        public final String id, titolo;
+        public final int versione;
+
+        Voce(Pacchetto p) {
+            this.id = p.id;
+            this.titolo = p.carriera.titolo;
+            this.versione = p.versione;
+        }
+    }
+
+    public List<Voce> list() {
+        return packages.all().values().stream().filter(p -> visible(p.id)).map(Voce::new).collect(Collectors.toList());
+    }
+
+    /** The saved run; the first time a new one, and one saved with another version of the package is carried to this one. */
+    public CareerState open(String username, String id) {
+        Pacchetto p = offered(id);
+        Optional<CareerProgressRecord> saved = progress.find(username, id);
+        if (saved.isEmpty()) {
+            progress.create(record(username, p, 1, Motore.nuovoGiro(p.carriera, Account.nuovo(), null)));
+            // Read again: of two first openings only one writes.
+            saved = progress.find(username, id);
+        }
+        CareerProgressRecord r = saved.orElseThrow(() -> new IllegalStateException("career " + id + " not saved"));
+        if (current(p, r)) return state(p, r.getRevision(), new Motore.Risultato(stato(r), List.of()));
+        Ripresa ripresa = Ripresa.di(p.carriera, stato(r));
+        CareerState now = write(username, p, r.getRevision(), new Motore.Risultato(ripresa.stato, ripresa.eventi));
+        LOG.info("Career {} of {} carried from version {} ({}) to {} ({}): {}", id, username, r.getVersion(), r.getFingerprint(),
+                p.versione, p.impronta, ripresa.come);
+        return now;
+    }
+
+    /** An action of the player: {@code {tipo, …}} as in the traces, without {@code vinci} and {@code perdi}. */
+    public CareerState act(String username, String id, int revision, JsonNode azione) {
+        return move(username, id, revision, (c, s) -> applica(c, s, azione));
+    }
+
+    /** The outcome of the match on screen, as the server saw it; never from the client. */
+    public CareerState esito(String username, String id, int revision, boolean vinta) {
+        return move(username, id, revision, (c, s) -> vinta ? Motore.vinci(c, s) : Motore.perdi(c, s));
+    }
+
+    private CareerState move(String username, String id, int revision, BiFunction<Carriera, Stato, Motore.Risultato> mossa) {
+        Pacchetto p = offered(id);
+        CareerProgressRecord r = progress.find(username, id)
+                .orElseThrow(() -> new CareerException(CareerException.Codice.NON_APERTA, "apri prima la carriera"));
+        // A run of another version is carried over by open alone: whoever acts has not seen it.
+        if (r.getRevision() != revision || !current(p, r)) throw conflict();
+        Motore.Risultato fatto;
+        try {
+            fatto = mossa.apply(p.carriera, stato(r));
+        } catch (Motore.MossaRifiutata e) {
+            throw new CareerException(CareerException.Codice.RIFIUTATA, e.getMessage());
+        }
+        return write(username, p, revision, fatto);
+    }
+
+    private CareerState write(String username, Pacchetto p, int from, Motore.Risultato fatto) {
+        if (!progress.replace(record(username, p, from + 1, fatto.stato))) throw conflict();
+        return state(p, from + 1, fatto);
+    }
+
+    private static Motore.Risultato applica(Carriera c, Stato s, JsonNode a) {
+        if (a == null || !a.isObject()) throw richiesta("manca l'azione");
+        switch (testo(a, "tipo")) {
+            case "nuovoGiro": return new Motore.Risultato(Motore.nuovoGiro(c, s.account, s.giro), List.of());
+            case "entra": return Motore.entra(c, s, testo(a, "nodo"));
+            case "avanti": return Motore.avanti(c, s);
+            case "salta": return Motore.salta(c, s);
+            case "scegli": return Motore.scegli(c, s, intero(a, "indice"));
+            case "scegliGiocatore": return Motore.scegliGiocatore(c, s, testo(a, "chi"));
+            case "scegliCatena": return Motore.scegliCatena(c, s, testo(a, "chi"));
+            case "ritenta": return Motore.ritenta(c, s);
+            case "achievement": {
+                String id = testo(a, "id");
+                if (!ACHIEVEMENT_INTERFACCIA.contains(id)) throw new Motore.MossaRifiutata("l'achievement " + id + " non si può dichiarare");
+                return Motore.ottieniAchievement(c, s, id);
+            }
+            default: throw richiesta("azione sconosciuta");
+        }
+    }
+
+    private static String testo(JsonNode a, String campo) {
+        if (!a.path(campo).isTextual()) throw richiesta("manca «" + campo + "»");
+        return a.get(campo).textValue();
+    }
+
+    private static int intero(JsonNode a, String campo) {
+        if (!a.path(campo).isInt()) throw richiesta("manca «" + campo + "»");
+        return a.get(campo).intValue();
+    }
+
+    private static CareerException richiesta(String motivo) { return new CareerException(CareerException.Codice.RICHIESTA, motivo); }
+
+    private static CareerException conflict() {
+        return new CareerException(CareerException.Codice.CONFLITTO, "la carriera è andata avanti: va riaperta");
+    }
+
+    private boolean visible(String id) { return provaVisible || !PROVA.equals(id); }
+
+    /** A hidden career answers as one that does not exist. */
+    private Pacchetto offered(String id) {
+        return packages.get(id).filter(p -> visible(p.id))
+                .orElseThrow(() -> new CareerException(CareerException.Codice.NON_DISPONIBILE, "carriera non disponibile"));
+    }
+
+    private static boolean current(Pacchetto p, CareerProgressRecord r) {
+        return r.getVersion() == p.versione && r.getFingerprint().equals(p.impronta);
+    }
+
+    private static Stato stato(CareerProgressRecord r) { return new Stato(r.getGiro(), r.getAccount()); }
+
+    private static CareerProgressRecord record(String username, Pacchetto p, int revision, Stato s) {
+        return new CareerProgressRecord(username, p.id, p.versione, p.impronta, revision, s.account, s.giro);
+    }
+
+    private static CareerState state(Pacchetto p, int revision, Motore.Risultato r) {
+        return new CareerState(p.id, p.versione, p.impronta, revision, r.stato, r.eventi);
+    }
+}

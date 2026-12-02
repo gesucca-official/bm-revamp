@@ -5,3 +5,7 @@ stomp:
   allowedOrigin: http://localhost:4200
 log:
   db: Y
+# CA-0f, F2 (DC17): the trial career is hidden on every other profile.
+app:
+  careers:
+    prova-visible: true
