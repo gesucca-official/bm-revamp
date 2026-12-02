@@ -16,7 +16,7 @@ Una riga corta per filone: chi apre una regia parte da qui e dalla «Ripartenza�
 | Client web | [roadmap](client-roadmap.md); [piano C5](client-c5-plan.md), chiusa | l'altra | C5 chiusa il 30 novembre 2026 (D4): tappe C0–C5 chiuse; il seguito è la [roadmap del prodotto](product-roadmap.md), subito ST-1 e DE-1 |
 | Carriere | [piano CA-0](ca-plan.md); contenuti nella [tabella dei lavori anticipati](product-roadmap.md#lavori-anticipati) | portatile | CA-0b–CA-0d chiusi (21 novembre 2026); CA-0e chiuso il 26 novembre 2026 (regolamento 2.3, [catalogo dei modificatori](carriere/modificatori.md), formato 0.2); CA-0g, il client: G0–G4 accettate (2 dicembre 2026), prossima G5; CA-0f, il motore lato server: proposta decisa il 1 dicembre 2026 (DC12), F0, F1 e F2 accettate (DC14, DC16, DC19), prossima F3 dopo SB-33 |
 | Economia | [piano EC-0](ec-plan.md) | portatile | EC-0 chiuso il 1 dicembre 2026: [modello 1.0](economia/modello.md), [rapporto](reports/ec/ec-0d.md) e [consegne](economia/consegne.md) (E10); EC-1 (collezione e registro): piano approvato il 2 dicembre 2026 (E11), proposta tecnica [EC-1p](reports/ec/ec-1.md) decisa (E12), attuazione dopo CA-0f F5 e SB-33; poi EC-2 |
-| Deploy | [piano DE-1](de-plan.md) | portatile | Piano e [proposta tecnica](reports/de/de-1.md) approvati il 2 dicembre 2026 (DP3); DE-1a (Spring Boot 2.7.18) accettata (DP5); prossima DE-1b, pronta |
+| Deploy | [piano DE-1](de-plan.md) | portatile | Piano e [proposta tecnica](reports/de/de-1.md) approvati il 2 dicembre 2026 (DP3); DE-1a (Spring Boot 2.7.18) accettata (DP5); DE-1b consegnata, in revisione |
 
 ## Stato corrente
 

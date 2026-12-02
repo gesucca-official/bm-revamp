@@ -8,7 +8,7 @@ della roadmap del prodotto. **Solo piano:** non introduce regole attive (R00 del
 >
 > - **In vigore:** piano e [proposta tecnica](reports/de/de-1.md) approvati ([DP3](#decisioni)). Nessun servizio esposto. DE-1a accettata ([DP5](#decisioni)): Spring Boot 2.7.18. Host scelto: Oracle Cloud «Always Free»
 >   ([DP1](#decisioni)).
-> - **In attesa:** DE-1b, prompt consegnato il 2 dicembre 2026. Niente push da
+> - **In attesa:** revisione del [rapporto DE-1b](reports/de/de-1b.md), consegnato il 2 dicembre 2026. Niente push da
 >   questa macchina finché SB-33 non è chiuso (DC19 del [piano CA-0](ca-plan.md#decisioni)); inviti agli amici dopo SB-33 ([DP2](#decisioni)).
 > - **Prossimo:** revisione di DE-1b, che deve anche provare che il profilo `online` nasconde la «prova» (DC19, punto 2); poi DE-1c e DE-1d.
 >   I due commit di DE-1a si pushano insieme; le altre macchine fanno poi una build Maven online ([rapporto](reports/de/de-1a.md#per-le-altre-macchine)). Dopo l'unione con SB-33, `Test`, `TestServerContext` e manifest sullo stato comune.
@@ -39,7 +39,7 @@ stati provati. La prova umana del client e O19 seguono le prime partite con gli 
 |---|---|---|---|
 | **DE-1p** | Questo piano e la [proposta tecnica](reports/de/de-1.md) | documenti | **Approvato** (DP3) |
 | **DE-1a** | Aggiornamento di Spring Boot a 2.7.18 | `server/pom.xml` e adattamenti | **Accettato** (DP5, [rapporto](reports/de/de-1a.md)) |
-| **DE-1b** | Server: profilo `online`, registrazione chiusa, tentativi di accesso, log del client, strumento degli account | `server/` | Pronto, prompt consegnato |
+| **DE-1b** | Server: profilo `online`, registrazione chiusa, tentativi di accesso, log del client, strumento degli account | `server/` | Consegnato, in revisione ([rapporto](reports/de/de-1b.md)) |
 | **DE-1c** | Client: registrazione nascosta nella build online, dichiarazione sulle immagini generate | `client-web/` | Da avviare |
 | **DE-1d** | Immagini, Caddy, rilascio, ritorno, backup | `deploy/`, documenti | Da avviare |
 | **DE-1e** | VM, prima installazione, prove in rete, amici | fuori dal repository: azioni del proprietario | Da avviare |
