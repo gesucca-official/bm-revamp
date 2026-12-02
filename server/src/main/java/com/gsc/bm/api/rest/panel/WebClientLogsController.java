@@ -8,10 +8,13 @@ import com.gsc.bm.repo.external.WebClientLogRecord;
 import com.gsc.bm.repo.external.WebClientLogRepository;
 import com.gsc.bm.service.session.GameLoggingService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.env.Environment;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.*;
 
@@ -21,14 +24,17 @@ public class WebClientLogsController {
 
     private final Environment env;
     private final WebClientLogRepository repo;
+    private final long maxRows;
 
     @Autowired
-    public WebClientLogsController(Environment env, WebClientLogRepository repo) {
+    public WebClientLogsController(Environment env, WebClientLogRepository repo,
+                                   @Value("${app.client-log.max-rows:10000}") long maxRows) {
         this.env = env;
         this.repo = repo;
+        this.maxRows = maxRows;
     }
 
-    // TODO authenticate this!!!
+    /** Anonymous: the body (ClientLogBodyLimit) and the rows are limited instead (DE-1b). */
     @PostMapping(value = "/")
     public void saveLogs(@RequestBody JsonNode logObj) {
         if (Objects.equals(env.getProperty("log.db"), "N"))
@@ -39,11 +45,12 @@ public class WebClientLogsController {
         while (additional.hasNext())
             sessionInfo.add(additional.next().textValue());
 
-        repo.save(new WebClientLogRecord(
+        boolean saved = repo.saveWithin(new WebClientLogRecord(
                 logObj.at("/timestamp").asText(),
                 sessionInfo.toString(),
                 logObj.at("/message").asText()
-        ));
+        ), maxRows);
+        if (!saved) { throw new ResponseStatusException(HttpStatus.INSUFFICIENT_STORAGE); }
     }
 
     @GetMapping(value = "/qty", produces = MediaType.APPLICATION_JSON_VALUE)

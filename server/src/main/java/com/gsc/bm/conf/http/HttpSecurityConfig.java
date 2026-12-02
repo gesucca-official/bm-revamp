@@ -19,6 +19,11 @@ public class HttpSecurityConfig extends WebSecurityConfigurerAdapter {
 
     @Bean
     public PasswordEncoder encoder() {
+        return bcrypt();
+    }
+
+    /** The only password encoder, also for the account tool, which has no Spring context (DE-1b). */
+    public static PasswordEncoder bcrypt() {
         return new BCryptPasswordEncoder();
     }
 

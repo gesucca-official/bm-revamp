@@ -95,13 +95,18 @@ Le route in tabella sono relative a `/api/rest/v1` sul server, o `/rest` dal bro
 
 | Metodo e route | Input | Risposta/errore applicativo | Fonte |
 |---|---|---|---|
-| POST `/sign-in/validate` | `{username,password}` | boolean; false anche se username già connesso; non crea sessione | [UserLogInController.validateCredentials](../server/src/main/java/com/gsc/bm/api/rest/users/UserLogInController.java) |
+| POST `/sign-in/validate` | `{username,password}` | boolean; false anche se username già connesso, e durante l'attesa per troppi errori (DE-1b, sotto); non crea sessione | [UserLogInController.validateCredentials](../server/src/main/java/com/gsc/bm/api/rest/users/UserLogInController.java) |
 | GET `/sign-up/users/{username}/available` | username nel path | boolean | [UserSignUpController.isUsernameValid](../server/src/main/java/com/gsc/bm/api/rest/users/UserSignUpController.java) |
 | GET `/sign-up/mail/{mail}/available` | email nel path | boolean | stesso controller, `isEmailValid` |
 | POST `/sign-up/verify` | `{username,email}` | corpo vuoto; AuthenticationException → 409 | stesso controller, `sendVerificationMail` |
 | POST `/sign-up/register` | `{username,password,email,code}` | corpo vuoto; AuthenticationException → 409 | stesso controller, `completeRegistration` |
 
 **V:** il client [SignUpComponent.checkUsernameAvailability/checkEmailAvailability](../client-debug/src/app/connection/sign-up/sign-up.component.ts) chiama `/sign-up/...`, omettendo `/rest`. Questi URL non corrispondono alle regole del proxy incluso. Invio verifica e registrazione usano invece `/rest/sign-up/...`.
+
+**DE-1b.** Con `app.registration.enabled=false` (profilo `online`) ogni rotta sotto `/sign-up` risponde 404; il preflight CORS risponde 403.
+Con `app.login-throttle.enabled=true` (profilo `online`) dopo 5 password sbagliate di fila un account registrato aspetta 5 s, poi il doppio a ogni
+errore, fino a 5 minuti; REST e CONNECT contano insieme e un accesso riuscito azzera. Durante l'attesa la risposta è quella di una password
+sbagliata (`false`; frame ERROR del CONNECT identico) e la password non si controlla. Soglie: [rapporto](reports/de/de-1b.md).
 
 ## REST log
 
@@ -111,7 +116,7 @@ Le route in tabella sono relative a `/api/rest/v1` sul server, o `/rest` dal bro
 | GET `/logs/back/games/open` | lista GameLogRecord STARTED/IN_PROGRESS | `isAuthenticated()` |
 | GET `/logs/back/games/drain` | byte di JSON, `application/octet-stream` | `isAuthenticated()` |
 | DELETE `/logs/back/games/delete` | cancella tutti i record, restituisce true | `isAuthenticated()` |
-| POST `/logs/client/web/` | `{timestamp,additional:[...],message}`; nessun corpo risposta | Nessuna; TODO esplicito |
+| POST `/logs/client/web/` | `{timestamp,additional:[...],message}`; nessun corpo risposta; 413 oltre 2 KB di corpo, 507 se è una riga nuova oltre 10.000 (DE-1b, `app.client-log.*`) | Nessuna: limiti al posto dell'autenticazione |
 | GET `/logs/client/web/qty` | numero record | Nessuna annotazione metodo |
 | GET `/logs/client/web/drain` | byte di JSON, `application/octet-stream` | `isAuthenticated()` |
 | DELETE `/logs/client/web/delete` | cancella tutti i record, true | `isAuthenticated()` |

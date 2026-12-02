@@ -93,6 +93,46 @@ client web non cambia: il server gli manda le carte e la collezione della bozza.
   `server/src/main/resources/sets/base.json` impacchettato nel jar, coi cinque starter di D182 (quick ne assegna uno a caso).
   I mazzi di prova (`prova-*`, `iso-*`) e i numeri di una bozza diversa restano raggiungibili solo col profilo `bozza`.
 
+## Istanza privata: profilo `online` e account (DE-1b)
+
+Solo il server; immagini, proxy e rilascio sono di DE-1d ([piano](de-plan.md)). Il profilo si avvia **da solo** e vuole due variabili d'ambiente
+senza valore predefinito:
+
+| Variabile | Contenuto |
+|---|---|
+| `BM_PUBLIC_ORIGIN` | l'unica origine ammessa dal WebSocket, per esempio `https://nome.duckdns.org` (senza barra finale; mai `*`) |
+| `BM_DATABASE_PATH` | il file SQLite, su un disco locale del container che resta |
+
+```sh
+java -jar /app/bm-server-0.0.1-SNAPSHOT.jar --spring.profiles.active=online
+```
+
+L'avvio si ferma, prima di aprire il database, se una variabile manca o è vuota, se l'origine contiene `*` o se `online` è attivo insieme a
+`local`, `test`, `bozza` o `heroku`. Il profilo ascolta su tutte le interfacce **del container**: la porta 8080 non si pubblica, la raggiunge il
+proxy. Gli `X-Forwarded-*` valgono solo da indirizzi privati (la rete dei container). Registrazione chiusa (404), freno ai tentativi di accesso
+acceso, log delle partite acceso, posta spenta, nessun amministratore HTTP Basic, «prova» nascosta.
+
+| Proprietà | Predefinito | In `online` |
+|---|---|---|
+| `app.registration.enabled` | `true` | `false` |
+| `app.login-throttle.enabled` | `false` | `true` |
+| `app.client-log.max-bytes` · `app.client-log.max-rows` (ovunque) | `2048` · `10000` | uguali |
+
+**Account.** Dentro il container, con lo stesso utente del server, anche a server acceso e a partite in corso (le partite non si toccano):
+
+```sh
+docker exec <container> java -cp /app/bm-server-0.0.1-SNAPSHOT.jar -Dloader.main=com.gsc.bm.account.AccountTool \
+  org.springframework.boot.loader.PropertiesLauncher crea <nome>
+docker exec <container> java -cp /app/bm-server-0.0.1-SNAPSHOT.jar -Dloader.main=com.gsc.bm.account.AccountTool \
+  org.springframework.boot.loader.PropertiesLauncher password <nome>
+```
+
+Il nome è di 1–32 lettere latine e cifre. La password è casuale e compare **una volta sola** sullo standard output: non va in un log né in un file.
+`crea` non riscrive un account che c'è; `password` cambia solo la password. Lo strumento legge `BM_DATABASE_PATH`, rifiuta un database assente o
+di un altro schema e non migra mai. Esce con 0 (fatto), 1 (rifiutato, niente scritto) o 2 (uso sbagliato). Una sessione già aperta resta aperta
+dopo il cambio; un account in attesa per troppi errori aspetta fino a 5 minuti. Non usare un secondo avvio del server: chiuderebbe le partite
+in pareggio (I24).
+
 ## Verifiche
 
 ```powershell

@@ -39,6 +39,14 @@ ActiveSessions gestisce claim/rilascio sincronizzati; AuthChannelInterceptorAdap
 
 > Aggiornamento normativo 23 ottobre 2026: il [Regolamento ufficiale](game-rules.md) (1.0 a quella data, ora 1.6) prevale su questo documento per le regole di gioco. Le indicazioni precedenti «codice come riferimento provvisorio», le questioni sulle regole già risolte da R01–R07 e i risultati di test qui riportati sono storici; le richieste non implementate restano roadmap. Verifiche attuali: [conformità](rules-conformance.md).
 
+## Aggiornamento DE-1b - istanza privata
+
+Profilo `online` per un container dietro un proxy ([avvio](setup.md#istanza-privata-profilo-online-e-account-de-1b)): `conf/OnlineProfile` lo controlla
+prima che nasca un bean. `service/session/LoginThrottle` sta dentro `AuthServiceImpl.getAuthTokenOrFail`, l'unico punto di REST e CONNECT: memoria
+di al più una voce per account registrato, nessuno sfratto. `ClientLogBodyLimit` e `WebClientLogRepository.saveWithin` limitano i log anonimi del client.
+`com.gsc.bm.account.AccountTool` crea gli account nello stesso jar senza contesto Spring, con `ApplicationDatabase.openCurrent` (mai migrazioni).
+[Rapporto](reports/de/de-1b.md).
+
 ## Architettura corrente dopo I03
 
 PostgreSQL è stato sostituito da un SQLite applicativo su file. Il catalogo resta SQLite/JPA read-only; account, mazzi e log passano tramite gli stessi servizi a repository JDBC con statement parametrizzati e transaction manager dedicato. Dati JSON in TEXT, PK composta reale per i mazzi, schema V001 con versione/checksum. Driver PostgreSQL e hibernate-types rimossi.

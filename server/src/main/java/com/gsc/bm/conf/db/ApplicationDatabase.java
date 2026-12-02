@@ -34,6 +34,25 @@ public final class ApplicationDatabase {
         } catch (IOException e) {
             throw new IllegalStateException("Cannot create application database directory", e);
         }
+        DataSource source = source(absolute, config());
+        initialize(source);
+        return source;
+    }
+
+    /** DE-1b: an existing database at exactly this schema; it is never created, migrated or changed. */
+    public static DataSource openCurrent(Path file) {
+        Path absolute = file.toAbsolutePath().normalize();
+        if (!Files.isRegularFile(absolute)) { throw new IllegalStateException("Application database not found"); }
+        SQLiteConfig config = config();
+        config.resetOpenMode(org.sqlite.SQLiteOpenMode.CREATE);
+        DataSource source = source(absolute, config);
+        if (installed(new JdbcTemplate(source)) != MIGRATIONS.size()) {
+            throw new IllegalStateException("Application schema is not the expected version " + MIGRATIONS.size());
+        }
+        return source;
+    }
+
+    private static SQLiteConfig config() {
         SQLiteConfig config = new SQLiteConfig();
         config.enforceForeignKeys(true);
         config.setBusyTimeout(5000);
@@ -42,16 +61,19 @@ public final class ApplicationDatabase {
         // Reserve the writer before reading the journal head: concurrent web logging must
         // wait rather than invalidate a deferred read snapshot during reconnect.
         config.setTransactionMode(SQLiteConfig.TransactionMode.IMMEDIATE);
+        return config;
+    }
+
+    private static DataSource source(Path absolute, SQLiteConfig config) {
         DriverManagerDataSource source = new DriverManagerDataSource();
         source.setDriverClassName("org.sqlite.JDBC");
         source.setUrl("jdbc:sqlite:" + absolute);
         source.setConnectionProperties(config.toProperties());
-        initialize(source);
         return source;
     }
 
-    private static void initialize(DataSource source) {
-        JdbcTemplate jdbc = new JdbcTemplate(source);
+    /** The installed version, 0 for an empty file; refuses a file of something else or a schema that is not one of ours. */
+    private static int installed(JdbcTemplate jdbc) {
         List<String> tables = jdbc.queryForList(
                 "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'", String.class);
         boolean fresh = tables.isEmpty();
@@ -59,7 +81,7 @@ public final class ApplicationDatabase {
         if (!fresh && !tables.contains("BM_SCHEMA_VERSION")) {
             throw new IllegalStateException("Not a managed BM application database; refusing to modify it");
         }
-        List<String> checksums = MIGRATIONS.stream().map(ApplicationDatabase::checksum).collect(java.util.stream.Collectors.toList());
+        List<String> checksums = checksums();
         int installed = 0;
         if (!fresh) {
             List<String> versions = jdbc.query("SELECT version, checksum FROM BM_SCHEMA_VERSION ORDER BY version",
@@ -86,11 +108,21 @@ public final class ApplicationDatabase {
                 throw new IllegalStateException("Missing career tables");
             }
         }
+        return installed;
+    }
+
+    private static List<String> checksums() {
+        return MIGRATIONS.stream().map(ApplicationDatabase::checksum).collect(java.util.stream.Collectors.toList());
+    }
+
+    private static void initialize(DataSource source) {
+        JdbcTemplate jdbc = new JdbcTemplate(source);
+        final int previous = installed(jdbc);
+        List<String> checksums = checksums();
         String mode = jdbc.queryForObject("PRAGMA journal_mode=WAL", String.class);
         if (!"wal".equalsIgnoreCase(mode)) {
             throw new IllegalStateException("Application database requires WAL on a local writable filesystem");
         }
-        final int previous = installed;
         new TransactionTemplate(new DataSourceTransactionManager(source)).execute(status -> {
             for (int i = previous; i < MIGRATIONS.size(); i++) {
                 ResourceDatabasePopulator populator = new ResourceDatabasePopulator(new ClassPathResource(MIGRATIONS.get(i)));

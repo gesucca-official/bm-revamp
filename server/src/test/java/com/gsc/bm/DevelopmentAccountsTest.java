@@ -5,6 +5,7 @@ import com.gsc.bm.conf.db.ApplicationDatabase;
 import com.gsc.bm.repo.external.UserCredentialsRecord;
 import com.gsc.bm.repo.external.UserCredentialsRepository;
 import com.gsc.bm.service.session.AuthServiceImpl;
+import com.gsc.bm.service.session.LoginThrottle;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import org.springframework.boot.DefaultApplicationArguments;
@@ -34,7 +35,7 @@ class DevelopmentAccountsTest {
         UserCredentialsRepository reopened = new UserCredentialsRepository(new JdbcTemplate(ApplicationDatabase.open(path)));
         assertEquals(hash, reopened.findById("devAlice").orElseThrow().getSaltedHash());
         JavaMailSender mail = mock(JavaMailSender.class);
-        AuthServiceImpl auth = new AuthServiceImpl(mail, encoder, reopened);
+        AuthServiceImpl auth = new AuthServiceImpl(mail, encoder, reopened, new LoginThrottle(false, java.time.Clock.systemUTC()));
         assertEquals("devAlice", auth.getAuthTokenOrFail("devAlice", "local-alice").getName());
         assertEquals("devBob", auth.getAuthTokenOrFail("devBob", "local-bob").getName());
         for (String name : new String[]{"Carol", "Dave", "Erin"}) {

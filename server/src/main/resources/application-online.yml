@@ -1,0 +1,22 @@
+# DE-1b: the friends' instance, in a container behind a reverse proxy (docs/setup.md). OnlineProfile checks it before anything starts.
+# BM_PUBLIC_ORIGIN and BM_DATABASE_PATH have no default on purpose. No HTTP Basic administrator: http-auth is not set.
+context:
+  initializer:
+    classes: com.gsc.bm.conf.OnlineProfile
+server:
+  address: 0.0.0.0
+  # Tomcat takes X-Forwarded-* only from private addresses, that is from the proxy on the container network.
+  forward-headers-strategy: native
+stomp:
+  allowedOrigin: ${BM_PUBLIC_ORIGIN}
+log:
+  db: Y
+app:
+  database:
+    path: ${BM_DATABASE_PATH}
+  mail:
+    enabled: false
+  registration:
+    enabled: false
+  login-throttle:
+    enabled: true

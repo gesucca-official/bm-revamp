@@ -29,4 +29,8 @@ public class UserCredentialsRepository {
         return jdbc.update("INSERT INTO USR001_CREDENTIALS(C_USERNAME,T_EMAIL,T_SALTED_HASH,T_ROLE) VALUES (?,?,?,?) " +
                 "ON CONFLICT(C_USERNAME) DO NOTHING", r.getUsername(), r.getEmail(), r.getSaltedHash(), r.getRole()) == 1;
     }
+    /** DE-1b: only the password of an existing account; false if there is none. */
+    public boolean changePassword(String username, String saltedHash) {
+        return jdbc.update("UPDATE USR001_CREDENTIALS SET T_SALTED_HASH=? WHERE C_USERNAME=?", saltedHash, username) == 1;
+    }
 }

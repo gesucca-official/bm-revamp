@@ -1,6 +1,7 @@
 package com.gsc.bm.api.rest.users;
 
 import com.gsc.bm.service.session.AuthService;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.security.core.AuthenticationException;
@@ -9,7 +10,9 @@ import org.springframework.web.server.ResponseStatusException;
 
 import java.util.Map;
 
+/** DE-1b: without this controller (registration closed) every route below it answers 404. */
 @RestController
+@ConditionalOnProperty(name = "app.registration.enabled", havingValue = "true", matchIfMissing = true)
 @CrossOrigin
 @RequestMapping("rest/v1/sign-up")
 public class UserSignUpController {

@@ -21,16 +21,19 @@ public class AuthServiceImpl implements AuthService {
     private final PasswordEncoder passwordEncoder;
     // TODO cache for this?
     private final UserCredentialsRepository userCredentialsRepo;
+    private final LoginThrottle throttle;
 
     private final Map<String, String> pendingVerificationCodes = new HashMap<>();
 
     @Autowired
     public AuthServiceImpl(JavaMailSender javaMailSender,
                            PasswordEncoder passwordEncoder,
-                           UserCredentialsRepository userCredentialsRepo) {
+                           UserCredentialsRepository userCredentialsRepo,
+                           LoginThrottle throttle) {
         this.javaMailSender = javaMailSender;
         this.passwordEncoder = passwordEncoder;
         this.userCredentialsRepo = userCredentialsRepo;
+        this.throttle = throttle;
     }
 
     @Override
@@ -79,7 +82,8 @@ public class AuthServiceImpl implements AuthService {
         if (rec.isEmpty())
             throw new BadCredentialsException("USERNAME " + username + " is not registered");
         else {
-            if (!passwordEncoder.matches(password, rec.get().getSaltedHash()))
+            // DE-1b: during the wait of the account the answer is the same as for a wrong password.
+            if (!throttle.check(username, () -> passwordEncoder.matches(password, rec.get().getSaltedHash())))
                 throw new BadCredentialsException("Invalid PASSWORD for USER " + username);
             // if you are here, everything is fine
             return new UsernamePasswordAuthenticationToken(
