@@ -1,6 +1,6 @@
 # CA-0g, fase G4 — Ritratti animati
 
-2 dicembre 2026, passo diretto. **G4 consegnata, in attesa del giudizio dal vivo.** Due giri validi sulla stessa build hanno
+2 dicembre 2026, passo diretto. **G4 accettata il 2 dicembre 2026 ([DC21](../../ca-plan.md#decisioni)).** Due giri validi sulla stessa build hanno
 zero difetti visibili. Il nuovo rilevatore trova il salto senza raccordo al nodo D e il caso iniettato tra due immagini
 diverse. Il picco statico è 30,74 MiB su 32. [DC20](../../ca-plan.md#decisioni) · [Giro 1](ca-0g-g4/bench-valido-1.json) · [Giro 2](ca-0g-g4/bench-valido-2.json)
 
@@ -151,6 +151,31 @@ Il proprietario giudica dal vivo il raccordo al nodo D, il ritmo di Piera e la r
 ```markdown
 | la scena, i movimenti o i derivati delle carriere (`client-web/src/career/**`, `client-web/career-assets/**`) | `./client-web/run.ps1 -Task VerifyCareers` e `-Task CareerBench` in esclusiva, poi `-Task Build` per la dist standard | VerifyCareers verde, picco per schermata entro 32 MiB e rilascio all'uscita. Banco a zero difetti visibili su ritratti, bocche e cambio d'espressione provato al nodo D. Riportare i fotogrammi lunghi e la copertura tra sorgenti. Bacheca «non coperta» (G5–G6) |
 ```
+
+## Decisione del proprietario
+
+2 dicembre 2026, dopo la revisione della regia e la prova dal vivo: «la accetterei, ma le animazioni delle bocche mi sembra che vadano più veloci
+di come le avevamo fatte nel prototipo. è cmq una piccolezza, la possiamo sistemare anche in seguito».
+
+La regia ha letto il codice, il banco e i JSON, guardato otto catture e rifatto client `Test` (458/458), link e regole. La `dist` standard
+coincide con le 30 impronte della base. Non ha rifatto `CareerBench`, `VerifyCareers`, `Build`, `Size`, `CareerAssets` e mutazioni.
+
+**Ritmo delle bocche.** La formula è la stessa (1,75 aperture al secondo, col tempo del cast). Cambia la pausa sulla punteggiatura. Il prototipo
+legge l'ultimo carattere con un indice frazionario (`testoPieno[t.scritti - 1]`, con `scritti` = `s.car` non arrotondato), che quasi sempre non
+trova niente: la pausa non scatta. Il client arrotonda (`scene.tsx`), la pausa scatta e aggiunge chiusure brevi. In una simulazione della regia
+sulle battute della «prova» (fuori dal browser, senza stacchi né pagine):
+
+| Chi | Cambi al secondo, prototipo | Cambi al secondo, client | Stato più breve, prototipo | Stato più breve, client |
+|---|---:|---:|---:|---:|
+| Piera | 1,13 | 1,96 | 949 ms | 25 ms |
+| Mara | 3,87 | 5,67 | 280 ms | 16 ms |
+| Spazienzio | 4,01 | 5,03 | 280 ms | 16 ms |
+
+Correzione proposta: mentre il testo scrive la bocca segue solo il ritmo, come nella resa approvata; si chiude quando il testo si ferma.
+
+**Limiti del banco.** A 4× gli zeri al cambio d'espressione non provano il raccordo: anche il giro senza raccordo dà zero salti, con un confronto
+fra sorgenti «coperto». La causa probabile è il fotogramma lungo del cambio (67–75 ms), escluso dal limite di 40 ms. La prova vale a 1×.
+Dopo i due giri scartati il copione del banco aspetta la fine delle pagine di Mara.
 
 ## Stato del lavoro
 

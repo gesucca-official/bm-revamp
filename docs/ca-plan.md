@@ -17,7 +17,7 @@ verifiche si scelgono dalla [tabella delle aree](aree-protette.md).
 > - **In attesa:** la chiusura di SB-33, in corso su un'altra macchina su una build senza F2: fino ad allora **niente push** da qui e F3 non parte
 >   ([DC19](#decisioni)). Dopo l'unione dei due rami: jar, `Test`, `TestServerContext` e manifest sullo stato comune. Nessun esecutore in corso.
 > - **Prossimo:** CA-0g: proposta decisa ([DC9](#decisioni), [DC11](#decisioni)), G0, G1 e G2 accettate ([DC10](#decisioni),
->   [DC13](#decisioni), [DC15](#decisioni)), G3 accettata ([DC18](#decisioni)); G4 consegnata, in attesa del [giudizio dal vivo](reports/ca/ca-0g-g4.md). CA-0f: proposta decisa ([DC12](#decisioni)), F0 e F1 accettate
+>   [DC13](#decisioni), [DC15](#decisioni)), G3 accettata ([DC18](#decisioni)); G4 accettata ([DC21](#decisioni)); prossima G5, col ritmo delle bocche. CA-0f: proposta decisa ([DC12](#decisioni)), F0 e F1 accettate
 >   ([DC14](#decisioni), [DC16](#decisioni)), F2 accettata ([DC19](#decisioni)); prossima F3, dopo SB-33; fasi
 >   F0 → F1 → F2 → F3 → F5 → F4 → F6; prima di F3 si avvisa la regia del Set Base (regolamento 2.5 e Set Base 1.0.6). La proposta di
 >   EC-1 e DE-1a possono partire. Verifiche esclusive (Maven, jar, porte, Playwright, banco) una alla volta sul portatile, mai durante
@@ -27,7 +27,7 @@ verifiche si scelgono dalla [tabella delle aree](aree-protette.md).
 >   ripieghi dell'[elenco](design/carriere/illustrazioni.md#campagna-principale) per le espressioni che non si generano; secondo giro delle
 >   bocche adottato. Restano aperti la prova del prototipo su un telefono vero e l'idea, non decisa, di rinominare il nodo F1
 >   ([prossimi passi](design/carriere/principale.md#prossimi-passi)).
-> - **Decisioni da leggere:** DC1–DC20 (DC11 corregge i punti 4 e 5 di DC9; DC12 legge il punto 2 di DC9).
+> - **Decisioni da leggere:** DC1–DC21 (DC11 corregge i punti 4 e 5 di DC9; DC12 legge il punto 2 di DC9).
 
 ## Obiettivo e chiusura
 
@@ -60,7 +60,7 @@ contro computer, progressi e achievement salvati lato server. Il tutorial vero �
 | [CA-0d](#ca-0d--pacchetto-delle-carriere) | Pacchetto JSON con versione e impronte, controllato come `check-rules.py` controlla le carte | dopo CA-0c | diretto | **Chiuso** il 21 novembre 2026 ([rapporto](reports/ca/ca-0d.md)) |
 | [CA-0e](#ca-0e--modificatori-di-incontro) | Modificatori di incontro nel regolamento, con la precedenza di R00 | dopo SB-28 | con proposta | Proposta decisa ([DC5](#decisioni)); **Chiuso** il 26 novembre 2026 ([rapporto](reports/ca/ca-0e.md), [DC8](#decisioni)) |
 | [CA-0f](#ca-0f--motore-delle-carriere-lato-server) | Motore lato server: progressi, segni, achievement, ricompense protette dal farming | dopo SB-30 ed EC-0 | con proposta, poi a fasi | Proposta decisa il 1 dicembre 2026 ([rapporto](reports/ca/ca-0f.md), [DC12](#decisioni)); F0 accettata ([rapporto](reports/ca/ca-0f-f0.md), [DC14](#decisioni)); F1 accettata ([rapporto](reports/ca/ca-0f-f1.md), [DC16](#decisioni)); F2 accettata ([rapporto](reports/ca/ca-0f-f2.md), [DC19](#decisioni)); prossima F3 |
-| [CA-0g](#ca-0g--client-delle-carriere) | Scena di dialogo e bacheca nella shell React, banco della fluidità nel client | dopo C5 | con proposta, poi a fasi | Proposta decisa il 30 novembre 2026 ([rapporto](reports/ca/ca-0g.md), [DC9](#decisioni)); G0 accettata ([rapporto](reports/ca/ca-0g-g0.md), [DC10](#decisioni)); G1 accettata ([rapporto](reports/ca/ca-0g-g1.md), [DC13](#decisioni)); G2 accettata ([rapporto](reports/ca/ca-0g-g2.md), [DC15](#decisioni)); G3 accettata ([rapporto](reports/ca/ca-0g-g3.md), [DC18](#decisioni)); G4 consegnata, in attesa del giudizio dal vivo ([rapporto](reports/ca/ca-0g-g4.md), [DC20](#decisioni)) |
+| [CA-0g](#ca-0g--client-delle-carriere) | Scena di dialogo e bacheca nella shell React, banco della fluidità nel client | dopo C5 | con proposta, poi a fasi | Proposta decisa il 30 novembre 2026 ([rapporto](reports/ca/ca-0g.md), [DC9](#decisioni)); G0 accettata ([rapporto](reports/ca/ca-0g-g0.md), [DC10](#decisioni)); G1 accettata ([rapporto](reports/ca/ca-0g-g1.md), [DC13](#decisioni)); G2 accettata ([rapporto](reports/ca/ca-0g-g2.md), [DC15](#decisioni)); G3 accettata ([rapporto](reports/ca/ca-0g-g3.md), [DC18](#decisioni)); G4 accettata ([rapporto](reports/ca/ca-0g-g4.md), [DC20](#decisioni), [DC21](#decisioni)); prossima G5 |
 
 ### CA-0b — Formato delle carriere 0.1
 
@@ -147,9 +147,9 @@ conformità della «prova» in `tools/carriere/tracce/`. **G1** fatta e accettat
 normale identica. **G2** accettata il 2 dicembre 2026 ([rapporto](reports/ca/ca-0g-g2.md), [DC15](#decisioni)): la «prova» nella scena
 vera con immagini e Russo One, picco di texture 30,01 MiB su 32. **G3** accettata
 il 2 dicembre 2026 ([rapporto](reports/ca/ca-0g-g3.md), [DC18](#decisioni)): `CareerBench`, zero difetti visibili sulla prima scena della «prova», difetto di
-prova rilevato. **G4** consegnata il 2 dicembre 2026. Ritratti animati nella «prova», picco statico 30,74 MiB su 32.
+prova rilevato. **G4** accettata il 2 dicembre 2026 ([DC21](#decisioni)). Ritratti animati nella «prova», picco statico 30,74 MiB su 32.
 Dopo il raccordo di [DC20](#decisioni), due giri validi a zero difetti visibili e 12/12 iniezioni rilevate.
-In attesa del giudizio dal vivo. [Rapporto e catture](reports/ca/ca-0g-g4.md)
+Resta il ritmo delle bocche, più veloce che nel prototipo. [Rapporto e catture](reports/ca/ca-0g-g4.md) **Prossimo:** G5.
 
 ### CA-0f — Motore delle carriere lato server
 
@@ -187,3 +187,4 @@ STOMP, la «prova» giocata fino al finale e ritrovata dopo il riavvio. **Prossi
 | DC18 | 2 dicembre 2026 | G3 di CA-0g accettata dopo la revisione della regia ([rapporto](reports/ca/ca-0g-g3.md#decisione-del-proprietario)): `CareerBench` sulla prima scena della «prova». La regia ha corretto un carattere di controllo nel README del client e scritto la riga del banco nella tabella delle aree. Il cambio d'espressione dello stesso ritratto in scena va coperto in G4 | Proprietario: «Sì, accetta così» |
 | DC19 | 2 dicembre 2026 | F2 di CA-0f accettata dopo la revisione della regia ([rapporto](reports/ca/ca-0f-f2.md#decisione-del-proprietario)): giro salvato sul server. Domande: (1) i due rossi preesistenti vanno nel registro (R27, R28, scritti dalla regia) e i due strumenti si correggono in un blocco breve **dopo** la chiusura di SB-33; (2) che il profilo dell'istanza degli amici nasconda la «prova» lo prova DE-1b. Corregge DC17 (6): SB-33 è in corso su un'altra macchina su una build senza F2 e resta valido per il Set Base, perché F2 non tocca `model/**`, regolamento o set; fino alla sua chiusura niente push da questa macchina e F3 non parte; dopo l'unione si rilanciano `Test`, `TestServerContext` e manifest sullo stato comune. G4 può partire subito | Proprietario: «Sì, accetta così» |
 | DC20 | 2 dicembre 2026 | STOP 2 di CA-0g G4 (salto al cambio d'espressione di Piera nel nodo D): sì al raccordo della posa durante la dissolvenza di 180 ms, per ogni personaggio e ogni cambio d'espressione, in tempo reale; dopo 180 ms la posa è quella del prototipo. Il salto viene prima di tutto dal rimbalzo (-5% in altezza, +2% in basso), che ha la stessa formula nel prototipo, e non si nasconde allineando immagine e posa nello stesso fotogramma. Il banco confronta lo stesso personaggio anche a cavallo del cambio d'immagine, con la soglia del 3% e un difetto iniettato; dove non ci sono confronti utili scrive «non coperto», mai zero; nessuna soglia o esclusione si allarga. Giri: uno sul nodo D senza raccordo, che deve fallire, due finali sulla build corretta, uno coi difetti iniettati. Il raccordo lo giudica il proprietario dal vivo | Proprietario: «Sì, confermo» |
+| DC21 | 2 dicembre 2026 | G4 di CA-0g accettata dopo la revisione della regia e la prova dal vivo ([rapporto](reports/ca/ca-0g-g4.md#decisione-del-proprietario)). Le bocche vanno più veloci che nel prototipo: è una piccolezza, da sistemare in seguito. Causa trovata dalla regia: nel prototipo la pausa sulla punteggiatura quasi non agiva (indice frazionario), nel client agisce. La regia propone la correzione come primo passo di G5. Limite del banco: a 4× gli zeri al cambio d'espressione non provano il raccordo | Proprietario: «la accetterei, ma le animazioni delle bocche mi sembra che vadano più veloci di come le avevamo fatte nel prototipo. è cmq una piccolezza, la possiamo sistemare anche in seguito» |
