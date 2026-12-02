@@ -190,7 +190,7 @@ come movimenti (chi, quanto, perché, da dove), non come saldo; valuta forte gua
 rimborsi, storni e norme che le trattano in modo diverso; modello dati pronto anche per i cosmetici. **Tocca le regole:** R02 e le
 modalità dovranno dire che un mazzo usa le carte possedute; l'accesso all'intero catalogo resta per test, bozza e strumenti (Q12).
 
-**EC-2 Negozio con le valute di gioco:** buste, starter avanzati, jolly; probabilità delle buste dichiarate fin da ora.
+**EC-2 Negozio con le valute di gioco:** buste e mercato del [modello 1.0](economia/modello.md); starter avanzati e jolly non si vendono ([E11](ec-plan.md#decisioni)); probabilità delle buste dichiarate fin da ora. Con EC-2 si accende il limite dei mazzi alle carte possedute.
 
 **Punti critici.** «Pay to win» nella classifica, se le carte che contano si comprano: lo limitano il paletto della rarità, i jolly e
 l'obiettivo free to play. Un'economia generosa nel single player senza tetti si svaluta. I soldi veri trasformano il progetto in
@@ -220,7 +220,7 @@ un'attività con aspetti fiscali e legali (sotto, [PU](#pu--apertura-al-pubblico
   suoi mazzi salvati per quell'alleato, o lo starter se non ne ha. È la modalità open contro computer, con personaggi e avversario decisi
   dalla carriera.
 - **Gli sblocchi diventano racconto.** La prima volta che un personaggio prende le parti del giocatore può consegnargli il suo starter: lo
-  sblocco degli avanzati lungo il percorso ([D5](#decisioni-del-proprietario)) diventa una scena. Resta possibile comprarli prima con la valuta.
+  sblocco degli avanzati lungo il percorso ([D5](#decisioni-del-proprietario)) diventa una scena. Non si comprano ([E11](ec-plan.md#decisioni)).
 - **Alleati e avversari si scambiano i ruoli.** Chi ti difende in un capitolo può attaccare briga nel successivo: è il motore delle liti fra
   personaggi. Lo stesso personaggio dalle due parti del tavolo va evitato o giustificato con una battuta.
 - **Le scelte restano mute.** Un protagonista muto non ha risposte da scegliere: la scelta è *con chi* andare, quando due personaggi si
@@ -404,7 +404,7 @@ Del 10 novembre 2026, nella conversazione che ha prodotto questa roadmap, salvo 
 6. **Soglia di giocatori** per aprire la classifica (PV-2).
 7. **Hosting di DE-1,** scelto all'avvio dopo aver riverificato le offerte gratuite.
 8. **Sergio e Duccio nelle buste:** deciso nel [modello 1.0, §3](economia/modello.md#3-buste-e-personaggi): garantita per set a 3.000 tappi o 300 denti finché manca un P; al primo personaggio il mazzo di prova completo per CA-5 (E7, E9, E10).
-9. **Achievement:** [modello 1.0, §5](economia/modello.md#5-entrate): completamento di ogni set, 50 denti e titolo, una volta per account; indizi gratuiti. Restano aperti premi degli altri achievement, definizione operativa del completamento e forma dei cosmetici.
+9. **Achievement:** [modello 1.0, §5](economia/modello.md#5-entrate): completamento di ogni set, 50 denti e titolo, una volta per account; indizi gratuiti. Il completamento è una copia di ogni carta, personaggi compresi e token escluso ([E11](ec-plan.md#decisioni)). Restano aperti premi degli altri achievement e forma dei cosmetici.
 
 ## Revisioni
 
