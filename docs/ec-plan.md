@@ -10,7 +10,7 @@ dalla [tabella delle aree](aree-protette.md).
 > - **In vigore:** EC-0 **chiuso** il 1 dicembre 2026: [modello 1.0](economia/modello.md), strada a di [E10](#decisioni),
 >   [consegne](economia/consegne.md) e [rapporto finale](reports/ec/ec-0d.md). EC-0 resta solo progetto e simulatore (E3), senza regole attive.
 >   EC-0d rivisto dalla regia il 2 dicembre 2026, senza rilievi bloccanti.
-> - **In attesa:** proposta EC-1p, via del proprietario il 2 dicembre 2026 («Sì, via a EC-1p»), dopo l'accettazione di F2
+> - **In attesa:** decisione sul [rapporto EC-1p](reports/ec/ec-1.md), domande 1–2 (via: «Sì, via a EC-1p», 2 dicembre 2026), dopo F2
 >   ([DC19](ca-plan.md#decisioni)). Niente push da questa macchina fino alla chiusura di SB-33. [Piano EC-1](#ec-1--collezione-e-registro) approvato (E11).
 > - **Prossimo:** revisione di EC-1p, la proposta tecnica di EC-1 (soli documenti), e decisione del proprietario; attuazione dopo
 >   CA-0f F5 ([DC12](ca-plan.md#decisioni)) e fuori dal consolidamento SB-33. Poi EC-2.
@@ -127,7 +127,7 @@ ripetere la richiesta o riavviare il server non li duplica né li perde; saldi e
 
 | Blocco | Cosa | Quando | Passo | Stato |
 |---|---|---|---|---|
-| EC-1p | Proposta tecnica sul codice vero: schema, punto di accredito, API, testi del regolamento, perimetri | dopo F2 accettata | con proposta, soli documenti | prompt consegnato il 2 dicembre 2026 |
+| EC-1p | Proposta tecnica sul codice vero: schema, punto di accredito, API, testi del regolamento, perimetri | dopo F2 accettata | con proposta, soli documenti | proposta scritta il 2 dicembre 2026, attende la decisione · [rapporto](reports/ec/ec-1.md) |
 | EC-1a | Registro, collezione, dotazioni iniziali e degli account esistenti; nessun premio | dopo CA-0f F5 e SB-33 | diretto, dalla proposta decisa | — |
 | EC-1b | Fatti delle partite fuori carriera, accrediti, missioni, tappe, buste da aprire, set completo; regolamento (R06) | dopo EC-1a | diretto | — |
 | EC-1c | Saldi, collezione, movimenti e scelta della carta del nodo nel client | dopo EC-1b, col turno della regia carriere | con proposta | — |
