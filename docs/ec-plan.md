@@ -10,11 +10,12 @@ dalla [tabella delle aree](aree-protette.md).
 > - **In vigore:** EC-0 **chiuso** il 1 dicembre 2026: [modello 1.0](economia/modello.md), strada a di [E10](#decisioni),
 >   [consegne](economia/consegne.md) e [rapporto finale](reports/ec/ec-0d.md). EC-0 resta solo progetto e simulatore (E3), senza regole attive.
 >   EC-0d rivisto dalla regia il 2 dicembre 2026, senza rilievi bloccanti.
-> - **In attesa:** decisione sul [rapporto EC-1p](reports/ec/ec-1.md), domande 1–2 (via: «Sì, via a EC-1p», 2 dicembre 2026), dopo F2
->   ([DC19](ca-plan.md#decisioni)). Niente push da questa macchina fino alla chiusura di SB-33. [Piano EC-1](#ec-1--collezione-e-registro) approvato (E11).
-> - **Prossimo:** revisione di EC-1p, la proposta tecnica di EC-1 (soli documenti), e decisione del proprietario; attuazione dopo
->   CA-0f F5 ([DC12](ca-plan.md#decisioni)) e fuori dal consolidamento SB-33. Poi EC-2.
-> - **Decisioni da leggere:** E5, E7, E9–E11; requisiti vigenti e punti aperti nel modello 1.0.
+> - **Deciso:** [piano EC-1](#ec-1--collezione-e-registro) (E11) e [proposta EC-1p](reports/ec/ec-1.md#decisione-del-proprietario) (E12).
+> - **In attesa:** CA-0f F3 e F5 ([DC12](ca-plan.md#decisioni)) e chiusura di SB-33; fino ad allora niente push da questa macchina
+>   ([DC19](ca-plan.md#decisioni)). Le richieste a F3 e F5 sono nel [§9 del rapporto](reports/ec/ec-1.md#9-che-cosa-serve-da-f3-e-f5); la
+>   regia carriere le porta nel suo piano.
+> - **Prossimo:** EC-1a, dopo aver riletto il rapporto sul codice uscito da F3, F5 e DE-1b. Poi EC-1b, EC-1c ed EC-2 con EC-1d.
+> - **Decisioni da leggere:** E5, E7, E9–E12; requisiti vigenti e punti aperti nel modello 1.0.
 
 ## Obiettivo e chiusura
 
@@ -127,9 +128,9 @@ ripetere la richiesta o riavviare il server non li duplica né li perde; saldi e
 
 | Blocco | Cosa | Quando | Passo | Stato |
 |---|---|---|---|---|
-| EC-1p | Proposta tecnica sul codice vero: schema, punto di accredito, API, testi del regolamento, perimetri | dopo F2 accettata | con proposta, soli documenti | proposta scritta il 2 dicembre 2026, attende la decisione · [rapporto](reports/ec/ec-1.md) |
+| EC-1p | Proposta tecnica sul codice vero: schema, punto di accredito, API, testi del regolamento, perimetri | dopo F2 accettata | con proposta, soli documenti | decisa il 2 dicembre 2026 (E12) · [rapporto](reports/ec/ec-1.md) |
 | EC-1a | Registro, collezione, dotazioni iniziali e degli account esistenti; nessun premio | dopo CA-0f F5 e SB-33 | diretto, dalla proposta decisa | — |
-| EC-1b | Fatti delle partite fuori carriera, accrediti, missioni, tappe, buste da aprire, set completo; regolamento (R06) | dopo EC-1a | diretto | — |
+| EC-1b | Fatti delle partite fuori carriera, accrediti, missioni, tappe, buste da aprire, set completo; regolamento (R06, R06a, R08) | dopo EC-1a | diretto | — |
 | EC-1c | Saldi, collezione, movimenti e scelta della carta del nodo nel client | dopo EC-1b, col turno della regia carriere | con proposta | — |
 | EC-1d | Mazzi con le sole carte possedute: regolamento (R02, R08), mazzi salvati | insieme a EC-2 | con proposta | — |
 
@@ -145,8 +146,8 @@ Letto il 2 dicembre 2026; F2 era in lavorazione nello stesso checkout, quindi EC
   La dotazione va su ogni strada di creazione e una volta sola.
 - **Fine partita:** il registro permanente `LOG004_MATCH_REGISTRY` si chiude una volta, con chiave della partita: è il candidato per
   l'idempotenza. Un arresto fra esito e accredito si recupera all'avvio. Giocatore, livello e turni validi vanno verificati in EC-1p.
-- **Carriera:** CA-0f registra i fatti, EC-1 li accredita ([proposta](reports/ca/ca-0f.md#6-ricompense-e-anti-farming)), anche quelli
-  precedenti all'accensione. F5 fissa lo schema che EC-1 legge.
+- **Carriera:** CA-0f registra i fatti, EC-1 li accredita ([proposta](reports/ca/ca-0f.md#6-ricompense-e-anti-farming)); di quelli
+  precedenti all'accensione solo gli una tantum (E12). F5 fissa lo schema che EC-1 legge.
 
 ### Confini
 
@@ -182,3 +183,4 @@ Approvate con [E11](#decisioni).
 | E9 | 1 dicembre 2026 | **Risposte alla [proposta EC-0d](reports/ec/ec-0d-proposta.md)** (fase A). 1. **Jolly rari:** al jolly ogni 3 buste il proprietario risponde «mi sembra molto poco, i jolly dovrebbero essere rari. perché non jolly ogni 10 buste? dobbiamo portare i giocatori a spendere per comprarsi denti con soldi veri». Con N=8 la fase A misurava già il 37,5% sull'obiettivo di [E8](#decisioni): prima di decidere si misura N=10 (fase A2), per sapere quanto rallenta il gratuito e quanti denti comprati servono a stare nei 14 giorni. 2. **Personaggi per set:** «la busta personaggio del set base pescherà fra i personaggi mancanti del set base, mentre le buste di altri set fra quelli degli altri set»; lo stesso vale per lo slot del personaggio nella busta ordinaria. 3. **Recupero dei nuovi giocatori:** fuori dal modello 1.0, da riprovare sul catalogo vero della prima espansione («d'accordo»). | proprietario, in sessione, alle raccomandazioni della regia |
 | E10 | 1 dicembre 2026 | **Scelta dopo la [fase A2](reports/ec/ec-0d-a2.md)**, alla raccomandazione della regia. Il proprietario: «sì, sono d'accordo». Quindi: 1. **Strada a:** scenario D con un jolly unico ogni **10** buste e i premi, i prezzi e il mercato della bozza 0.1, con E9 punto 2 (personaggi per set). 2. **Obiettivo di E8 precisato:** un giocatore nuovo completa il costruito scelto del set in corso entro **14 giorni** (80% del profilo normale); chi rientra per un set nuovo completa un costruito di quel set entro **4 settimane** senza spendere; i denti comprati accorciano i tempi. 3. **Sergio e Duccio:** i tempi del Set Base vanno bene; oltre le 6 settimane nei set sintetici è un limite della politica simulata, che non risparmia per la busta personaggio: si annota, senza misure nuove. Si passa alla fase B. | proprietario, in sessione |
 | E11 | 2 dicembre 2026 | **Piano EC-1 approvato**, con le scelte prese dalla regia e le cinque raccomandazioni. 1. **Limite alle carte possedute:** si prepara in EC-1 e si accende con EC-2, e solo quando gli starter avanzati si ottengono dalla carriera. 2. **Starter avanzati e jolly** non si vendono: vale il modello 1.0, la roadmap si allinea. 3. **Premi** per ora solo a quick contro computer, open contro computer e carriera; 1v1 e FFA quick con PV-1. 4. **Account esistenti:** stessa dotazione dei nuovi (Spazienzio e Mara), nessun premio per le partite passate; i mazzi non si cancellano e, acceso il limite, quelli con carte mancanti si vedono ma non si usano. 5. **Set completo:** una copia di ogni carta del set, personaggi compresi e token escluso. | proprietario, in sessione, alle raccomandazioni della regia: «Sì, approvo» |
+| E12 | 2 dicembre 2026 | **Proposta EC-1p approvata** ([rapporto](reports/ec/ec-1.md#decisione-del-proprietario)), con quattro raccomandazioni della regia. 1. **Missione giornaliera:** una partita valida, vinta o persa, chiude una sola missione, la più vecchia. 2. **Cifre:** R06a dice quando un premio spetta e come si contano giorni e limiti; gli importi restano nel [modello](economia/modello.md), che R06a cita, perché un ritocco non alzi le versioni di regolamento e set. 3. **Tempi:** R06, R06a e R08 cambiano in EC-1b, R02 e la parte di R08 sui mazzi in EC-1d. 4. **Fatti di carriera precedenti ai premi:** si accreditano solo gli una tantum (prime vittorie, tappe, sblocchi), non le ripetizioni. Restano le scelte del rapporto: tre carte del nodo dall'intero set, personaggi esclusi, scelta senza scadenza; limite sui mazzi solo nel profilo `online`; tre turni e poi abbandono valgono come sconfitta. | proprietario, in sessione, alle raccomandazioni della regia: «Sì, approvo» |

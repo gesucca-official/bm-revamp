@@ -1,6 +1,6 @@
 # EC-1p — Proposta tecnica di EC-1
 
-**Esito: proposta scritta il 2 dicembre 2026, STOP per la decisione.** Soli documenti, codice letto dopo F2 (`095f06c`). Schema e chiavi:
+**Esito: proposta scritta il 2 dicembre 2026 e decisa lo stesso giorno ([decisione](#decisione-del-proprietario), E12).** Soli documenti, codice letto dopo F2 (`095f06c`). Schema e chiavi:
 [schema.sql](ec-1/schema.sql), bozza. Domande al §10.
 
 ## In breve
@@ -141,6 +141,16 @@ carriere escluse; achievement dell'interfaccia distinti; fatto e progresso nella
 1. **Missione giornaliera:** il modello non dice che cosa chiede. **Raccomando:** una partita valida, vinta o persa, per ogni missione aperta: è
    l'ipotesi misurata in EC-0.
 2. **Regolamento:** R06a coi numeri e R08 in EC-1b (2.6), R02 e R08 in EC-1d (2.7)? **Raccomando:** sì; il modello resta la fonte di progetto.
+
+## Decisione del proprietario
+
+2 dicembre 2026, «Sì, approvo» alle raccomandazioni della regia ([E12](../../ec-plan.md#decisioni)). Prevale sul resto del rapporto:
+
+- **Domanda 1:** sì; una partita chiude **una sola** missione, la più vecchia.
+- **Domanda 2, corretta:** R06a **senza importi**: dice quando un premio spetta e come si contano giorni e limiti, e rinvia al
+  [modello](../../economia/modello.md) per le cifre. Il testo del §6 si riscrive così in EC-1b. R06 e R08 in EC-1b, R02 e R08 in EC-1d: sì.
+- **Fatti di carriera precedenti:** solo gli una tantum, come al §3. Le «Scelte prese» restano.
+- **Nota della regia:** il registro non ammette cancellazioni; come si elimina un account si decide prima della registrazione aperta.
 
 ## Scelte prese
 
