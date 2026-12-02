@@ -11,6 +11,7 @@ della roadmap del prodotto. **Solo piano:** non introduce regole attive (R00 del
 > - **In attesa:** DE-1c e DE-1d, prompt consegnati il 2 dicembre 2026. SB-33 è chiuso (D238) e unito in `dc3c244`; le verifiche sullo stato comune
 >   chieste da DC19 sono in [DE-1b](reports/de/de-1b.md#verifiche). Il push resta solo su comando del proprietario.
 > - **In attesa (DE-1c):** revisione del [rapporto](reports/de/de-1c.md), domande 1–2 (apostrofo e posto della riga sulle illustrazioni). Consegnato il 2 dicembre 2026.
+> - **In attesa (DE-1d):** revisione del [rapporto](reports/de/de-1d.md), nessuna domanda; le prove sulla VM sono elencate per DE-1e. Consegnato il 2 dicembre 2026.
 > - **Prossimo:** revisione di DE-1c e DE-1d, poi DE-1e.
 >   I due commit di DE-1a si pushano insieme; le altre macchine fanno poi una build Maven online ([rapporto](reports/de/de-1a.md#per-le-altre-macchine)).
 > - **Decisioni da leggere:** DP1–DP6.
@@ -42,7 +43,7 @@ stati provati. La prova umana del client e O19 seguono le prime partite con gli 
 | **DE-1a** | Aggiornamento di Spring Boot a 2.7.18 | `server/pom.xml` e adattamenti | **Accettato** (DP5, [rapporto](reports/de/de-1a.md)) |
 | **DE-1b** | Server: profilo `online`, registrazione chiusa, tentativi di accesso, log del client, strumento degli account | `server/` | **Accettato** (DP6, [rapporto](reports/de/de-1b.md)) |
 | **DE-1c** | Client: registrazione nascosta nella build online, dichiarazione sulle immagini generate | `client-web/` | Consegnato, in revisione ([rapporto](reports/de/de-1c.md)) |
-| **DE-1d** | Immagini, Caddy, rilascio, ritorno, backup | `deploy/`, documenti | Pronto, prompt consegnato |
+| **DE-1d** | Immagini, Caddy, rilascio, ritorno, backup | `deploy/`, documenti | Consegnato, in revisione ([rapporto](reports/de/de-1d.md)) |
 | **DE-1e** | VM, prima installazione, prove in rete, amici | fuori dal repository: azioni del proprietario | Da avviare |
 
 DE-1a è separato da DE-1b perché un rosso dell'aggiornamento si attribuisca da solo. DE-1c e DE-1d possono andare in parallelo fra
