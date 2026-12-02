@@ -65,10 +65,11 @@ giocatore e tutti i computer a NORMALE, DIFFICILE o MAESTRO.
 ## 5. Dotazioni
 
 Gli account nascono da `AuthServiceImpl:66`, `DevelopmentAccounts:43`, dallo strumento di DE-1b e da inserimenti diretti: nessuna di queste strade
-cambia. `ensure(account)` assegna `dotazione:starter-spazienzio` e `dotazione:starter-mara` **all'avvio per tutti e prima di ogni operazione, vista o
+cambia. `ensure(account)` assegna `starter:starter-spazienzio` e `starter:starter-mara` **all'avvio per tutti e prima di ogni operazione, vista o
 controllo**; la chiave garantisce l'una volta, e gli account esistenti sono lo stesso caso. Composizioni da `LiveSet`. Le copie si sommano: la
-terza «Tecnica del Carapace Mentale» è già eccedente, come nel simulatore. Avanzati: da `sblocco:<starter>`. Sergio e Duccio: rappresentati; i loro
-mazzi sono una risorsa di test fuori dal jar e li porta EC-2, senza una seconda copia del personaggio.
+terza «Tecnica del Carapace Mentale» è già eccedente, come nel simulatore. Avanzati: dal fatto di
+sblocco, con la stessa chiave `starter:<starter>`: uno starter si dà **una volta sola per account**, qualunque origine arrivi prima (il tutorial
+sblocca di nuovo Spazienzio e Mara). Sergio e Duccio: rappresentati; i loro mazzi sono una risorsa di test fuori dal jar e li porta EC-2, senza una seconda copia del personaggio.
 
 ## 6. Limite alle carte possedute (EC-1d)
 
@@ -115,7 +116,7 @@ Tutti: righe Sempre; server: `Test`, `TestServerContext`, manifest. Protetti mot
 | | Perimetro | Attesi da autorizzare | Prove · mutazioni |
 |---|---|---|---|
 | **EC-1a** | migrazione, `ApplicationDatabase`, `economy/**`, repository | migrazioni +1: `ApplicationSchemaTest`, `SetBaseDecksMigrationTest` (2), `MatchArchiveRecoveryTest`, `MatchArchiveTest`, `CareerMigrationTest`, prove di F3/F5 | dati identici, trigger, ogni strada, `ensure` doppio, riavvio, bozza · chiave, riconciliazione, somma, profilo |
-| **EC-1b** | migrazione, `economy/**`, `CardsGuiRecord`, regolamento 2.6 con set, copie, PDF, riga nel modello | migrazioni +1, versioni | esiti × modi × livelli × turni, 950, ora legale, arretrati, arresto, journal, fatti vecchi, offerta, 123/124 · 3 turni, livello, draw, 950, lunedì, più vecchia, istante, riavvio |
+| **EC-1b** | migrazione, `economy/**`, `CardsGuiRecord`, regolamento 2.6 con set, copie, PDF, riga nel modello | migrazioni +1, versioni | esiti × modi × livelli × turni, 950, ora legale, arretrati, arresto, journal, fatti vecchi, starter già dotato, offerta, 123/124 · 3 turni, livello, draw, 950, lunedì, più vecchia, istante, riavvio |
 | **EC-1c** | `api/ws`, `DestinationPolicy`, `docs/api.md`, client | nessuno | area client col jar: `VerifyPublic`, `VerifyDecks`, `VerifyLifecycle`, `VerifyModes`; `VerifyCareers` se tocca la carriera · identità, doppia scelta, destinazioni |
 | **EC-1d** | classe del limite, i due servizi, alleato, regolamento 2.7, client | versioni | spento e acceso, mazzi vecchi, alleato, quick, bozza · copie, personaggio, proprietà |
 

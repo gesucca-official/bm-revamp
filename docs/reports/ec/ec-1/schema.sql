@@ -5,7 +5,8 @@
 
 -- Una riga per operazione. C_ORIGIN e' la chiave dell'origine: per account si scrive una volta sola (INSERT ... ON CONFLICT DO NOTHING;
 -- 0 righe = gia' fatta, non si scrive altro). Chiavi e righe:
---   dotazione:<starter>, fatto:sblocco:<starter>      STARTER e le sue copie
+--   starter:<starter>                                 STARTER e le sue copie: una chiave sola per dotazione e sblocco (id del set, es.
+--                                                     starter-pino); vince la prima origine, scritta in J_DATA; le altre non scrivono nulla
 --   partita:<gameId>                                  TAPPI della scala (anche zero righe); con T_RESULT: da qui i conteggi
 --   ripetizione:<gameId>                              TAPPI del nodo rivinto
 --   giornaliera:<giorno>                              300 TAPPI
