@@ -136,6 +136,16 @@ rarità e set, una per catena; **un fatto per nodo rivinto** (`…:ripetizione:<
 delle cinque tappe, per account, e definizione di 100%; sblocchi con l'id dello starter; Sergio e Duccio trovati; nessun fatto di premio dalle
 carriere escluse; achievement dell'interfaccia distinti; fatto e progresso nella stessa transazione; funzione del calendario condivisa.
 
+**Vincoli per F5, dalla regia Economia** (2 dicembre 2026, alle domande della regia carriere; da confermare dal proprietario all'avvio di F5):
+
+- **Catena:** prima vittoria o ripetizione solo se ogni duello è valido; `gameId` e istante del fatto sono quelli dell'ultimo duello vinto. Un
+  duello non valido non dà il fatto, ma i duelli validi contano uno per uno nella scala.
+- **Tappe e sblocchi:** li produce la storia, una volta per account, senza guardare la validità della partita: l'unicità basta contro il farming.
+  Il fatto PvP nasce dallo sblocco `pvp`. Il primo finale è solo della principale: un finale di tutorial o «prova» non lo consuma.
+- **100%:** lo decide la storia (CA-3) e lo dichiara la carriera; F5 prepara l'id. Una volta dato non si revoca né si rinnova.
+- **Sergio e Duccio trovati:** richiesta ritirata. Si trovano nelle buste: il fatto è un movimento di EC-2, che CA-5 legge.
+- **Calendario:** funzione pura da istante a giorno e lunedì di Roma, in un package neutro fra `career` e `economy`; si applica alla fine della partita.
+
 ## 10. Domande
 
 1. **Missione giornaliera:** il modello non dice che cosa chiede. **Raccomando:** una partita valida, vinta o persa, per ogni missione aperta: è
