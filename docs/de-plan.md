@@ -6,13 +6,13 @@ della roadmap del prodotto. **Solo piano:** non introduce regole attive (R00 del
 
 > **Ripartenza** (aggiornata il 2 dicembre 2026). La aggiorna chi chiude un blocco e la regia a ogni decisione.
 >
-> - **In vigore:** piano e [proposta tecnica](reports/de/de-1.md) approvati ([DP3](#decisioni)). Nessun servizio esposto. DE-1a cambia `pom.xml` e un bean ([DP4](#decisioni) per lo strumento). Host scelto: Oracle Cloud «Always Free»
+> - **In vigore:** piano e [proposta tecnica](reports/de/de-1.md) approvati ([DP3](#decisioni)). Nessun servizio esposto. DE-1a accettata ([DP5](#decisioni)): Spring Boot 2.7.18. Host scelto: Oracle Cloud «Always Free»
 >   ([DP1](#decisioni)).
-> - **In attesa:** revisione del rapporto [DE-1a](reports/de/de-1a.md) (nessuna domanda aperta; F2 accettata, DC19 del [piano CA-0](ca-plan.md#decisioni)). Niente push da
->   questa macchina finché SB-33 non è chiuso (DC19); inviti agli amici dopo SB-33 ([DP2](#decisioni)).
-> - **Prossimo:** revisione di DE-1a, **prima di F3** (entrambi toccano `server/pom.xml`), poi DE-1b, che deve anche provare che il profilo
->   `online` nasconde la «prova» (DC19, punto 2). Dopo l'unione con SB-33, `Test`, `TestServerContext` e manifest sullo stato comune.
-> - **Decisioni da leggere:** DP1–DP4.
+> - **In attesa:** DE-1b, prompt consegnato il 2 dicembre 2026. Niente push da
+>   questa macchina finché SB-33 non è chiuso (DC19 del [piano CA-0](ca-plan.md#decisioni)); inviti agli amici dopo SB-33 ([DP2](#decisioni)).
+> - **Prossimo:** revisione di DE-1b, che deve anche provare che il profilo `online` nasconde la «prova» (DC19, punto 2); poi DE-1c e DE-1d.
+>   I due commit di DE-1a si pushano insieme; le altre macchine fanno poi una build Maven online ([rapporto](reports/de/de-1a.md#per-le-altre-macchine)). Dopo l'unione con SB-33, `Test`, `TestServerContext` e manifest sullo stato comune.
+> - **Decisioni da leggere:** DP1–DP5.
 
 ## Obiettivo e chiusura
 
@@ -38,8 +38,8 @@ stati provati. La prova umana del client e O19 seguono le prime partite con gli 
 | Blocco | Contenuto | Perimetro indicativo | Stato |
 |---|---|---|---|
 | **DE-1p** | Questo piano e la [proposta tecnica](reports/de/de-1.md) | documenti | **Approvato** (DP3) |
-| **DE-1a** | Aggiornamento di Spring Boot a 2.7.18 | `server/pom.xml` e adattamenti | Consegnato, in revisione ([rapporto](reports/de/de-1a.md)) |
-| **DE-1b** | Server: profilo `online`, registrazione chiusa, tentativi di accesso, log del client, strumento degli account | `server/` | Da avviare |
+| **DE-1a** | Aggiornamento di Spring Boot a 2.7.18 | `server/pom.xml` e adattamenti | **Accettato** (DP5, [rapporto](reports/de/de-1a.md)) |
+| **DE-1b** | Server: profilo `online`, registrazione chiusa, tentativi di accesso, log del client, strumento degli account | `server/` | Pronto, prompt consegnato |
 | **DE-1c** | Client: registrazione nascosta nella build online, dichiarazione sulle immagini generate | `client-web/` | Da avviare |
 | **DE-1d** | Immagini, Caddy, rilascio, ritorno, backup | `deploy/`, documenti | Da avviare |
 | **DE-1e** | VM, prima installazione, prove in rete, amici | fuori dal repository: azioni del proprietario | Da avviare |
@@ -55,3 +55,4 @@ loro. DE-1e viene per ultimo e apre le porte al pubblico solo dopo le prove attr
 | DP2 | 2 dicembre 2026 | Risposte alle domande 2–5 della [proposta](reports/de/de-1.md#7-domande); la 1 e l'approvazione restano aperte. (2) Regione di casa Oracle: **Italy North**; «us» era un refuso. (3) Repository pubblico per ora, da rendere privato: conseguenza tratta dalla regia, la VM usa dall'inizio una chiave di sola lettura, così il cambio non tocca il rilascio. (4) SB-33 prima degli inviti, già in corso su un'altra macchina. (5) Testo sulle immagini approvato come provvisorio, da rivedere con l'app e il client definitivo | Proprietario: «è un tipo, l'account l'ho fatto su italy north»; «repo pubblico per ora, ma lo vorrei rendere privato»; «sì, lo sto guà facendo su un'altra macchina»; «sì, intanto mettiamoci questo poi lo sistemerò quando si uscirà per davvero con app e client definitivo» |
 | DP3 | 2 dicembre 2026 | Piano DE-1 e [proposta tecnica](reports/de/de-1.md) approvati, scelte prese comprese. (1) Domanda 1: Spring Boot 2.7.18 nel blocco a sé DE-1a, prima di esporre. (2) Confermata la deroga al limite dei due filoni attivi (DP1, punto 2). (3) Il codice parte solo dopo l'accettazione di CA-0f F2 | Proprietario: «Sì, approvo», alla domanda «Approvi piano e proposta, con Spring Boot 2.7.18?» e alla nota che con l'approvazione confermava la deroga |
 | DP4 | 2 dicembre 2026 | Domanda 1 di DE-1a: `client-web/tools/verify-profile.mjs` entra nel perimetro, solo la regex dei jar in `bcrypt()` e il suo commento, perché nella 2.7 BCrypt sta in `spring-security-crypto`. Il commit dello strumento precede l'aggiornamento e si pushano insieme | Proprietario: «Sì, autorizzo» |
+| DP5 | 2 dicembre 2026 | DE-1a accettata dopo la revisione della regia ([rapporto](reports/de/de-1a.md#decisione-del-proprietario)): Spring Boot 2.7.18, OAuth tolta, `"message":""` conservato. ARM64 e `-Xmx1g` si provano in DE-1e. Nessun push | Proprietario: «Sì, accetto DE-1a», alla domanda «Accetti DE-1a?» |

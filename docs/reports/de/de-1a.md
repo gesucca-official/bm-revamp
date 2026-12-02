@@ -1,6 +1,6 @@
 # DE-1a — Spring Boot 2.7.18
 
-**Esito: consegnato, in revisione (2 dicembre 2026).** Il server sulla 2.7.18 passa tutte le verifiche senza attesi cambiati e apre la copia di un
+**Esito: accettato il 2 dicembre 2026 ([decisione](#decisione-del-proprietario)).** Il server sulla 2.7.18 passa tutte le verifiche senza attesi cambiati e apre la copia di un
 database vero. Il primo giro del client aveva aperto uno STOP (1 e 2): `VerifyProfile` rossa perché lo strumento cercava BCrypt in `spring-security-core`.
 Il proprietario ha autorizzato la correzione ([DP4](../../de-plan.md#decisioni)): `VerifyProfile` ufficiale **verde a entrambe le misure**.
 
@@ -57,7 +57,7 @@ dello strumento, non un rosso: `verify-844x390` `unpayableSeen = 0`. `VerifyLife
 
 ## Confronto dello strumento
 
-`VerifyProfile` a 1366×768 e 844×390, `BM_OUT` in `%TEMP%\de1a	oolcmp` ([dati](de-1a/verify-profile-confronto.json)):
+`VerifyProfile` a 1366×768 e 844×390, `BM_OUT` in `%TEMP%\de1a\toolcmp` ([dati](de-1a/verify-profile-confronto.json)):
 
 | Strumento | Jar | Esito alle due misure |
 |---|---|---|
@@ -114,3 +114,7 @@ Dopo l'unione con SB-33, `Test`, `TestServerContext` e manifest si ripetono sull
 ## Domande
 
 Nessuna aperta. La domanda 1 (correzione dello strumento) ha avuto risposta: [DP4](../../de-plan.md#decisioni).
+
+## Decisione del proprietario
+
+2 dicembre 2026, «Sì, accetto DE-1a» ([DP5](../../de-plan.md#decisioni)). Scelte prese confermate.
