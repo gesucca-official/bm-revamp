@@ -1,6 +1,6 @@
 # CA-0f, F2 — Giro salvato sul server
 
-**Esito: fatto, in attesa della revisione.** Il server salva il giro delle carriere per account (V005), lo espone con tre comandi STOMP e
+**Esito: fatto e accettato il 2 dicembre 2026 ([DC19](../../ca-plan.md#decisioni)).** Il server salva il giro delle carriere per account (V005), lo espone con tre comandi STOMP e
 decide ogni mossa col motore di F1; una richiesta vecchia o doppia è un conflitto e non cambia nulla. Lo scenario di contesto gioca la
 «prova» sugli endpoint veri fino al finale, con gli esiti iniettati dal servizio, e la ritrova identica dopo due riavvii del server sullo
 stesso database. Otto mutazioni su otto rilevate. **Due rossi, nessuno del blocco:** uno nel contesto completo e uno in
@@ -116,3 +116,10 @@ Niente da guardare: il client non usa ancora questi comandi.
 1. **Righe A e B nel registro dei rossi.** Le scrive la regia? **Raccomando:** sì, e la correzione dei due strumenti in un blocco breve.
 2. **Profilo dell'istanza degli amici.** Il profilo predefinito del server è `local`: un'istanza avviata senza sceglierne un altro mostra la
    «prova». Il profilo `online` già previsto da [DE-1b](../../de-plan.md) la nasconde da sé. **Raccomando:** che DE-1b lo provi.
+
+## Decisione del proprietario
+
+2 dicembre 2026, sulla revisione della regia: «Sì, accetta così». Domande 1 e 2 come raccomandato, con la correzione dei due strumenti dopo la
+chiusura di SB-33. La regia ha letto il codice di `server/src/main`, i diff degli attesi e della configurazione, e rifatto le prove delle carriere
+(contesto compreso), delle destinazioni, dello schema e della migrazione dei mazzi (47/47), link e regole. Non ha rifatto `Test` e
+`TestServerContext` interi (`MatchArchiveTest` e `MatchArchiveRecoveryTest` letti solo nel diff), manifest, jar, Playwright, mutazioni né i due rossi sulla base.

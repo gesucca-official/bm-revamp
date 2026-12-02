@@ -1,6 +1,6 @@
 # CA-0g, fase G3 — Banco della fluidità nel client
 
-2 dicembre 2026, passo diretto. **Esito: G3 fatta, in attesa della revisione.** `CareerBench` registra la scena della «prova» a 1366×768 e
+2 dicembre 2026, passo diretto. **Esito: G3 fatta e accettata il 2 dicembre 2026 ([DC18](../../ca-plan.md#decisioni)).** `CareerBench` registra la scena della «prova» a 1366×768 e
 390×844, CPU 1× e 4×: due giri sulla stessa build, **zero difetti visibili**; il ritratto nascosto apposta per un fotogramma è rilevato in
 quattro giri su quattro. `src`, `tests`, `public` e `career-assets` intatti.
 [Proposta](ca-0g.md), [G2](ca-0g-g2.md), [DC17](../../ca-plan.md#decisioni).
@@ -90,6 +90,13 @@ misure esclusive accanto a `VerifyAim` e `VerifyLayout`) — zero difetti visibi
 ## Domande
 
 Nessuna.
+
+## Decisione del proprietario
+
+2 dicembre 2026, sulla revisione della regia: «Sì, accetta così». La regia ha letto strumento, `run.ps1` e JSON dei tre giri, controllato che
+`src`, `tests`, `public` e `career-assets` non siano cambiati e che `dist` sia standard (30 file), rifatto client `Test` (447/447), strumento
+`Test` (67/67) e `Check`, link e regole. Non ha rifatto `CareerBench`, `VerifyCareers` né `Size`. Correzioni della regia: il carattere di controllo
+in `%TEMP%\bm-career-bench` del README del client, che `git diff --check` non vede; la riga della tabella delle aree.
 
 ## Stato del lavoro
 

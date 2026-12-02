@@ -112,7 +112,7 @@ di gioco, anteprima propria su `BM_PORT` (4322). Conta i difetti del banco del p
 salti, veli; a parte i fotogrammi lunghi (oltre 50 ms), che dipendono dalla macchina. **Bocche (G4) e bacheca (G5, G6) sono «non coperte»**,
 non zero. Esce rosso con un difetto visibile o un giro non valido.
 
-- In `BM_OUT` (`%TEMP%m-career-bench`): `bench.md`, `bench.json` e i fotogrammi dei difetti. `BM_BENCH=v-4x` fa solo i giri il cui nome lo contiene.
+- In `BM_OUT` (`%TEMP%\bm-career-bench`): `bench.md`, `bench.json` e i fotogrammi dei difetti. `BM_BENCH=v-4x` fa solo i giri il cui nome lo contiene.
 - `BM_DEFECT=1` introduce i difetti di prova: un ritratto nascosto per un fotogramma nei quattro giri, poi un caso per ciascun altro
   rilevatore. Esce verde solo se li rileva tutti.
 - È una **misura esclusiva**: gira da sola sulla macchina, mai con Maven, altri Playwright o `VerifyAll`.
