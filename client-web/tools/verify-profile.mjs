@@ -57,10 +57,10 @@ async function stopServer(){
  await gone;server=null;
 }
 if(await fetch(`${api}/sign-in/validate`,{method:'POST'}).then(()=>true,()=>false))throw new Error(`port ${serverPort} is in use: stop the other server first`);
-// BCrypt hash of the run's Basic password with the server's own encoder (spring-security-core inside the jar).
+// BCrypt hash of the run's Basic password with the server's own encoder (inside the jar: spring-security-crypto with Boot 2.7, spring-security-core with 2.4).
 async function bcrypt(password){
  const lib=join(data,'crypto');
- const entries=execFileSync(join(jdk,'jar.exe'),['tf',join(repo,'server',jar)],{encoding:'utf8',maxBuffer:1<<26}).split(/\r?\n/).filter(e=>/BOOT-INF\/lib\/(spring-security-core|spring-jcl)-[^/]+\.jar$/.test(e));
+ const entries=execFileSync(join(jdk,'jar.exe'),['tf',join(repo,'server',jar)],{encoding:'utf8',maxBuffer:1<<26}).split(/\r?\n/).filter(e=>/BOOT-INF\/lib\/(spring-security-crypto|spring-security-core|spring-jcl)-[^/]+\.jar$/.test(e));
  await mkdir(lib);execFileSync(join(jdk,'jar.exe'),['xf',join(repo,'server',jar),...entries],{cwd:lib});
  const source=join(lib,'Hash.java');
  return writeFile(source,'public class Hash{public static void main(String[] a){System.out.print(new org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder().encode(a[0]));}}')
