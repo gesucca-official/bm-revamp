@@ -1,0 +1,59 @@
+# DE-1d: due servizi. Lo avviano solo gli script di deploy/, che impostano le variabili (nessun valore predefinito).
+name: bm
+
+x-comune: &comune
+  pull_policy: never
+  restart: unless-stopped
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  logging:
+    driver: json-file
+    options: {max-size: "10m", max-file: "5"}
+
+services:
+  # Mai pubblicato: nessuna porta e una rete senza uscita. Controllo di salute nell'immagine.
+  server:
+    <<: *comune
+    container_name: bm-server
+    image: "bm-server:${BM_COMMIT:?}"
+    user: "10001:10001"
+    environment:
+      BM_PUBLIC_ORIGIN: "${BM_PUBLIC_ORIGIN:?}"
+      BM_DATABASE_PATH: /dati/bm.sqlite
+    volumes:
+      - "${BM_DATI:?}:/dati"
+    networks: [interna]
+    # Heap 1 GB, più il resto della JVM e lo strumento degli account. Nessun tetto di CPU: il Maestro decide a tempo.
+    mem_limit: 2g
+    memswap_limit: 2g
+    pids_limit: 512
+    stop_grace_period: 30s
+
+  web:
+    <<: *comune
+    container_name: bm-web
+    image: "bm-web:${BM_COMMIT:?}"
+    cap_add: [NET_BIND_SERVICE]
+    environment:
+      BM_SITE: "${BM_SITE:?}"
+      BM_WS_ORIGIN: "${BM_WS_ORIGIN:?}"
+    ports:
+      - "${BM_BIND:?}:80:80/tcp"
+      - "${BM_BIND:?}:443:443/tcp"
+    volumes:
+      - caddy-dati:/data
+      - caddy-conf:/config
+    networks: [interna, esterna]
+    mem_limit: 256m
+    memswap_limit: 256m
+    pids_limit: 128
+    cpus: 0.5
+
+networks:
+  interna:
+    internal: true
+  esterna: {}
+
+volumes:
+  caddy-dati: {}
+  caddy-conf: {}

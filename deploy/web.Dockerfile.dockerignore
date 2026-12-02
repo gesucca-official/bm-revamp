@@ -1,0 +1,17 @@
+# Entra solo ciò che web.Dockerfile copia: niente node_modules, dist, test o strumenti.
+*
+!client-web/package.json
+!client-web/package-lock.json
+!client-web/index.html
+!client-web/tsconfig.json
+!client-web/vite.config.ts
+!client-web/src
+!client-web/public
+!client-web/career-assets
+!docs/game-rules.md
+!docs/rules-catalog.json
+!docs/sets/*.md
+!tools/carriere/cast.json
+!tools/carriere/pacchetti
+!tools/carriere/src
+!deploy/Caddyfile

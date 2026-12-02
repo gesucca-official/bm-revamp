@@ -1,0 +1,8 @@
+# Entra solo ciò che server.Dockerfile copia.
+*
+!server/pom.xml
+!server/src/main
+!docs/game-rules.md
+!docs/rules-catalog.json
+!docs/sets/*.md
+!tools/carriere/pacchetti/*.json

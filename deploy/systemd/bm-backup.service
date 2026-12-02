@@ -1,0 +1,8 @@
+[Unit]
+Description=Botte Micidiali: backup notturno
+Wants=docker.service
+After=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/opt/bm/repo/deploy/backup.sh notte

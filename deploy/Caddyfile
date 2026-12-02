@@ -1,0 +1,132 @@
+# DE-1d: HTTPS, client statico e inoltro. Riscritture come in client-web/vite.config.ts: /rest -> /api/rest/v1, /ws -> /api/ws/v1.
+{
+	admin off
+	persist_config off
+	grace_period 5s
+	servers {
+		# Solo TCP: la 443/udp non è pubblicata.
+		protocols h1 h2
+		max_header_size 16KB
+		timeouts {
+			# Niente read_body: limiterebbe anche i WebSocket.
+			read_header 10s
+			idle 5m
+		}
+	}
+}
+
+# Caddy scrive da sé X-Forwarded-For, -Proto e -Host e scarta quelli del client (nessun trusted_proxies). Le altre vie con cui un
+# client potrebbe parlare a Tomcat si tolgono qui. Host e Origin passano invariati.
+(inoltra) {
+	reverse_proxy server:8080 {
+		header_up -Forwarded
+		header_up -X-Forwarded-Port
+		header_up -X-Forwarded-By
+		header_up -X-Forwarded-Prefix
+		header_up -X-Forwarded-Ssl
+		header_up -X-Real-Ip
+		# Trasporti di ripiego di SockJS (streaming): niente attese.
+		flush_interval -1
+		transport http {
+			dial_timeout 5s
+		}
+	}
+}
+
+(gioco) {
+	# route: l'ordine è quello scritto.
+	route {
+		# defer: queste sostituiscono le intestazioni uguali di Spring invece di aggiungersi.
+		header {
+			defer
+			Strict-Transport-Security "max-age=31536000"
+			X-Content-Type-Options nosniff
+			X-Frame-Options DENY
+			Referrer-Policy no-referrer
+			Cross-Origin-Opener-Policy same-origin
+			Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+			# Pixi genera funzioni ('unsafe-eval', che copre anche wasm) e usa worker da blob; React scrive stili in linea.
+			Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob: {$BM_WS_ORIGIN}; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+			-Server
+			-Via
+		}
+		root * /srv
+
+		# Le sole tre vie verso il server.
+		@accesso {
+			method POST
+			path /rest/sign-in/validate
+		}
+		handle @accesso {
+			route {
+				request_body {
+					max_size 4KB
+				}
+				rewrite * /api/rest/v1/sign-in/validate
+				import inoltra
+			}
+		}
+		@registro {
+			method POST
+			path /rest/logs/client/web/
+		}
+		handle @registro {
+			route {
+				# Il server rifiuta già oltre 2 KB (413); qui un tetto poco sopra, così risponde lui.
+				request_body {
+					max_size 4KB
+				}
+				rewrite * /api/rest/v1/logs/client/web/
+				import inoltra
+			}
+		}
+		handle /ws/* {
+			route {
+				# Il limite vale per i POST di ripiego di SockJS, non per il WebSocket.
+				@post method POST
+				request_body @post {
+					max_size 64KB
+				}
+				uri strip_prefix /ws
+				rewrite * /api/ws/v1{uri}
+				import inoltra
+			}
+		}
+
+		# Tutto il resto del server è chiuso: 404 anche con un metodo diverso sulle vie qui sopra.
+		@chiuso path /rest /rest/* /api /api/* /ws
+		handle @chiuso {
+			respond 404
+		}
+
+		# Nomi con impronta: un anno. Solo se il file c'è, perché un 404 non resti in cache.
+		@impronta {
+			path /assets/*
+			file
+		}
+		handle @impronta {
+			route {
+				header Cache-Control "public, max-age=31536000, immutable"
+				encode zstd gzip
+				file_server
+			}
+		}
+		handle {
+			route {
+				header Cache-Control "no-cache"
+				encode zstd gzip
+				file_server
+			}
+		}
+	}
+}
+
+{$BM_SITE} {
+	import gioco
+}
+
+# Solo dentro il container, per il controllo di salute: mai pubblicata.
+http://127.0.0.1:8081 {
+	bind 127.0.0.1
+	import gioco
+}
