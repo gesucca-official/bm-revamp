@@ -1,6 +1,6 @@
 # DE-1b — Server dell'istanza privata
 
-**Esito: fatto, in attesa della revisione.** Profilo `online`, registrazione chiusa, freno ai tentativi di accesso, limiti ai log del client e
+**Esito: accettato il 2 dicembre 2026 ([decisione](#decisione-del-proprietario)).** Profilo `online`, registrazione chiusa, freno ai tentativi di accesso, limiti ai log del client e
 strumento degli account. Tutte le verifiche verdi, salvo R3 (noto, identico sulla base). Nessun atteso cambiato, nessuno STOP.
 
 ## Stato del lavoro
@@ -99,3 +99,7 @@ Dopo il pull **rifare il jar** (`./scripts/build.ps1 -Task Server -Offline`). Ne
 ## Domande
 
 1. Il freno resta spento in `local` (scelta 1) o lo si vuole ovunque? Si ribalta con un valore predefinito.
+
+## Decisione del proprietario
+
+2 dicembre 2026, «Sì, accetto DE-1b» ([DP6](../../de-plan.md#decisioni)). Domanda 1: il freno resta spento in `local`.
