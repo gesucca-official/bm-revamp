@@ -1,6 +1,6 @@
 # CA-0g, fase G6 — Bacheca viva
 
-**G6 fatta il 3 dicembre 2026. STOP 2 sul banco: `CareerBench` rosso su questo portatile sia per la base sia per G6; l'indagine chiesta dal proprietario («Investigate here») non trova cause in G6.** Il turno esclusivo è stato dato dal proprietario il 3 dicembre 2026 («Yes, run them», poi «Yes, install it» per `sharp`). Esiti:
+**G6 fatta il 3 dicembre 2026; STOP 2 sul banco chiuso dal proprietario: «Accept G6 as is».** `CareerBench` è rosso su questo portatile sia per la base sia per G6. L'indagine chiesta dal proprietario («Investigate here») non trova cause in G6. Resta la revisione della regia. Il turno esclusivo è stato dato dal proprietario il 3 dicembre 2026 («Yes, run them», poi «Yes, install it» per `sharp`). Esiti:
 
 - `VerifyCareers` verde nei sei giri;
 - `Build` e `Size` verdi con e senza carriere;
@@ -105,7 +105,7 @@ Rilevatori e soglie sono invariati. Ordine dei giri: 1366×768 a 1× e 4×, 390�
 
   In totale 95 contro 75: stesso ordine di grandezza. Sulla macchina di riferimento il prototipo dava 12–14 e 6–7 fotogrammi lunghi ([bacheca.md](../../design/carriere/bacheca.md#il-movimento)).
 
-Conclusione: il rosso è un effetto di questo portatile a CPU 4× sul raccordo di Mara, presente anche sulla base; non c'è nulla da correggere in G6. Non ho cambiato soglie, rilevatori o attesi. La decisione resta del proprietario (domanda 6).
+Conclusione: il rosso è un effetto di questo portatile a CPU 4× sul raccordo di Mara, presente anche sulla base; non c'è nulla da correggere in G6. Non ho cambiato soglie, rilevatori o attesi. Il proprietario ha chiuso lo STOP 2 accettando G6 così («Accept G6 as is»), senza rifare il banco su `E:\bm`.
 
 ## Scelte prese
 
@@ -124,7 +124,6 @@ Conclusione: il rosso è un effetto di questo portatile a CPU 4× sul raccordo d
 3. Nodo D col tocco: la sonda in Edge dà 0/8. Al telefono, il tap su «Vinci» lascia sullo schermo la scelta che segue?
 4. Le lampade del prototipo vanno portate ([scelta 3](#scelte-prese))?
 5. I due puntini dell'evidenziatore prima del tratto, presenti anche nel prototipo, vanno tolti?
-6. STOP 2 sul banco: accettare G6 con il rosso del portatile, uguale sulla base, oppure rifare `CareerBench` base contro G6 sulla macchina di riferimento (`E:\bm`)?
 
 ## Comandi per la prova dal vivo
 
