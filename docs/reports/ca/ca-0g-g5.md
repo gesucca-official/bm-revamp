@@ -10,6 +10,8 @@ Durante la scrittura la bocca segue il solo ritmo di 1,75 aperture al secondo, c
 
 Il proprietario ha risolto lo STOP 2 con «Go ahead with your proposed fix». Tutti i colori, comprese le tinte scure e le ricolorazioni, passano in `board.css` con i valori del prototipo. Il modello sceglie i nomi della palette. Il controllo C4-5b e le sue eccezioni restano identici. L’incremento di Mulberry32 si scrive in decimale con lo stesso valore. Il proprietario assegna separatamente il turno esclusivo, dopo le misure di SB-33s se usano il jar o il client compilato.
 
+Per lo STOP sulla cadenza il proprietario autorizza la diagnosi dei quattro intervalli. `boccaAltra` usa il tempo assoluto del prototipo, dunque inizio e fine scrittura possono troncare un semiperiodo. La simulazione della regia in G4 allineava la fase a ciascuna battuta, sovrastimando i minimi del prototipo (949 e 280 ms). Per i troncamenti ai confini si corregge soltanto la sonda e si conservano le soglie. Per un intervallo interno alterato dal disegno o da una reinizializzazione si corregge la causa e si aggiunge una prova che la rilevi.
+
 ## Stato del lavoro
 
 - Base `14bd6e4`. Dopo il fetch, `main` è avanti di un commit rispetto a `origin/main`. Presenti i cinque file non tracciati già indicati nel prompt.
