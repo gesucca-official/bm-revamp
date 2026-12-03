@@ -14,6 +14,8 @@ Per lo STOP sulla cadenza il proprietario autorizza la diagnosi dei quattro inte
 
 Il proprietario ha autorizzato il clic nella scena dei giri G5 a condizione di riprodurre sulla base `14bd6e4` il doppio azionamento del nodo D a 390×844, col tocco. La sonda ha riprodotto lo stesso salto in 8 tap su 8 sia sulla base sia su G5. La bacheca resta provata col tocco e il limite della scena resta aperto per la regia.
 
+Il proprietario ha autorizzato «confronta a parità di SB-33m». Il commit `11be0aa` è entrato nel checkout durante G5 e modifica la build standard. Il confronto isola G5 tenendo fermi su entrambi i lati `client-web/src/scene.ts` e `client-web/src/dispose.ts` del main corrente.
+
 ## Stato del lavoro
 
 - Base `14bd6e4`. Dopo il fetch, `main` è avanti di un commit rispetto a `origin/main`. Presenti i cinque file non tracciati già indicati nel prompt.
