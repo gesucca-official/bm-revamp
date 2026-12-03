@@ -170,3 +170,76 @@ Gli altri (SB-17…SB-34) sono storia.
 - **Banco vivo:** dopo la modifica di `shownSource`, la stessa corsa deve dare `3fa8fc0c…`/`46cf4c5f…` sia qui sia sul portatile.
   Finché non c'è la modifica, `ca131721…` si riproduce solo con un utente di 7 caratteri e la fixture in
   `%TEMP%/bm-sb16g2b2-live` (oggi questo desktop), `069817b8…` col portatile.
+
+## Fase B
+
+3 dicembre 2026, esecutore su `main` (partenza `716c883`), checkout `E:\bm`. **Esito: le cinque proposte di [D239](../../set-base-decisioni.md#decisioni-del-proprietario) sono attuate e provate; R26, R29 e R30 sono chiusi nel [registro](../rossi-noti.md); il banco vivo dà `3fa8fc0c…`/`46cf4c5f…` su questa macchina e aspetta il portatile.** Commit, uno per proposta, locali, niente push: R29 `7e1d1cc`, R26 `6e9eea2`, R30 `51edd13`, ordine di `VerifyAll` `94f0cd8`, banco vivo `da1a20a`, più uno di soli documenti. Nessun atteso, soglia o file fuori perimetro cambiato; client e server di gioco intatti.
+
+**Macchina.** Desktop `GESUCCA_PC_UFF`, utente `gesucca`, 32 thread logici. Prima di ogni corsa nessun `java` né `python`; in giro solo l'app Edge del proprietario (carico 2–17%) e due `node` del servizio di Codex, inattivi. Le corse non erano esclusive in senso stretto: su `E:\bm` un altro lavoro (CA-0g) lascia modifiche non committate (`board.tsx`, `career-verify.mjs`) e ha ricostruito `client-web/dist` alle 13:05. Per non toccarlo, le anteprime delle corse di gioco servono la build di Fase A fuori dal repository (`%TEMP%/sb33s/head`, `ab834f8`: dopo di allora in `client-web/src` e `server/src` sono cambiati solo file delle carriere, quindi il gioco è lo stesso). Lo strumento nuovo gira da `E:\bm\client-web` con il jar di `E:\bm\server\target` (del 2 dicembre, dopo l'ultima modifica a `server/src/main`). `VerifyAll -Only` (punto 4) ha eseguito `npm run build` in `E:m` e quindi ha riscritto `client-web/dist` (ignorato da git), con dentro le modifiche non committate di CA-0g. Carico esterno per corsa (media/massimo): 3–9% / 7–18%, in [fase-b-corse.json](sb-33s/fase-b-corse.json) con ogni corsa e le sue uscite.
+
+### 1. R29 — `verify-ffa.mjs`
+
+`p.state` legge `window.__bm.state` senza `stats`; `selfTimeout` fallisce con «B: forfeited by move timeout, tool turn X s (game turn N); the tool was too slow for the move clock» quando l'ultima vista porta `forfeits[<giocatore>]==='move timeout'`, in fondo a `playOne` (al posto di «no playable card») e, **oltre a quanto scritto nella proposta**, anche in `playToEnd` quando lo stato è `eliminated`: lì un forfait per timeout finiva in silenzio nel ramo `watched.forfeit`, cioè verde.
+
+| Corsa (`two`) | Esito | s | Turni di partita |
+|---|---|---|---|
+| nuovo 1366 ×3 | verdi | 74 · 17 · 63 | 21 · 14 · 18 |
+| nuovo 844×390 ×3 | verdi | 31 · 21 · 44 | 16 · 15 · 17 |
+| vecchio 1366 ×2 (sonda con le sole misure, `make-probe.mjs`) | verdi | 79 · 100 | 16 · 17 |
+| copia mutata, clock a 5 s | verde (34 s, 15 turni): i turni non arrivano a 5 s | | |
+| copia mutata, clock a 2 s | **rossa**, «B: forfeited by move timeout, tool turn 4 s (game turn 15)…» | 15 | |
+
+Il rallentamento del vecchio strumento si vede qui: il turno di A passa da 1,5–1,6 s al turno 0 a 6,4 s (turno 15, prima corsa) e 8,6 s (turno 15, seconda), con 154–181 letture di stato che costano da 594 a 4.678 ms per turno ([righe per turno](sb-33s/fase-b-corse.json), `probeTurns`). Il nuovo non ha misure per turno (non ne ho aggiunte allo strumento): il confronto è nei secondi totali per turno di partita (vecchio 4,9 e 5,9 s, nuovo 1,2–3,5 s), con partite diverse e brevi.
+
+### 2. R26 — `scenarioChips`
+
+`CHIP_GAMES=3`, `CHIP_TURNS=12`; `rec.games` elenca per partita numero, turni guardati, personaggi e fine (`over`/`eliminated`/`null`); rosso «no chip seen in N games (T turns)» solo se non compare mai. 10 corse a 1920×1080: **10 verdi con un chip**, 12–58 s. Chip: immunità di Celestina al turno 0 in 6 corse, vulnerabilità (`vu`) in 3, `st` in 1; in 2 corse la prima partita finì all'esito senza chip e la seconda ne ebbe uno (il ramo di ripetizione è stato percorso). Copia mutata (testo dell'ispezione atteso con «MUTATED»): **rossa**, «not in the inspection», uscita 1.
+
+### 3. R30 — `sb30b-hub.mjs`
+
+Se non c'è cattura: `evidence.thinking={captured:false,games,turns,appearances}`, riga «INCONCLUSIVE: «sta pensando» not seen in G games / T turns (D235 (2)); other checks green» e `process.exitCode=3`; ogni comparsa registrata è controllata (testo, `role`, `aria-live`, dentro la finestra, non tagliata, chiusa) e una sbagliata è rossa. Con la cattura il ramo è quello di prima, con `captured:true` in più. Una riga del README: «3 non è verde».
+
+| Corsa | Uscita | |
+|---|---|---|
+| JIT (`-Xshare:auto`) 1920×1080, 2 corse | **3** | 10 partite, 30 turni, 0 comparse, gli altri 7 controlli verdi (117 s, 116 s) |
+| `-Xint` 1366×768 | **0** | catturato alla partita 6, turno 0 (304 s) |
+| copia mutata (header atteso `NORMALE` per il Maestro), JIT 1366×768 | **1** | «the exact upper-case name» |
+
+### 4. Ordine di `VerifyAll`
+
+Build → Test → Size in `verify-all.mjs`, in serie e in parallelo (prima: Test, Build, Size). `verify-all-faults.mjs`: due prove (serie e `--parallel=1`) con `build` che scrive `dist/stamp` e `test` che fallisce se lo stamp manca o è precedente all'inizio del giro (`BM_FIXTURE_ROUND`), più l'ordine dei risultati. Sul `verify-all.mjs` di `716c883` la prova è **rossa** («order-serial: test must see the stamp of this round's build», [vecchio](sb-33s/verify-all-faults-vecchio.txt)); sul nuovo il giro completo delle fixture è **PASS** ([nuovo](sb-33s/verify-all-faults-nuovo.txt)). `VerifyAll -ReuseJar -Only 'build,test,size'`: nel log build (3 s), test (4 s), size (0 s), 3/3 verdi ([log](sb-33s/verify-all-only.txt)); avvisi dichiarati: jar riusato e più vecchio dei sorgenti di test (la mia modifica a `Bench.java`), albero con modifiche non committate.
+
+### 5. Banco vivo
+
+`Bench.shownSource`: se il file sta sotto `java.io.tmpdir` (`toRealPath`) e non sotto la radice del repository, scrive `%TEMP%/<resto>`. `ChargeMeasureTest#liveBenchOnTheSameHistoricalDraft`, regole 1.13, 480.000 partite, BUILD SUCCESS: `final-live.json` `3fa8fc0c185b8b7f…` **266.840 B**, `final-live.md` `46cf4c5f7c276765…` **26.083 B**: **uguali** a quelle attese ([evidenza](sb-33s/banco-vivo-fase-b.txt)). In `aree-protette.md`: «confermata su GESUCCA_PC_UFF (utente gesucca), in attesa dell'altra macchina». Il vecchio `final-live` (`ca131721…`) è salvato come `final-live.pre-sb33s-b.*`. Non ho toccato [sb-33-report.md](sb-33-report.md) né SB-16i: restano storia.
+
+### Verifiche
+
+Server: `./scripts/build.ps1 -Task Test -Offline` verde (1.630 test, 0 falliti, 23 saltati; test del client 62/62); `python scripts/check-rules.py` e `python scripts/check-links.py` verdi; `git diff --check` pulito.
+
+### Scelte prese
+
+- `selfTimeout` anche in `playToEnd` (sopra).
+- I controlli sulle comparse registrate valgono nel ramo INCONCLUSIVE, che è quello nuovo; il ramo con cattura resta com'era (non ho irrigidito il verde).
+- Mutazione del clock a 2 s invece di 5: a 5 s la partita (15 turni) non ha avuto turni dello strumento oltre i 5 s. La copia è il jar di `E:\bm` con la costante `30000` di `GameSessionServiceImpl` portata a 2000 byte per byte (la stessa costante vale anche per la riconnessione).
+- Le copie mutate di `verify-layout` e `sb30b-hub` stanno nell'albero fuori dal repository.
+- «Strumento vecchio»: la sonda di Fase A (solo misure), non il file originale, per avere i tempi per turno.
+- R26, R29 e R30 chiusi nel registro con i commit della proposta in un commit di soli documenti, perché un commit non può citare il proprio hash.
+
+### Corse dichiarate
+
+25 corse di strumenti (tutte in [fase-b-corse.json](sb-33s/fase-b-corse.json)): 6 `VerifyFfa` nuove + 2 vecchie + 2 mutate; 10 `chips` + 1 mutata; 2 JIT + 1 `-Xint` + 1 mutata di `sb30b-hub`. Più: fixture di `VerifyAll` (1 sul vecchio, 1 completa sul nuovo), `VerifyAll -Only` 1, banco vivo 1, test del server 1. Nessuna corsa rifatta per far tornare il verde.
+
+### Non verificato
+
+- Il forfait da 30 s per lentezza dello strumento non si è presentato in nessuna corsa nuova o vecchia (partite brevi, 14–21 turni): il **«dopo» di R29 a velocità reale è provato qui solo come assenza di rosso e come mutazione**; il portatile `PEDM17` può mostrarlo.
+- R26 e R30 solo a 1920×1080 (JIT) e 1366×768 (`-Xint`); non a 844×390.
+- Il ramo INCONCLUSIVE con comparse registrate (`appearances>0`): in tutte le corse erano 0, quindi il controllo delle comparse nel ramo nuovo non è stato percorso da una mutazione.
+- Le impronte del banco vivo sul portatile; `sb-33-report.md` e il piano di SB-33 citano ancora le vecchie.
+- La crescita della memoria del client (SB-33m, blocco a parte) e tutta la matrice di `VerifyAll`.
+
+### Domande
+
+1. Il nuovo controllo anche in `playToEnd` (forfait per timeout silenzioso) va bene, o si torna alla sola `playOne` della proposta?
+2. Le citazioni delle vecchie impronte in `sb-33-report.md` e nel piano di SB-33 si lasciano come storia, o si annotano col riferimento nuovo quando arriva la conferma del portatile?
+3. Chiudere R29 su questa macchina va bene, o si aspetta la corsa sul portatile (dove il rosso nasceva)?

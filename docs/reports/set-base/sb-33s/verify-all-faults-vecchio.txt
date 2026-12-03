@@ -1,0 +1,8 @@
+﻿order-serial 1 2 s
+node.exe : node:internal/modules/run_main:107
+At line:2 char:89
+--
+
+AssertionError [ERR_ASSERTION]: order-serial: test must see the stamp of this round's build
+
+1 !== 0

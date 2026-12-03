@@ -1,0 +1,7 @@
+SB-33s Fase B, punto 5. Macchina: desktop GESUCCA_PC_UFF, utente gesucca, E:\bm, codice a da1a20a (Bench.shownSource nuovo).
+Comando (da server/, JDK 11 e Maven di .tools, -o): mvn test -Dtest=ChargeMeasureTest#liveBenchOnTheSameHistoricalDraft -Dsim.rules=1.13 -Dsim.liveReference=%TEMP%\bm-sb16g2b2-live
+Prima (copie salvate come final-live.pre-sb33s-b.*): final-live.json ca131721c9bd6549... 266.869 B, final-live.md 16d3bde4c385cc3a... 26.112 B.
+Dopo, riscritti da questa corsa (480.000 partite, 125 s totali, 81,8 s di test, BUILD SUCCESS):
+  final-live.json 3fa8fc0c185b8b7f5406c822170b2ee42daf0772bb5641669563d6e3c182c333  266.840 B
+  final-live.md   46cf4c5f7c276765d28f81c4da28c713cd65f73e407ca1914dd5e1121945e0a3   26.083 B
+Uguali ai riferimenti attesi (3fa8fc0c.../46cf4c5f..., stessi byte di prova-percorso.txt).

@@ -1,0 +1,19 @@
+[12:54:38] jar: REUSED, not rebuilt (declared)
+[12:54:38] build verified: HEAD 51edd13 + uncommitted changes, jar 2026-12-02T18:04:43.143Z (5ca1258f08a4a2fd) REUSED
+[12:54:38] ▶ build
+[12:54:41] ✔ build (3 s)
+[12:54:41] ▶ test
+[12:54:45] ✔ test (4 s)
+[12:54:45] ▶ size
+[12:54:46] ✔ size (0 s)
+[12:54:46] dist verified: 30 files, sha256 5af7008948d0f957
+[12:54:46] starting preview of the production build on 4320
+build: HEAD 51edd13 + uncommitted · jar 2026-12-02T18:04:43.143Z 5ca1258f08a4a2fd (REUSED)
+verification  measure    result  duration
+build         —          OK      3 s
+test          —          OK      4 s
+size          —          OK      0 s
+total 7 s · 3/3 green
+WARNINGS (no threshold or expectation was changed):
+ - STALE JAR: server/src has files newer than the jar (2026-12-03T12:25:58.398Z > 2026-12-02T18:04:43.143Z); face-of-card checks may pass on nothing.
+ - Working tree has uncommitted changes in verified paths: M client-web/src/career/board.tsx;  M client-web/tools/verify-all-faults.mjs;  M client-web/tools/verify-all.mjs;  M server/src/test/java/com

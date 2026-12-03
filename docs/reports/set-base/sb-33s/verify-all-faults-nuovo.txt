@@ -1,0 +1,12 @@
+﻿order-serial 0 2 s
+order-parallel 0 17 s
+exit-one 1 17 s
+hang 1 48 s
+new-scenario 1 18 s
+occupied-port 1 0 s
+default-matrix 0 10 s
+four-published 0 25 s
+six-not-published 0 25 s
+lock-a 2 0 s
+lock-b 0 16 s
+PASS; all fixtures and logs: C:\Users\gesucca\AppData\Local\Temp\bm-c4-1c-faults-xIgp0Q
