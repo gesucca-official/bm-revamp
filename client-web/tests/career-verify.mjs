@@ -35,10 +35,40 @@ const CAPTURES = {'nodo-a': 'a-piera', 'nodo-b': 'b-bici', 'nodo-f': 'f-vicolo'}
 const stillVisible = el => [...el.querySelectorAll('canvas, img')].some(child =>
   getComputedStyle(child).visibility === 'visible' && (child.tagName === 'CANVAS' ? child.width > 0 : child.naturalWidth > 0));
 
+// G6 (DC22 (1)): a node opens its card, whose «Entra» goes in; «Continua verso» goes to the first reachable node.
+const continueTo = (page, title) => page.getByRole('button', {name: `Continua verso ${title}`, exact: true});
 async function openTrial(page) {
   await page.goto(`${base}/#/carriera/prova`);
-  await page.getByRole('button', {name: trial.nodi[0].titolo, exact: true}).first().click();
+  await continueTo(page, trial.nodi[0].titolo).click();
   await page.locator('.career-stage[data-ready=yes]').waitFor();
+}
+
+/** G6: the loose letter, once it is down, dragged back to its place with the mouse or a finger. Returns where it was dropped. */
+async function dragLetterBack(page, touch) {
+  const {from, to} = await page.evaluate(() => {
+    const grab = document.querySelector('.career-board-loose').getBoundingClientRect();
+    const letter = document.querySelector('[data-loose]');
+    const [dx, dy] = /translate\(([-\d.]+) ([-\d.]+)\)/.exec(letter.getAttribute('transform')).slice(1).map(Number);
+    // The offset is in board units: the screen scale of the live layer turns it into pixels.
+    const {a: scale} = letter.ownerSVGElement.getScreenCTM();
+    const from = {x: grab.x + grab.width / 2, y: grab.y + grab.height / 2};
+    return {from, to: {x: from.x - dx * scale, y: from.y - dy * scale}};
+  });
+  const steps = 10, at = k => ({x: from.x + (to.x - from.x) * k / steps, y: from.y + (to.y - from.y) * k / steps});
+  if (touch) {
+    const cdp = await page.context().newCDPSession(page);
+    const point = q => [{x: q.x, y: q.y, id: 1}];
+    await cdp.send('Input.dispatchTouchEvent', {type: 'touchStart', touchPoints: point(from)});
+    for (let k = 1; k <= steps; k++) await cdp.send('Input.dispatchTouchEvent', {type: 'touchMove', touchPoints: point(at(k))});
+    await cdp.send('Input.dispatchTouchEvent', {type: 'touchEnd', touchPoints: []});
+    await cdp.detach();
+  } else {
+    await page.mouse.move(from.x, from.y);
+    await page.mouse.down();
+    await page.mouse.move(to.x, to.y, {steps});
+    await page.mouse.up();
+  }
+  return {from, to};
 }
 
 async function keyboardPress(page, locator) {
@@ -137,6 +167,7 @@ async function captureExpression(page, advance, label, result, check) {
   const button = name => page.getByRole('button', {name, exact: true}).first();
   const gotoNode = async index => {
     await button(trial.nodi[index].titolo).click();
+    await button('Entra').click();
     await page.locator('.career-stage[data-ready=yes]').waitFor();
   };
   const until = async wanted => {
@@ -406,6 +437,7 @@ async function measureMouthCadence(browser) {
     const click = name => page.getByRole('button', {name, exact: true}).first().click();
     const enter = async id => {
       await click(trial.nodi.find(node => node.id === id).titolo);
+      await click('Entra');
       await stage.and(page.locator('[data-ready=yes]')).waitFor();
     };
     // The first line has many short cuts. Include node D to sample complete cycles of Piera's slow clock.
@@ -634,7 +666,19 @@ try {
         await capture('bacheca-cartoncino', 0);
         await closeBoardCard();
       }
-      await click('Rimetti la lettera al suo posto');
+      // G6: the first opening of the trace loosens a letter (seed prova:allenta:1:0). It trembles and falls after the opening; with
+      // reduced motion it is already down. Mouse and touch drag it back, the keyboard puts it back with Enter: the achievement comes once.
+      const live = page.locator('.career-board-live');
+      if (reduced) check(await live.getAttribute('data-letter') === 'down', 'reduced motion: the loose letter is already down');
+      await page.locator('.career-board-live[data-letter=down]').waitFor({timeout: 20000});
+      const looseButton = page.getByRole('button', {name: 'Rimetti la lettera al suo posto', exact: true});
+      if (reduced) await keyboardPress(page, looseButton);
+      else result.letterDrag = await dragLetterBack(page, touch);
+      await page.locator('.career-board-live[data-letter=done]').waitFor({timeout: 5000});
+      check(await looseButton.count() === 0, 'the letter is back in its place');
+      check(await page.evaluate(() => Object.keys(localStorage).some(key => key.startsWith('bm:career:')
+        && JSON.parse(localStorage.getItem(key)).account.achievement.includes('al-suo-posto'))), 'al-suo-posto earned by putting the letter back');
+      let entries = 0, shown = moves[0].stato;
       let lastNode = null;
       let midpoint = false, secondRun = false;
       for (const [index, move] of moves.entries()) {
@@ -646,7 +690,18 @@ try {
         }
         switch (action.tipo) {
           case 'nuovoGiro': await click('Nuovo giro'); break;
-          case 'entra': await click(trial.nodi.find(node => node.id === action.nodo).titolo); break;
+          case 'entra': {
+            const title = trial.nodi.find(node => node.id === action.nodo).titolo;
+            const next = await board.locator('[data-board-continue]').getAttribute('data-board-continue');
+            const first = Object.entries(statiMappa(trial, shown)).find(([id, point]) => !id.startsWith('fine:') && point.stato === 'disponibile')?.[0];
+            check(next === first, `move ${index}: «Continua verso» names the first reachable node (${next})`);
+            if (entries++ % 2 === 0 && next === action.nodo) { await activation(continueTo(page, title)); break; }
+            await activation(board.locator(`[data-board-node="${action.nodo}"]`));
+            const card = page.getByRole('dialog', {name: title});
+            check(await card.isVisible(), `move ${index}: the node opens its card, no direct entry`);
+            await activation(card.getByRole('button', {name: 'Entra', exact: true}));
+            break;
+          }
           case 'scegli': {
             const previous = moves[index - 1].stato.giro;
             await click(trial.nodi.find(node => node.id === previous.nodo).passi[previous.passo].opzioni[action.indice].etichetta);
@@ -670,6 +725,7 @@ try {
           default: throw new Error(`Azione inattesa: ${action.tipo}`);
         }
         result.steps++;
+        if (move.stato) shown = move.stato;
         const giro = move.stato.giro;
         const onStage = await stage.count();
         if (onStage) {
@@ -744,7 +800,7 @@ try {
         await closeBoardCard();
         page.once('dialog', dialog => dialog.accept());
         await click('Ricomincia da capo');
-        await page.getByRole('button', {name: 'Rimetti la lettera al suo posto'}).waitFor();
+        await board.waitFor();
         await verifyBoard(page, moves[0].stato, check, 'dopo il riavvio');
         await activation(page.getByRole('link', {name: 'Esci', exact: true}).first());
         await page.getByTestId('home').waitFor();

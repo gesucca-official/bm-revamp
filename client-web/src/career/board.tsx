@@ -4,9 +4,10 @@ import {stepInGroup, tabStop} from '../a11y.ts';
 import {PressButton} from '../ui.tsx';
 import {assetUrl} from './assets.ts';
 import {BOARD_RASTERS, FRAME_PATH} from './board-assets.ts';
-import {BoardDefs, DrawArrow, DrawHighlighter, DrawLetters, DrawNote, DrawPin, DrawStar, DrawStains, DrawString} from './board-drawing.tsx';
-import {BOARD_LEGEND, LETTER_WIDTH_EM, boardPointBox, boardStains, composeBoard, hereNode, seededRandom, layoutBoard, pinSize,
-  type BoardComposition, type BoardLayout, type BoardPoint, type Letter} from './board-model.ts';
+import {LiveBoard} from './board-live.tsx';
+import {BOARD_LEGEND, boardPointBox, composeBoard, hereNode, layoutBoard, type BoardPoint} from './board-model.ts';
+import {earnsReward} from './board-motion.ts';
+import {useReducedMotion} from './scene.tsx';
 import type {CareerSnapshot} from './source.ts';
 import {createTextureStore} from './textures.ts';
 import './board.css';
@@ -15,53 +16,6 @@ const STATE_TEXT: Record<BoardPoint['state'], string> = {
   corrente: 'Sei qui', disponibile: 'Puoi entrare', bloccato: 'Le condizioni per entrare non sono soddisfatte',
   fatto: 'Fatto in questo giro', aperto: 'Raggiungibile in questo giro', escluso: 'Chiuso in questo giro', nascosto: '',
 };
-
-function BoardArt({board, d, seed, showLegend}: {board: BoardComposition; d: BoardLayout; seed: string; showLegend: boolean}) {
-  const {w, h, fx, fy, fw, fh, p, fs} = d;
-  const pinTones = [...new Set(board.points.map(point => point.pin.tone).filter(tone => tone !== 'here'))];
-  const here = board.points.find(point => point.here);
-  const legend = showLegend ? d.legend : null;
-  const ledge = seededRandom(`${seed}:cadute`);
-  const fallen: Letter[] = [...board.points.flatMap(point => point.fallen ? [point.fallen] : []), {c: 'E', rotation: 96, dy: 0, tone: 'ochre'}];
-  return <svg className="career-board-art" viewBox={`0 0 ${w} ${h}`} aria-hidden="true" focusable="false">
-    <BoardDefs d={d} pinTones={pinTones}/>
-    <rect x={fx} y={fy} width={fw} height={fh} fill="var(--board-felt)"/>
-    <rect x={fx} y={fy} width={fw} height={fh} filter="url(#aloni)" opacity={0.5}/>
-    <rect x={fx} y={fy} width={fw} height={fh} filter="url(#pelo)"/>
-    <DrawStains stains={boardStains(`${seed}:sporco:${d.vertical ? 'v' : 'o'}`)} d={d}/>
-    <rect x={fx} y={fy} width={fw} height={fh} fill="url(#scanalature)"/>
-    <rect x={fx} y={fy} width={fw} height={fh} fill="url(#ombra-bordo)"/>
-    <rect x={fx} y={fy} width={fw} height={fh} fill="none" stroke="var(--board-frame-shadow)" strokeWidth={3}/>
-    {d.headingRows.map((row, i) => <DrawLetters key={i} letters={row} x={w / 2} y={d.headingY + i * p * 2} fs={d.headingSize} anchor="middle"/>)}
-    <DrawLetters letters={board.subtitle} x={w / 2} y={d.subtitleY} fs={fs * 0.8} anchor="middle"/>
-    <DrawLetters letters={board.endingsHeading} x={d.endingsHeadingX} y={d.endingsY} fs={fs * 0.9} anchor={d.vertical ? 'middle' : 'start'}/>
-    {fallen.map((letter, i) => <DrawLetters key={i} letters={[letter]} x={fx + fw * (0.62 + i * 0.06 + ledge() * 0.03)} y={d.ledgeY} fs={fs * 0.9}/>)}
-    {legend && <g transform={`translate(${legend.x} ${legend.y}) rotate(1.5)`}>
-      <rect x={3} y={4} width={legend.w} height={legend.h} fill="var(--board-note-shadow)" filter="url(#sfoca)"/>
-      <rect width={legend.w} height={legend.h} fill="var(--board-card-paper)"/>
-      {legend.rows.map((row, i) => <text key={row} x={p * 0.6} y={p * (1.7 + i * 1.15)} fontSize={p * 0.82} className="career-board-legend-ink">{row}</text>)}
-    </g>}
-    {here && <DrawHighlighter id={here.id} box={boardPointBox(here, d, 0)} pitch={p}/>}
-    {board.points.map(point => {
-      const {x, y, anchor} = d.labels[point.id];
-      const firstWidth = (point.title[0]?.length ?? 0) * LETTER_WIDTH_EM * fs;
-      return <g key={point.id} data-board-drawing={point.id} data-state={point.state}>
-        {point.note ? <DrawNote x={d.pos[point.id].x} y={d.noteY[point.id]} {...d.note} rotation={point.tilt} fs={p * 2}
-          torn={point.state === 'escluso' ? point.id : undefined}/> : <>
-          {point.kind === 'finale' && <DrawStar x={x - fs * 0.34} y={y - fs * 0.35} r={fs * 0.24}/>}
-          {point.arrow && <DrawArrow x={x - (anchor === 'middle' ? firstWidth / 2 : 0) - fs * 0.8} y={y} fs={fs}/>}
-          {point.title.map((row, i) => <DrawLetters key={i} letters={row} x={x} y={y + i * p * 2} anchor={anchor}
-            fs={point.kind === 'finale' ? fs * 0.9 : fs}/>)}
-        </>}
-      </g>;
-    })}
-    {board.links.map(link => <DrawString key={`${link.from}>${link.to}`} id={`${link.from}>${link.to}`}
-      a={d.pos[link.from]} b={d.pos[link.to]} kind={link.kind} defeat={link.defeat}/>)}
-    {board.points.map(point => <DrawPin key={point.id} id={point.id} anchor={d.pos[point.id]} size={d.pinSide[point.id]} pin={point.pin}/>)}
-    {legend && <DrawPin anchor={{x: legend.x + legend.w / 2, y: legend.y + p * 0.5}} size={pinSize(p, false, false)}
-      pin={{shape: 'ottone', tone: 'yellow', tilt: 0}}/>}
-  </svg>;
-}
 
 type Card = {kind: 'node'; point: BoardPoint} | {kind: 'legend' | 'progress'};
 
@@ -87,8 +41,8 @@ function KnownNodeDetails({snapshot, point}: {snapshot: CareerSnapshot; point: B
   return details.length > 0 ? <ul>{[...new Set(details)].map(detail => <li key={detail}>{detail}</li>)}</ul> : null;
 }
 
-export function CareerBoard({snapshot, busy, error, exitHref, progress, reward, onEnter, onRestart}: {
-  snapshot: CareerSnapshot; busy: boolean; error: string; exitHref: string; progress: React.ReactNode;
+export function CareerBoard({snapshot, memoryKey, busy, error, exitHref, progress, reward, onEnter, onRestart}: {
+  snapshot: CareerSnapshot; memoryKey: string; busy: boolean; error: string; exitHref: string; progress: React.ReactNode;
   reward?: () => void; onEnter: (id: string) => void; onRestart: () => void;
 }) {
   const root = useRef<HTMLDivElement>(null);
@@ -100,6 +54,7 @@ export function CareerBoard({snapshot, busy, error, exitHref, progress, reward, 
   const [card, setCard] = useState<Card | null>(null);
   const [legendOpen, setLegendOpen] = useState(true);
   const [active, setActive] = useState<string>();
+  const reduced = useReducedMotion();
   useLayoutEffect(() => {
     const element = root.current!;
     const measure = () => setDimensions({width: element.clientWidth, height: element.clientHeight});
@@ -131,24 +86,30 @@ export function CareerBoard({snapshot, busy, error, exitHref, progress, reward, 
   const vertical = h > w;
   const inlineLegend = !vertical && w >= 1100;
   const board = useMemo(() => composeBoard(career, state, hereNode(career, state), `Serraglio — Carriera: ${career.titolo}`, w < 900 ? 11 : 13), [career, state, w]);
-  const d = w > 0 && h > 0 ? layoutBoard(board, w, h, vertical ? 55 : 0, vertical ? (reward ? 48 : 10) : 48) : null;
+  // DC22 (1): the prototype's primary action leads to the first reachable node; a node opens its card, which has «Entra».
+  const next = board.points.find(point => point.kind === 'nodo' && point.state === 'disponibile');
+  const bottom = vertical ? (next ? 48 : 10) : 48;
+  const d = w > 0 && h > 0 ? layoutBoard(board, w, h, vertical ? 55 : 0, bottom) : null;
   const enabled = board.points.map(() => !busy);
   const hasActive = board.points.some(point => point.id === active);
   const tab = tabStop(board.points.map(point => hasActive ? point.id === active : point.arrow), enabled);
-  const openPoint = (point: BoardPoint) => {
-    if (point.kind === 'nodo' && point.state === 'disponibile') onEnter(point.id);
-    else setCard({kind: 'node', point});
-  };
+  const openPoint = (point: BoardPoint) => setCard({kind: 'node', point});
   const closeCard = () => setCard(null);
+  const enter = (id: string) => { setCard(null); onEnter(id); };
+  const continueTo = next && <button type="button" className="primary" data-board-continue={next.id} disabled={busy}
+    onClick={() => enter(next.id)}>Continua verso {nodo(career, next.id).titolo}</button>;
   const pointName = (point: BoardPoint) => point.name ?? `${point.label} — ???`;
   const cardTitle = card?.kind === 'node' ? pointName(card.point) : card?.kind === 'legend' ? 'Legenda' : 'Progressi';
   const legendStyle = card?.kind === 'legend' && d?.legend ? {left: d.legend.x, width: Math.max(245, d.legend.w)} : undefined;
 
   return <main className="career-screen with-board" aria-label="Carriera">
-    <div ref={root} className={`career-board ${vertical ? 'vertical' : 'horizontal'}`} data-ready={ready && d ? 'yes' : 'no'}>
+    <div ref={root} className={`career-board ${vertical ? 'vertical' : 'horizontal'}`} data-ready={ready && d ? 'yes' : 'no'}
+      data-motion={reduced ? 'reduced' : card ? 'still' : 'live'}>
       <h1 className="career-board-heading">{career.titolo}</h1>
       {ready && d && <>
-        <BoardArt board={board} d={d} seed={career.id} showLegend={inlineLegend && legendOpen}/>
+        <LiveBoard board={board} d={d} seed={career.id} memoryKey={memoryKey} run={state.giro.numero} seen={state.giro.visti.length}
+          here={hereNode(career, state)} reduced={reduced} still={card !== null} showLegend={inlineLegend && legendOpen} bottom={bottom}
+          onPutBack={count => { if (reward && earnsReward(count)) reward(); }}/>
         <div className="career-board-frame" aria-hidden="true" style={{borderWidth: d.T, borderImage: `url(${assetUrl(FRAME_PATH)}) 9.5% round`}}/>
         <div className="career-board-nodes" role="group" aria-label="Tappe e finali" onKeyDown={event => {
           if (event.altKey || event.ctrlKey || event.metaKey) return;
@@ -160,25 +121,24 @@ export function CareerBoard({snapshot, busy, error, exitHref, progress, reward, 
         }}>
           {board.points.map((point, index) => {
             const box = boardPointBox(point, d);
-            return <PressButton type="button" className="career-board-node" key={point.id} data-board-node={point.id} data-state={point.state}
+            // A native button: the touch commits on the one native click, so it cannot fall through onto the card it opens (DC22 (2)).
+            return <button type="button" className="career-board-node" key={point.id} data-board-node={point.id} data-state={point.state}
               aria-label={pointName(point)} aria-description={STATE_TEXT[point.state]} aria-current={point.here ? 'step' : undefined}
-              aria-haspopup={point.arrow ? undefined : 'dialog'} tabIndex={index === tab ? 0 : -1} disabled={busy}
+              aria-haspopup="dialog" tabIndex={index === tab ? 0 : -1} disabled={busy}
               style={{left: box.x, top: box.y, width: box.w, height: box.h}} onFocus={() => setActive(point.id)} onClick={() => openPoint(point)}/>;
           })}
         </div>
       </>}
       <nav className="career-board-tools" aria-label="Comandi della bacheca">
+        {!vertical && continueTo}
         <a href={exitHref}>Esci</a>
         <PressButton type="button" aria-haspopup="dialog" onClick={() => setCard({kind: 'progress'})}>Progressi</PressButton>
         <PressButton type="button" aria-haspopup={inlineLegend ? undefined : 'dialog'} aria-expanded={inlineLegend ? legendOpen : undefined}
           aria-controls={inlineLegend ? 'career-board-legend' : undefined}
           onClick={() => inlineLegend ? setLegendOpen(open => !open) : setCard({kind: 'legend'})}>Legenda</PressButton>
         <PressButton type="button" disabled={busy} onClick={onRestart}>Ricomincia da capo</PressButton>
-        {!vertical && reward && <PressButton type="button" disabled={busy} onClick={reward}>Rimetti la lettera al suo posto</PressButton>}
       </nav>
-      {vertical && reward && <div className="career-board-letter"><PressButton type="button" disabled={busy} onClick={reward}>
-        Rimetti la lettera al suo posto
-      </PressButton></div>}
+      {vertical && continueTo && <div className="career-board-action">{continueTo}</div>}
       {inlineLegend && <ul id="career-board-legend" className="career-board-heading" aria-label="Legenda" hidden={!legendOpen}>
         {BOARD_LEGEND.map(line => <li key={line}>{line}</li>)}
       </ul>}
@@ -195,6 +155,8 @@ export function CareerBoard({snapshot, busy, error, exitHref, progress, reward, 
           {card.kind === 'node' && <>
             <p>{STATE_TEXT[card.point.state]}. {card.point.note ? 'Mai visto.' : 'Visto in un giro.'}</p>
             <KnownNodeDetails snapshot={snapshot} point={card.point}/>
+            {card.point.kind === 'nodo' && card.point.state === 'disponibile' &&
+              <button type="button" className="primary" disabled={busy} onClick={() => enter(card.point.id)}>Entra</button>}
           </>}
           {card.kind === 'legend' && <ul>{BOARD_LEGEND.map(line => <li key={line}>{line}</li>)}</ul>}
           {card.kind === 'progress' && progress}

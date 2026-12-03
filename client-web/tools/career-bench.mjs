@@ -15,7 +15,10 @@
 // - flicker: in the portrait box, a frame very different from the one before and the one after, which are alike (A-B-A);
 // - jump: the same portrait moving or changing size in one frame by more than 3% of its height;
 // - veil: pixels that are not grey around the figure, outside its enlarged silhouette (with two on stage, outside both).
-// G4 adds the mouth crop and its use on stage, plus Piera's change of expression in node D. The board remains «non coperta».
+// G4 adds the mouth crop and its use on stage, plus Piera's change of expression in node D. G6 adds the living board, as the prototype
+// bench did: after node A (notes coming off, a torn note, the highlighter, the loose letter that trembles and falls) and after node B (the
+// «sei qui» pin travelling, the strings it takes back). The board has no portraits: there, as in the prototype, only long frames count, and
+// empty, flicker, jump, veil and mouth do not apply.
 //
 // BM_DEFECT=1 is the proof of the detectors: a portrait hidden for one frame on purpose in all four rounds, then one round per detector
 // with its own injected case. It exits 0 only if every injected case is found. Without it, it exits 0 only with zero visible defects.
@@ -39,7 +42,7 @@ const BUDGET = 900_000;
 const SIZES = {o: {width: 1366, height: 768}, v: {width: 390, height: 844}};
 const VISIBLE = ['empty', 'flicker', 'jump', 'veil', 'mouth', 'expression'];
 const NAMES = {long: 'lunghi', empty: 'vuoti', flicker: 'lampeggi', jump: 'salti', veil: 'veli', mouth: 'bocche fuori battuta', expression: 'cambio espressione'};
-const NOT_COVERED = {bacheca: 'non coperta (G6)'};
+const NOT_COVERED = {bacheca: 'solo fotogrammi lunghi: senza ritratti, vuoti, lampeggi, salti, veli e bocche non si applicano'};
 
 const load = async path => JSON.parse(await readFile(new URL(path, import.meta.url), 'utf8'));
 const cast = await load('../../tools/carriere/cast.json');
@@ -142,7 +145,7 @@ function sampler({times, entrance, defect}) {
 
 async function play(page, size) {
   const stage = page.locator('.career-stage');
-  await page.getByRole('button', {name: trial.nodi[0].titolo, exact: true}).first().click();
+  await page.getByRole('button', {name: `Continua verso ${trial.nodi[0].titolo}`, exact: true}).click();
   await page.locator('.career-stage[data-ready=yes]').waitFor();
   let reached = false;
   for (let i = 0; i < 40 && !reached; i++) {
@@ -173,6 +176,7 @@ async function prepareExpression(page) {
   const button = name => page.getByRole('button', {name, exact: true}).first();
   const open = async index => {
     await button(trial.nodi[index].titolo).click();
+    await button('Entra').click();
     await page.locator('.career-stage[data-ready=yes]').waitFor();
   };
   await open(0);
@@ -186,6 +190,38 @@ async function prepareExpression(page) {
   await open(3);
   await page.locator('[data-testid=career-portrait][data-src="piera-contenta.webp"]').waitFor();
 }
+
+/** G6: the board after node A and after node B, recorded while it moves; the scenes in between are not recorded. */
+async function boardRounds(page, recording) {
+  const button = name => page.getByRole('button', {name, exact: true}).first();
+  const board = page.locator('.career-board[data-ready=yes]');
+  const seen = {letter: false, notes: false, travel: false, tears: false};
+  await button(`Continua verso ${trial.nodi[0].titolo}`).click();
+  await advanceUntil(page, button('con Mara'));
+  await button('con Mara').click();
+  await board.waitFor();
+  await recording(true);
+  seen.notes = await page.locator('[data-detach]').count() > 0;
+  seen.tears = await page.locator('[data-tearing]').count() > 0;
+  // The loose letter of this opening (prova:allenta:1:1) trembles after four still seconds and falls.
+  seen.letter = await page.locator('.career-board-live[data-letter=down]').waitFor({timeout: 30000}).then(() => true, () => false);
+  await page.waitForTimeout(1000);
+  await recording(false);
+  await button(trial.nodi[1].titolo).click();
+  await button('Entra').click();
+  await advanceUntil(page, button('Vinci'));
+  await button('Vinci').click();
+  await board.waitFor();
+  await recording(true);
+  seen.travel = await page.locator('[data-travel]').count() > 0;
+  await page.locator('[data-travel]').waitFor({state: 'detached', timeout: 20000}).catch(() => { seen.travel = false; });
+  await page.waitForTimeout(1500);
+  await recording(false);
+  return seen;
+}
+
+const BOARD_SEEN = {letter: 'lettera caduta', notes: 'note che si staccano', travel: 'spillo in viaggio', tears: 'nota strappata'};
+const boardSeen = board => Object.entries(BOARD_SEEN).map(([k, label]) => `${label} ${board[k] ? 'sì' : k === 'tears' ? 'no' : 'NO'}`).join(', ');
 
 async function record(name, sizeKey, cpu, defect, scenario) {
   const size = SIZES[sizeKey];
@@ -207,20 +243,30 @@ async function record(name, sizeKey, cpu, defect, scenario) {
     frames.push({data: f.data, t: f.metadata.timestamp * 1000});
     cdp.send('Page.screencastFrameAck', {sessionId: f.sessionId}).catch(() => {});
   });
-  await page.evaluate(() => { window.__bench.active = true; });
-  await cdp.send('Page.startScreencast', {format: 'jpeg', quality: 80, everyNthFrame: 1});
-  let reached;
-  if (scenario === 'expression') {
-    await page.waitForTimeout(1700);
-    const newExpression = page.locator('[data-testid=career-portrait][data-src="piera-brilla.webp"]');
-    await advanceUntil(page, newExpression);
-    await page.waitForTimeout(650);
-    reached = await newExpression.isVisible();
-  } else reached = await play(page, size);
-  await cdp.send('Page.stopScreencast');
+  const recording = async on => {
+    await page.evaluate(on => { window.__bench.active = on; }, on);
+    if (on) await cdp.send('Page.startScreencast', {format: 'jpeg', quality: 80, everyNthFrame: 1});
+    else await cdp.send('Page.stopScreencast');
+  };
+  let reached, board = null;
+  if (scenario === 'board') {
+    board = await boardRounds(page, recording);
+    // A torn note is counted when this path tears one; it is not required (it depends on the trial's choices).
+    reached = board.letter && board.notes && board.travel;
+  } else {
+    await recording(true);
+    if (scenario === 'expression') {
+      await page.waitForTimeout(1700);
+      const newExpression = page.locator('[data-testid=career-portrait][data-src="piera-brilla.webp"]');
+      await advanceUntil(page, newExpression);
+      await page.waitForTimeout(650);
+      reached = await newExpression.isVisible();
+    } else reached = await play(page, size);
+    await cdp.send('Page.stopScreencast');
+  }
   const {samples, injected} = await page.evaluate(() => window.__bench);
   await context.close();
-  return {name, sizeKey, cpu, defect, scenario, samples, injected, frames, errors, reached, vw: size.width, vh: size.height};
+  return {name, sizeKey, cpu, defect, scenario, samples, injected, frames, errors, reached, board, vw: size.width, vh: size.height};
 }
 
 /** The portrait images, by file name, for the silhouettes of the analysis page. */
@@ -392,7 +438,9 @@ function defects(g, screen) {
     ...Object.fromEntries(Object.entries(found).map(([k, list]) => [k, list.length])),
     details: {long: long.slice(0, 5).map(s => Math.round(s.dt)), jump: jump.slice(0, 5).map(j => j.src), veil: veil.slice(0, 5).map(f => f.veil),
       worstVeil: Math.max(0, ...looked.map(f => f.veil)), screen: screen.length, looked: looked.length, mouths: [...mouths], change},
-    valid: g.reached && looked.length > 0 && looked.every(f => f.masked) && g.errors.length === 0
+    board: g.board,
+    valid: g.scenario === 'board' ? g.reached && dt.length > 0 && g.errors.length === 0 && g.samples.every(s => s.portraits.length === 0)
+      : g.reached && looked.length > 0 && looked.every(f => f.masked) && g.errors.length === 0
       && (g.scenario === 'expression' ? change.before && change.after : mouths.has('piera') && mouths.has('mara') && mouths.has('spazienzio')),
   };
 }
@@ -493,10 +541,10 @@ try {
   const rounds = defectRun
     ? [...combos.map(c => ({...c, defect: 'hidden'})), ...['long', 'flicker', 'jump', 'veil'].map(defect => ({size: 'o', cpu: 1, defect})),
       ...['expression', 'expression-jump'].map(defect => ({size: 'o', cpu: 1, defect, scenario: 'expression'}))]
-    : [...combos, ...combos.map(combo => ({...combo, scenario: 'expression'}))];
+    : [...combos, ...combos.map(combo => ({...combo, scenario: 'expression'})), ...combos.map(combo => ({...combo, scenario: 'board'}))];
   const rows = [];
   for (const {size, cpu, defect = null, scenario = 'intro'} of rounds) {
-    const name = `scena-prova${scenario === 'expression' ? '-nodo-d' : ''}-${size}-${cpu}x${defect ? `-${defect}` : ''}`;
+    const name = scenario === 'board' ? `bacheca-prova-${size}-${cpu}x` : `scena-prova${scenario === 'expression' ? '-nodo-d' : ''}-${size}-${cpu}x${defect ? `-${defect}` : ''}`;
     if (only && !name.includes(only)) continue;
     const g = await record(name, size, cpu, defect, scenario);
     const {found, ...d} = defects(g, await analyse(analysis, g));
@@ -513,15 +561,18 @@ try {
     rows.push({name, ...d, injected: g.injected, detected, reached: g.reached, errors: g.errors});
     console.log(`${name}: ${d.frames} fotogrammi, p95 ${d.p95} ms; ${Object.entries(NAMES).map(([id, n]) => `${n} ${d[id]}`).join(', ')}`
       + (d.details.change ? `; confronti utili ${d.details.change.usable} (${d.details.change.coverage}), fra sorgenti ${d.details.change.acrossSource} (${d.details.change.acrossSourceCoverage})` : '')
+      + (d.board ? `; bacheca: ${boardSeen(d.board)}` : '')
       + (defect ? `; difetto «${defect}» ${detected ? 'rilevato' : 'NON rilevato'}` : '') + (d.valid ? '' : `; GIRO NON VALIDO ${g.errors.join(' | ')}`));
   }
   const sum = k => rows.reduce((s, r) => s + r[k], 0);
+  const boards = rows.filter(r => r.board);
   const visible = VISIBLE.reduce((s, k) => s + sum(k), 0);
   const ok = mouthTextures.ok && rows.length > 0 && rows.every(r => r.valid) && (defectRun ? rows.every(r => r.detected) : visible === 0);
   const md = [
     `# Banco della fluidità (CareerBench) — ${new Date().toISOString().slice(0, 16).replace('T', ' ')}`, '',
     `${defectRun ? 'Giro con i difetti introdotti apposta. ' : ''}Difetti visibili: ${VISIBLE.map(k => `${NAMES[k]} ${sum(k)}`).join(', ')}. A parte, fotogrammi lunghi (oltre 50 ms): ${sum('long')}.`,
-    `Bocche: ${mouthTextures.images.length} ritagli, ${mouthTextures.images.reduce((n, m) => n + m.edge, 0)} pixel sul bordo, ${mouthTextures.images.reduce((n, m) => n + m.outside, 0)} fuori zona. Bacheca: ${NOT_COVERED.bacheca}. Build: ${build.files} file, ${build.sha256}.`, '',
+    `Bocche: ${mouthTextures.images.length} ritagli, ${mouthTextures.images.reduce((n, m) => n + m.edge, 0)} pixel sul bordo, ${mouthTextures.images.reduce((n, m) => n + m.outside, 0)} fuori zona. Bacheca: ${NOT_COVERED.bacheca}. Build: ${build.files} file, ${build.sha256}.`,
+    ...boards.map(r => `- ${r.name}: ${boardSeen(r.board)}.`), '',
     '| Giro | Fotogrammi | p95 (ms) | Lunghi | Vuoti | Lampeggi | Salti | Veli | Bocche fuori battuta | Espressione | Confronti utili (fra sorgenti) | Salti d’espressione (fra sorgenti) | Schermo (guardati) | Difetto di prova |',
     '|---|---|---|---|---|---|---|---|---|---|---|---|---|---|',
     ...rows.map(r => {

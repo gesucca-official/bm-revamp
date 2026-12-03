@@ -8,15 +8,16 @@ import {PIN_GEOMETRY, PLASTIC_PINS, hangingString, highlighterCircle, seededRand
 const LIGHT = {x: 0.6, y: 0.8};
 const tintId = (tone: PinTone) => `career-board-tint-${tone}`;
 
-export function DrawLetters({letters, x, y, fs, anchor = 'start'}: {
+export function DrawLetters({letters, x, y, fs, anchor = 'start', row, hidden}: {
   letters: Letter[]; x: number; y: number; fs: number; anchor?: 'start' | 'middle';
+  /** G6: the row that the loose letter is measured on, and the index of the letter that has left it. */ row?: string; hidden?: number;
 }) {
   let previousOffset = 0;
-  return <text x={x} y={y} fontSize={fs} textAnchor={anchor} className="career-board-letters" filter="url(#plastica)">
+  return <text x={x} y={y} fontSize={fs} textAnchor={anchor} className="career-board-letters" filter="url(#plastica)" data-board-row={row}>
     {letters.map((letter, i) => {
       const dy = (letter.dy - previousOffset) * fs;
       previousOffset = letter.dy;
-      return <tspan key={i} dy={dy} rotate={letter.rotation} fill={letter.missing ? 'none' : `var(--board-letter-${letter.tone})`}>
+      return <tspan key={i} dy={dy} rotate={letter.rotation} fill={letter.missing || i === hidden ? 'none' : `var(--board-letter-${letter.tone})`}>
         {letter.c === ' ' ? '\u00a0' : letter.c}
       </tspan>;
     })}
@@ -41,13 +42,22 @@ export function DrawPin({id, anchor, size, pin}: {id?: string; anchor: Point; si
   </g>;
 }
 
-export function DrawHighlighter({id, box, pitch}: {id: string; box: BoardBox; pitch: number}) {
+/**
+ * The highlighter: the first turn, then the part that passes again over the start, where the colour builds up. G6: traced in `trace`
+ * seconds like a hand gesture, starting `delay` seconds after the board opens (a CSS animation; still with reduced motion).
+ */
+export function DrawHighlighter({id, box, pitch, delay = 0, trace = 0}: {id: string; box: BoardBox; pitch: number; delay?: number; trace?: number}) {
   const {points, sweep} = highlighterCircle(id, box, pitch * 0.8);
   const joinAt = Math.round(((points.length - 1) * Math.PI * 2) / sweep);
+  const passes = [points.slice(0, joinAt + 1), points.slice(joinAt)];
+  const lengths = passes.map(pass => pass.reduce((s, q, i) => (i ? s + Math.hypot(q.x - pass[i - 1].x, q.y - pass[i - 1].y) : 0), 0));
+  const total = lengths[0] + lengths[1];
   return <g data-board-highlight={id} fill="none" stroke="var(--board-highlighter)" strokeWidth={pitch * 1.35}
-    strokeLinecap="round" strokeLinejoin="round">
-    {[points.slice(0, joinAt + 1), points.slice(joinAt)].map((pass, index) =>
-      <path key={index} d={'M' + pass.map(point => `${point.x},${point.y}`).join(' L')}/>)}
+    strokeLinecap="round" strokeLinejoin="round" pointerEvents="none">
+    {passes.map((pass, index) => <path key={index} d={'M' + pass.map(point => `${point.x},${point.y}`).join(' L')}
+      style={trace > 0 ? {strokeDasharray: lengths[index].toFixed(1), '--length': lengths[index].toFixed(1),
+        '--delay': `${(delay + (index ? trace * lengths[0] / total : 0)).toFixed(2)}s`,
+        '--duration': `${(trace * lengths[index] / total).toFixed(2)}s`} as React.CSSProperties : undefined}/>)}
   </g>;
 }
 
@@ -88,19 +98,20 @@ export function DrawNote({x, y, w, h, rotation, fs, torn}: {x: number; y: number
   );
 }
 
-export function DrawString({a, b, kind, defeat, id}: {a: Point; b: Point; kind: StringLink['kind']; defeat: boolean; id: string}) {
+export function DrawString({a, b, kind, defeat, id, seed = id}: {a: Point; b: Point; kind: StringLink['kind']; defeat: boolean; id: string;
+  seed?: string}) {
   const twine = defeat ? 'var(--board-twine-defeat)' : 'var(--board-twine)';
   const edge = defeat ? 'var(--board-twine-defeat-edge)' : 'var(--board-twine-edge)';
 
   if (kind === 'arrotolata') {
-    const r = seededRandom(id);
+    const r = seededRandom(seed);
     const coils = [0, 1, 2].map(i => `M${a.x - 7 + i},${a.y} a${7 - i},${4 + r() * 2} 0 1 0 ${14 - 2 * i},0 a${7 - i},${4 + r() * 2} 0 1 0 ${-(14 - 2 * i)},0`).join(' ');
     const dx = b.x - a.x, l = Math.hypot(dx, b.y - a.y) || 1;
     const tail = `M${a.x},${a.y} q${(dx / l) * 10},${20} ${(dx / l) * 6 + 2},${42 + r() * 12}`;
     return (
       <g fill="none" data-board-string={id} data-string-kind="arrotolata">
         <path d={coils} stroke={twine} strokeWidth={1.5} />
-        <g>
+        <g className="tail">
           <path d={tail} stroke="var(--board-note-shadow)" strokeWidth={2} transform="translate(3 4)" filter="url(#sfoca-poco)" />
           <path d={tail} stroke={twine} strokeWidth={1.5} />
         </g>
@@ -110,14 +121,14 @@ export function DrawString({a, b, kind, defeat, id}: {a: Point; b: Point; kind: 
   const {d, shadow} = stringPaths(hangingString(a, b, kind));
   return (
     <g fill="none" strokeLinecap="round" strokeLinejoin="round" data-board-string={id} data-string-kind={kind}>
-      <path d={shadow} stroke="var(--board-twine-shadow)" strokeWidth={2.4} filter="url(#sfoca-poco)" />
-      <path d={d} stroke={edge} strokeWidth={kind === 'tesa' ? 2.4 : 2.1} />
-      <path d={d} stroke={twine} strokeWidth={kind === 'tesa' ? 1.6 : 1.3} strokeDasharray="3 1.2" />
+      <path className="shadow" d={shadow} stroke="var(--board-twine-shadow)" strokeWidth={2.4} filter="url(#sfoca-poco)" />
+      <path className="cord" d={d} stroke={edge} strokeWidth={kind === 'tesa' ? 2.4 : 2.1} />
+      <path className="cord" d={d} stroke={twine} strokeWidth={kind === 'tesa' ? 1.6 : 1.3} strokeDasharray="3 1.2" />
     </g>
   );
 }
 
-function stringPaths({points, lift}: {points: Point[]; lift: number[]}): {d: string; shadow: string} {
+export function stringPaths({points, lift}: {points: Point[]; lift: number[]}): {d: string; shadow: string} {
   const d = 'M' + points.map(q => `${q.x.toFixed(1)},${q.y.toFixed(1)}`).join(' L');
   const shadow = 'M' + points.map((q, i) => {
     const o = 2 + lift[i] * 7;

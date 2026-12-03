@@ -1,7 +1,7 @@
 import React, {useEffect, useMemo, useRef, useState} from 'react';
 import {conNome, finali, indizio} from '../../../tools/carriere/src/gioco/motore.ts';
-import {PressButton} from '../ui.tsx';
 import {CareerBoard} from './board.tsx';
+import {forgetMemory} from './board-motion.ts';
 import {careerHash, careerHubHash} from './route.ts';
 import {CareerStage} from './scene.tsx';
 import {localCareerSource, type CareerAction, type CareerSnapshot, type CareerSource} from './source.ts';
@@ -61,10 +61,10 @@ function Encounter({snapshot, send, name}: {snapshot: CareerSnapshot; send: Send
     <p>Modificatori non applicati fino a CA-0f.</p>
     <div className="career-actions">
       {player ? <>
-        <PressButton className="primary" onClick={() => send({type: 'win'})}>Vinci</PressButton>
-        <PressButton onClick={() => send({type: 'lose'})}>Perdi</PressButton>
-      </> : choices.map(id => <PressButton key={id}
-        onClick={() => send({type: chain ? 'chooseChainPlayer' : 'choosePlayer', id})}>{name(id)}</PressButton>)}
+        <button type="button" className="primary" onClick={() => send({type: 'win'})}>Vinci</button>
+        <button type="button" onClick={() => send({type: 'lose'})}>Perdi</button>
+      </> : choices.map(id => <button type="button" key={id}
+        onClick={() => send({type: chain ? 'chooseChainPlayer' : 'choosePlayer', id})}>{name(id)}</button>)}
     </div>
   </article>;
 }
@@ -72,7 +72,11 @@ function Encounter({snapshot, send, name}: {snapshot: CareerSnapshot; send: Send
 /** The views that show a panel over the scene; the lines, the narration and the messages show only the scene and its window. */
 const PANEL_VIEWS = new Set(['fine', 'scelta', 'partita', 'catena', 'sconfitta']);
 
-/** The panels over the scene: choice, encounter, defeat and end (G1 content, now over the images). */
+/**
+ * The panels over the scene: choice, encounter, defeat and end (G1 content, now over the images). DC22 (2): native buttons. A button that
+ * commits a touch on the pointer release (PressButton) replaces the panel before the browser's own click, which then lands on the next
+ * choice under the finger and skips it (node D, «Vinci», 8 taps out of 8 in G5).
+ */
 function Panel({snapshot, send, player}: {snapshot: CareerSnapshot; send: Send; player: string}) {
   const {view, cast} = snapshot;
   const name = (id: string) => cast.personaggi[id]?.nome ?? id;
@@ -82,14 +86,14 @@ function Panel({snapshot, send, player}: {snapshot: CareerSnapshot; send: Send; 
       return <>
         <p>{view.esito === 'completata' ? 'Giro completato' : 'Giro fallito'}</p>
         <h2>{view.finale.titolo}</h2>
-        <PressButton className="primary" onClick={() => send({type: 'newRun'})}>Nuovo giro</PressButton>
+        <button type="button" className="primary" onClick={() => send({type: 'newRun'})}>Nuovo giro</button>
         <Progress snapshot={snapshot}/>
       </>;
     case 'scelta':
       return <>
         <h2>{view.scelta.domanda ? text(view.scelta.domanda) : 'Scegli come proseguire'}</h2>
-        <div className="career-actions">{view.opzioni.map(({indice, opzione}) => <PressButton key={indice}
-          onClick={() => send({type: 'choose', index: indice})}>{text(opzione.etichetta)}</PressButton>)}</div>
+        <div className="career-actions">{view.opzioni.map(({indice, opzione}) => <button type="button" key={indice}
+          onClick={() => send({type: 'choose', index: indice})}>{text(opzione.etichetta)}</button>)}</div>
       </>;
     case 'partita':
     case 'catena':
@@ -97,7 +101,7 @@ function Panel({snapshot, send, player}: {snapshot: CareerSnapshot; send: Send; 
     case 'sconfitta':
       return <>
         <h2>Partita persa</h2>
-        <PressButton className="primary" onClick={() => send({type: 'retry'})}>Ritenta</PressButton>
+        <button type="button" className="primary" onClick={() => send({type: 'retry'})}>Ritenta</button>
       </>;
     default:
       return null;
@@ -130,6 +134,7 @@ export function CareerScreen({id, player, signedIn, source}: {
   const [snapshot, setSnapshot] = useState<CareerSnapshot>();
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const [boardKey, setBoardKey] = useState(0);
   const working = useRef(false);
   useEffect(() => {
     let current = true;
@@ -140,16 +145,17 @@ export function CareerScreen({id, player, signedIn, source}: {
     return () => { current = false; };
   }, [id, source]);
 
-  const send: Send = action => {
+  const act = (action: CareerAction, after?: () => void) => {
     if (working.current) return;
     working.current = true;
     setBusy(true);
     setError('');
-    void source.act(id, action).then(setSnapshot, reason => setError(messageOf(reason))).finally(() => {
+    void source.act(id, action).then(next => { setSnapshot(next); after?.(); }, reason => setError(messageOf(reason))).finally(() => {
       working.current = false;
       setBusy(false);
     });
   };
+  const send: Send = action => act(action);
 
   const exitHref = signedIn ? careerHubHash : '#/';
   if (snapshot && snapshot.view.tipo !== 'mappa') {
@@ -165,12 +171,18 @@ export function CareerScreen({id, player, signedIn, source}: {
       </CareerStage>
     </main>;
   }
-  if (snapshot) return <CareerBoard snapshot={snapshot} busy={busy} error={error} exitHref={exitHref} progress={<Progress snapshot={snapshot} expanded/>}
-    reward={snapshot.package.carriera.id === 'prova' && !snapshot.state.account.achievement.includes(boardReward.id)
-      ? () => send({type: 'achievement', id: boardReward.id}) : undefined}
-    onEnter={id => send({type: 'enter', id})} onRestart={() => {
-      if (window.confirm('Cancellare tutti i progressi di questa carriera?')) send({type: 'restart'});
-    }}/>;
+  if (snapshot) {
+    // What the board last showed, per player and career version: the board memory of the prototype (G6).
+    const memoryKey = JSON.stringify([signedIn ? player : null, snapshot.package.id, snapshot.package.versione]);
+    return <CareerBoard key={boardKey} snapshot={snapshot} memoryKey={memoryKey} busy={busy} error={error} exitHref={exitHref}
+      progress={<Progress snapshot={snapshot} expanded/>}
+      reward={snapshot.package.carriera.id === 'prova' && !snapshot.state.account.achievement.includes(boardReward.id)
+        ? () => send({type: 'achievement', id: boardReward.id}) : undefined}
+      onEnter={id => send({type: 'enter', id})} onRestart={() => {
+        if (!window.confirm('Cancellare tutti i progressi di questa carriera?')) return;
+        act({type: 'restart'}, () => { forgetMemory(memoryKey); setBoardKey(key => key + 1); });
+      }}/>;
+  }
   return <main className="career-screen" aria-label="Carriera">
     <div className="career-content">
       <header className="career-header">
