@@ -6,6 +6,8 @@ prima di ogni lotto. Base `fad182d` (main, 16 commit avanti a origin, nessun pus
 
 ## Esito
 
+**Esito della regia:** accettato il 3 dicembre 2026 ([D240](../../set-base-decisioni.md#decisioni-del-proprietario)): `heap-probe` resta manuale e `aree-protette.md` la chiede quando cambia come la scena crea o distrugge i nodi Pixi; il riuso dei nodi non si apre ora; la prova su un telefono vero resta del proprietario, prima delle partite con gli amici. La Fase B di SB-33s non girava su un'altra macchina, come scritto sotto: era finita su questa prima della base `fad182d`.
+
 **Trovato e corretto nel nostro codice, senza toccare Pixi.** La scena distruggeva i nodi con `destroy({children:true})`. In Pixi
 8.22 una `Graphics` distrugge il contesto che possiede solo se `destroy` riceve nessuna opzione oppure `context:true`. Il nostro
 `{children:true}` lasciava quindi vivo il `GraphicsContext` di ogni `Graphics` ridisegnata. Il contesto restava registrato nella
