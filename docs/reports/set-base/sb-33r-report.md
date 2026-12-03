@@ -1,0 +1,33 @@
+# SB-33r — Rifiniture prima delle partite con gli amici
+
+**In corso, diagnosi (3 dicembre 2026).** Base `f4057ba`, macchina GESUCCA_PC_UFF; `git fetch` eseguito, HEAD avanti di 7 commit su origin/main. Macchina riservata dal proprietario a SB-33r. Solo generati estranei non tracciati all'avvio (tsbuildinfo e bozza PDF/manifest): esclusi da ogni commit.
+
+La sandbox non avvia processi (`setup refresh had errors`); esecuzione locale fuori sandbox autorizzata dal controllo automatico. Preview preesistente su 4320, riutilizzata senza fermare processi altrui; 8080 libera.
+
+## Diagnosi
+
+Rifiuti: censimento di MoveCheckResult(false, …), IllegalMoveException e MoveCommandValidator in server/src/main. Nessun testo richiede una decisione sul significato. Il server resta immutato. Pannello: problema confinato al suo CSS; nessun intervento alla geometria della scena previsto.
+
+## Modifica
+
+In preparazione: traduzioni con guardia sul sorgente Java; pannello compatto negli schermi bassi; due testi della relazione jump.
+
+## Verifiche
+
+Non ancora eseguite. Budget prima delle misure: un giro mirato per misura e commit di base, una matrice finale completa (limiti ordinari degli strumenti); rilanci solo per diagnosi/attribuzione, mai per cercare un verde. Prove reali: due partite scritte tramite client di produzione e server su database temporaneo, non una persona o un telefono. Heap-probe non richiesta: scene.ts e dispose.ts esclusi dalle modifiche.
+
+## STOP — atteso protetto incompatibile con il risultato richiesto
+
+Il test esistente `client-web/tests/session.test.ts:126–134` invia il motivo sintetico sconosciuto `Not enough VIOLENCE` e alla riga 132 esige `/VIOLENCE/` nel testo al giocatore. Il fallback richiesto dal prompt produce invece correttamente `Mossa non accettata dal server`. Prova mirata: 0/1, unica asserzione fallita quella sul testo; i tre nuovi test del censimento/traduzione/fallback passano. [Evidenza](sb-33r/refusal-checks.json).
+
+**Fermo per STOP 1–2:** il prompt protegge gli attesi. Nessun atteso modificato, nessun commit. Modulo e collegamento della sessione predisposti; pannello e resolution.ts non ancora toccati. Nessuna matrice o partita avviata. Questo rosso è attribuito alla variazione intenzionale richiesta, non è un difetto preesistente da aggiungere al registro.
+
+**Autorizzazione necessaria:** cambiare soltanto l'asserzione `/VIOLENCE/` nel test di sessione in un confronto esatto con il fallback italiano. Restano invariati input sconosciuto, stato `choose`, mossa correggibile e conteggio della rilettura della vista. Poi completare SB-33r come da prompt.
+
+## Scelte prese
+
+Il proprietario ha autorizzato in questa sessione **solo** la sostituzione di `assert.match(m.message, /VIOLENCE/)` con il confronto esatto `Mossa non accettata dal server` nel test «illegalMove leaves the choice correctable and rereads the view». Le altre asserzioni (choose, ready true, conteggio 2 delle riletture) restano identiche. Aggiunto accanto il caso reale `cant be cast with current resources` → `Rifiutata: Non hai abbastanza risorse`. Fonte: «Authorized, only this expectation […] No other expected value changes». Lo STOP precedente è risolto da questa autorizzazione; nessun altro atteso o soglia cambia.
+
+### Rifiuti — verifica della modifica
+
+`Test`: **477/477**, inclusi censimento dei 35 motivi (33 esatti e 2 con nome carta), fallback e integrazione della sessione. Quattro mutazioni isolate del solo modulo nuovo: rimozione di un motivo noto, originale esposto, console rimossa, template troppo largo; **4/4 uccise** ([risultati](sb-33r/mutations.json), [script](sb-33r/mutations.mjs)). `check-rules.py` e `git diff --check` verdi. Originali sconosciuti solo in console; stringhe server inalterate.

@@ -2,6 +2,7 @@ import type {Account, Card, ComLevel, ResumeState, View, CharacterCard, Presence
 import type {Connector, Link} from './net/link.ts';
 import {Model} from './model.ts';
 import {serverMessage} from './deck.ts';
+import {refusal} from './refusals.ts';
 
 export type Phase = 'login' | 'connecting' | 'hub' | 'queue' | 'game' | 'lost';
 export type Mode = 'quick/1vCom' | 'quick/1v1' | 'quick/ffa' | 'open/1vCom';
@@ -241,7 +242,7 @@ export class Session {
     try {
       this.gameSubs = await Promise.all([
         link.subscribe(`/user/queue/game/${gameId}/view`, guard(body => this.onView(JSON.parse(body)), 'view')),
-        link.subscribe('/user/queue/illegalMove', guard(body => { this.model?.reject(`Rifiutata: ${body}`); this.requestView(); }, 'illegalMove')),
+        link.subscribe('/user/queue/illegalMove', guard(body => { this.model?.reject(refusal(body)); this.requestView(); }, 'illegalMove')),
         // Participant topics carry only gameId/text: a signal to reread the private view.
         link.subscribe(`/topic/game/${gameId}/update`, guard(() => this.requestView(), 'update')),
         link.subscribe(`/topic/game/${gameId}/move`, guard(() => this.requestView(), 'move'))

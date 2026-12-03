@@ -129,8 +129,17 @@ test('illegalMove leaves the choice correctable and rereads the view', async () 
   const m = session.model!;
   m.select(m.hand[2].key); m.aim({owner: 'ComPlayer_7'}); session.submit();
   server.deliver('/user/queue/illegalMove', 'Not enough VIOLENCE');
-  assert.equal(m.phase, 'choose'); assert.equal(m.ready, true); assert.match(m.message, /VIOLENCE/);
+  assert.equal(m.phase, 'choose'); assert.equal(m.ready, true); assert.equal(m.message, 'Mossa non accettata dal server');
   assert.equal(server.count('/app/game/g1/Tu/view'), 2);
+});
+
+test('a real server refusal is shown in Italian', async () => {
+  const {session, server} = await inGame();
+  server.deliver('/user/queue/game/g1/view', duel());
+  const m = session.model!;
+  m.select(m.hand[2].key); m.aim({owner: 'ComPlayer_7'}); session.submit();
+  server.deliver('/user/queue/illegalMove', 'cant be cast with current resources');
+  assert.equal(m.message, 'Rifiutata: Non hai abbastanza risorse');
 });
 
 test('a drop never resends; rejoin subscribes, resumes and keeps the pending move', async () => {
