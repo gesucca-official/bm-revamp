@@ -1,6 +1,7 @@
 import {RoundCue,endSound,type EndSound,type Sounds} from './sound.ts';
 import {AlphaFilter,Application,Assets,BlurFilter,Container,Graphics,Rectangle,Sprite,Text,Texture} from 'pixi.js';
 import {safeInsets,type Insets} from './safe.ts';
+import {dispose} from './dispose.ts';
 import {PROPS,backgroundGeometry,placeBackground,type PropId} from './background.ts';
 import {Model,clone,type Target} from './model.ts';
 import {plainText,handCardState,guideFocus,guideMotion,GuideRest,hitAt,handSlot,raisedCard,confirmCard,regularCard,type GuideBeat,type GuideFocus,type Posable} from './readability.ts';
@@ -496,7 +497,7 @@ readout:Readout={layout:{hand:{w:0,h:0},person:{w:0,h:0},item:{w:0,h:0}},piles:n
  private indexAt(x:number){const hs=this.hits.filter(h=>h.kind==='hand'&&h.key!==this.drag?.key);let i=hs.findIndex(h=>x<h.x);return i<0?hs.length:i;}
  private drawGhost(key:string){this.clearGhost();const c=this.model.hand.find(x=>x.key===key);if(!c)return;const gw=this.layout?.hand.w??(this.height<550?112:180);this.ghostH=gw*1.38;this.ghost=this.card(c.card,gw,this.ghostH,false,[],leftV(c.card,this.model.view.players[this.model.me]?.character.resources));
   this.ghost.addChildAt(new Graphics().roundRect(-gw/2+10,-this.ghostH/2+16,gw,this.ghostH,8).fill({color:0x0c0705,alpha:.45}),0);this.fx.addChild(this.ghost);this.placeGhost(this.drag?.lastX??0,this.drag?.lastY??0);}
- private clearGhost(){if(this.ghost){this.ghost.destroy({children:true});this.ghost=null;}}
+ private clearGhost(){if(this.ghost){dispose(this.ghost);this.ghost=null;}}
  up(e:PointerEvent){const d=this.drag;if(!d||d.id!==e.pointerId)return;this.drag=null;this.clearGhost();if(this.app.canvas.hasPointerCapture(e.pointerId))this.app.canvas.releasePointerCapture(e.pointerId);
   const p=this.point(e);if(!d.moved){this.activate(d.key,true);return;}
   this.drag=d;const target=this.dropTarget(p.x,p.y);this.drag=null;
@@ -690,7 +691,7 @@ readout:Readout={layout:{hand:{w:0,h:0},person:{w:0,h:0},item:{w:0,h:0}},piles:n
   return c;}
  /** C3-5, for the checks: each card drawn as the hand (or the small card of the round's cascade) draws it, what it shows read back, then thrown away. */
  faceInfos(cards:Card[],small=false){const L=this.layout,w=small?L?.played?.slots[0]?.w??40:L?.hand.w??112,h=small?L?.played?.slots[0]?.h??56:L?.hand.h??w*1.38;
-  return cards.map(c=>{const f=this.card(c,w,h,small,[],null),info=this.faces.get(f)!;f.destroy({children:true});return {name:c.name,catalogDamage:c.damage??null,catalogAmount:c.damageAmount??null,priority:c.priority,item:c.item,cost:c.cost,gains:c.gains??null,inPlay:c.inPlay??null,...info};});}
+  return cards.map(c=>{const f=this.card(c,w,h,small,[],null),info=this.faces.get(f)!;dispose(f);return {name:c.name,catalogDamage:c.damage??null,catalogAmount:c.damageAmount??null,priority:c.priority,item:c.item,cost:c.cost,gains:c.gains??null,inPlay:c.inPlay??null,...info};});}
  /** «ANNULLATA», «ELIMINATO»: a wine stamp pressed on a card or a character. */
  private stamp(word:string,compact:boolean,size=1){const c=new Container(),label=this.text(c,word,0,0,(compact?13:20)*size,undefined,0xffe9e9);label.anchor.set(.5);
   const w=label.width+18,h=label.height+8;c.addChildAt(new Graphics().roundRect(-w/2,-h/2,w,h,4).fill({color:WINE,alpha:.92}).stroke({color:0xffd9d9,width:2.5}),0);c.rotation=-.18;return c;}
@@ -724,7 +725,7 @@ readout:Readout={layout:{hand:{w:0,h:0},person:{w:0,h:0},item:{w:0,h:0}},piles:n
  skip(){this.sounds?.stopAll();this.finish('skip');}
  stopEffects(sound:EndSound='all'){this.cue.end('stop');if(sound==='round')this.sounds?.interruptRound();else this.sounds?.endRound(sound==='all');if(this.seqStarted){this.stats.sequenceMs.push(performance.now()-this.seqStarted);const f=this.stats.flown.at(-1);if(f&&this.staged){f.itemsEnd=Object.fromEntries(Object.entries(this.staged.items).map(([id,l])=>[id,l.map(c=>c.name)]));f.advanced=f.advanced||this.stats.advances!==this.advancesAtStart;}
    for(const l of this.labels)this.stats.labels.push({key:this.seqKey,seat:l.seat,resource:l.resource,box:l.box,from:l.from,to:l.to,readable:l.first?Math.round((l.end||l.last)-l.first):0,gap:Math.round(l.gap)});if(this.stats.labels.length>3000)this.stats.labels.splice(0,1000);}
-  this.staged=null;this.arriving.clear();this.labels=[];this.guideBeats=[];this.seqStarted=0;this.stamping=new Set();this.seqEnding=false;this.seqBegan=0;this.pace=null;this.plan=null;this.display=null;this.events=[];this.flights=[];this.zooms=[];this.accents=[];for(const sh of this.shakes){const h=this.hits.find(z=>z.id===`person-${sh.id}`);if(h){h.node.tint=0xffffff;h.node.x=h.x;}}this.shakes=[];this.fx.removeChildren().forEach(c=>c.destroy({children:true}));this.ghost=null;}
+  this.staged=null;this.arriving.clear();this.labels=[];this.guideBeats=[];this.seqStarted=0;this.stamping=new Set();this.seqEnding=false;this.seqBegan=0;this.pace=null;this.plan=null;this.display=null;this.events=[];this.flights=[];this.zooms=[];this.accents=[];for(const sh of this.shakes){const h=this.hits.find(z=>z.id===`person-${sh.id}`);if(h){h.node.tint=0xffffff;h.node.x=h.x;}}this.shakes=[];this.fx.removeChildren().forEach(dispose);this.ghost=null;}
  private lastTick=0;
  // ---- C4-10: visual guide, strategy B «Richiamo». Focus and motion are pure (readability.ts); here they are only applied, over nodes that
  // draw() recreates: every node moved goes back to rest at the next frame, and the hits are never touched. `still` stops it for the measures.
@@ -748,7 +749,7 @@ readout:Readout={layout:{hand:{w:0,h:0},person:{w:0,h:0},item:{w:0,h:0}},piles:n
  /** Verification only: stops (true) or lets go (false) every movement of the guide; the nodes are back at rest at once. */
  guideStill(on:boolean){this.guide.still=on;if(on){this.guideRest.restore();this.world.x=0;this.fx.x=0;this.guide.moved=0;this.guide.shake=0;}}
  private tick(){const now=performance.now(),lastTick=this.lastTick;this.lastTick=now;
-   if(this.retired.length)this.retired.splice(0).forEach(c=>c.destroy({children:true}));if(this.retiring.length)[this.retired,this.retiring]=[this.retiring,[]];if(this.measure&&this.tickPrev)this.stats.frames.push(now-this.tickPrev);this.tickPrev=now;
+   if(this.retired.length)this.retired.splice(0).forEach(dispose);if(this.retiring.length)[this.retired,this.retiring]=[this.retiring,[]];if(this.measure&&this.tickPrev)this.stats.frames.push(now-this.tickPrev);this.tickPrev=now;
   if(this.aimDirty)this.drawAim();
   // Quiet pulse while arrows are shown; reduced motion keeps them static.
   if(this.arrows.length||this.confirmArrow)this.aimLayer.alpha=this.reduced?1:.88+.12*Math.sin(now/280);
@@ -793,5 +794,5 @@ readout:Readout={layout:{hand:{w:0,h:0},person:{w:0,h:0},item:{w:0,h:0}},piles:n
  }
  startMeasure(){this.stats.frames=[];this.stats.inputMs=[];this.tickPrev=0;this.measure=true;}
  endMeasure(){this.measure=false;return this.stats;}
- destroy(){if(this.seqStarted)this.trace({type:'end',key:this.seqKey,reason:'destroy'});clearTimeout(this.resizeTimer);this.disposeFns.forEach(fn=>fn());[...this.retired,...this.retiring].forEach(c=>c.destroy({children:true}));this.retired=[];this.retiring=[];this.app.destroy(true,{children:true});}
+ destroy(){if(this.seqStarted)this.trace({type:'end',key:this.seqKey,reason:'destroy'});clearTimeout(this.resizeTimer);this.disposeFns.forEach(fn=>fn());[...this.retired,...this.retiring].forEach(dispose);this.retired=[];this.retiring=[];this.app.destroy(true,{children:true});}
 }
