@@ -225,7 +225,7 @@ export function seatMarks(r: Round | null): Record<string, SeatMark[]> | null {
 export function roundNote(r: Round | null): string | null {
   if (!r || hasDifference(r)) return null;
   const f = r.facts, last = `Turno ${f.turn}`;
-  if (f.relation === 'jump') return `Risolti ${f.turnsAdvanced} turni fino al ${last.toLowerCase()}: valori finali della vista. L’ultimo turno è in «Ultimo turno».`;
+  if (f.relation === 'jump') return `Risolti ${f.turnsAdvanced} turni fino al ${last.toLowerCase()}: il tavolo è aggiornato. Vedi le mosse più recenti in «Ultimo turno».`;
   if (r.crossed) return `${last} risolto mentre eri fuori linea: valori finali della vista. Dettagli in «Ultimo turno».`;
   return null;
 }
@@ -274,7 +274,7 @@ const quoted = (names: string[]) => names.map(n => `«${n}»`).join(', ');
 /** What the facts of a round cannot say, in the words of D4 and rule 3; null for a round with its difference. */
 export function reportNote(f: ResolutionFacts, crossed: boolean): string | null {
   const last = `il turno ${f.turn}`;
-  if (f.relation === 'jump') return `Sono stati risolti ${f.turnsAdvanced} turni, fino a ${last}. I fatti qui sotto riguardano solo l’ultimo: variazioni, oggetti ed eliminazioni degli altri turni non sono disponibili.`;
+  if (f.relation === 'jump') return `Sono stati risolti ${f.turnsAdvanced} turni, fino a ${last}. Qui trovi solo l’ultimo turno. Il riepilogo dei turni precedenti non è disponibile.`;
   if (f.relation === 'next') return crossed ? `${last[0].toUpperCase()}${last.slice(1)} è stato risolto mentre eri fuori linea. I fatti riguardano solo questo turno e le variazioni non sono disponibili: non c’è una vista precedente della stessa connessione.` : null;
   return `Non c’è una vista precedente con cui confrontare (primo arrivo, ricarica o rientro). I fatti riguardano solo ${last} e le variazioni non sono disponibili.`;
 }

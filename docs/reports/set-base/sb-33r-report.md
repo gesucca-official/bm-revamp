@@ -41,3 +41,12 @@ Duello reale in Edge a 844×390: vittoria di devAlice, turno 8. [Coppie e metric
 Primo giro delle catture fermato dallo script (contava otto selettori CSS invece dei sette reali), nessun difetto di prodotto: log `%TEMP%/bm-sb33r-games-844.log`. Corretto lo script usando l'attivazione della sola media query; giro successivo verde. Open, FFA e verifiche globali restano da completare.
 
 Durante il lavoro sono comparse modifiche estranee CA-0f F3 al regolamento e un rapporto; non toccate. Le verifiche globali attendono stabilità degli ingressi condivisi.
+
+### Testi della relazione jump — vecchio → nuovo
+
+1. `Risolti N turni fino al turno T: valori finali della vista. L’ultimo turno è in «Ultimo turno».` → `Risolti N turni fino al turno T: il tavolo è aggiornato. Vedi le mosse più recenti in «Ultimo turno».`
+2. `Sono stati risolti N turni, fino a il turno T. I fatti qui sotto riguardano solo l’ultimo: variazioni, oggetti ed eliminazioni degli altri turni non sono disponibili.` → `Sono stati risolti N turni, fino a il turno T. Qui trovi solo l’ultimo turno. Il riepilogo dei turni precedenti non è disponibile.`
+
+Il messaggio non presume che il giocatore fosse scollegato: vale sia dopo una riconnessione sia per chi guarda la FFA dopo l'eliminazione. Dice che il tavolo è aggiornato e che il riepilogo riguarda solo l'ultimo turno. Restano invariati numero di turni e rinvio a «Ultimo turno». L'incipit del secondo testo (compreso «fino a il turno») resta quello letterale protetto dal test esistente: nessun altro atteso è autorizzato a cambiare. Il ramo `crossed` fuori da jump non cambia.
+
+Il proprietario ha autorizzato a continuare SB-33r e ad attendere la stabilità di CA-0f F3 per le verifiche globali. Nessun file di quel blocco viene incluso nei commit SB-33r.
