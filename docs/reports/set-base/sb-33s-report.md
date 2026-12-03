@@ -245,3 +245,44 @@ Server: `./scripts/build.ps1 -Task Test -Offline` verde (1.630 test, 0 falliti, 
 1. Il nuovo controllo anche in `playToEnd` (forfait per timeout silenzioso) va bene, o si torna alla sola `playOne` della proposta?
 2. Le citazioni delle vecchie impronte in `sb-33-report.md` e nel piano di SB-33 si lasciano come storia, o si annotano col riferimento nuovo quando arriva la conferma del portatile?
 3. Chiudere R29 su questa macchina va bene, o si aspetta la corsa sul portatile (dove il rosso nasceva)?
+
+## Conferma sul portatile
+
+3 dicembre 2026, esecutore su `main` a `a5d649e`, portatile `PEDM17`, checkout `C:\_simone\claude\bm-revamp-on-laptop`, corsa chiesta da [D240](../../set-base-decisioni.md#decisioni-del-proprietario) (3). **Esito: verde su entrambe le prove. Il banco vivo dà `3fa8fc0c…` (266.840 B) e `46cf4c5f…` (26.083 B), come su GESUCCA_PC_UFF, e `VerifyFfa` `two` è verde 6 volte su 6, senza forfait: R29 resta chiuso.** Niente codice, attesi o soglie cambiati; in `aree-protette.md` la riga del banco vivo dice ora «confermata anche su PEDM17».
+
+**Macchina.** Portatile `PEDM17`, utente `PEDM17`, 8 thread logici. Prima di ogni corsa nessun `java` né `python`; i soli `node` durante le corse di gioco erano l'anteprima `vite preview` su 4320 e il suo `npm` (`run.ps1 -Task Serve`), poi fermati. Carico CPU prima del banco 29%, prima di ogni corsa di gioco 2–23% (tre letture a 1 s, in [ffa-two-pedm17.json](sb-33s/ffa-two-pedm17.json)); il carico durante le corse non è stato registrato. Nient'altro misurava sulla macchina.
+
+**Preparazione.** `./scripts/build.ps1 -Task Server -Offline` falliva prima di compilare: la cache Maven del portatile (`.tools/m2`) non aveva il genitore Spring Boot 2.7.18 (cambiato in `770f206`, DE-1a) e il jar in `server/target` era del 2 dicembre alle 12:01, cioè precedente. Con il via del proprietario una sola build in linea (`-Task Server`, BUILD SUCCESS), poi quella prescritta `-Offline` (BUILD SUCCESS, 15:01) e `client-web/run.ps1 -Task Build` (Vite, 5 s).
+
+### Banco vivo
+
+`ChargeMeasureTest#liveBenchOnTheSameHistoricalDraft`, regole 1.13, fixture in `%TEMP%\bm-sb16g2b2-live` (`base-draft.json` `faf265fa…`, 46.593 B), JDK 11.0.29, Maven `-o`: BUILD SUCCESS in 257 s (251 s di test, contro 81,8 s del desktop). `final-live.json` `3fa8fc0c185b8b7f…` **266.840 B**, `final-live.md` `46cf4c5f7c276765…` **26.083 B**: **uguali** ai riferimenti ([evidenza](sb-33s/banco-vivo-pedm17.txt)). Le uscite precedenti del 2 dicembre (`069817b8…`/`966af023…`, col vecchio `Bench.shownSource`) sono salvate come `final-live.pre-pedm17.*` nella fixture.
+
+### `VerifyFfa` `two`
+
+`node tools/verify-ffa.mjs` con `BM_SCENARIOS=two`, `BM_OUT` in `%TEMP%\pedm17-ffa\<corsa>` (fuori dal repository), jar e `dist` appena ricostruiti; corse in serie, nessuna rifatta.
+
+| Corsa | Esito | s | Turni di partita | Forfait | Turni guardati A · B |
+|---|---|---|---|---|---|
+| 1366×768 #1 | verde | 118 | 15 | nessuno | 15 · 1 |
+| 1366×768 #2 | verde | 113 | 15 | nessuno | 12 · 4 |
+| 1366×768 #3 | verde | 156 | 17 | nessuno | 16 · 16 |
+| 844×390 #1 | verde | 90 | 19 | nessuno | 17 · 9 |
+| 844×390 #2 | verde | 65 | 17 | nessuno | 5 · 9 |
+| 844×390 #3 | verde | 82 | 18 | nessuno | 18 · 2 |
+
+Tutte finite per combattimento con la vittoria di un computer, `errors` vuoto. Le corse sono più lente che sul desktop (65–156 s contro 17–74 s) ma nessun turno dello strumento ha raggiunto i 30 s del clock: «forfeited by move timeout» non è comparso. Il dettaglio per corsa è in [ffa-two-pedm17.json](sb-33s/ffa-two-pedm17.json); catture e JSON completi restano in `%TEMP%\pedm17-ffa`.
+
+### Verifiche
+
+`python scripts/check-links.py` verde; `git diff --check` pulito. Test del server non rilanciati: nessun file di codice toccato.
+
+### Non verificato
+
+- Il ramo rosso di R29 a velocità reale: anche qui partite di 15–19 turni, quindi il «dopo» resta provato come assenza di forfait e con la mutazione di Fase B; il rosso originale veniva da partite più lunghe.
+- Il carico esterno durante le corse (solo prima).
+
+### Scelte prese
+
+- `BM_OUT` fuori dal repository: il valore predefinito dello strumento scrive in `docs/reports/client-c2/c2b-3`, fuori perimetro.
+- La build in linea una sola volta, con il via del proprietario, per popolare la cache Maven; poi la build `-Offline` prescritta.

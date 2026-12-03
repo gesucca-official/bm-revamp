@@ -1,0 +1,10 @@
+SB-33s, conferma sul portatile (D240 (3)). Macchina: portatile PEDM17, utente PEDM17, 8 thread logici, C:\_simone\claude\bm-revamp-on-laptop, codice a a5d649e.
+Jar: ./scripts/build.ps1 -Task Server -Offline, BUILD SUCCESS alle 15:01 (prima una sola build in linea, perché la cache Maven del portatile non aveva Spring Boot 2.7.18).
+Prima della corsa: nessun java, node o python; carico CPU 29%.
+Comando (da server/, JDK 11.0.29 e Maven di .tools, -o): mvn test -Dtest=ChargeMeasureTest#liveBenchOnTheSameHistoricalDraft -Dsim.rules=1.13 -Dsim.liveReference=%TEMP%\bm-sb16g2b2-live
+Fixture: base-draft.json faf265fad50ee0bedca125209f7008434a73660131f786ad272800235567d7c5 46.593 B
+Prima (copie salvate come final-live.pre-pedm17.*): final-live.json 069817b8b7ce49d7... 266.868 B, final-live.md 966af0234e2d99fd... 26.111 B (del 2 dicembre, con il vecchio Bench.shownSource).
+Dopo, riscritti da questa corsa (257 s totali, 251,0 s di test, Tests run: 1, Failures: 0, BUILD SUCCESS):
+  final-live.json 3fa8fc0c185b8b7f5406c822170b2ee42daf0772bb5641669563d6e3c182c333  266.840 B
+  final-live.md   46cf4c5f7c276765d28f81c4da28c713cd65f73e407ca1914dd5e1121945e0a3   26.083 B
+Uguali ai riferimenti attesi (banco-vivo-fase-b.txt, GESUCCA_PC_UFF): verde.
