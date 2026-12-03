@@ -6,6 +6,8 @@ preesistenti (`client-web/tsconfig.tsbuildinfo`, `output/pdf/*`). Il lavoro di D
 processo java o python, un solo node inattivo (servizio di Codex). Sonde, build e corse in `%TEMP%/sb33s`, fuori dal
 repository. **Passo con proposta: nessuno strumento, client, server, test, atteso o soglia è cambiato.**
 
+**Esito:** accettato il 3 dicembre 2026 ([D239](../../set-base-decisioni.md#decisioni-del-proprietario)): le cinque proposte valgono come scritte; la crescita della memoria del client va in un blocco a sé, subito, prima delle rifiniture. Prossima la Fase B.
+
 ## In breve
 
 - **R29 è dello strumento.** `verify-ffa.mjs` legge a ogni `p.state()` l'intero `window.__bm.state`, che porta con sé
