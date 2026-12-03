@@ -1,7 +1,7 @@
 // C4-1c negative integration probes, deliberately synthetic; never product evidence.
 // Run after all real verifications have stopped: node tools/verify-all-faults.mjs.
 // All mutations, logs and publications stay in a disposable copy under %TEMP%.
-import {mkdtemp,mkdir,cp,writeFile,readFile,readdir} from 'node:fs/promises';
+import {mkdtemp,mkdir,cp,writeFile,readFile,readdir,rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join,resolve} from 'node:path';
 import {spawn,execFileSync} from 'node:child_process';
@@ -36,6 +36,19 @@ async function probe(label,args,env={},reuse=true){
  const r={label,exit,seconds:Math.round((Date.now()-started)/1000),evidence,summary};reports.push(r);console.log(label,exit,r.seconds,'s');return r;
 }
 const args=['--only=ffa','--parallel=1','--split=ffa','--measures=1366x768'];
+// SB-33s (D239): the order is Build → Test → Size, in series and with --parallel=1. The fixture's build writes dist/stamp with the time;
+// its test fails when the stamp is missing or older than the start of the round (BM_FIXTURE_ROUND). Red on Test → Build, green on the new order.
+const fixturePackage=await readFile(join(web,'package.json'),'utf8'),pkg=JSON.parse(fixturePackage);
+await writeFile(join(web,'package.json'),JSON.stringify({...pkg,scripts:{...pkg.scripts,
+ build:`node -e "require('node:fs').writeFileSync('dist/stamp',String(Date.now()))"`,
+ test:`node -e "if(!(Number(require('node:fs').readFileSync('dist/stamp','utf8'))>=Number(process.env.BM_FIXTURE_ROUND)))process.exit(1)"`}}));
+for(const [label,extra] of [['order-serial',[]],['order-parallel',['--parallel=1']]]){
+ await rm(join(web,'dist/stamp'),{force:true});
+ const r=await probe(label,['--only=build,test,size',...extra],{BM_FIXTURE_ROUND:String(Date.now())});
+ assert.equal(r.exit,0,`${label}: test must see the stamp of this round's build`);
+ assert.deepEqual(r.summary.results.map(x=>x.name),['build','test','size'],`${label}: order Build, Test, Size`);
+}
+await writeFile(join(web,'package.json'),fixturePackage);await rm(join(web,'dist/stamp'),{force:true});
 // Even a misleading ok:true file cannot turn exit 1 into green.
 await writeFile(join(tools,'verify-ffa.mjs'),prefix+"if(run('one')){await write();process.exitCode=1;}\n");
 const failed=await probe('exit-one',args);assert.equal(failed.exit,1);assert.equal(failed.summary.results.find(r=>r.name==='ffa').ok,false);

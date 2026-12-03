@@ -706,7 +706,7 @@ fisso con movimento ridotto).
 ```
 
 Un solo comando: **ricostruisce il jar** (`build.ps1 -Task Server -Offline`; `-ReuseJar` lo riusa e lo dichiara), esegue
-`Test`, `Build`, `Size` e avvia l'anteprima della build. Senza `-Parallel` esegue una verifica alla volta su 8080/4320 come prima;
+`Build`, `Test`, `Size` (in quest'ordine, in serie e in parallelo: i test che leggono `dist` vedono la build del giro) e avvia l'anteprima della build. Senza `-Parallel` esegue una verifica alla volta su 8080/4320 come prima;
 `Verify` e `VerifyModes` condividono un server temporaneo, le altre lo avviano da sé (alcune lo fermano o lo riavviano di proposito).
 Con `-Parallel N` ogni posto ha server, database, anteprima della stessa `dist` e cartella propri: porte 18080+i e 14320+i.
 Rifiuta porte occupate e ferma solo processi propri. Una sola VerifyAll per macchina (blocco in `%TEMP%/bm-verify-all.lock`);

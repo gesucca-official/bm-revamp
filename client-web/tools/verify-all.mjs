@@ -181,16 +181,17 @@ let preview=null,parallelRun=null;
 if(parallel){
   if(reuseClient){say('ERROR: --parallel starts its own previews; --reuse-client is not allowed.');process.exit(2);}
   try{
-    await step('test',null,...npmRun('test'));await step('build',null,...npmRun('build'));await step('size',null,...npmRun('size',sizeEnv));
+    // SB-33s (D239): Build first, so that the tests which read dist (assets.test.ts) see the build of this round, not an older one.
+    await step('build',null,...npmRun('build'));await step('test',null,...npmRun('test'));await step('size',null,...npmRun('size',sizeEnv));
     build.dist=await hashDir(join(web,'dist')).catch(()=>null);if(build.dist)say(`dist verified: ${build.dist.files} files, sha256 ${build.dist.sha256_16}`);
     const {runParallel}=await import('./verify-all-parallel.mjs');
     parallelRun=await runParallel({N:parallel,solo,split,measures,measuresFor,allMeasures,partTimeoutMin,quick,want,QUICK_SCENARIOS,evidence,logs,web,node,npmCli,say,run,results,warnings,scanVacuous,serverUp,serverDown,children,killTree,portBusy,waitFree,sleep});
   }catch(e){say(`ABORT: ${e.message}`);results.push({name:'orchestrator',measure:'—',ok:false,seconds:0,exit:1,problems:0});}
   finally{for(const c of children)killTree(c);}
 }else try{
-  // 1. Test, Build, Size (Size on a copy: BM_OUT, the tracked size.json is left alone)
-  await step('test',null,...npmRun('test'));
+  // 1. Build, Test, Size (SB-33s, D239: Build first, as in the parallel path; Size on a copy: BM_OUT, the tracked size.json is left alone)
   await step('build',null,...npmRun('build'));
+  await step('test',null,...npmRun('test'));
   await step('size',null,...npmRun('size',sizeEnv));
   build.dist=await hashDir(join(web,'dist')).catch(()=>null);
   if(build.dist)say(`dist verified: ${build.dist.files} files, sha256 ${build.dist.sha256_16}`);
