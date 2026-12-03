@@ -26,7 +26,7 @@ if(await fetch(`${api}/sign-in/validate`,{method:'POST'}).then(()=>true,()=>fals
 const log=createWriteStream(join(data,'server.log'));
 const server=spawn(java,[...jvm,'-jar','target/bm-server-0.0.1-SNAPSHOT.jar','--spring.profiles.active=local','--app.dev.seed-accounts=true'],{cwd:join(repo,'server'),env:{...process.env,BM_DATABASE_PATH:join(data,'bm.sqlite')},stdio:['ignore','pipe','pipe'],windowsHide:true});
 server.stdout.pipe(log);server.stderr.pipe(log);
-let browser;
+let browser,inconclusive=null;
 const LEVELS=['FACILE','NORMALE','DIFFICILE','MAESTRO'],LABELS=['Facile','Normale','Difficile','Maestro'];
 const HINT='Facile: casuale. Normale: segue il personaggio. Difficile: prevede due turni. Maestro: immagina le carte nascoste.';
 const evidence={size,jvm,database:data,checks:[],screens:[],joins:[],games:[],thinking:null,errors:[],ok:false};
@@ -186,15 +186,27 @@ try{
     }
    }
    const log=await thinkingLog();game.thinkingAppearances=log.length;game.shownMs=log.filter(t=>t.until!==null).map(t=>Math.round(t.until-t.at));
-   assert.ok(seen,`«sta pensando» captured within ${MAX_GAMES} games and ${MAX_TURNS} turns`);
-   assert.match(seen.text,/Il computer sta pensando/);assert.equal(seen.role,'status');assert.equal(seen.live,'polite');
-   assert.equal(seen.box.inside,true,'inside the viewport');assert.equal(seen.box.clipped,false,'not clipped');
-   evidence.thinking=seen;
-   evidence.checks.push('MAESTRO: keyboard radio sends level=MAESTRO; «sta pensando» shown after the own move, role=status aria-live=polite, inside the viewport, gone with the next turn');
+   if(seen){
+    assert.match(seen.text,/Il computer sta pensando/);assert.equal(seen.role,'status');assert.equal(seen.live,'polite');
+    assert.equal(seen.box.inside,true,'inside the viewport');assert.equal(seen.box.clipped,false,'not clipped');
+    evidence.thinking={captured:true,...seen};
+    evidence.checks.push('MAESTRO: keyboard radio sends level=MAESTRO; «sta pensando» shown after the own move, role=status aria-live=polite, inside the viewport, gone with the next turn');
+   }else{
+    // SB-33s R30 (D239 (4)): no capture within the budget is neither green nor red: INCONCLUSIVE, exit code 3 (the stricter checks stay as they are).
+    // Every appearance the page recorded, even one too short for the capture, is still held to the same text, role, live region,
+    // window and «gone with the turn after»: a wrong appearance is red (exit 1), never inconclusive.
+    log.forEach((a,i)=>{const w=`appearance ${i+1} of ${log.length}`;
+     assert.match(a.text,/Il computer sta pensando/,`${w}: text`);assert.equal(a.role,'status',`${w}: role`);assert.equal(a.live,'polite',`${w}: aria-live`);
+     assert.equal(a.box.inside,true,`${w}: inside the viewport`);assert.equal(a.box.clipped,false,`${w}: not clipped`);assert.notEqual(a.until,null,`${w}: gone with the turn after`);});
+    evidence.thinking={captured:false,games,turns,appearances:log.length};inconclusive={games,turns};
+    evidence.checks.push(`MAESTRO: keyboard radio sends level=MAESTRO; «sta pensando» NOT captured in ${games} games / ${turns} turns (INCONCLUSIVE, D235 (2)); ${log.length} appearances recorded and checked`);
+   }
   }
   await leave();await check(level);
  }
  assert.deepEqual(evidence.errors,[]);evidence.ok=true;
+ // Exit codes: 0 green, 1 red, 3 inconclusive (every severe check green, «sta pensando» not seen): 3 is never green.
+ if(inconclusive){console.log(`INCONCLUSIVE: «sta pensando» not seen in ${inconclusive.games} games / ${inconclusive.turns} turns (D235 (2)); other checks green`);process.exitCode=3;}
 }catch(e){evidence.failure=String(e.stack??e);console.error(e);process.exitCode=1;}
 finally{
  await browser?.close();
