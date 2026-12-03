@@ -12,6 +12,8 @@ Il proprietario ha risolto lo STOP 2 con «Go ahead with your proposed fix». Tu
 
 Per lo STOP sulla cadenza il proprietario autorizza la diagnosi dei quattro intervalli. `boccaAltra` usa il tempo assoluto del prototipo, dunque inizio e fine scrittura possono troncare un semiperiodo. La simulazione della regia in G4 allineava la fase a ciascuna battuta, sovrastimando i minimi del prototipo (949 e 280 ms). Per i troncamenti ai confini si corregge soltanto la sonda e si conservano le soglie. Per un intervallo interno alterato dal disegno o da una reinizializzazione si corregge la causa e si aggiunge una prova che la rilevi.
 
+Il proprietario ha autorizzato il clic nella scena dei giri G5 a condizione di riprodurre sulla base `14bd6e4` il doppio azionamento del nodo D a 390×844, col tocco. La sonda ha riprodotto lo stesso salto in 8 tap su 8 sia sulla base sia su G5. La bacheca resta provata col tocco e il limite della scena resta aperto per la regia.
+
 ## Stato del lavoro
 
 - Base `14bd6e4`. Dopo il fetch, `main` è avanti di un commit rispetto a `origin/main`. Presenti i cinque file non tracciati già indicati nel prompt.
