@@ -1,13 +1,14 @@
 # CA-0g, fase G6 — Bacheca viva
 
-**G6 fatta il 3 dicembre 2026. STOP 2 sul banco: `CareerBench` rosso su questo portatile sia per la base sia per G6.** Il turno esclusivo è stato dato dal proprietario il 3 dicembre 2026 («Yes, run them», poi «Yes, install it» per `sharp`). Esiti:
+**G6 fatta il 3 dicembre 2026. STOP 2 sul banco: `CareerBench` rosso su questo portatile sia per la base sia per G6; l'indagine chiesta dal proprietario («Investigate here») non trova cause in G6.** Il turno esclusivo è stato dato dal proprietario il 3 dicembre 2026 («Yes, run them», poi «Yes, install it» per `sharp`). Esiti:
 
 - `VerifyCareers` verde nei sei giri;
 - `Build` e `Size` verdi con e senza carriere;
 - `dist` standard identica alla base su 30 file;
 - sonda del tocco nel nodo D: base 8/8, G6 0/8; col clic 0/3 in entrambe;
 - catture affiancate fatte;
-- banco: la bacheca è senza difetti visibili, ma i giri delle scene a CPU 4× danno veli o lampeggi anche sulla base ([STOP 2](#stop-2-il-banco-su-questo-portatile)).
+- banco: la bacheca è senza difetti visibili; la prima scena a CPU 4× dà veli in circa un giro su tre sia sulla base sia su G6 ([STOP 2](#stop-2-il-banco-su-questo-portatile)).
+Base: `main` locale a `48e1ee4`, che contiene `f4057ba`; `origin/main` senza commit in più. Lavoro nel checkout `C:\_simone\claude\bm-revamp-on-laptop`, perché `E:\bm` qui non esiste. SB-33r ha cambiato sorgenti standard dopo `f4057ba`, quindi la `dist` si confronta con `48e1ee4`.
 
 ## Cosa cambia
 
@@ -86,37 +87,32 @@ Rilevatori e soglie sono invariati. Ordine dei giri: 1366×768 a 1× e 4×, 390�
 | Base `48e1ee4` | 2, 13, 8, 44 | 0, 1, 0, 1 | 1 lampeggio (nodo D, 1366×768 a 4×) |
 | G6 | 9, 28, 3, 19 | 1, 2, 1, 2 | 2 veli (prima scena, 1366×768 a 4×) |
 
-**Bacheca G6.** Zero difetti visibili nei quattro giri. Si vedono la lettera che cade, i post-it che si staccano, lo spillo in viaggio e la nota strappata. Fotogrammi lunghi e p95:
+**Bacheca G6.** Zero difetti visibili nei quattro giri; si vedono lettera che cade, post-it che si staccano, spillo in viaggio e nota strappata. Fotogrammi lunghi e p95 nella tabella dell'indagine, accanto al prototipo misurato qui. [Base](ca-0g-g6/bench-base.json) · [G6](ca-0g-g6/bench-g6.json)
 
-| Giro | Lunghi | p95 |
-|---|---|---|
-| 1366×768 1× | 37 | 50 ms |
-| 1366×768 4× | 25 | 50 ms |
-| 390×844 1× | 7 | 33 ms |
-| 390×844 4× | 6 | 33 ms |
+**Indagine** ([dati](ca-0g-g6/bench-indagine.json)).
 
-Il prototipo, su un'altra macchina, dava 12–14 fotogrammi lunghi e p95 33–34 ms in orizzontale, 6–7 e 17–33 ms in verticale ([bacheca.md](../../design/carriere/bacheca.md#il-movimento)). La differenza in orizzontale va confermata sulla macchina di riferimento. [Base](ca-0g-g6/bench-base.json) · [G6](ca-0g-g6/bench-g6.json)
+- Nella prima scena a 1366×768 con CPU 4×, la base è rossa in 4 giri su 11 e G6 in 4 su 10. Nei 5 giri alternati finali G6 è 0 su 5 e la base 2 su 5. Il lampeggio della base nel nodo D non si ripete (0 su 2). [Ripetizioni](ca-0g-g6/bench-ripetizioni.json)
+- **Il meccanismo è lo stesso sui due lati**: la prima battuta di Piera con Mara che scivola in scena ([base](ca-0g-g6/velo-base-o-4x.jpg), [G6](ca-0g-g6/velo-g6-o-4x.jpg)). Una copia strumentata del banco, temporanea e poi cancellata, mostra che fotogramma e campione cadono allo stesso istante. Mara però si sposta di circa 12 px per fotogramma, quasi il margine di 3 celle della sagoma: se lo schermo catturato resta indietro di un fotogramma, il velo arriva a 115–230 celle e a volte supera la soglia di 200.
+- **G6 non aggiunge carico in scena**: circa 100 `requestAnimationFrame` al secondo e 90–125 ms al secondo di task lunghi su entrambi i lati, nessun elemento della bacheca rimasto nella pagina.
+- **Bacheca contro il prototipo, sulla stessa macchina.** Il banco del prototipo (`-Task Banco`) dà, in fotogrammi lunghi e p95:
 
-**Ripetizioni dei giri rossi.**
+  | Giro | Prototipo | G6 |
+  |---|---|---|
+  | 1366×768 1× | 18, 34 ms | 37, 50 ms |
+  | 1366×768 4× | 44, 67 ms | 25, 50 ms |
+  | 390×844 1× | 11, 17 ms | 7, 33 ms |
+  | 390×844 4× | 22, 33 ms | 6, 33 ms |
 
-| Giro | Lato | Ripetizione 1 | Ripetizione 2 |
-|---|---|---|---|
-| Prima scena 4× | G6 | 5 veli | 3 veli |
-| Prima scena 4× | base | 0 veli | 3 veli e 1 salto, giro non valido |
-| Nodo D 4× | base | 0 | 0 |
+  In totale 95 contro 75: stesso ordine di grandezza. Sulla macchina di riferimento il prototipo dava 12–14 e 6–7 fotogrammi lunghi ([bacheca.md](../../design/carriere/bacheca.md#il-movimento)).
 
-[Ripetizioni](ca-0g-g6/bench-ripetizioni.json)
-
-I veli cadono sullo stesso istante su base e G6: la prima battuta di Piera con Mara in scena, circa 405 celle contro la soglia di 200 ([base](ca-0g-g6/velo-base-o-4x.jpg), [G6](ca-0g-g6/velo-g6-o-4x.jpg)). G6 non tocca la scena, salvo il tipo dei pulsanti del pannello. In G5, sulla macchina `E:\bm`, base e G5 davano zero difetti visibili in tutti i giri. Il rosso dipende quindi da questo portatile a CPU 4×, non da G6; il velo però si presenta su G6 più spesso che sulla base (3 giri su 3 contro 1 su 3).
-
-Non ho cambiato soglie, rilevatori o attesi. Serve una decisione del proprietario (domanda 6).
+Conclusione: il rosso è un effetto di questo portatile a CPU 4× sul raccordo di Mara, presente anche sulla base; non c'è nulla da correggere in G6. Non ho cambiato soglie, rilevatori o attesi. La decisione resta del proprietario (domanda 6).
 
 ## Scelte prese
 
-1. **Toccare un nodo apre il cartoncino.** Il prompt dice «come il prototipo», ma il prototipo entra direttamente toccando un nodo disponibile (`Bacheca.tsx`, `entraIn`). Ho seguito la parte esplicita del prompt e di DC22, cioè niente ingresso diretto: si entra da «Entra» o da «Continua verso».
-2. **«Riprendi» e «Giro finito · Nuovo giro» non compaiono.** Nel prototipo la bacheca si apre anche a nodo in corso o a giro finito. Nel client la bacheca appare solo con la vista `mappa`, cioè nessun nodo aperto e giro non finito: in quei due casi si vedono la scena e il pannello di fine, che ha già «Nuovo giro». Il codice non li aggiunge, per non avere pulsanti morti.
+1. **Toccare un nodo apre il cartoncino.** Il prototipo entra direttamente (`Bacheca.tsx`, `entraIn`); ho seguito la parte esplicita del prompt e di DC22: niente ingresso diretto, si entra da «Entra» o «Continua verso».
+2. **«Riprendi» e «Giro finito · Nuovo giro» non compaiono.** Nel client la bacheca appare solo senza nodo aperto e a giro non finito; negli altri casi si vedono la scena o il pannello di fine, che ha già «Nuovo giro».
 3. **Le lampade non sono portate.** Il prototipo ha luce e ombra delle lampade del bar in CSS (Fase H). Non sono nell'elenco del prompt e aggiungono movimento su tutta la superficie.
-4. **Movimento ridotto e lettera.** Il prototipo, col movimento ridotto, non allenta mai la lettera, quindi l'achievement non si può ottenere. Nel client la lettera di quell'apertura, scelta con gli stessi semi, è già caduta, cioè nello stato finale, e si rimette con Invio. Così l'achievement resta raggiungibile senza animazioni.
+4. **Movimento ridotto e lettera.** Il prototipo col movimento ridotto non allenta mai la lettera e l'achievement diventa irraggiungibile. Nel client la lettera, scelta con gli stessi semi, è già caduta (stato finale) e si rimette con Invio.
 5. **Dove cade la lettera.** Sul bordo della cornice, sopra la fila di pulsanti in basso, perché il pulsante e la lettera non si coprano (`bottom` 48 px in orizzontale o con «Continua verso», altrimenti 10).
 6. **La memoria della bacheca** è per giocatore e versione della carriera e si cancella con «Ricomincia da capo». Il prototipo la cancella con «Azzera tutto».
 7. «Visto in un giro» sul cartoncino dei nodi disponibili mai visti viene da G5 e non è toccato.
@@ -128,7 +124,7 @@ Non ho cambiato soglie, rilevatori o attesi. Serve una decisione del proprietari
 3. Nodo D col tocco: la sonda in Edge dà 0/8. Al telefono, il tap su «Vinci» lascia sullo schermo la scelta che segue?
 4. Le lampade del prototipo vanno portate ([scelta 3](#scelte-prese))?
 5. I due puntini dell'evidenziatore prima del tratto, presenti anche nel prototipo, vanno tolti?
-6. STOP 2 sul banco: rifare `CareerBench` base contro G6 sulla macchina di riferimento (`E:\bm`), oppure indagare qui il velo della prima scena a 4×?
+6. STOP 2 sul banco: accettare G6 con il rosso del portatile, uguale sulla base, oppure rifare `CareerBench` base contro G6 sulla macchina di riferimento (`E:\bm`)?
 
 ## Comandi per la prova dal vivo
 
