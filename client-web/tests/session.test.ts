@@ -142,6 +142,18 @@ test('a real server refusal is shown in Italian', async () => {
   assert.equal(m.message, 'Rifiutata: Non hai abbastanza risorse');
 });
 
+test('unknown refusal originals stay out of the transport tools, which are visible to the player', async () => {
+  const {session, server} = await inGame();
+  const saved = console.warn, warnings: unknown[][] = [];
+  console.warn = (...args) => { warnings.push(args); };
+  try {
+    server.deliver('/user/queue/illegalMove', 'new server detail');
+    assert.equal(session.trace.findLast(t => t.channel === 'illegalMove')?.body, 'Mossa non accettata dal server');
+    assert.ok(!JSON.stringify(session.trace).includes('new server detail'));
+    assert.deepEqual(warnings, [['[illegalMove] Motivo sconosciuto:', 'new server detail']]);
+  } finally { console.warn = saved; }
+});
+
 test('a drop never resends; rejoin subscribes, resumes and keeps the pending move', async () => {
   const {session, server} = await inGame();
   server.deliver('/user/queue/game/g1/view', duel());

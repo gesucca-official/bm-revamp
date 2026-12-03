@@ -50,3 +50,7 @@ Durante il lavoro sono comparse modifiche estranee CA-0f F3 al regolamento e un 
 Il messaggio non presume che il giocatore fosse scollegato: vale sia dopo una riconnessione sia per chi guarda la FFA dopo l'eliminazione. Dice che il tavolo è aggiornato e che il riepilogo riguarda solo l'ultimo turno. Restano invariati numero di turni e rinvio a «Ultimo turno». L'incipit del secondo testo (compreso «fino a il turno») resta quello letterale protetto dal test esistente: nessun altro atteso è autorizzato a cambiare. Il ramo `crossed` fuori da jump non cambia.
 
 Il proprietario ha autorizzato a continuare SB-33r e ad attendere la stabilità di CA-0f F3 per le verifiche globali. Nessun file di quel blocco viene incluso nei commit SB-33r.
+
+### Rifiuti — diagnostica consultabile
+
+La traccia «Messaggi ricevuti» nel menu è leggibile dal giocatore: anche lì il canale illegalMove conserva adesso soltanto il testo italiano. L'originale sconosciuto va esclusivamente in console, una sola volta. Aggiunto un test della traccia, senza alterare altri attesi; `session.test.ts` **55/55**. Quinta mutazione: traccia riportata al corpo grezzo, rilevata dal nuovo test (M5). Le prime quattro mutazioni restano rilevate.

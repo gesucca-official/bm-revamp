@@ -238,11 +238,12 @@ export class Session {
     const link = this.link!, generation = this.generation;
     this.gameId = gameId; this.unsubscribeGame();
     if (fresh) { this.model = null; this.phase = 'queue'; }
-    const guard = (fn: (body: string) => void, channel: string) => (body: string) => { if (generation === this.generation && this.gameId === gameId) { this.log(channel, body); fn(body); } };
+    // Transport diagnostics are visible in the table's tools too: keep refusal originals in the console only.
+    const guard = (fn: (body: string) => void, channel: string) => (body: string) => { if (generation === this.generation && this.gameId === gameId) { const text = channel === 'illegalMove' ? refusal(body) : body; this.log(channel, text); fn(text); } };
     try {
       this.gameSubs = await Promise.all([
         link.subscribe(`/user/queue/game/${gameId}/view`, guard(body => this.onView(JSON.parse(body)), 'view')),
-        link.subscribe('/user/queue/illegalMove', guard(body => { this.model?.reject(refusal(body)); this.requestView(); }, 'illegalMove')),
+        link.subscribe('/user/queue/illegalMove', guard(body => { this.model?.reject(body); this.requestView(); }, 'illegalMove')),
         // Participant topics carry only gameId/text: a signal to reread the private view.
         link.subscribe(`/topic/game/${gameId}/update`, guard(() => this.requestView(), 'update')),
         link.subscribe(`/topic/game/${gameId}/move`, guard(() => this.requestView(), 'move'))
