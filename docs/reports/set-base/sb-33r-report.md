@@ -31,3 +31,13 @@ Il proprietario ha autorizzato in questa sessione **solo** la sostituzione di `a
 ### Rifiuti — verifica della modifica
 
 `Test`: **477/477**, inclusi censimento dei 35 motivi (33 esatti e 2 con nome carta), fallback e integrazione della sessione. Quattro mutazioni isolate del solo modulo nuovo: rimozione di un motivo noto, originale esposto, console rimossa, template troppo largo; **4/4 uccise** ([risultati](sb-33r/mutations.json), [script](sb-33r/mutations.mjs)). `check-rules.py` e `git diff --check` verdi. Originali sconosciuti solo in console; stringhe server inalterate.
+
+### Pannello — modifica e prima prova
+
+Unica modifica di prodotto: una media query del solo `.outcome` negli schermi orizzontali alti al massimo 550 px. Pannello compatto al centro in basso sopra la mano conclusa, tre pulsanti in una riga dove entrano, aree di tocco almeno 44 px. Nessun cambiamento a scene.ts o alla sua disposizione.
+
+Duello reale in Edge a 844×390: vittoria di devAlice, turno 8. [Coppie e metriche](sb-33r/panel-duel.json); [prima](sb-33r/screens/q1v1-before-844x390.jpg), [dopo](sb-33r/screens/q1v1-after-844x390.jpg). A 844 il pannello passa da quattro blocchi avversari coperti a zero. Le catture prima/dopo usano la medesima partita e vista: per «prima» si disattiva esclusivamente la nuova media query, ripristinando il CSS del pannello della base f4057ba. Scena e testata identiche in ogni coppia; pannello intero identico a 1366×768 e 1920×1080. A 375×812 resta la richiesta di ruotare il telefono, che copre il tavolo come prima.
+
+Primo giro delle catture fermato dallo script (contava otto selettori CSS invece dei sette reali), nessun difetto di prodotto: log `%TEMP%/bm-sb33r-games-844.log`. Corretto lo script usando l'attivazione della sola media query; giro successivo verde. Open, FFA e verifiche globali restano da completare.
+
+Durante il lavoro sono comparse modifiche estranee CA-0f F3 al regolamento e un rapporto; non toccate. Le verifiche globali attendono stabilità degli ingressi condivisi.
