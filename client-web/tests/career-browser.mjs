@@ -35,7 +35,10 @@ try {
       };
       await expect(screen.getByRole('heading', {name: title})).toBeVisible();
       await expect(board).toBeVisible();
-      await button('Rimetti la lettera al suo posto').click();
+      // G6: the loose letter of the first opening falls after a few seconds; from the keyboard it goes back without dragging.
+      const loose = button('Rimetti la lettera al suo posto');
+      await loose.waitFor({timeout: 20000});
+      await loose.press('Enter');
       await checkBoardProgress('Achievement 1/4');
 
       // The second G0 trace visits both endings and all eight nodes in two runs.
@@ -44,7 +47,12 @@ try {
         const action = move.azione;
         switch (action.tipo) {
           case 'nuovoGiro': await button('Nuovo giro').click(); break;
-          case 'entra': await button(trial.nodi.find(node => node.id === action.nodo).titolo).click(); break;
+          case 'entra': {
+            // G6 (DC22): tapping a node opens its card; «Entra» in the card enters.
+            await button(trial.nodi.find(node => node.id === action.nodo).titolo).click();
+            await button('Entra').click();
+            break;
+          }
           case 'scegli': {
             const previous = traces.casi[1].mosse[index - 1].stato.giro;
             const step = trial.nodi.find(node => node.id === previous.nodo).passi[previous.passo];

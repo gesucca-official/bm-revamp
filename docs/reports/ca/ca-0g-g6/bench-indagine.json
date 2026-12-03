@@ -1,0 +1,110 @@
+{
+ "giro": "scena-prova-o-4x (prima scena, 1366x768, CPU 4x)",
+ "rossi": {
+  "base": {
+   "giri": 11,
+   "rossi": 4
+  },
+  "g6": {
+   "giri": 10,
+   "rossi": 4
+  }
+ },
+ "alternati": [
+  {
+   "g6": "0 veli",
+   "base": "0 veli, giro non valido"
+  },
+  {
+   "g6": "0",
+   "base": "0"
+  },
+  {
+   "g6": "0",
+   "base": "5 veli"
+  },
+  {
+   "g6": "0",
+   "base": "0"
+  },
+  {
+   "g6": "0",
+   "base": "1 velo, 1 salto"
+  }
+ ],
+ "meccanismo": "fotogramma e campione allo stesso istante (scarto 0 ms); Mara scivola di circa 12 px per fotogramma, quasi il margine di 3 celle della sagoma: con lo schermo indietro di un fotogramma il velo supera 200 celle",
+ "veliDiagnosi": {
+  "g6": [
+   215,
+   200,
+   133
+  ],
+  "base": [
+   228,
+   135,
+   115
+  ]
+ },
+ "caricoInScena": {
+  "g6": [
+   {
+    "rafAlSecondo": 100,
+    "taskLunghiMsAlSecondo": 104
+   },
+   {
+    "rafAlSecondo": 103,
+    "taskLunghiMsAlSecondo": 98
+   }
+  ],
+  "base": [
+   {
+    "rafAlSecondo": 99,
+    "taskLunghiMsAlSecondo": 126
+   },
+   {
+    "rafAlSecondo": 103,
+    "taskLunghiMsAlSecondo": 88
+   }
+  ],
+  "elementiBachecaInScena": 0
+ },
+ "bachecaQui": {
+  "prototipo": {
+   "o-1x": [
+    18,
+    34
+   ],
+   "o-4x": [
+    44,
+    67
+   ],
+   "v-1x": [
+    11,
+    17
+   ],
+   "v-4x": [
+    22,
+    33
+   ]
+  },
+  "g6": {
+   "o-1x": [
+    37,
+    50
+   ],
+   "o-4x": [
+    25,
+    50
+   ],
+   "v-1x": [
+    7,
+    33
+   ],
+   "v-4x": [
+    6,
+    33
+   ]
+  },
+  "nota": "[fotogrammi lunghi, p95 ms]; prototipo dal suo banco (run.ps1 -Task Banco, BM_BANCO), numeri presi dalla console"
+ }
+}

@@ -63,6 +63,18 @@
   --board-card-paper: #efe8d6;
   --board-card-ink: #233a8f;
   --board-card-button: #fff8e2;
+  /* G6: the moving layer (prototype, Phases G–K). */
+  --board-note-back: #e9d77e;
+  --board-primary: #f6df6e;
+  --board-note-edge: rgb(0 0 0 / .15);
+  --board-corner-shadow: rgb(0 0 0 / .35);
+  --board-travel-shadow: rgb(0 0 0 / .6);
+  --board-fly-body: #1b1b1e;
+  --board-fly-head: #2a1a1a;
+  --board-fly-eye: #7a2020;
+  --board-fly-wing: #cfd6dc;
+  --board-fly-shadow: rgb(0 0 0 / .35);
+  --board-fly-squash: #5a1414;
 
   position: fixed;
   inset: 0;
@@ -147,7 +159,7 @@
 }
 
 .career-board-tools,
-.career-board-letter {
+.career-board-action {
   position: absolute;
   z-index: 3;
   display: flex;
@@ -166,7 +178,7 @@
 
 .career-board-tools a,
 .career-board-tools button,
-.career-board-letter button,
+.career-board-action button,
 .career-board-card button {
   display: inline-flex;
   align-items: center;
@@ -207,6 +219,9 @@
 
 .career-board-card::backdrop { background: transparent; }
 .career-board-card button { background: var(--board-card-button); }
+.career-board-card button + button { margin-inline-start: 6px; }
+.career-board button.primary { background: var(--board-primary); border-color: var(--board-primary); }
+.career-board-action button { flex: 1; max-width: 520px; font-size: 15px; }
 .career-board.horizontal .career-board-card[data-card='legend'] { right: auto; transform: rotate(1.5deg); }
 .career-board.vertical .career-board-card[data-card='legend'] { top: max(72px, env(safe-area-inset-top)); bottom: auto; }
 .career-board-card h2 {
@@ -224,3 +239,45 @@
   margin: 0;
   text-align: center;
 }
+
+/* G6: the moving layer, above the still felt and below the frame and the node buttons. */
+.career-board-live {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.career-board-live [data-board-highlight] path[style] {
+  stroke-dashoffset: 0;
+  animation: career-board-trace var(--duration) cubic-bezier(.3, .1, .4, 1) var(--delay) both;
+}
+@keyframes career-board-trace { from { stroke-dashoffset: var(--length); } to { stroke-dashoffset: 0; } }
+
+.career-board-squashed { animation: career-board-fade 3s ease-in 1s forwards; }
+@keyframes career-board-fade { to { opacity: 0; } }
+
+/* Nothing moves while a card or the legend is read; with reduced motion nothing moves at all. */
+.career-board[data-motion='still'] .career-board-live * { animation-play-state: paused; }
+.career-board[data-motion='reduced'] .career-board-live * { animation: none; }
+@media (prefers-reduced-motion: reduce) { .career-board-live * { animation: none; } }
+
+.career-board-loose {
+  position: absolute;
+  z-index: 3;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: none;
+  cursor: grab;
+  touch-action: none;
+}
+.career-board-loose[data-phase='drag'] { cursor: grabbing; }
+/* The shared button:hover gives it a background: on the board it stays invisible, like the nodes. */
+.career-board-loose:hover,
+.career-board-loose:active { background: transparent; }
