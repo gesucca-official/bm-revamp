@@ -1,0 +1,128 @@
+_GraphicsContext: 12061 objects, 12061 reachable from roots without weak edges
+
+path signatures (count):
+11889	object:_GraphicsContext
+	<-[n]- object:Object
+	<-items- object:GCManagedHash
+	<-_managedContexts- object:_GraphicsContextSystem
+	<-graphicsContext- object:WebGLRenderer
+	<-renderer- object:_Application
+	<-app- object:TableScene
+	<-table- object:system / Context / scope @1353619
+	<-context- closure:measureEnd
+	<-measureEnd- object:Object
+	<-__bm- object:Window [JSGlobalObject] / http://127.0.0.1:4320
+	<-global_object- native:system / NativeContext / http://127.0.0.1:4320
+	<-2 / blink::ScriptStateProtectingContext::context_- synthetic:(Global handles)
+	<-[n]- synthetic:(GC roots)
+	<-[n]-
+
+99	object:_GraphicsContext
+	<-_ownedContext- object:Graphics
+	<-[n]- object:Array
+	<-children- object:Container
+	<-[n]- object:Array
+	<-children- object:Container
+	<-fx- object:TableScene
+	<-table- object:system / Context / scope @1353619
+	<-context- closure:measureEnd
+	<-measureEnd- object:Object
+	<-__bm- object:Window [JSGlobalObject] / http://127.0.0.1:4320
+	<-global_object- native:system / NativeContext / http://127.0.0.1:4320
+	<-2 / blink::ScriptStateProtectingContext::context_- synthetic:(Global handles)
+	<-[n]- synthetic:(GC roots)
+	<-[n]-
+
+29	object:_GraphicsContext
+	<-_ownedContext- object:Graphics
+	<-[n]- object:Array
+	<-children- object:Container
+	<-fade- object:Object
+	<-[n]- object:Array
+	<-zooms- object:TableScene
+	<-table- object:system / Context / scope @1353619
+	<-context- closure:measureEnd
+	<-measureEnd- object:Object
+	<-__bm- object:Window [JSGlobalObject] / http://127.0.0.1:4320
+	<-global_object- native:system / NativeContext / http://127.0.0.1:4320
+	<-2 / blink::ScriptStateProtectingContext::context_- synthetic:(Global handles)
+	<-[n]- synthetic:(GC roots)
+	<-[n]-
+
+24	object:_GraphicsContext
+	<-_ownedContext- object:Graphics
+	<-[n]- object:Array
+	<-children- object:Container
+	<-[n]- object:Array
+	<-children- object:Container
+	<-world- object:TableScene
+	<-table- object:system / Context / scope @1353619
+	<-context- closure:measureEnd
+	<-measureEnd- object:Object
+	<-__bm- object:Window [JSGlobalObject] / http://127.0.0.1:4320
+	<-global_object- native:system / NativeContext / http://127.0.0.1:4320
+	<-2 / blink::ScriptStateProtectingContext::context_- synthetic:(Global handles)
+	<-[n]- synthetic:(GC roots)
+	<-[n]-
+
+15	object:_GraphicsContext
+	<-_ownedContext- object:Graphics
+	<-[n]- object:Array
+	<-children- object:Container
+	<-[n]- object:Array
+	<-children- object:Container
+	<-[n]- object:Array
+	<-children- object:Container
+	<-fx- object:TableScene
+	<-table- object:system / Context / scope @1353619
+	<-context- closure:measureEnd
+	<-measureEnd- object:Object
+	<-__bm- object:Window [JSGlobalObject] / http://127.0.0.1:4320
+	<-global_object- native:system / NativeContext / http://127.0.0.1:4320
+	<-2 / blink::ScriptStateProtectingContext::context_- synthetic:(Global handles)
+	<-[n]- synthetic:(GC roots)
+	<-[n]-
+
+3	object:_GraphicsContext
+	<-_ownedContext- object:Graphics
+	<-[n]- object:Array
+	<-children- object:Container
+	<-decor- object:TableScene
+	<-table- object:system / Context / scope @1353619
+	<-context- closure:measureEnd
+	<-measureEnd- object:Object
+	<-__bm- object:Window [JSGlobalObject] / http://127.0.0.1:4320
+	<-global_object- native:system / NativeContext / http://127.0.0.1:4320
+	<-2 / blink::ScriptStateProtectingContext::context_- synthetic:(Global handles)
+	<-[n]- synthetic:(GC roots)
+	<-[n]-
+
+  object:_GraphicsContext@10937731 <-_ownedContext-
+  object:Graphics@10936565 <-[7]-
+  object:Array@10578659 <-children-
+  object:Container@2059725 <-[49]-
+  object:Array@2058885 <-children-
+  object:Container@2057977 <-world-
+  object:TableScene@2030777 <-table-
+  object:system / Context / scope @1353617@1353619 <-context-
+  closure:measureEnd@1353629 <-measureEnd-
+  object:Object@288227 <-__bm-
+  object:Window [JSGlobalObject] / http://127.0.0.1:4320@285505 <-global_object-
+  native:system / NativeContext / http://127.0.0.1:4320@7791 <-2 / blink::ScriptStateProtectingContext::context_-
+  synthetic:(Global handles)@23 <-[10]-
+  synthetic:(GC roots)@3 <-[1]-
+
+direct retainers of _GraphicsContext
+11893	object:Object -[n]->
+11892	object:GpuGraphicsContext -context->
+368	object:Graphics -_ownedContext->
+368	object:Graphics -_context->
+1	array:(object elements) -0->
+1	array:(object elements) -1->
+1	array:(object elements) -2->
+1	array:(object elements) -3->
+1	array:(object elements) -4->
+1	array:(object elements) -5->
+1	array:(object elements) -6->
+1	array:(object elements) -7->
+_GraphicsContext retained only by an element of a plain Object (the GCManagedHash items, or their elements store), besides its own GpuGraphicsContext: 11693 of 12061
