@@ -128,3 +128,5 @@ Niente da guardare nel client: la carriera nel client è di CA-0g. Il diff del r
 3. **Turno delle verifiche esclusive** (contesto con lo scenario, manifest, jar, aree client): quando?
 
 ## Decisione del proprietario
+
+Il 4 dicembre 2026 il proprietario ha risposto alle domande 1–3 come raccomandato dalla regia: «Sì, come raccomandi» ([DC24](../../ca-plan.md#decisioni)).
