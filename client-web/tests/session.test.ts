@@ -154,6 +154,18 @@ test('unknown refusal originals stay out of the transport tools, which are visib
   } finally { console.warn = saved; }
 });
 
+test('a card binding in a server refusal is shown with its Italian catalog name', async () => {
+  const {session, server} = await inGame(), card = session.catalog[0];
+  const m = session.model!;
+  assert.notEqual(card.bindingName, card.name, 'the wire identity is different from the displayed name');
+  m.select(m.hand[2].key); m.aim({owner: 'ComPlayer_7'}); session.submit();
+  server.deliver('/user/queue/illegalMove', `the card does not announce ${card.bindingName}`);
+  assert.equal(session.model!.message, `Rifiutata: questa carta non annuncia «${card.name}»`);
+  session.submit();
+  server.deliver('/user/queue/illegalMove', `no copy of ${card.bindingName} in the deck`);
+  assert.equal(session.model!.message, `Rifiutata: non hai copie di «${card.name}» nel mazzo`);
+});
+
 test('a drop never resends; rejoin subscribes, resumes and keeps the pending move', async () => {
   const {session, server} = await inGame();
   server.deliver('/user/queue/game/g1/view', duel());

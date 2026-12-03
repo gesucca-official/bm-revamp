@@ -13,6 +13,7 @@ const mutations=[
  ['M2','unknown reason echoed',"return 'Mossa non accettata dal server';",'return reason;'],
  ['M3','unknown reason not logged',"console.warn('[illegalMove] Motivo sconosciuto:', reason);",''],
  ['M4','card template accepts a nonmatching suffix',' in the deck$',' in the deck'],
+ ['M6','wire binding shown instead of the card name','cardName(match[1])','match[1]'],
 ];
 for(const [id,meaning,old,replacement] of mutations){
  if(!source.includes(old))throw new Error(`mutation not applied: ${id}`);

@@ -3,6 +3,7 @@ import type {Connector, Link} from './net/link.ts';
 import {Model} from './model.ts';
 import {serverMessage} from './deck.ts';
 import {refusal} from './refusals.ts';
+import {entryOf} from './annex.ts';
 
 export type Phase = 'login' | 'connecting' | 'hub' | 'queue' | 'game' | 'lost';
 export type Mode = 'quick/1vCom' | 'quick/1v1' | 'quick/ffa' | 'open/1vCom';
@@ -239,7 +240,7 @@ export class Session {
     this.gameId = gameId; this.unsubscribeGame();
     if (fresh) { this.model = null; this.phase = 'queue'; }
     // Transport diagnostics are visible in the table's tools too: keep refusal originals in the console only.
-    const guard = (fn: (body: string) => void, channel: string) => (body: string) => { if (generation === this.generation && this.gameId === gameId) { const text = channel === 'illegalMove' ? refusal(body) : body; this.log(channel, text); fn(text); } };
+    const guard = (fn: (body: string) => void, channel: string) => (body: string) => { if (generation === this.generation && this.gameId === gameId) { const text = channel === 'illegalMove' ? refusal(body, binding => this.catalog.find(c => c.bindingName === binding)?.name ?? entryOf(binding)?.name ?? binding) : body; this.log(channel, text); fn(text); } };
     try {
       this.gameSubs = await Promise.all([
         link.subscribe(`/user/queue/game/${gameId}/view`, guard(body => this.onView(JSON.parse(body)), 'view')),

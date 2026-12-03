@@ -47,7 +47,9 @@ test('every server refusal has Italian player copy (new wire reasons fail this s
     }
     for (const args of calls(src, 'IllegalMoveException')) {
       // Forwarding sites: their producers are covered by the other two scans. A new expression is never silently skipped.
-      if (args[1] === 'moveCheckResult.getComment()' || args[1] === 'reason' || args[1] === 'String whatHeDid') continue;
+      if (file.pathname.endsWith('/model/game/Game.java') && args[1] === 'moveCheckResult.getComment()') continue;
+      if (file.pathname.endsWith('/api/ws/MoveCommandValidator.java') && args[1] === 'reason') continue;
+      if (file.pathname.endsWith('/model/game/IllegalMoveException.java') && args[0] === 'String playerId' && args[1] === 'String whatHeDid') continue;
       samples(args[1], src).forEach(s => reasons.add(s));
     }
     if (file.pathname.endsWith('/MoveCommandValidator.java')) {
@@ -87,4 +89,11 @@ test('unknown, empty and prototype-key reasons show only the generic line; origi
     }
     assert.equal(warnings.length, 5);
   } finally { console.warn = saved; }
+});
+
+test('both card templates resolve wire bindings to the displayed name', () => {
+  const seen: string[] = [], name = (binding: string) => { seen.push(binding); return 'Caffè + cornetto'; };
+  assert.equal(refusal('the card does not announce base.items.Example', name), 'Rifiutata: questa carta non annuncia «Caffè + cornetto»');
+  assert.equal(refusal('no copy of base.items.Example in the deck', name), 'Rifiutata: non hai copie di «Caffè + cornetto» nel mazzo');
+  assert.deepEqual(seen, ['base.items.Example', 'base.items.Example']);
 });

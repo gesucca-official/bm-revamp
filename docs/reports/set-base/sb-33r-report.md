@@ -75,3 +75,31 @@ Le due partite finali girano su copia esportata di 513c0e9 aggiornata con sessio
 Copie reali di confronto già predisposte in `%TEMP%/bm-sb33r-base-f4057ba` e `%TEMP%/bm-sb33r-head-513c0e9`; non sono worktree. Prima delle verifiche riallineare la copia HEAD al prodotto finale oppure usare il checkout stabilizzato e ricostruire il jar se F3 è entrato.
 
 **Rossi e non verificato:** nessuna voce nuova aggiunta al registro: i difetti propri trovati sono corretti; verifiche globali non avviate, quindi nessun loro verde dichiarato. Il pannello intermedio di eliminazione con quattro pulsanti non è stato osservato nelle partite finali (i computer hanno concluso prima della vista successiva). Nessuna prova del proprietario su telefono, nessun giudizio umano sul ritmo.
+
+## Ripresa delle verifiche — 3 dicembre 2026
+
+F3 committato in `48e1ee4`: checkout tracciato pulito, nessun Java attivo; restano soltanto i generati estranei già esclusi. Il rapporto F3 dichiara lo STOP sul test server AccountToolTest e attende il suo turno: non è una certificazione server verde, non viene corretto da SB-33r. Il proprietario ha richiesto di riprendere le verifiche di SB-33r a macchina esclusiva: turno riservato da questa ripresa alla fine della matrice.
+
+Ingressi verificati: HEAD `48e1ee4`, regolamento 2.5, Set Base 1.0.6. Budget: un giro mirato completo alle misure ordinarie, un giro a 750×292 sulla base f4057ba e uno su HEAD (inclusa resolution richiesta dal prompt e aim dalla tabella); una matrice finale completa Parallel 4 Split resolution,ffa. Rossi del pool rilanciati da soli soltanto per attribuzione, secondo il metodo; nessun rilancio per ottenere un verde. Ogni giro usa cartelle TEMP, Size con BM_OUT esterno. Base esportata, senza collegamenti; jar base ricostruito dal suo pom con gli strumenti offline già presenti.
+
+### Verifiche mirate — in corso
+
+Runner attivo sul checkout 48e1ee4: sessione locale 5829, log `%TEMP%/bm-sb33r-targeted-v2.log`, evidenze `%TEMP%/bm-verify-all-2026-12-03T17-08-46-746Z-cNqMuJ/evidence`. Jar ricostruito (97618d16cadb3199), Build verde, Test 478/478, Size verde; Verify verde a 1366×768, 844×390 e 1920×1080; VerifyFfa 1366×768 verde. VerifyResolution 1366×768 ancora in corso (caso infoDuel 34 controlli, zero perdite). Nessun'altra verifica o misura avviata insieme.
+
+Primo avvio interrotto prima della build: PowerShell 5 lanciato da Node ereditava PSModulePath con moduli PowerShell 7 e non trovava Get-FileHash. Corretto soltanto PSModulePath del processo ai percorsi WindowsPowerShell; prova del comando verde, runner ripartito. Log iniziale `%TEMP%/bm-sb33r-targeted.log` e cartella `%TEMP%/bm-verify-all-2026-12-03T17-07-46-116Z-W59AKp`. Nessun file di strumento modificato.
+
+### Diagnosi visiva durante il giro mirato
+
+VerifyFfa 844×390 verde, ma la sua cattura `ffa-leave-outcome-844x390.jpg` mostra una sovrapposizione residua col bordo basso della carta avversaria quando si aggiunge una riga di abbandono. Correzione predisposta nel solo CSS del pannello: righe brevi affiancate e altezza massima 166 px con scorrimento per testi più lunghi. Da provare su build nuova **prima** di confronto 750 e matrice; nessuna modifica alla scena richiesta. Il giro mirato ancora attivo usa il dist iniziale: non viene presentato come certificazione del CSS corretto.
+
+La guardia del nuovo test rifiuti viene inoltre ristretta ai soli tre siti Java di inoltro noti: una variabile `reason` in un nuovo produttore non viene più ignorata per il solo nome. Nessun atteso esistente cambiato. Test e mutazioni da rieseguire alla fine del runner corrente, poi matrice sullo stato committato.
+
+### Rifiuti — nomi delle carte
+
+Confermato che i due motivi con searchChoice trasportano un binding, non il nome stampato. Il traduttore accetta ora il risolutore del nome; la sessione usa catalogo e allegato già disponibili, mantenendo il valore originale se è già un nome. Aggiunti test per entrambi i modelli e per l'integrazione con il catalogo, più mutazione M6 (identificatore esposto al posto del nome). Test e mutazioni attendono la fine del runner attivo: nessuna verifica concorrente. Nessun testo server o atteso esistente cambiato.
+
+### Chiusura del giro mirato iniziale
+
+13/13 verdi: Build, Test 478/478, Size, Verify alle tre misure, Ffa e Resolution a entrambe, Layout alle tre. Totale 71 min 52 s; nessun rosso geometrico o di cadenza. Due avvisi di copertura: unpayableSeen=0 in Verify 1366 e 1920; rifiuto reale già osservato nelle partite e nella misura 844, da controllare anche in matrice. Il runner dichiara correttamente il riuso della preview preesistente.
+
+La prima prova del nuovo test sui nomi falliva perché mandava il rifiuto senza una mossa in invio: Model.reject accetta solo lo stato sending. Corretto esclusivamente il setup del nuovo caso, inviando prima ciascuna mossa; attesi immutati. Test completo successivo e mutazioni eseguiti senza altri carichi (log `%TEMP%/bm-sb33r-corrections-test-v2.log`).

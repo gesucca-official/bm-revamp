@@ -36,12 +36,12 @@ const REASONS: Record<string, string> = {
 };
 
 /** Unknown wire text is diagnostic only: never put server internals in the player's message. */
-export function refusal(reason: string): string {
+export function refusal(reason: string, cardName: (binding: string) => string = binding => binding): string {
   if (Object.hasOwn(REASONS, reason)) return `Rifiutata: ${REASONS[reason]}`;
   let match = /^the card does not announce (.+)$/.exec(reason);
-  if (match) return `Rifiutata: questa carta non annuncia «${match[1]}»`;
+  if (match) return `Rifiutata: questa carta non annuncia «${cardName(match[1])}»`;
   match = /^no copy of (.+) in the deck$/.exec(reason);
-  if (match) return `Rifiutata: non hai copie di «${match[1]}» nel mazzo`;
+  if (match) return `Rifiutata: non hai copie di «${cardName(match[1])}» nel mazzo`;
   console.warn('[illegalMove] Motivo sconosciuto:', reason);
   return 'Mossa non accettata dal server';
 }
