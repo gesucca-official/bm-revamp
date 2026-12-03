@@ -1,0 +1,116 @@
+{
+ "block": "SB-33s",
+ "what": "verify-layout chips, HEAD ab834f8, prima di ogni modifica",
+ "runs": [
+  {
+   "name": "chips-1920-1",
+   "viewport": "1920x1080",
+   "exit": 0,
+   "ok": true,
+   "externalDuringAvgPct": 15,
+   "chips": [
+    {
+     "id": "status-ComPlayer_796-imm-TOXICITY",
+     "chip": "49×29",
+     "character": "171×235",
+     "label": "Immune a tossicità. Blocca il suo effetto di fine turno, non costi, variazioni o veleno.",
+     "inInspection": true
+    }
+   ]
+  },
+  {
+   "name": "chips-1920-2",
+   "viewport": "1920x1080",
+   "exit": 0,
+   "ok": true,
+   "externalDuringAvgPct": 21,
+   "chips": [
+    {
+     "id": "status-ComPlayer_5669-imm-TOXICITY",
+     "chip": "49×29",
+     "character": "171×235",
+     "label": "Immune a tossicità. Blocca il suo effetto di fine turno, non costi, variazioni o veleno.",
+     "inInspection": true
+    }
+   ]
+  },
+  {
+   "name": "chips-1920-3",
+   "viewport": "1920x1080",
+   "exit": 0,
+   "ok": true,
+   "externalDuringAvgPct": 15,
+   "chips": [
+    {
+     "id": "status-ComPlayer_1620-imm-TOXICITY",
+     "chip": "49×29",
+     "character": "171×235",
+     "label": "Immune a tossicità. Blocca il suo effetto di fine turno, non costi, variazioni o veleno.",
+     "inInspection": true
+    }
+   ]
+  },
+  {
+   "name": "chips-1920-4",
+   "viewport": "1920x1080",
+   "exit": 0,
+   "ok": true,
+   "externalDuringAvgPct": 14,
+   "chips": [
+    {
+     "id": "status-ComPlayer_9671-imm-TOXICITY",
+     "chip": "49×29",
+     "character": "171×235",
+     "label": "Immune a tossicità. Blocca il suo effetto di fine turno, non costi, variazioni o veleno.",
+     "inInspection": true
+    },
+    {
+     "id": "status-ComPlayer_8734-imm-TOXICITY",
+     "chip": "49×29",
+     "character": "171×235",
+     "label": "Immune a tossicità. Blocca il suo effetto di fine turno, non costi, variazioni o veleno.",
+     "inInspection": true
+    }
+   ]
+  },
+  {
+   "name": "chips-1920-5",
+   "viewport": "1920x1080",
+   "exit": 0,
+   "ok": true,
+   "externalDuringAvgPct": 14,
+   "chips": [
+    {
+     "id": "status-ComPlayer_9534-imm-TOXICITY",
+     "chip": "49×29",
+     "character": "171×235",
+     "label": "Immune a tossicità. Blocca il suo effetto di fine turno, non costi, variazioni o veleno.",
+     "inInspection": true
+    }
+   ]
+  },
+  {
+   "name": "chips-1920-6",
+   "viewport": "1920x1080",
+   "exit": 0,
+   "ok": true,
+   "externalDuringAvgPct": 7,
+   "chips": [
+    {
+     "id": "status-ComPlayer_7882-vu-1",
+     "chip": "49×29",
+     "character": "171×235",
+     "label": "Stato negativo: Vulnerabile ×1,5. Danni da colpo, taglio e veleno ricevuti ×1,5. Finisce alla fine del turno in cui giochi una carta «GARGANTUESCO IMPATTO SUL TU», quella trovata o un’altra, anche se parata o annullata. Scartarla non basta: se non restano copie in mano né nel mazzo, finisce un turno dopo.",
+     "inInspection": true
+    },
+    {
+     "id": "status-ComPlayer_9801-vu-2",
+     "chip": "49×29",
+     "character": "171×235",
+     "label": "Stato negativo: Vulnerabile ×1,5. Danni da colpo, taglio e veleno ricevuti ×1,5. Finisce alla fine del turno in cui giochi una carta «GARGANTUESCO IMPATTO SUL TU», quella trovata o un’altra, anche se parata o annullata. Scartarla non basta: se non restano copie in mano né nel mazzo, finisce un turno dopo.",
+     "inInspection": true
+    }
+   ]
+  }
+ ]
+}

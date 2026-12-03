@@ -1,0 +1,9 @@
+SB-33s, punto 5. Macchina: desktop E:\bm, utente gesucca. File: %TEMP%/bm-sb16g2b2-live/final-live.{json,md} del 1 dicembre 2026 (scritti da SB-30b V3 su questa macchina).
+Il percorso compare una volta per file: 1 nel JSON (intestazione.bozza), 1 nel MD (riga Bozza).
+final-live.json: qui ca131721c9bd6549c8e302bdfcd959a41b9c99903f911ba6a78f9186641e49a4 266869 B
+  con C:/Users/PEDM17/ al posto di C:/Users/gesucca/: 069817b8b7ce49d7602b979fcfa532e75b901b0d7d05bccdee7e1208c35a486c 266868 B (SB-33 sul portatile: 069817b8.../966af023...)
+  normalizzato a %TEMP%/: 3fa8fc0c185b8b7f5406c822170b2ee42daf0772bb5641669563d6e3c182c333 266840 B
+final-live.md: qui 16d3bde4c385cc3a353e1720707dce5e9367f170db1b4a6377407c0c385ecef4 26112 B
+  con C:/Users/PEDM17/ al posto di C:/Users/gesucca/: 966af0234e2d99fdc14d2d2922c925e9bc3476114f6dbdbe3ff439833e0c19be 26111 B (SB-33 sul portatile: 069817b8.../966af023...)
+  normalizzato a %TEMP%/: 46cf4c5f7c276765d28f81c4da28c713cd65f73e407ca1914dd5e1121945e0a3 26083 B
+Comando: sed 's#C:/Users/gesucca/AppData/Local/Temp/#%TEMP%/#g' <file> | sha256sum

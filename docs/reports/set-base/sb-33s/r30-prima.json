@@ -1,0 +1,40 @@
+{
+ "block": "SB-33s",
+ "what": "sb30b-hub col JIT (BM_JVM_ARGS=-Xshare:auto), HEAD ab834f8, prima di ogni modifica",
+ "runs": [
+  {
+   "name": "hub-jit-1366-1",
+   "viewport": "1366x768",
+   "jvm": "-Xshare:auto (JIT)",
+   "exit": 1,
+   "evidence": false,
+   "failure": "AssertionError [ERR_ASSERTION]: «sta pensando» captured within 10 games and 30 turns",
+   "note": "evidenza JSON non scritta: il lanciatore della sonda (fuori dal repository) si e interrotto sullo stderr di node; il messaggio d'asserzione e nel registro del lanciatore"
+  },
+  {
+   "name": "hub-jit-1366-2",
+   "viewport": "1366x768",
+   "jvm": "-Xshare:auto (JIT)",
+   "exit": 1,
+   "evidence": true,
+   "failure": "AssertionError [ERR_ASSERTION]: «sta pensando» captured within 10 games and 30 turns",
+   "checks": [
+    "quick: default NORMALE, four radios in order, one Tab stop, help line",
+    "arrows (left/right/up/down) wrap, Home/End select, Tab leaves and Shift+Tab returns on the checked radio",
+    "no level picker in 1v1 or FFA",
+    "open shares the level with quick and supports the keyboard",
+    "FACILE: keyboard radio sends one quick header level=FACILE; one move, no indicator, no level label",
+    "NORMALE: keyboard radio sends one quick header level=NORMALE; one move, no indicator, no level label",
+    "DIFFICILE: keyboard radio sends one quick header level=DIFFICILE; one move, no indicator, no level label"
+   ],
+   "maestro": [
+    {
+     "moves": 30,
+     "thinkingAppearances": 0,
+     "shownMs": []
+    }
+   ],
+   "note": null
+  }
+ ]
+}

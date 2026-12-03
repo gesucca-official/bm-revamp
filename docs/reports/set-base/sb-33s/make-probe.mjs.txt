@@ -1,0 +1,92 @@
+// SB-33s probe generator: copies client-web/tools/verify-ffa.mjs of a tree into probe-ffa.mjs with
+// measurement-only patches. No assertion, wait or timeout of the tool is changed.
+// Usage: node make-probe.mjs <tree root>
+import {readFileSync,writeFileSync} from 'node:fs';
+import {join} from 'node:path';
+const root=process.argv[2];
+let s=readFileSync(join(root,'client-web/tools/verify-ffa.mjs'),'utf8');
+const rep=(a,b)=>{const n=s.split(a).length-1;if(n!==1)throw new Error(`patch matched ${n} times: ${a.slice(0,80)}`);s=s.replace(a,()=>b);};
+
+// 1. per-page counters: every page.evaluate / waitForFunction / waitForTimeout / mouse / keyboard / touchscreen call
+rep(`const p={name,user,password,page,context,sent:[],received:[],hand:new Set()};`,
+`const p={name,user,password,page,context,sent:[],received:[],hand:new Set()};
+ p.cur=PROBE.fresh();
+ await page.addInitScript(()=>{window.__probeFrames=[];let last=0;const f=t=>{if(last)window.__probeFrames.push(t-last);last=t;requestAnimationFrame(f);};requestAnimationFrame(f);});
+ p.cdp=await context.newCDPSession(page);await p.cdp.send('Performance.enable');
+ if(process.env.PROBE_THROTTLE)await p.cdp.send('Emulation.setCPUThrottlingRate',{rate:Number(process.env.PROBE_THROTTLE)});
+ if(process.env.PROBE_SAMPLE==='1'){await p.cdp.send('HeapProfiler.enable');await p.cdp.send('HeapProfiler.startSampling',{samplingInterval:65536});}
+ const wrap=(obj,key,field)=>{const orig=obj[key].bind(obj);obj[key]=async(...a)=>{const t=performance.now();try{return await orig(...a);}finally{p.cur[field+'Ms']+=performance.now()-t;p.cur[field+'N']++;}};};
+ wrap(page,'evaluate','eval');wrap(page,'waitForFunction','wff');wrap(page,'waitForTimeout','sleep');
+ for(const k of ['click','move'])wrap(page.mouse,k,'mouse');wrap(page.keyboard,'press','key');wrap(page.touchscreen,'tap','touch');`);
+
+// 1b. arm (c): PROBE_LIGHT=1 reads the same state without `stats` (verify-ffa never reads it); everything else unchanged
+rep(` p.state=()=>page.evaluate(()=>window.__bm?.state??null);`,
+` p.state=process.env.PROBE_LIGHT==='1'?()=>page.evaluate(()=>{const s=window.__bm?.state;if(!s)return null;const {stats,...rest}=s;return rest;}):()=>page.evaluate(()=>window.__bm?.state??null);`);
+
+// 2. input-to-state time and count of inputs inside playOne (afterInput)
+rep(`  try{await action();await page.waitForFunction(`,
+`  const t0=performance.now();p.cur.inputs++;
+  try{await action();await page.waitForFunction(`);
+rep(`  finally{await page.evaluate(()=>delete window.__bmFfaInput);}`,
+`  finally{p.cur.inputToState.push(performance.now()-t0);await page.evaluate(()=>delete window.__bmFfaInput);}`);
+
+// 3. playOne: cards, targets, attempts, confirm time
+rep(` for(const card of (await p.state()).order){`,
+` {const s0=await p.state();p.cur.cards=s0.order.length;p.cur.targets=s0.hits.filter(h=>h.kind==='person'||h.kind==='item').length;p.cur.stateBytes=JSON.stringify(s0).length;p.cur.hits=s0.hits.length;p.cur.lastMoves=s0.lastMoves?.length??null;}
+ for(const card of (await p.state()).order){p.cur.cardsTried++;`);
+rep(`  const before=moves();await page.getByTestId('confirm').click();`,
+`  const before=moves();p.cur.confirmAt=Date.now();await page.getByTestId('confirm').click();`);
+
+// 4. sceneCheck node-side time
+rep(`  if(seats){const c=sceneCheck(p,s,game,seats);`,
+`  if(seats){const tsc=performance.now();const c=sceneCheck(p,s,game,seats);p.sceneMs=performance.now()-tsc;`);
+
+// 5. per-turn record around playOne
+rep(`  await playOne(p);
+  await p.wait(x=>!x||x.over||x.eliminated||x.turn!==s.turn,150000,'turn resolved');`,
+`  await PROBE.turn(p,game,s,async()=>{await playOne(p);await p.wait(x=>!x||x.over||x.eliminated||x.turn!==s.turn,150000,'turn resolved');});`);
+
+// 6. recorder and output
+rep(`const run=name=>!only||only.includes(name);`,
+`const run=name=>!only||only.includes(name);
+const PROBE={rows:[],
+ fresh:()=>({evalMs:0,evalN:0,wffMs:0,wffN:0,sleepMs:0,sleepN:0,mouseMs:0,mouseN:0,keyMs:0,keyN:0,touchMs:0,touchN:0,inputs:0,inputToState:[],cardsTried:0,cards:null,targets:null,stateBytes:null,hits:null,confirmAt:null}),
+ async metrics(p){const m=Object.fromEntries((await p.cdp.send('Performance.getMetrics')).metrics.map(x=>[x.name,x.value]));return m;},
+ async turn(p,game,s,body){
+  const viewAt=p.received.filter(f=>f.command==='MESSAGE'&&/\\/view$/.test(f.headers.destination)).map(f=>({at:f.at,v:JSON.parse(f.body)})).find(x=>x.v.gameId===game&&x.v.turn===s.turn)?.at??null;
+  const m0=await PROBE.metrics(p);await p.page.evaluate(()=>{window.__probeFrames=[];});
+  p.cur=PROBE.fresh();const t0=Date.now(),sentBefore=p.sent.length,recvBefore=p.received.length;let err=null;
+  try{await body();}catch(e){err=String(e.message??e).slice(0,200);}
+  const t1=Date.now(),c=p.cur;
+  const frames=await p.page.evaluate(()=>window.__probeFrames.slice()).catch(()=>[]);const m1=await PROBE.metrics(p).catch(()=>m0);
+  const sizes=await p.page.evaluate(()=>{const s=window.__bm?.state;if(!s)return null;const st=JSON.stringify(s.stats).length,all=JSON.stringify(s).length;const big=Object.entries(s.stats).map(([k,v])=>[k,JSON.stringify(v)?.length??0]).sort((a,b)=>b[1]-a[1]).slice(0,4);return {st,all,big};}).catch(()=>null);
+  let gc=null;if(process.env.PROBE_GC==='1'){const g0=Date.now();await p.cdp.send('HeapProfiler.collectGarbage').catch(()=>{});const mg=await PROBE.metrics(p).catch(()=>({}));gc={ms:Date.now()-g0,heapMB:Math.round((mg.JSHeapUsedSize??0)/1048576*10)/10};}
+  const moveSend=p.sent.slice(sentBefore).find(f=>f.command==='SEND'&&/\\/move$/.test(f.headers.destination));
+  const after=moveSend?p.received.slice(recvBefore).filter(f=>f.command==='MESSAGE'&&f.at>=moveSend.at):[];
+  const firstAnswer=after[0]?.at??null,resolved=after.find(f=>/\\/view$/.test(f.headers.destination)&&JSON.parse(f.body).turn!==s.turn)?.at??null;
+  const q=(a,k)=>{if(!a.length)return null;const b=[...a].sort((x,y)=>x-y);return Math.round(b[Math.min(b.length-1,Math.floor(k*b.length))]*10)/10;};
+  const last=p.views(game).at(-1);
+  PROBE.rows.push({player:p.name,turn:s.turn,wallMs:t1-t0,clockUsedMs:moveSend&&viewAt?moveSend.at-viewAt:null,sinceViewToToolStart:viewAt?t0-viewAt:null,toConfirmMs:c.confirmAt?c.confirmAt-t0:null,
+   serverFirstAnswerMs:firstAnswer&&moveSend?firstAnswer-moveSend.at:null,serverTurnResolvedMs:resolved&&moveSend?resolved-moveSend.at:null,
+   inputs:c.inputs,inputToStateP50:q(c.inputToState,.5),inputToStateP95:q(c.inputToState,.95),inputToStateSum:Math.round(c.inputToState.reduce((a,b)=>a+b,0)),
+   evalN:c.evalN,evalMs:Math.round(c.evalMs),wffN:c.wffN,wffMs:Math.round(c.wffMs),sleepN:c.sleepN,sleepMs:Math.round(c.sleepMs),mouseN:c.mouseN,mouseMs:Math.round(c.mouseMs),keyN:c.keyN,keyMs:Math.round(c.keyMs),
+   cards:c.cards,cardsTried:c.cardsTried,targets:c.targets,hits:c.hits,stateBytes:c.stateBytes,lastMoves:c.lastMoves,sceneCheckMs:p.sceneMs!=null?Math.round(p.sceneMs):null,receivedFrames:p.received.length,
+   frames:frames.length,frameP50:q(frames,.5),frameP95:q(frames,.95),frameMax:frames.length?Math.round(Math.max(...frames)):null,
+   taskMs:Math.round(((m1.TaskDuration??0)-(m0.TaskDuration??0))*1000),scriptMs:Math.round(((m1.ScriptDuration??0)-(m0.ScriptDuration??0))*1000),layoutMs:Math.round(((m1.LayoutDuration??0)-(m0.LayoutDuration??0))*1000),
+   heapMB:Math.round((m1.JSHeapUsedSize??0)/1048576*10)/10,nodes:m1.Nodes,listeners:m1.JSEventListeners,
+   statsBytes:sizes?.st??null,fullStateBytes:sizes?.all??null,statsBiggest:sizes?.big??null,gcMs:gc?.ms??null,heapAfterGcMB:gc?.heapMB??null,
+   forfeits:last?.forfeits??null,over:!!last?.over,error:err});
+  console.log('PROBE',JSON.stringify(PROBE.rows.at(-1)).slice(0,400));
+  if(process.env.PROBE_SAMPLE==='1'&&(s.turn>=6||err)&&!p.sampled){p.sampled=true;await p.cdp.send('HeapProfiler.collectGarbage');const {profile}=await p.cdp.send('HeapProfiler.getSamplingProfile');
+   const by={};const walk=(n,stack)=>{const f=n.callFrame,here=\`\${f.functionName||'(anon)'} \${(f.url||'').split('/').pop()}:\${f.lineNumber+1}:\${f.columnNumber+1}\`,st=[...stack,here].slice(-6);if(n.selfSize){const k=st.join(' < ');by[k]=(by[k]??0)+n.selfSize;}for(const c of n.children)walk(c,st);};walk(profile.head,[]);
+   const top=Object.entries(by).sort((a,b)=>b[1]-a[1]).slice(0,25).map(([k,v])=>({MB:Math.round(v/1048576*10)/10,stack:k}));
+   await writeFile(\`\${out}/heap-sample-\${p.name}-T\${s.turn}.json\`,JSON.stringify({turn:s.turn,totalMB:Math.round(Object.values(by).reduce((a,b)=>a+b,0)/1048576),top},null,1));}
+  if(err)throw new Error(err);
+ }};`);
+
+// 7. write probe rows with the evidence
+rep(` await writeFile(\`\${out}/ffa\${tag}.json\`,JSON.stringify(evidence,null,1));`,
+` evidence.probe=PROBE.rows;evidence.probeLastViews=Object.fromEntries([A,B].filter(Boolean).map(p=>{const v=p.views().at(-1);return [p.name,v?{turn:v.turn,over:v.over,forfeits:v.forfeits,winner:v.winner,outcomeReason:v.outcomeReason}:null];}));
+ await writeFile(\`\${out}/ffa\${tag}.json\`,JSON.stringify(evidence,null,1));`);
+writeFileSync(join(root,'client-web/tools/probe-ffa.mjs'),s);
+console.log('probe written',join(root,'client-web/tools/probe-ffa.mjs'));

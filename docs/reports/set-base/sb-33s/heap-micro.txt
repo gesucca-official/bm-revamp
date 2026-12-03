@@ -1,0 +1,18 @@
+Micro-prova (SB-33s): Edge headless, pagina vuota, page.evaluate ripetuto, heap JS dopo GC forzato (CDP HeapProfiler.collectGarbage).
+Risultato: {"start":1.1,"trivial":{"calls":3000,"ms":1059,"heapAfterGcMB":1.1},"big-return":{"calls":1000,"ms":97546,"heapAfterGcMB":1.1},"closure-arg":{"calls":3000,"ms":1029,"heapAfterGcMB":1.2}}
+big-return: oggetto di 3000 voci (circa 400 KB in JSON) restituito a ogni chiamata: circa 97 ms per chiamata, niente trattenuto.
+
+Script:
+// Does Playwright's page.evaluate itself leave retained heap? Blank page, no client, forced GC between steps.
+import {createRequire} from 'node:module';
+const require=createRequire('E:/bm/client-web/package.json');
+const {chromium}=require('@playwright/test');
+const browser=await chromium.launch({channel:'msedge',headless:true});
+const page=await browser.newPage();const cdp=await page.context().newCDPSession(page);await cdp.send('Performance.enable');
+const heap=async()=>{await cdp.send('HeapProfiler.collectGarbage');const m=Object.fromEntries((await cdp.send('Performance.getMetrics')).metrics.map(x=>[x.name,x.value]));return Math.round(m.JSHeapUsedSize/1048576*10)/10;};
+await page.evaluate(()=>{window.big={a:Array.from({length:3000},(_,i)=>({i,s:'x'.repeat(60),b:{x:i,y:i*2}}))};});
+const out={start:await heap()};
+for(const [name,fn,n] of [['trivial',()=>1,3000],['big-return',()=>window.big,1000],['closure-arg',(k)=>k+1,3000]]){
+ const t=Date.now();for(let i=0;i<n;i++)await page.evaluate(fn,i);out[name]={calls:n,ms:Date.now()-t,heapAfterGcMB:await heap()};}
+console.log(JSON.stringify(out));
+await browser.close();

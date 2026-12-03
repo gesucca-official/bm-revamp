@@ -1,0 +1,106 @@
+{
+ "turn": 6,
+ "totalMB": 940,
+ "top": [
+  {
+   "MB": 97.4,
+   "stack": "collectRenderablesSimple Filter-B0XMl_yL.js:1:4783 < collectRenderablesSimple Filter-B0XMl_yL.js:1:32230 < updateGpuContext GraphicsContext-DJRE2111.js:1:29623 < vt GraphicsContext-DJRE2111.js:1:26581 < (anon) GraphicsContext-DJRE2111.js:1:27609 < triangulate GraphicsContext-DJRE2111.js:1:17459"
+  },
+  {
+   "MB": 81.3,
+   "stack": "collectRenderablesSimple Filter-B0XMl_yL.js:1:32230 < addRenderable index-oq68DIcg.js:302:7255 < updateGpuContext GraphicsContext-DJRE2111.js:1:29623 < vt GraphicsContext-DJRE2111.js:1:26581 < (anon) GraphicsContext-DJRE2111.js:1:27609 < triangulate GraphicsContext-DJRE2111.js:1:17459"
+  },
+  {
+   "MB": 78.4,
+   "stack": "collectRenderablesSimple Filter-B0XMl_yL.js:1:4783 < collectRenderablesSimple Filter-B0XMl_yL.js:1:4783 < collectRenderablesSimple Filter-B0XMl_yL.js:1:32230 < updateGpuContext GraphicsContext-DJRE2111.js:1:29623 < vt GraphicsContext-DJRE2111.js:1:26581 < (anon) GraphicsContext-DJRE2111.js:1:27609"
+  },
+  {
+   "MB": 72.7,
+   "stack": "collectRenderablesSimple Filter-B0XMl_yL.js:1:4783 < collectRenderablesSimple Filter-B0XMl_yL.js:1:32230 < updateGpuContext GraphicsContext-DJRE2111.js:1:29623 < vt GraphicsContext-DJRE2111.js:1:26581 < (anon) GraphicsContext-DJRE2111.js:1:27609 < et GraphicsContext-DJRE2111.js:1:18545"
+  },
+  {
+   "MB": 60.1,
+   "stack": "collectRenderablesSimple Filter-B0XMl_yL.js:1:32230 < addRenderable index-oq68DIcg.js:302:7255 < updateGpuContext GraphicsContext-DJRE2111.js:1:29623 < vt GraphicsContext-DJRE2111.js:1:26581 < (anon) GraphicsContext-DJRE2111.js:1:27609 < et GraphicsContext-DJRE2111.js:1:18545"
+  },
+  {
+   "MB": 52,
+   "stack": "collectRenderablesSimple Filter-B0XMl_yL.js:1:32230 < updateGpuContext GraphicsContext-DJRE2111.js:1:29623 < vt GraphicsContext-DJRE2111.js:1:26581 < (anon) GraphicsContext-DJRE2111.js:1:27609 < et GraphicsContext-DJRE2111.js:1:18545 < K GraphicsContext-DJRE2111.js:1:18042"
+  },
+  {
+   "MB": 30.5,
+   "stack": "collectRenderables Filter-B0XMl_yL.js:1:4432 < collectRenderablesSimple Filter-B0XMl_yL.js:1:32230 < addRenderable index-oq68DIcg.js:302:7255 < updateGpuContext GraphicsContext-DJRE2111.js:1:29623 < vt GraphicsContext-DJRE2111.js:1:26581 < (anon) GraphicsContext-DJRE2111.js:1:27609"
+  },
+  {
+   "MB": 29.6,
+   "stack": "collectRenderablesSimple Filter-B0XMl_yL.js:1:4783 < collectRenderablesSimple Filter-B0XMl_yL.js:1:32230 < addRenderable index-oq68DIcg.js:302:7255 < updateGpuContext GraphicsContext-DJRE2111.js:1:29623 < vt GraphicsContext-DJRE2111.js:1:26581 < (anon) GraphicsContext-DJRE2111.js:1:27609"
+  },
+  {
+   "MB": 28.8,
+   "stack": "addRenderable index-oq68DIcg.js:302:7255 < updateGpuContext GraphicsContext-DJRE2111.js:1:29623 < vt GraphicsContext-DJRE2111.js:1:26581 < (anon) GraphicsContext-DJRE2111.js:1:27609 < et GraphicsContext-DJRE2111.js:1:18545 < K GraphicsContext-DJRE2111.js:1:18042"
+  },
+  {
+   "MB": 21.8,
+   "stack": "collectRenderables Filter-B0XMl_yL.js:1:4432 < collectRenderablesSimple Filter-B0XMl_yL.js:1:32230 < updateGpuContext GraphicsContext-DJRE2111.js:1:29623 < vt GraphicsContext-DJRE2111.js:1:26581 < (anon) GraphicsContext-DJRE2111.js:1:27609 < triangulate GraphicsContext-DJRE2111.js:1:17459"
+  },
+  {
+   "MB": 16,
+   "stack": "collectRenderablesSimple Filter-B0XMl_yL.js:1:4783 < collectRenderablesSimple Filter-B0XMl_yL.js:1:4783 < collectRenderablesSimple Filter-B0XMl_yL.js:1:4783 < collectRenderablesSimple Filter-B0XMl_yL.js:1:32230 < updateGpuContext GraphicsContext-DJRE2111.js:1:29623 < vt GraphicsContext-DJRE2111.js:1:26581"
+  },
+  {
+   "MB": 15.6,
+   "stack": "collectRenderablesSimple Filter-B0XMl_yL.js:1:4783 < collectRenderables Filter-B0XMl_yL.js:1:4432 < collectRenderablesSimple Filter-B0XMl_yL.js:1:32230 < updateGpuContext GraphicsContext-DJRE2111.js:1:29623 < vt GraphicsContext-DJRE2111.js:1:26581 < (anon) GraphicsContext-DJRE2111.js:1:27609"
+  },
+  {
+   "MB": 15.4,
+   "stack": "collectRenderables Filter-B0XMl_yL.js:1:4432 < collectRenderablesSimple Filter-B0XMl_yL.js:1:32230 < updateGpuContext GraphicsContext-DJRE2111.js:1:29623 < vt GraphicsContext-DJRE2111.js:1:26581 < (anon) GraphicsContext-DJRE2111.js:1:27609 < et GraphicsContext-DJRE2111.js:1:18545"
+  },
+  {
+   "MB": 13.1,
+   "stack": "collectRenderablesSimple Filter-B0XMl_yL.js:1:4783 < collectRenderablesSimple Filter-B0XMl_yL.js:1:4783 < collectRenderablesSimple Filter-B0XMl_yL.js:1:32230 < updateGpuContext GraphicsContext-DJRE2111.js:1:29623 < vt GraphicsContext-DJRE2111.js:1:26581 < circle GraphicsContext-DJRE2111.js:1:37291"
+  },
+  {
+   "MB": 11.4,
+   "stack": "(anon) index-oq68DIcg.js:10:101529 < (anon) index-oq68DIcg.js:541:31015 < draw index-oq68DIcg.js:541:46582 < back index-oq68DIcg.js:541:45525 < frame index-oq68DIcg.js:541:31849 < fill GraphicsContext-DJRE2111.js:1:54672"
+  },
+  {
+   "MB": 11.4,
+   "stack": "(anon) index-oq68DIcg.js:10:101529 < (anon) index-oq68DIcg.js:541:31015 < draw index-oq68DIcg.js:541:46582 < back index-oq68DIcg.js:541:45525 < frame index-oq68DIcg.js:541:31849 < circle GraphicsContext-DJRE2111.js:1:56725"
+  },
+  {
+   "MB": 10.5,
+   "stack": "emit RenderTargetSystem-9obqq6wg.js:1:1039 < render RenderTargetSystem-9obqq6wg.js:182:17063 < L RenderTargetSystem-9obqq6wg.js:182:10506 < execute index-oq68DIcg.js:467:24538 < _initContextRenderData GraphicsContext-DJRE2111.js:1:29990 < break GCManagedHash-DAvwKUzM.js:7:2444"
+  },
+  {
+   "MB": 7.9,
+   "stack": "(anon) index-oq68DIcg.js:541:49604 < card index-oq68DIcg.js:541:33733 < face index-oq68DIcg.js:541:32293 < frame index-oq68DIcg.js:541:31849 < wg index-oq68DIcg.js:541:24637 < circle GraphicsContext-DJRE2111.js:1:56725"
+  },
+  {
+   "MB": 7.1,
+   "stack": "collectRenderablesSimple Filter-B0XMl_yL.js:1:4783 < collectRenderablesSimple Filter-B0XMl_yL.js:1:4783 < collectRenderablesSimple Filter-B0XMl_yL.js:1:32230 < addRenderable index-oq68DIcg.js:302:7255 < updateGpuContext GraphicsContext-DJRE2111.js:1:29623 < vt GraphicsContext-DJRE2111.js:1:26581"
+  },
+  {
+   "MB": 6.1,
+   "stack": "tick index-oq68DIcg.js:541:83676 < forEach :0:0 < (anon) index-oq68DIcg.js:541:83790 < destroy Filter-B0XMl_yL.js:1:30692 < destroy index-oq68DIcg.js:302:9809 < c.removeListener CanvasPool-BZ0sA3Gt.js:1:5150"
+  },
+  {
+   "MB": 6.1,
+   "stack": "render RenderTargetSystem-9obqq6wg.js:1:2557 < emit RenderTargetSystem-9obqq6wg.js:1:1039 < render RenderTargetSystem-9obqq6wg.js:182:17063 < L RenderTargetSystem-9obqq6wg.js:182:10506 < execute index-oq68DIcg.js:467:24538 < _initContextRenderData GraphicsContext-DJRE2111.js:1:29990"
+  },
+  {
+   "MB": 6,
+   "stack": "(anon) index-oq68DIcg.js:541:31015 < draw index-oq68DIcg.js:541:46582 < back index-oq68DIcg.js:541:45525 < frame index-oq68DIcg.js:541:31849 < e index-oq68DIcg.js:302:9058 < n GraphicsContext-DJRE2111.js:1:53250"
+  },
+  {
+   "MB": 5.9,
+   "stack": "collectRenderablesSimple Filter-B0XMl_yL.js:1:4783 < collectRenderablesSimple Filter-B0XMl_yL.js:1:4783 < collectRenderablesSimple Filter-B0XMl_yL.js:1:32230 < updateGpuContext GraphicsContext-DJRE2111.js:1:29623 < vt GraphicsContext-DJRE2111.js:1:26581 < roundRect GraphicsContext-DJRE2111.js:1:38814"
+  },
+  {
+   "MB": 5.1,
+   "stack": "execute index-oq68DIcg.js:467:24538 < _initContextRenderData GraphicsContext-DJRE2111.js:1:29990 < init GraphicsContext-DJRE2111.js:1:28903 < e GCManagedHash-DAvwKUzM.js:221:423 < oe GCManagedHash-DAvwKUzM.js:7:5757 < Q CanvasPool-BZ0sA3Gt.js:23:13994"
+  },
+  {
+   "MB": 5.1,
+   "stack": "collectRenderablesWithEffects Filter-B0XMl_yL.js:1:4903 < collectRenderablesSimple Filter-B0XMl_yL.js:1:4783 < collectRenderablesSimple Filter-B0XMl_yL.js:1:4783 < collectRenderablesSimple Filter-B0XMl_yL.js:1:4783 < collectRenderablesSimple Filter-B0XMl_yL.js:1:32230 < updateGpuContext GraphicsContext-DJRE2111.js:1:29623"
+  }
+ ]
+}
