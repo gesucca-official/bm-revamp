@@ -12,6 +12,7 @@ import {createWriteStream} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join,resolve} from 'node:path';
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import {panelCaptures} from './panel-captures.mjs';
 
 const repo=resolve(import.meta.dirname,'../../../..');
@@ -23,13 +24,15 @@ const out=process.env.BM_OUT??join(tmpdir(),'bm-sb33-partite',size);
 const only=process.env.BM_ONLY?process.env.BM_ONLY.split(','):null;
 await mkdir(join(out,'screens'),{recursive:true});
 const toolchain=JSON.parse(await readFile(join(repo,'scripts/toolchain.json'),'utf8'));
-const java=join(repo,'.tools',toolchain.tools.find(t=>t.name==='java').directory,'bin/java.exe');
+const java=process.env.BM_JAVA??join(repo,'.tools',toolchain.tools.find(t=>t.name==='java').directory,'bin/java.exe');
 const data=await mkdtemp(join(tmpdir(),'bm-sb33-games-')),api='http://127.0.0.1:8080/api/rest/v1';
 if(await fetch(`${api}/sign-in/validate`,{method:'POST'}).then(()=>true,()=>false))throw new Error('port 8080 is in use');
 const log=createWriteStream(join(data,'server.log'));
 const server=spawn(java,['-jar','target/bm-server-0.0.1-SNAPSHOT.jar','--spring.profiles.active=local','--app.dev.seed-accounts=true'],{cwd:join(repo,'server'),env:{...process.env,BM_DATABASE_PATH:join(data,'bm.sqlite')},stdio:['ignore','pipe','pipe'],windowsHide:true});
 server.stdout.pipe(log);server.stderr.pipe(log);
 const evidence={date:new Date().toISOString(),size,database:data,kind:'scripted player in Edge (Playwright) through the production client against the real server; not a physical device, not a human',games:[],errors:[],console:[]};
+evidence.sourceHashes=Object.fromEntries(await Promise.all(['session.ts','refusals.ts','resolution.ts','style.css'].map(async name=>[name,createHash('sha256').update(await readFile(join(repo,'client-web/src',name))).digest('hex')])));
+evidence.jarSha256=createHash('sha256').update(await readFile(join(repo,'server/target/bm-server-0.0.1-SNAPSHOT.jar'))).digest('hex');
 const stompFrames=payload=>{let s=String(payload);if(s.startsWith('a['))s=s.slice(1);else if(!s.startsWith('['))return[];try{return JSON.parse(s).map(raw=>{const [head,...rest]=raw.split('\n\n');const lines=head.split('\n');return{at:Date.now(),command:lines[0],headers:Object.fromEntries(lines.slice(1).map(l=>[l.slice(0,l.indexOf(':')),l.slice(l.indexOf(':')+1)])),body:rest.join('\n\n').replace(/\u0000$/,'')};});}catch{return[];}};
 const accounts={A:{user:'devAlice',password:'local-alice'},B:{user:'devBob',password:'local-bob'}};
 let browser;
@@ -72,7 +75,11 @@ async function playOne(p){
  const {page}=p,esc=async()=>{await page.keyboard.press('Escape');await page.waitForTimeout(60);};
  const tap=async h=>{const c=center(h);await page.mouse.click(c.x,c.y);await page.waitForTimeout(60);if(await dialogOpen(p)){await esc();}};
  let s=await p.state();const turn=s.turn;
- for(const card of shuffle(s.order)){
+ // Until one refusal is captured, try an unaffordable card first, through the same selectable UI (O11).
+ // Afterwards keep the random play of the original script; the server still accepts or rejects every SEND.
+ const missing=c=>Object.entries(s.cards.find(x=>x.key===c.key)?.cost??{}).some(([k,v])=>(s.resources[k]??0)<v);
+ const candidates=shuffle(s.order);if(!p.refusalShot)candidates.sort((a,b)=>Number(missing(b))-Number(missing(a)));
+ for(const card of candidates){
   s=await p.state();if(s.turn!==turn||s.over||s.eliminated)return null;
   const own=s.hits.find(h=>h.id===card.key);if(!own)continue;await tap(own);
   s=await p.state();if(s.selected!==card.key)continue;
@@ -105,6 +112,7 @@ async function playToEnd(p,game,{shotTurns=[1,4]}={}){
   if(s.over)break;
   if(s.eliminated){
    g.eliminatedAt=s.turn;await p.page.locator('.outcome').waitFor({timeout:24000});g.eliminatedPanel=await p.text('.outcome');g.shots.push(await shot(p,game,'eliminated'));
+   if(p.name==='A')g.eliminatedPairs=await panelCaptures(p,`${game}-eliminated`,{repo,out,originalSize:size});
    if(await p.page.getByTestId('watch').count()){await p.page.getByTestId('watch').click();await p.wait(x=>x.over,400000,'outcome while watching');}
    break;}
   g.messages.add(s.message);
@@ -122,7 +130,7 @@ async function playToEnd(p,game,{shotTurns=[1,4]}={}){
  if(game==='qffa'&&p.name==='A'){await p.page.getByRole('button',{name:'Ultimo turno',exact:true}).click();g.report=await p.text('dialog[open]');g.shots.push(await shot(p,game,'report'));await p.page.getByRole('button',{name:'Chiudi',exact:true}).click();}
  g.messages=[...g.messages].slice(0,40);
  const views=p.views();const last=views.at(-1);
- if(last){g.outcomeReason=last.outcomeReason??null;g.characters=Object.fromEntries(Object.entries(last.players).map(([id,pl])=>[id,{character:pl.character?.name,dead:pl.character?.dead,level:pl.level??null}]));}
+ if(last){g.outcomeReason=last.outcomeReason??null;g.characters=Object.fromEntries(Object.entries(last.players).map(([id,pl])=>[id,{character:pl.character?.name,dead:pl.character?.dead,level:pl.level??null}]));g.playerEliminated=!!last.players[p.user]?.character.dead;const first=views.find(v=>v.players[p.user]?.character.dead);g.firstDeadView=first?{turn:first.turn,over:first.over}:null;}
  g.refused=p.refused??[];p.refused=[];
  g.medianWaitMs=g.waitsMs.length?[...g.waitsMs].sort((a,b)=>a-b)[Math.floor(g.waitsMs.length/2)]:null;g.maxWaitMs=g.waitsMs.length?Math.max(...g.waitsMs):null;
  return g;

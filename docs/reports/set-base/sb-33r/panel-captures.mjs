@@ -1,4 +1,5 @@
 import {join} from 'node:path';
+import {writeFile} from 'node:fs/promises';
 import assert from 'node:assert/strict';
 
 export async function panelCaptures(p,game,{repo,out,originalSize}) {
@@ -35,12 +36,13 @@ export async function panelCaptures(p,game,{repo,out,originalSize}) {
   if(height>550)assert.deepEqual(after,before,'desktop and portrait keep the original panel too');
   const covered=stage=>stage.seats.filter(s=>!s.me).flatMap(s=>[s.person,s.board,...s.items].filter(b=>overlap(stage.panel,b)>0).map(b=>({id:s.id,box:b,area:overlap(stage.panel,b)})));
   const overlaps={before:covered(before),after:covered(after)};
+  evidence.push({size,before,after,overlaps,shots:[filename('before'),filename('after')]});
+  await writeFile(join(out,`panel-${game}.json`),JSON.stringify(evidence));
   if(size==='844x390'){
    assert.deepEqual(overlaps.after,[],'outcome clear of every opponent seat block');
    for(const b of after.buttons)assert.ok(b.w>=44&&b.h>=44,`button below 44px: ${b.text}`);
    assert.ok(after.panel.x-after.panel.w/2>=0&&after.panel.x+after.panel.w/2<=width&&after.panel.y-after.panel.h/2>=0&&after.panel.y+after.panel.h/2<=height,'panel on screen');
   }
-  evidence.push({size,before,after,overlaps,shots:[filename('before'),filename('after')]});
  }
  const [width,height]=originalSize.split('x').map(Number);await p.page.setViewportSize({width,height});
  return evidence;

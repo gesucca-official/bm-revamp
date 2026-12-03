@@ -801,13 +801,14 @@ button.primary {
     max-width: calc(100vw - 24px);
     box-sizing: border-box;
     transform: translateX(-50%);
-    padding: 10px 12px;
+    padding: 8px 12px;
   }
-  .outcome h2 { font-size: 28px; }
-  .outcome p, .outcome p.why { margin: 0 0 6px; }
+  .outcome h2 { font-size: 24px; margin: 0 0 2px; }
+  .outcome p, .outcome p.why { margin: 0 0 3px; }
   .outcome p.why { font-size: 14px; }
-  .outcome div { gap: 6px; }
-  .outcome button { padding: 8px 10px; font-size: 16px; }
+  .outcome div { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px; }
+  .outcome div:has([data-testid=watch]) { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  .outcome button { padding: 8px 6px; font-size: 15px; }
 }
 
 button.info {

@@ -54,3 +54,21 @@ Il proprietario ha autorizzato a continuare SB-33r e ad attendere la stabilità 
 ### Rifiuti — diagnostica consultabile
 
 La traccia «Messaggi ricevuti» nel menu è leggibile dal giocatore: anche lì il canale illegalMove conserva adesso soltanto il testo italiano. L'originale sconosciuto va esclusivamente in console, una sola volta. Aggiunto un test della traccia, senza alterare altri attesi; `session.test.ts` **55/55**. Quinta mutazione: traccia riportata al corpo grezzo, rilevata dal nuovo test (M5). Le prime quattro mutazioni restano rilevate.
+
+### Pannello — completamento delle prove di prodotto
+
+La prima prova FFA lasciava il bordo basso di due carte avversarie sotto il pannello a 844×390 (log `%TEMP%/bm-sb33r-final-games-1366-v2.log`). Corretto **solo il pannello**: titolo 24 px, spazi ridotti, pulsanti in griglia (tre colonne all'esito, quattro con «Resta a guardare»). Non è servito cambiare la scena. La prova corretta è verde in duello, open e FFA; ogni blocco dei posti avversari è scoperto a 844×390, pulsanti almeno 44 px, pannello entro lo schermo. Scene e testata identiche nelle coppie; intero pannello identico a 1366×768 e 1920×1080; invariato l'avviso di rotazione a 375×812. Le 24 catture in `sb-33r/screens/` sono le coppie prima/dopo dei tre modi a tutte e quattro le misure.
+
+## Partite sulla build nuova
+
+[Evidenze, impronte e testi](sb-33r/games-final.json), script [partite.mjs](sb-33r/partite.mjs) e [confronto pannello](sb-33r/panel-captures.mjs). Due giochi tramite UI di produzione in Edge e server vero, database temporaneo; giocatore scritto, non persona/telefono:
+
+- **1v1, 844×390:** devAlice contro devBob, vittoria di devAlice, turno 11, entrambi all'esito.
+- **FFA, 1366×768:** umano e quattro computer; devAlice eliminata, vince Computer 4 al turno 13. Il server ha risolto gli ultimi tre turni prima della vista finale: nessun pannello intermedio di eliminazione è apparso al giocatore scritto. Il testo jump è stato catturato sia nel pannello sia in «Ultimo turno». [Rifiuto reale](sb-33r/screens/refusal-italian-A-1366x768.jpg), [esito](sb-33r/screens/qffa-after-1366x768.jpg), [testo FFA](sb-33r/screens/qffa-report-A-1366x768.jpg).
+- **Open, 1366×768:** mazzo creato nell'editor e salvato 20/2, partita persa contro il computer al turno 6; usata per le coppie del pannello.
+
+Le partite finali girano su copia esportata di 513c0e9, aggiornata con session.ts di baf3d55 e il solo CSS finale del pannello; le quattro impronte dei sorgenti coincidono con il checkout. Jar ricostruito prima delle modifiche F3. La copia e i suoi node_modules sono copie reali, nessun collegamento; preview propria su 4325. Primo accesso alla preview isolata rifiutato con 403 perché mancava BM_PORT=4325 (il solo --port non adegua l'origine del proxy): configurazione corretta prima di qualunque partita riuscita, log `%TEMP%/bm-sb33r-final-games-1366.log`.
+
+## Ancora da eseguire
+
+Test/Build/Size finali del checkout, Verify/VerifyFfa/VerifyResolution/VerifyLayout alle misure ordinarie; confronto a 750×292 (anche VerifyAim, tabella delle aree); matrice finale esclusiva `VerifyAll -Parallel 4 -Split 'resolution,ffa'`; controlli globali di regole, link e diff. **Attendono la stabilità di CA-0f F3**, come autorizzato dal proprietario. Copie di confronto già predisposte in `%TEMP%/bm-sb33r-base-f4057ba` e `%TEMP%/bm-sb33r-head-513c0e9`; non sono worktree. Il diff globale al momento vede anche i PDF altrui in lavorazione (spazi finali), non attribuibili a SB-33r. Nessuna voce aggiunta al registro: i difetti propri trovati fin qui sono stati corretti, non ci sono rossi nuovi irrisolti delle verifiche globali (non avviate).
