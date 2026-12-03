@@ -161,10 +161,6 @@ export function deform(u: number, v: number, t: number, speaking: boolean, since
 }
 
 export const SYLLABLES_PER_SECOND = 1.75;
-export function mouthOpen(t: number, writing: boolean, last: string | undefined): boolean {
-  if (!writing || (last !== undefined && /[.,;:!?…»—]/.test(last))) return false;
-  return Math.floor(t * SYLLABLES_PER_SECOND * 2) % 2 === 0;
-}
-
-export const speakerMouth = (time: number, speaker: boolean, writing: boolean, last?: string) =>
-  mouthOpen(time, speaker && writing, last);
+// DC21: punctuation has no independent pause in the approved prototype cadence.
+export const speakerMouth = (time: number, speaker: boolean, writing: boolean) =>
+  speaker && writing && Math.floor(time * SYLLABLES_PER_SECOND * 2) % 2 === 0;

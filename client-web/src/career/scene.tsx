@@ -149,7 +149,7 @@ export function CareerStage({snapshot, player, busy, exitHref, onAdvance, onSkip
   });
 
   const written = Math.floor(text.written);
-  const speech = {line: key, writing: text.writing, last: fullText[written - 1],
+  const speech = {line: key, writing: text.writing,
     words: fullText.slice(0, written).match(/\S+/g)?.length ?? 0};
   const readable = view.tipo === 'battuta' || view.tipo === 'ritento' || view.tipo === 'narrazione' || view.tipo === 'messaggio';
   const tap = () => {

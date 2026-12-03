@@ -37,16 +37,20 @@ for (const person of [piera, mara, spazienzio]) test(`the mesh of ${person.nome}
   assert.ok(Math.abs(headDegrees(2.2, true, 0) - headDegrees(2.2, true, null)) > 1);
 });
 
-test('the mouth runs only for a speaker with advancing text, and closes on punctuation', () => {
-  const states = times.map(t => speakerMouth(t, true, true, 'a'));
-  const changes = states.slice(1).filter((state, index) => state !== states[index]).length;
-  assert.ok(changes >= 6 && changes <= 8);
-  assert.equal(speakerMouth(0, false, true, 'a'), false);
-  assert.equal(speakerMouth(0, true, false, 'a'), false);
-  for (const punctuation of ['.', ',', ':', ';', '!', '?', '…', '»', '—']) {
-    assert.equal(speakerMouth(0, true, true, punctuation), false);
+test('DC21: the mouth stays in phase throughout writing and closes as soon as writing stops', () => {
+  for (const character of [piera, mara, spazienzio]) {
+    const tempo = character.tempoAnimazioni ?? 1;
+    const halfPeriod = 1000 / (3.5 * tempo);
+    for (let half = 0; half < 12; half++) {
+      const open = half % 2 === 0;
+      for (const ms of [half * halfPeriod + 0.1, (half + 1) * halfPeriod - 0.1]) {
+        const time = motionTime(ms, tempo);
+        assert.equal(speakerMouth(time, true, true), open);
+        assert.equal(speakerMouth(time, false, true), false);
+        assert.equal(speakerMouth(time, true, false), false);
+      }
+    }
   }
-  assert.equal(speakerMouth(0, true, true), true);
 });
 
 test('one cast clock scales the mouth, mesh, entrance and exit', () => {
@@ -57,7 +61,7 @@ test('one cast clock scales the mouth, mesh, entrance and exit', () => {
   assert.notDeepEqual(appearance('enter', motionTime(1000, factor)), ON_STAGE);
   assert.deepEqual(appearance('enter', motionTime(1500, factor)), ON_STAGE);
   assert.equal(appearance('leave', motionTime(1500, factor)).opacity, 0);
-  assert.notEqual(speakerMouth(motionTime(500, factor), true, true, 'a'), speakerMouth(motionTime(500, 1), true, true, 'a'));
+  assert.notEqual(speakerMouth(motionTime(500, factor), true, true), speakerMouth(motionTime(500, 1), true, true));
   const mesh = piera.animazione!.maglia!;
   assert.notDeepEqual(deform(0.5, 0.2, motionTime(1000, factor), true, null, mesh), deform(0.5, 0.2, 1, true, null, mesh));
 });

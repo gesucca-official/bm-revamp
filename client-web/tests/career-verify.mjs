@@ -19,6 +19,7 @@ const port = Number(process.env.BM_PORT ?? 4321);
 const base = `http://127.0.0.1:${port}`;
 const out = process.env.BM_OUT ?? join(tmpdir(), 'bm-career-verify');
 const measures = (process.env.BM_MEASURES ?? '1366x768,844x390,390x844').split(',').map(m => m.split('x').map(Number));
+const mouthOnly = process.env.BM_CAREER_MOUTH === '1';
 const MiB = 1024 * 1024, CEILING = 32 * MiB;
 const PANEL_VIEWS = new Set(['fine', 'scelta', 'partita', 'catena', 'sconfitta']);
 // Captures for the owner: the first line of node A (Piera alone), a cut of node A (two on stage), node B with the bike, node F at night.
@@ -210,6 +211,69 @@ async function motionChecks(browser, width, height, result, check) {
   }
 }
 
+// Compare the same uninterrupted writing windows on the base build and on G5.
+async function measureMouthCadence(browser) {
+  const page = await browser.newPage({viewport: {width: 1366, height: 768}});
+  try {
+    await page.addInitScript(() => {
+      const windows = window.__careerMouthWindows = [];
+      let active = null, previousFrame = 0;
+      const frame = now => {
+        const stage = document.querySelector('.career-stage');
+        const p = stage?.querySelector('[data-testid=career-portrait][data-writing=yes][data-mouth-ready=yes]');
+        const key = p && stage.dataset.step + ':' + p.dataset.src;
+        if (!key || !['open', 'closed'].includes(p.dataset.mouth)) active = null;
+        else if (!active || active.key !== key) {
+          active = {who: p.dataset.who, key, mouth: p.dataset.mouth, changes: []};
+          windows.push(active);
+        } else if (p.dataset.mouth !== active.mouth) {
+          active.mouth = p.dataset.mouth;
+          active.changes.push({observed: now, earliest: previousFrame});
+        }
+        previousFrame = now;
+        requestAnimationFrame(frame);
+      };
+      requestAnimationFrame(frame);
+    });
+    await openTrial(page);
+    const stage = page.locator('.career-stage');
+    for (let attempt = 0; attempt < 50; attempt++) {
+      const step = await stage.getAttribute('data-step');
+      if (await stage.getAttribute('data-view') === 'scelta') break;
+      const stepSelector = `[data-step=${JSON.stringify(step)}]`;
+      const advance = stage.and(page.locator(stepSelector));
+      const interrupted = stage.and(page.locator(`:not(${stepSelector})`));
+      await advance.locator('.career-next.waiting').or(interrupted).first().waitFor({timeout: 20000});
+      if (await advance.locator('.career-next.cut').count()) await page.waitForTimeout(750);
+      if (await advance.count() && await advance.locator('.career-next.waiting').count()) {
+        await advance.getByRole('button', {name: 'Avanti', exact: true}).click();
+        await page.waitForTimeout(60);
+      }
+    }
+    await stage.and(page.locator('[data-view=scelta]')).waitFor();
+    const windows = await page.evaluate(() => window.__careerMouthWindows);
+    const report = {};
+    for (const who of ['piera', 'mara', 'spazienzio']) {
+      const windowsWithChanges = windows.filter(window => window.who === who && window.changes.length >= 2);
+      const intervals = windowsWithChanges.flatMap(({changes}) => changes.slice(1).map((end, i) => ({
+        duration: end.observed - changes[i].observed,
+        upper: end.observed - changes[i].earliest,
+      })));
+      assert.ok(intervals.length > 0, `Manca un intervallo completo di ${who}`);
+      const duration = intervals.reduce((total, item) => total + item.duration, 0);
+      const halfPeriod = 1000 / (3.5 * (cast.personaggi[who].tempoAnimazioni ?? 1));
+      report[who] = {
+        windows: windowsWithChanges.length, intervals: intervals.length,
+        changesPerSecond: +(1000 * intervals.length / duration).toFixed(2),
+        shortestMs: +Math.min(...intervals.map(item => item.duration)).toFixed(1),
+        halfPeriodMs: +halfPeriod.toFixed(1),
+        belowHalfPeriod: intervals.filter(item => item.upper + 1 < halfPeriod).length,
+      };
+    }
+    return report;
+  } finally { await page.close(); }
+}
+
 await mkdir(out, {recursive: true});
 const preview = spawn(process.execPath, ['node_modules/vite/bin/vite.js', 'preview', '--port', String(port), '--strictPort'],
   {cwd: new URL('..', import.meta.url), env: {...process.env, BM_PORT: String(port)}, stdio: 'pipe'});
@@ -220,11 +284,22 @@ for (let i = 0; ; i++) {
   await new Promise(resolve => setTimeout(resolve, 200));
 }
 
-const browser = await chromium.launch({channel: 'msedge', headless: process.env.BM_HEADED !== '1'});
 const report = {date: new Date().toISOString(), base, measures: {}};
+let browser;
+const mouthDeadline = mouthOnly ? setTimeout(async () => {
+  console.error('Misura del ritmo interrotta dopo 5 minuti');
+  stopPreview();
+  await Promise.race([browser?.close(), new Promise(resolve => setTimeout(resolve, 2000))]).catch(() => {});
+  process.exit(1);
+}, 300_000) : null;
 let failed = false;
 try {
-  for (const [width, height] of measures) {
+  browser = await chromium.launch({channel: 'msedge', headless: process.env.BM_HEADED !== '1'});
+  if (mouthOnly) {
+    report.mouthCadence = await measureMouthCadence(browser);
+    console.log(JSON.stringify(report.mouthCadence));
+  }
+  for (const [width, height] of mouthOnly ? [] : measures) {
     const label = `${width}x${height}`;
     const page = await browser.newPage({viewport: {width, height}});
     const errors = [], warnings = [], serverRequests = [], browserNotes = [];
@@ -414,9 +489,11 @@ try {
     }
   }
 } finally {
-  await browser.close();
   stopPreview();
-  await writeFile(join(out, 'career-verify.json'), JSON.stringify(report));
-  console.log(`Rapporto: ${join(out, 'career-verify.json')}`);
+  await browser?.close();
+  if (mouthDeadline !== null) clearTimeout(mouthDeadline);
+  const file = join(out, mouthOnly ? 'mouth-cadence.json' : 'career-verify.json');
+  await writeFile(file, JSON.stringify(report));
+  console.log(`Rapporto: ${file}`);
 }
 if (failed) process.exit(1);

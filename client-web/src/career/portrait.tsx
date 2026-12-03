@@ -9,7 +9,7 @@ import {canvasSize, figureBox, type StageLayout} from './stage.ts';
 import type {TextureStore} from './textures.ts';
 
 export type Seen = {who: string; path: string; expression?: string; place: Place; scale: number; lift: number};
-export type Speech = {line: string; writing: boolean; last: string | undefined; words: number};
+export type Speech = {line: string; writing: boolean; words: number};
 type FigureProps = Seen & {store: TextureStore; cast: Cast; name: string; layout: StageLayout; time: number; reduced: boolean;
   speech?: Speech; leaving?: boolean; testid: string};
 
@@ -219,7 +219,7 @@ export function Portrait({store, cast, path, who, expression, name, layout, plac
       const text = reading.current, writing = !!text?.writing;
       const t = motionTime(now, time);
       const sinceWord = writing && word.current.at !== null ? motionTime(now - word.current.at, time) : null;
-      const drawn = mesh.current?.draw(t, writing, sinceWord, controls, speakerMouth(t, focus, writing, text?.last), now);
+      const drawn = mesh.current?.draw(t, writing, sinceWord, controls, speakerMouth(t, focus, writing), now);
       let pose: Pose | undefined;
       if (drawn) {
         const changed = lastPicture.current?.changedAt;
