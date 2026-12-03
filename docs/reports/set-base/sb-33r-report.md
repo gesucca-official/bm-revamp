@@ -57,7 +57,7 @@ La traccia «Messaggi ricevuti» nel menu è leggibile dal giocatore: anche lì 
 
 ### Pannello — completamento delle prove di prodotto
 
-La prima prova FFA lasciava il bordo basso di due carte avversarie sotto il pannello a 844×390 (log `%TEMP%/bm-sb33r-final-games-1366-v2.log`). Corretto **solo il pannello**: titolo 24 px, spazi ridotti, pulsanti in griglia (tre colonne all'esito, quattro con «Resta a guardare»). Non è servito cambiare la scena. La prova corretta è verde in duello, open e FFA; ogni blocco dei posti avversari è scoperto a 844×390, pulsanti almeno 44 px, pannello entro lo schermo. Scene e testata identiche nelle coppie; intero pannello identico a 1366×768 e 1920×1080; invariato l'avviso di rotazione a 375×812. Le 24 catture in `sb-33r/screens/` sono le coppie prima/dopo dei tre modi a tutte e quattro le misure.
+La prima prova FFA lasciava il bordo basso di due carte avversarie sotto il pannello a 844×390 (log `%TEMP%/bm-sb33r-final-games-1366-v2.log`). Corretto **solo il pannello**: titolo 24 px, spazi ridotti, pulsanti in griglia (tre colonne all'esito, quattro con «Resta a guardare»). Non è servito cambiare la scena. La prova corretta è verde in duello, open e FFA; ogni blocco dei posti avversari è scoperto a 844×390, pulsanti almeno 44 px, pannello entro lo schermo. Scene e testata identiche nelle coppie; intero pannello identico a 1366×768 e 1920×1080; invariato l'avviso di rotazione a 375×812. Le 18 catture del pannello in `sb-33r/screens/` sono le coppie prima/dopo dei tre modi a 844×390, 1366×768 e 375×812. A 1920×1080 restano le metriche identiche nei JSON; le sei catture complete restano nelle cartelle TEMP indicate dalle evidenze, per contenere il peso in git.
 
 ## Partite sulla build nuova
 
@@ -72,3 +72,5 @@ Le partite finali girano su copia esportata di 513c0e9, aggiornata con session.t
 ## Ancora da eseguire
 
 Test/Build/Size finali del checkout, Verify/VerifyFfa/VerifyResolution/VerifyLayout alle misure ordinarie; confronto a 750×292 (anche VerifyAim, tabella delle aree); matrice finale esclusiva `VerifyAll -Parallel 4 -Split 'resolution,ffa'`; controlli globali di regole, link e diff. **Attendono la stabilità di CA-0f F3**, come autorizzato dal proprietario. Copie di confronto già predisposte in `%TEMP%/bm-sb33r-base-f4057ba` e `%TEMP%/bm-sb33r-head-513c0e9`; non sono worktree. Il diff globale al momento vede anche i PDF altrui in lavorazione (spazi finali), non attribuibili a SB-33r. Nessuna voce aggiunta al registro: i difetti propri trovati fin qui sono stati corretti, non ci sono rossi nuovi irrisolti delle verifiche globali (non avviate).
+
+48 test di risoluzione e 55 di sessione verdi sul testo/codice finale. Evidenze selezionate in git sotto 3 MB; le immagini a 1920 non sono necessarie alla consegna delle catture, restano disponibili in TEMP. La preview propria della copia isolata viene chiusa; quella preesistente su 4320 resta al suo proprietario.
