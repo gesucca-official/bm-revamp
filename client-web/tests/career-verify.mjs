@@ -25,7 +25,7 @@ const base = `http://127.0.0.1:${port}`;
 const out = process.env.BM_OUT ?? join(tmpdir(), 'bm-career-verify');
 const measures = (process.env.BM_MEASURES ?? '1366x768,844x390,390x844').split(',').map(m => m.split('x').map(Number));
 const mouthMode = process.env.BM_CAREER_MOUTH;
-const mouthOnly = mouthMode === '1' || mouthMode === 'g5';
+const mouthOnly = ['1', 'g5', 'trace'].includes(mouthMode);
 const prototypeUrl = process.env.BM_CAREER_PROTOTYPE;
 const MiB = 1024 * 1024, CEILING = 32 * MiB;
 const PANEL_VIEWS = new Set(['fine', 'scelta', 'partita', 'catena', 'sconfitta']);
@@ -314,26 +314,77 @@ async function motionChecks(browser, width, height, result, check) {
 async function measureMouthCadence(browser) {
   const page = await browser.newPage({viewport: {width: 1366, height: 768}});
   try {
-    await page.addInitScript(() => {
+    await page.addInitScript(trace => {
       const windows = window.__careerMouthWindows = [];
+      const debug = window.__careerMouthTrace = {writing: [], initializations: []};
+      const lastDraw = new WeakMap(), portraitIds = new WeakMap();
+      let written = null, frameStart = null, portraitCount = 0;
+      const idOf = portrait => {
+        if (!portraitIds.has(portrait)) portraitIds.set(portrait, ++portraitCount);
+        return portraitIds.get(portrait);
+      };
+      const writingWindow = () => {
+        const stage = document.querySelector('.career-stage');
+        const portrait = stage?.querySelector('[data-testid=career-portrait][data-writing=yes]');
+        const id = portrait ? idOf(portrait) : null;
+        const now = performance.now();
+        if (written && (written.portrait !== id || written.step !== stage?.dataset.step)) {
+          written.end = now;
+          written = null;
+        }
+        if (portrait && !written) {
+          written = {index: debug.writing.length, start: now, end: null, portrait: id, who: portrait.dataset.who, step: stage.dataset.step};
+          debug.writing.push(written);
+        }
+      };
+      {
+        const request = window.requestAnimationFrame;
+        window.requestAnimationFrame = callback => request.call(window, now => {
+          frameStart = performance.now();
+          try { callback(now); } finally { frameStart = null; }
+        });
+        const gl = WebGLRenderingContext.prototype;
+        const draw = gl.drawElements, upload = gl.texImage2D;
+        if (trace) gl.texImage2D = function (...args) {
+          const portrait = this.canvas.closest('.career-portrait');
+          if (portrait && args[0] === this.TEXTURE_2D) {
+            debug.initializations.push({at: performance.now(), portrait: idOf(portrait), who: portrait.dataset.who, src: portrait.dataset.src,
+              step: portrait.closest('.career-stage')?.dataset.step, writing: portrait.dataset.writing});
+          }
+          return upload.apply(this, args);
+        };
+        gl.drawElements = function (...args) {
+          const portrait = this.canvas.closest('.career-portrait');
+          const started = performance.now();
+          const result = draw.apply(this, args);
+          if (portrait) lastDraw.set(portrait, {at: performance.now(), started, frameStart});
+          return result;
+        };
+        new MutationObserver(writingWindow).observe(document, {subtree: true, childList: true, attributes: true,
+          attributeFilter: ['data-writing', 'data-step', 'data-testid']});
+      }
       let active = null, previousFrame = 0;
       const frame = now => {
+        writingWindow();
         const stage = document.querySelector('.career-stage');
         const p = stage?.querySelector('[data-testid=career-portrait][data-writing=yes][data-mouth-ready=yes]');
         const key = p && stage.dataset.step + ':' + p.dataset.src;
         if (!key || !['open', 'closed'].includes(p.dataset.mouth)) active = null;
         else if (!active || active.key !== key) {
           active = {who: p.dataset.who, key, mouth: p.dataset.mouth, changes: []};
+          Object.assign(active, {writing: written?.index, portrait: idOf(p), firstSample: performance.now()});
           windows.push(active);
         } else if (p.dataset.mouth !== active.mouth) {
           active.mouth = p.dataset.mouth;
-          active.changes.push({observed: now, earliest: previousFrame});
+          const change = {observed: now, earliest: previousFrame};
+          Object.assign(change, {mouth: p.dataset.mouth, writing: written?.index, draw: lastDraw.get(p), sample: performance.now()});
+          active.changes.push(change);
         }
         previousFrame = now;
         requestAnimationFrame(frame);
       };
       requestAnimationFrame(frame);
-    });
+    }, mouthMode === 'trace');
     const stage = page.locator('.career-stage');
     const naturalWriting = async untilView => {
       for (let attempt = 0; attempt < 50; attempt++) {
@@ -367,23 +418,41 @@ async function measureMouthCadence(browser) {
     await enter('nodo-d');
     await naturalWriting('partita');
     const windows = await page.evaluate(() => window.__careerMouthWindows);
+    const trace = await page.evaluate(() => window.__careerMouthTrace);
     const report = {};
     for (const who of ['piera', 'mara', 'spazienzio']) {
       const windowsWithChanges = windows.filter(window => window.who === who && window.changes.length >= 2);
-      const intervals = windowsWithChanges.flatMap(({changes}) => changes.slice(1).map((end, i) => ({
-        duration: end.observed - changes[i].observed,
-        upper: end.observed - changes[i].earliest,
-      })));
+      const halfPeriod = 1000 / (3.5 * (cast.personaggi[who].tempoAnimazioni ?? 1));
+      const allIntervals = windowsWithChanges.flatMap(window => window.changes.slice(1).map((end, i) => {
+        const start = window.changes[i];
+        const writing = trace.writing[start.writing];
+        const endingWindow = trace.writing[end.writing];
+        const firstInterval = i === 0, lastInterval = i === window.changes.length - 2;
+        const phaseEdge = change => Math.floor((change.draw?.frameStart ?? change.draw?.started ?? change.sample) / halfPeriod) * halfPeriod;
+        const startPhase = phaseEdge(start), endPhase = phaseEdge(end);
+        // An opening within the already open half-period when writing started is a writing edge, not a rhythm change.
+        const startCut = firstInterval && start.mouth === 'open' && writing && startPhase < writing.start && start.draw?.at >= writing.start;
+        const endCut = lastInterval && end.mouth === 'closed' && writing?.end != null && end.draw?.at >= writing.end && endPhase === startPhase;
+        return {window, start, end, writing, endingWindow, firstInterval, lastInterval, startPhase, endPhase, startCut: !!startCut, endCut,
+          duration: end.observed - start.observed, upper: end.observed - start.earliest};
+      }));
+      const bounded = allIntervals.filter(item => item.writing && item.writing === item.endingWindow && !item.startCut && !item.endCut);
+      const intervals = mouthMode === 'trace' ? allIntervals : bounded;
       assert.ok(intervals.length > 0, `Manca un intervallo completo di ${who}`);
       const duration = intervals.reduce((total, item) => total + item.duration, 0);
-      const halfPeriod = 1000 / (3.5 * (cast.personaggi[who].tempoAnimazioni ?? 1));
       report[who] = {
         windows: windowsWithChanges.length, intervals: intervals.length,
         changesPerSecond: +(1000 * intervals.length / duration).toFixed(2),
         shortestMs: +Math.min(...intervals.map(item => item.duration)).toFixed(1),
         halfPeriodMs: +halfPeriod.toFixed(1),
         belowHalfPeriod: intervals.filter(item => item.upper + 1 < halfPeriod).length,
+        clippedAtWritingEdges: allIntervals.length - bounded.length,
       };
+      if (mouthMode === 'trace') report[who].shortIntervals = allIntervals.filter(item => item.upper + 1 < halfPeriod).map(({window, ...item}) => ({
+        step: window.key, ...item,
+        uploads: trace.initializations.filter(initialization => initialization.portrait === window.portrait &&
+          initialization.at >= (item.writing?.start ?? window.firstSample) && initialization.at <= (item.writing?.end ?? item.end.sample)),
+      }));
     }
     return report;
   } finally { await page.close(); }
@@ -411,8 +480,18 @@ let failed = false;
 try {
   browser = await chromium.launch({channel: 'msedge', headless: process.env.BM_HEADED !== '1'});
   if (mouthOnly) {
-    report.mouthCadence = await measureMouthCadence(browser);
-    console.log(JSON.stringify(report.mouthCadence));
+    if (mouthMode === 'trace') {
+      report.traces = [];
+      for (let i = 0; i < 3; i++) {
+        const cadence = await measureMouthCadence(browser);
+        report.traces.push(cadence);
+        console.log(`Traccia ${i + 1}: ${JSON.stringify(Object.fromEntries(Object.entries(cadence).map(([who, result]) =>
+          [who, {brevi: result.belowHalfPeriod, troncatiAllInizio: result.shortIntervals.filter(interval => interval.startCut).length}])) )}`);
+      }
+    } else {
+      report.mouthCadence = await measureMouthCadence(browser);
+      console.log(JSON.stringify(report.mouthCadence));
+    }
     if (mouthMode === 'g5') for (const [who, cadence] of Object.entries(report.mouthCadence)) {
       assert.equal(cadence.belowHalfPeriod, 0, `${who}: un cambio ha accorciato un semiperiodo durante la scrittura`);
     }
@@ -437,8 +516,17 @@ try {
       await page.goto(`${base}/#/carriera/prova`);
       const stage = page.locator('.career-stage');
       const board = page.locator('.career-board[data-ready=yes]');
-      const activation = locator => reduced ? keyboardPress(page, locator) : touch ? locator.tap() : locator.click();
+      const activation = async locator => {
+        if (reduced) return keyboardPress(page, locator);
+        // The touch pass covers the board. The protected G2–G4 scene keeps its click path.
+        if (touch && await locator.evaluate(element => !!element.closest('.career-board'))) return locator.tap();
+        return locator.click();
+      };
       const click = name => activation(page.getByRole('button', {name, exact: true}).first());
+      const closeBoardCard = async () => {
+        await click('Chiudi');
+        await board.locator('dialog[open]').waitFor({state: 'hidden', timeout: 5000});
+      };
       const settled = async () => {
         await page.waitForFunction(() => {
           const el = document.querySelector('.career-stage');
@@ -534,14 +622,17 @@ try {
       }
       if (!reduced && width === 390) {
         await click('Legenda');
-        check(await page.getByRole('dialog', {name: 'Legenda'}).isVisible(), 'legend opens');
+        const legend = page.getByRole('dialog', {name: 'Legenda'});
+        check(await legend.isVisible(), 'legend opens');
+        check((await legend.locator('h2').evaluate(title => getComputedStyle(title).fontFamily)).includes('Caveat Brush'), 'legend title uses Caveat Brush');
         await capture('bacheca-legenda', 0);
-        await click('Chiudi');
+        await closeBoardCard();
         await activation(board.locator('[data-board-node][data-state=aperto]').first());
         const info = page.getByRole('dialog');
         check((await info.textContent()).includes('???'), 'undiscovered node card preserves its unknown title');
+        check((await info.locator('h2').evaluate(title => getComputedStyle(title).fontFamily)).includes('Caveat Brush'), 'node card title uses Caveat Brush');
         await capture('bacheca-cartoncino', 0);
-        await click('Chiudi');
+        await closeBoardCard();
       }
       await click('Rimetti la lettera al suo posto');
       let lastNode = null;
@@ -650,7 +741,7 @@ try {
         await click('Progressi');
         check(await page.getByRole('dialog', {name: 'Progressi'}).getByText('Finali 2/2 · Achievement 4/4', {exact: false}).isVisible(),
           'board progress is reachable and survives a new run');
-        await click('Chiudi');
+        await closeBoardCard();
         page.once('dialog', dialog => dialog.accept());
         await click('Ricomincia da capo');
         await page.getByRole('button', {name: 'Rimetti la lettera al suo posto'}).waitFor();

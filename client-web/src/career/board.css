@@ -209,7 +209,11 @@
 .career-board-card button { background: var(--board-card-button); }
 .career-board.horizontal .career-board-card[data-card='legend'] { right: auto; transform: rotate(1.5deg); }
 .career-board.vertical .career-board-card[data-card='legend'] { top: max(72px, env(safe-area-inset-top)); bottom: auto; }
-.career-board-card h2 { margin: 0 0 0.4em; font-size: 1.25em; }
+.career-board-card h2 {
+  margin: 0 0 0.4em;
+  font-family: 'Caveat Brush', 'Russo One', sans-serif;
+  font-size: 1.25em;
+}
 .career-board-card ul { margin-block: 0.4em 0.8em; padding-inline-start: 1.2em; }
 .career-board-card summary { min-height: 44px; }
 

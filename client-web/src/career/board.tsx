@@ -120,7 +120,10 @@ export function CareerBoard({snapshot, busy, error, exitHref, progress, reward, 
     return () => { active = false; store.release(); };
   }, [store]);
   useLayoutEffect(() => {
-    if (card && dialog.current && !dialog.current.open) dialog.current.showModal();
+    const element = dialog.current;
+    if (!element) return;
+    if (card && !element.open) element.showModal();
+    else if (!card && element.open) element.close();
   }, [card]);
 
   const career = snapshot.package.carriera, {state} = snapshot;
@@ -136,7 +139,7 @@ export function CareerBoard({snapshot, busy, error, exitHref, progress, reward, 
     if (point.kind === 'nodo' && point.state === 'disponibile') onEnter(point.id);
     else setCard({kind: 'node', point});
   };
-  const closeCard = () => dialog.current?.close();
+  const closeCard = () => setCard(null);
   const pointName = (point: BoardPoint) => point.name ?? `${point.label} — ???`;
   const cardTitle = card?.kind === 'node' ? pointName(card.point) : card?.kind === 'legend' ? 'Legenda' : 'Progressi';
   const legendStyle = card?.kind === 'legend' && d?.legend ? {left: d.legend.x, width: Math.max(245, d.legend.w)} : undefined;
@@ -183,7 +186,10 @@ export function CareerBoard({snapshot, busy, error, exitHref, progress, reward, 
       {loadError && <p className="career-board-status problem" role="alert">Impossibile caricare le immagini o i caratteri della bacheca.</p>}
       {error && <p className="career-board-status problem" role="alert">{error}</p>}
       <dialog ref={dialog} className="career-board-card" data-card={card?.kind} style={legendStyle}
-        aria-labelledby="career-board-card-title" onClose={() => setCard(null)}>
+        aria-labelledby="career-board-card-title" onCancel={event => {
+          event.preventDefault();
+          closeCard();
+        }}>
         {card && <>
           <h2 id="career-board-card-title">{cardTitle}</h2>
           {card.kind === 'node' && <>
@@ -192,7 +198,8 @@ export function CareerBoard({snapshot, busy, error, exitHref, progress, reward, 
           </>}
           {card.kind === 'legend' && <ul>{BOARD_LEGEND.map(line => <li key={line}>{line}</li>)}</ul>}
           {card.kind === 'progress' && progress}
-          <PressButton type="button" onClick={closeCard}>Chiudi</PressButton>
+          {/* Dismiss after the native click so the touch cannot land on the board behind the dialog. */}
+          <button type="button" onClick={closeCard}>Chiudi</button>
         </>}
       </dialog>
     </div>
