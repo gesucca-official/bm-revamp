@@ -73,7 +73,7 @@ ogni altra origine passa invariata e il server continua a rifiutarla. Il server 
 
 Le partite e gli account restano in `server/data/bm.sqlite` fra un avvio e l'altro.
 
-## Carriere (CA-0g G1)
+## Carriere (CA-0g G1–G5)
 
 `./client-web/run.ps1 -Task Serve -Careers` compila e serve la variante con la scheda **Carriera** nell'hub. La «prova»
 (`#/carriera/prova`) si può aprire anche prima dell'accesso, senza server di gioco. Le partite sono simulate e i progressi restano
@@ -84,28 +84,42 @@ Per verificare la variante, usare `-Task Build -Careers`, poi `-Task Size` con `
 Dopo aver tolto `BM_CAREERS` dall'ambiente, `-Task Build` ripristina la build standard in `dist`, che `Serve` usa senza ricompilarla.
 Con l'anteprima della variante attiva, `node client-web/tests/career-browser.mjs` prova i due finali in Edge a 844×390 e 390×844.
 
-### Scena con le immagini (CA-0g G2–G4)
+### Scena con le immagini (CA-0g G2–G5)
 
 Con la variante accesa la «prova» si gioca nella scena: finestra di due righe a pagine, stacchi, al massimo due in scena, sfondi,
 sprite e Russo One. Le immagini sono derivati ridotti in `client-web/career-assets/`, **fuori da `public/`**: entrano nella build solo
 dal codice delle carriere e solo a interruttore acceso; la build normale non ne contiene nessuno. Si caricano per nodo e si
 rilasciano all'uscita.
 
-I ritratti seguono la maglia e il ritmo del prototipo. Si muove solo la bocca di chi parla mentre scorre il testo. Il cast
-regola il tempo del personaggio, con Piera a 0,3. Con movimento ridotto si vede la scena ferma di G2. Senza WebGL, o se
+I ritratti seguono la maglia e il ritmo del prototipo. Si muove solo la bocca di chi parla mentre scorre il testo: 1,75 aperture
+al secondo col tempo del cast (0,3 per Piera). La bocca si chiude alle pause, comprese fine pagina e stacchi. Con movimento ridotto
+si vede la scena ferma di G2. Senza WebGL, o se
 il contesto si perde, resta visibile il ritratto già decodificato.
 Il cambio d'espressione raccorda l'ultima posa disegnata alla nuova durante i 180 ms reali della dissolvenza (DC20).
 
+### Bacheca ferma (CA-0g G5)
+
+La mappa della «prova» è una bacheca di feltro, con puntine, cordicelle, lettere di League Gothic e post-it in Caveat Brush.
+Un nodo disponibile si apre con un tocco, un clic o Invio. Sugli altri si apre un cartoncino con ciò che si conosce.
+Tab entra nel gruppo delle tappe, le frecce passano fra tappe e finali. I pulsanti della bacheca aprono i progressi e la legenda
+e permettono di uscire o ricominciare. «Rimetti la lettera al suo posto» concede l'achievement fino all'arrivo del movimento in G6.
+
+### Verifiche delle carriere
+
 - `./client-web/run.ps1 -Task CareerAssets` rigenera derivati, font e `career-assets/inventory.json` da `tools/carriere/cast.json`,
   dai pacchetti e dalle sorgenti di `docs/design/carriere/asset/` (solo lette); con `-Quick` controlla soltanto che la cartella
-  coincida con quello che si genererebbe. L'inventario registra i ritagli delle bocche, l'allineamento al ritratto e ogni
-  ripiego a bocca ferma.
+  coincida con quello che si genererebbe. L'inventario registra i ritagli delle bocche, l'allineamento al ritratto, i ripieghi
+  a bocca ferma e i raster della bacheca ridotti alla misura disegnata.
 - `./client-web/run.ps1 -Task VerifyCareers` compila la variante e gioca la seconda traccia di conformità in Edge a 1366×768,
-  844×390 e 390×844 (`-Measures` per cambiarle), con un proprio `vite preview` su `BM_PORT` (4321), senza server di gioco. Rapporto e
-  catture in `BM_OUT`. Usa Playwright: una prova esclusiva alla volta sulla macchina. Dopo, `-Task Build` senza `BM_CAREERS`
-  ripristina la build standard.
+  844×390 e 390×844 (`-Measures` per cambiarle), anche con movimento ridotto e da tastiera, con un proprio `vite preview` su
+  `BM_PORT` (4321), senza server di gioco. Controlla stati, segreti, collegamenti e bersagli della bacheca, oltre alle verifiche
+  della scena. Rapporto e catture in `BM_OUT`. Con `BM_CAREER_MOUTH=1` misura a parte il ritmo in battuta e con `g5` verifica anche
+  che nessuno stato interno alla scrittura duri meno di un semiperiodo. Usa Playwright:
+  una prova esclusiva alla volta sulla macchina. Dopo, `-Task Build` senza `BM_CAREERS` ripristina la build standard.
 - `-Task Size` sulla build accesa riporta in `careers` il picco per schermata (tetto 32 MiB, DC11) e il peso
-  da scaricare per carriera. Il picco conta immagini decodificate, tele, texture WebGL, buffer di disegno e buffer della maglia.
+  da scaricare per carriera. La scena conta immagini decodificate, tele, texture WebGL, buffer di disegno e buffer della maglia.
+  La bacheca carica e rilascia cornice e puntine come una schermata separata. Il suo conto comprende i raster decodificati.
+  Le superfici interne dei filtri SVG restano fuori dal conteggio.
 - Font: le carriere usano i file OFL originali copiati da `prototipi/carriere/font`, con licenza e impronta nell'inventario
   (regola in [`docs/design/client-c4/assets/README.md`](../docs/design/client-c4/assets/README.md#font)). La build normale non
   distribuisce font.
@@ -116,7 +130,7 @@ Il cambio d'espressione raccorda l'ultima posa disegnata alla nuova durante i 18
 la prima scena della «prova» e il cambio d'espressione di Piera al nodo D. Alla fine ricompila la build standard in `dist`.
 Si usa da ospite con anteprima su `BM_PORT` (4322). Controlla ritratti vuoti, lampeggi, salti, veli, bocche in battuta e
 continuità durante il cambio d'espressione. Controlla bordo e zona dei ritagli consegnati a WebGL. I fotogrammi oltre 50 ms
-sono riportati a parte. La bacheca resta «non coperta» (G5–G6). Un difetto visibile o un giro non valido fa fallire il banco.
+sono riportati a parte. La bacheca è «non coperta (G6)». Un difetto visibile o un giro non valido fa fallire il banco.
 Nel nodo D il confronto di Piera include i campioni a cavallo del cambio d'immagine, entro 40 ms e con soglia del 3%.
 Il rapporto dà quanti confronti sono utili e indica «non coperto» dove mancano.
 

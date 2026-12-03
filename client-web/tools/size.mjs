@@ -45,7 +45,7 @@ function careerReport(){
  const largest=kind=>Math.max(0,...careerInventory.files.filter(f=>f.kind===kind).map(f=>f.decodedBytes));
  const perCareer={},missing=[];let peak={career:null,node:null,bytes:0};
  for(const [id,career] of Object.entries(careerInventory.careers)){
-  const own=[...new Set(Object.values(career.nodes).flat())],fonts=careerInventory.fonts.filter(f=>shipped.has(f.file));
+  const own=[...new Set([...Object.values(career.nodes).flat(),...career.board])],fonts=careerInventory.fonts.filter(f=>shipped.has(f.file));
   for(const f of own)if(!shipped.has(f))missing.push(`${id}: ${f}`);
   const screens=Object.fromEntries(Object.entries(career.nodes).map(([node,list])=>{
    // A node that shows something before setting its own background keeps the previous scene: the largest background and every sprite count too.
@@ -62,12 +62,14 @@ function careerReport(){
    const bound=modes.animated.total>modes.still.total?modes.animated:modes.still;
    return [node,{...bound,modes}];
   }));
+  const boardBytes=career.board.reduce((sum,file)=>sum+byFile.get(file).decodedBytes,0);
+  screens.bacheca={images:boardBytes,canvases:0,textures:0,drawingBuffers:0,buffers:0,contexts:0,total:boardBytes};
   for(const [node,s] of Object.entries(screens))if(s.total>peak.bytes)peak={career:id,node,bytes:s.total};
   const downloaded=careerFiles.filter(f=>own.includes(f.asset)||fonts.some(x=>x.file===f.asset));
   perCareer[id]={downloadBytes:downloaded.reduce((t,f)=>t+f.bytes,0),downloadGzip:downloaded.reduce((t,f)=>t+f.gzip,0),files:downloaded.length,screens};
  }
- return {source:'DC11 (4) del piano CA-0: asset delle carriere fuori dalla build normale e dai suoi limiti; tetto di 32 MiB di texture decodificate per schermata (un nodo della scena), peso scaricato per carriera solo riportato',
-  method:`per nodo: immagini e ritagli RGBA decodificati, massimo fra ${canvases} tele ferme e maglia WebGL (tele di riduzione a strisce, texture e ritagli, buffer di disegno RGBA e buffer della maglia); nessuna mipmap`,
+ return {source:'DC11 (4) del piano CA-0: asset delle carriere fuori dalla build normale e dai suoi limiti; tetto di 32 MiB di texture decodificate per schermata (scena o bacheca), peso scaricato per carriera solo riportato',
+  method:`per nodo: immagini e ritagli RGBA decodificati, massimo fra ${canvases} tele ferme e maglia WebGL (tele di riduzione a strisce, texture e ritagli, buffer di disegno RGBA e buffer della maglia). Bacheca: cornice e puntine RGBA, esclusi i filtri SVG interni al browser. Nessuna mipmap`,
   ceiling:CEILING,peak,margin:CEILING-peak.bytes,pass:peak.bytes<=CEILING&&missing.length===0,missing,perCareer,
   files:careerFiles.sort((a,b)=>a.file.localeCompare(b.file))};
 }

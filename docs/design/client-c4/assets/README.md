@@ -62,8 +62,8 @@ negli stili delle carriere è di sistema o dell'inventario.
 | Font | Uso | Distribuito |
 |---|---|---|
 | Russo One | scena di dialogo (G2) | con la variante carriere |
-| League Gothic | bacheca (G5) | non ancora: solo nella cartella |
-| Caveat Brush | bacheca (G5) | non ancora: solo nella cartella |
+| League Gothic | bacheca (G5) | lettere di plastica |
+| Caveat Brush | bacheca (G5) | cartoncini e post-it |
 
 Le immagini delle carriere hanno un inventario proprio, generato: `client-web/career-assets/inventory.json` (sorgente, impronte,
 misure, peso decodificato, nodi che le usano).

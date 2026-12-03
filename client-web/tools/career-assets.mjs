@@ -16,6 +16,7 @@ import {fileURLToPath} from 'node:url';
 import {careerTextures, inheritsScene, MAX_PORTRAIT_CANVASES, nodeMeshShape} from '../src/career/plan.ts';
 import {findMouthZone, mouthAlignment, MOUTH_ALIGNMENT_LIMIT, mouthCrop, mouthDifference} from '../src/career/mouth.ts';
 import {MESH_BUFFER_BYTES, UPLOAD_ROWS} from '../src/career/mesh.ts';
+import {BOARD_RASTERS} from '../src/career/board-assets.ts';
 
 const sharp = createRequire(import.meta.url)('../../client-c0/revision/node_modules/sharp');
 const client = fileURLToPath(new URL('..', import.meta.url));
@@ -28,9 +29,9 @@ const PORTRAIT_HEIGHT = 1024, BACKGROUND_HEIGHT = 1024, SPRITE_DENSITY = 2, QUAL
 const FONTS = [
   {dir: 'russoone', file: 'RussoOne-Regular.ttf', family: 'Russo One', use: 'scena di dialogo (G2): battute, nomi, pulsanti della scena',
    upstream: 'ofl/russoone/RussoOne-Regular.ttf', upstreamSha256: 'bc0abcc660bd8b7ad3000ecb2898a27c58a29a50f7ec81652fa12e75148d09df', report: 'docs/design/carriere/prototipo-fase-e.md'},
-  {dir: 'leaguegothic', file: 'LeagueGothic-Variabile.ttf', family: 'League Gothic', use: 'lettere della bacheca (G5); non ancora usato',
+  {dir: 'leaguegothic', file: 'LeagueGothic-Variabile.ttf', family: 'League Gothic', use: 'lettere della bacheca (G5)',
    upstream: 'ofl/leaguegothic/LeagueGothic[wdth].ttf', upstreamSha256: '3b0e998c9a0034222394ffecdd383e6948259ad037b95555b139a217629ce1d0', report: 'docs/design/carriere/prototipo-fase-c.md'},
-  {dir: 'caveatbrush', file: 'CaveatBrush-Regular.ttf', family: 'Caveat Brush', use: 'cartoncini e post-it della bacheca (G5); non ancora usato',
+  {dir: 'caveatbrush', file: 'CaveatBrush-Regular.ttf', family: 'Caveat Brush', use: 'cartoncini e post-it della bacheca (G5)',
    upstream: 'ofl/caveatbrush/CaveatBrush-Regular.ttf', upstreamSha256: 'e565bd7bffd895ca64f8d1cb77c816b9b38d9c010246386a07c9648592f6f282', report: 'docs/design/carriere/prototipo-fase-h.md'},
 ];
 const GOOGLE_FONTS = 'https://raw.githubusercontent.com/google/fonts/c30b221beb0c1da59d563feb91ec8656a1fa972a/';
@@ -129,10 +130,23 @@ for (const [path, {source: pathSource, portrait, zone: castZone}] of [...candida
     modifications: 'ritaglio del solo colore della bocca, allineamento sulla griglia 128×192, ellisse sfumata e maschera erosa di 2 px; WebP senza perdita'});
 }
 const hasDerived = path => produced.has(`${imageRoot}/${path}`);
+for (const {path: file, size, kind} of BOARD_RASTERS) {
+  const sourcePath = `docs/design/carriere/asset/${file}`;
+  const source = await readFile(join(repo, sourcePath));
+  const original = await sharp(source).metadata();
+  const data = await sharp(source).resize(size, size, {kernel: 'lanczos3'})
+    .webp({quality: QUALITY, alphaQuality: 100, effort: 6, smartSubsample: true}).toBuffer();
+  produced.set(file, data);
+  files.push({file, kind, source: sourcePath, sourceSha256: sha(source), sourceWidth: original.width, sourceHeight: original.height,
+    width: size, height: size, bytes: data.length, decodedBytes: size * size * 4, sha256: sha(data),
+    author: 'imagegen, cornice e puntine approvate dal proprietario (registro in docs/design/carriere/asset/bacheca/registro.md)',
+    license: 'Diritti riservati del progetto', modifications: `ridotto a ${size}×${size} alla misura disegnata, WebP qualità ${QUALITY}, alfa 100`});
+}
 for (const [id, pkg] of packages) {
   const nodes = careerTextures(pkg.carriera, cast, hasDerived);
   careers[id] = {package: `tools/carriere/pacchetti/${id}.json`, version: pkg.versione,
     inheritsScene: pkg.carriera.nodi.filter(node => inheritsScene(pkg.carriera, node.id)).map(node => node.id),
+    board: BOARD_RASTERS.map(item => item.path),
     nodes: Object.fromEntries(Object.entries(nodes).map(([node, list]) => [node, list.map(item => `${imageRoot}/${item.path}`)])),
     mesh: Object.fromEntries(pkg.carriera.nodi.map(node => [node.id, nodeMeshShape(pkg.carriera, cast, node.id, hasDerived)]))};
 }
@@ -153,7 +167,7 @@ for (const font of FONTS) {
 }
 
 const inventory = {
-  version: 2, block: 'CA-0g G4',
+  version: 3, block: 'CA-0g G5',
   rule: 'DC9 (4) e DC11 (4)-(5) del piano CA-0: asset delle carriere fuori da public/ e dalla build normale, caricati per carriera solo a interruttore acceso; derivati ridotti alla misura con cui si disegnano; font OFL nei file originali con licenza e impronta. Generato da client-web/tools/career-assets.mjs: non si scrive a mano.',
   tool: `client-web/tools/career-assets.mjs, src/career/plan.ts; sharp ${sharp.versions?.sharp ?? '?'}, libvips ${sharp.versions?.vips ?? '?'}, libwebp ${sharp.versions?.webp ?? '?'}`,
   sizes: {portraitHeight: PORTRAIT_HEIGHT, backgroundHeight: BACKGROUND_HEIGHT, spriteDensity: SPRITE_DENSITY, quality: QUALITY, portraitCanvases: MAX_PORTRAIT_CANVASES,

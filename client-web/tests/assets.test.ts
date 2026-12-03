@@ -13,7 +13,7 @@ const inventory=JSON.parse(readFileSync(`${root}../docs/design/client-c4/assets/
 // CA-0g G2: the career assets (DC9 (4), DC11 (4)) have their own inventory, written by tools/career-assets.mjs.
 type CareerFile={file:string;kind:string;source:string;sourceSha256:string;width:number;height:number;bytes:number;decodedBytes:number;sha256:string;license:string;author:string;modifications:string;portrait?:string};
 const careerInventory=JSON.parse(readFileSync(`${root}career-assets/inventory.json`,'utf8')) as {files:CareerFile[];fonts:{file:string;licenseFile:string;sha256:string;licenseSha256:string}[];
- careers:Record<string,{package:string;nodes:Record<string,string[]>;inheritsScene:string[];mesh:Record<string,{contexts:number;textures:number}>}>;
+ careers:Record<string,{package:string;nodes:Record<string,string[]>;board:string[];inheritsScene:string[];mesh:Record<string,{contexts:number;textures:number}>}>;
  sizes:{portraitCanvases:number;uploadRows:number;meshBufferBytes:number};
  mouths:Record<string,{x:number;y:number;alignment:number}|{fallback:string;alignment:number|null}>};
 const careerShas=new Set([...careerInventory.files,...careerInventory.fonts].map(e=>e.sha256));
@@ -128,7 +128,26 @@ test('DC11 (5): the career styles and scene name only the inventory fonts, the s
   for(const m of text.matchAll(/font-family:\s*([^;}]+)/g))add(m[1]);
   for(const m of text.matchAll(/fontFamily:\s*['"]([^'"]+)['"]/g))add(m[1]);}
  assert.ok(found.has('russo one'),`found ${[...found]}`);
+ assert.ok(found.has('league gothic') && found.has('caveat brush'), 'the board uses both inventoried typefaces');
  assert.deepEqual([...found].filter(n=>!allowed.has(n)),[]);
+});
+
+test('CA-0g G5: the board has its own reduced rasters and fits within the 32 MiB screen ceiling',async()=>{
+ const {BOARD_RASTERS}=await import('../src/career/board-assets.ts');
+ const files=new Map(careerInventory.files.map(file=>[file.file,file]));
+ for(const [id,career] of Object.entries(careerInventory.careers)){
+  assert.deepEqual(career.board,BOARD_RASTERS.map(raster=>raster.path),`${id}: board`);
+  assert.ok(Object.values(career.nodes).flat().every(path=>!career.board.includes(path)),`${id}: separate sets of images`);
+  let bytes=0;
+  for(const raster of BOARD_RASTERS){
+   const asset=files.get(raster.path)!;
+   assert.equal(asset.kind,raster.kind);
+   assert.deepEqual([asset.width,asset.height],[raster.size,raster.size],asset.file);
+   assert.equal(asset.source,`docs/design/carriere/asset/${raster.path}`);
+   bytes+=asset.decodedBytes;
+  }
+  assert.ok(bytes>0 && bytes<=32*1024*1024,`${id}: ${bytes} bytes of board rasters`);
+ }
 });
 
 test('CA-0g G2: every file of career-assets/ is in its inventory with the same SHA-256, from an unchanged source, and nothing is listed by hand',async()=>{

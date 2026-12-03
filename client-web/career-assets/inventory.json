@@ -1,6 +1,6 @@
 {
-  "version": 2,
-  "block": "CA-0g G4",
+  "version": 3,
+  "block": "CA-0g G5",
   "rule": "DC9 (4) e DC11 (4)-(5) del piano CA-0: asset delle carriere fuori da public/ e dalla build normale, caricati per carriera solo a interruttore acceso; derivati ridotti alla misura con cui si disegnano; font OFL nei file originali con licenza e impronta. Generato da client-web/tools/career-assets.mjs: non si scrive a mano.",
   "tool": "client-web/tools/career-assets.mjs, src/career/plan.ts; sharp 0.35.5, libvips 8.18.7, libwebp 1.6.0",
   "sizes": {
@@ -17,6 +17,15 @@
       "package": "tools/carriere/pacchetti/prova.json",
       "version": 1,
       "inheritsScene": [],
+      "board": [
+        "bacheca/cornice.webp",
+        "bacheca/puntine/tonda-rossa.webp",
+        "bacheca/puntine/cilindro.webp",
+        "bacheca/puntine/ottone.webp",
+        "bacheca/puntine/spillo.webp",
+        "bacheca/puntine/chiodino.webp",
+        "bacheca/puntine/ombrello.webp"
+      ],
       "nodes": {
         "nodo-a": [
           "tutorial/bocche/mara-illuminata.webp",
@@ -703,6 +712,118 @@
       "author": "imagegen, bocca approvata dal proprietario (registro in docs/design/carriere/asset/tutorial/registro.md)",
       "license": "Diritti riservati del progetto",
       "modifications": "ritaglio del solo colore della bocca, allineamento sulla griglia 128×192, ellisse sfumata e maschera erosa di 2 px; WebP senza perdita"
+    },
+    {
+      "file": "bacheca/cornice.webp",
+      "kind": "boardFrame",
+      "source": "docs/design/carriere/asset/bacheca/cornice.webp",
+      "sourceSha256": "fe7618891484381473061f0f49c2f584ff4299acd4948908d3c711a6c6fe4618",
+      "sourceWidth": 1254,
+      "sourceHeight": 1254,
+      "width": 256,
+      "height": 256,
+      "bytes": 7820,
+      "decodedBytes": 262144,
+      "sha256": "c91ec666cd3ab158a3157b63cbaf1302154ff021439cc1c437cdae5d6f13d740",
+      "author": "imagegen, cornice e puntine approvate dal proprietario (registro in docs/design/carriere/asset/bacheca/registro.md)",
+      "license": "Diritti riservati del progetto",
+      "modifications": "ridotto a 256×256 alla misura disegnata, WebP qualità 90, alfa 100"
+    },
+    {
+      "file": "bacheca/puntine/tonda-rossa.webp",
+      "kind": "boardPin",
+      "source": "docs/design/carriere/asset/bacheca/puntine/tonda-rossa.webp",
+      "sourceSha256": "b7dba30dda29a712ab773c2592722fae02da2789d5a040d840e2df8cb1cdfc86",
+      "sourceWidth": 1254,
+      "sourceHeight": 1254,
+      "width": 73,
+      "height": 73,
+      "bytes": 1178,
+      "decodedBytes": 21316,
+      "sha256": "064ebdb33035edab97a6fd4b6abc3baee41863701673a0d20225266b25d212d4",
+      "author": "imagegen, cornice e puntine approvate dal proprietario (registro in docs/design/carriere/asset/bacheca/registro.md)",
+      "license": "Diritti riservati del progetto",
+      "modifications": "ridotto a 73×73 alla misura disegnata, WebP qualità 90, alfa 100"
+    },
+    {
+      "file": "bacheca/puntine/cilindro.webp",
+      "kind": "boardPin",
+      "source": "docs/design/carriere/asset/bacheca/puntine/cilindro.webp",
+      "sourceSha256": "74626de0e9bd0d457ccc3de0eab88ebacd462773dbdbafe360e154fa0ff748e0",
+      "sourceWidth": 1254,
+      "sourceHeight": 1254,
+      "width": 56,
+      "height": 56,
+      "bytes": 1214,
+      "decodedBytes": 12544,
+      "sha256": "4f67483a591538b0f90e30dd49fe874b18ecb5dbd907c0b4cfa410e6de09ef7a",
+      "author": "imagegen, cornice e puntine approvate dal proprietario (registro in docs/design/carriere/asset/bacheca/registro.md)",
+      "license": "Diritti riservati del progetto",
+      "modifications": "ridotto a 56×56 alla misura disegnata, WebP qualità 90, alfa 100"
+    },
+    {
+      "file": "bacheca/puntine/ottone.webp",
+      "kind": "boardPin",
+      "source": "docs/design/carriere/asset/bacheca/puntine/ottone.webp",
+      "sourceSha256": "eb16ca4385d8bb1a899a1ff389e28652d52ec979ad7c1ff359a57524b5b2fec4",
+      "sourceWidth": 1254,
+      "sourceHeight": 1254,
+      "width": 56,
+      "height": 56,
+      "bytes": 1054,
+      "decodedBytes": 12544,
+      "sha256": "e31cd168be808898301e9b9d1d386c6b9d30b520dd94b66c8cf0b0ef9431840c",
+      "author": "imagegen, cornice e puntine approvate dal proprietario (registro in docs/design/carriere/asset/bacheca/registro.md)",
+      "license": "Diritti riservati del progetto",
+      "modifications": "ridotto a 56×56 alla misura disegnata, WebP qualità 90, alfa 100"
+    },
+    {
+      "file": "bacheca/puntine/spillo.webp",
+      "kind": "boardPin",
+      "source": "docs/design/carriere/asset/bacheca/puntine/spillo.webp",
+      "sourceSha256": "c2799c5cd251382a104a80643cce1fdaf7767173ec123bf5fdbdf2be9f347e13",
+      "sourceWidth": 1254,
+      "sourceHeight": 1254,
+      "width": 73,
+      "height": 73,
+      "bytes": 668,
+      "decodedBytes": 21316,
+      "sha256": "33a2c9deef47acd52eec0f6206ba149d5298cdfc5ff134764b874aaeeff58874",
+      "author": "imagegen, cornice e puntine approvate dal proprietario (registro in docs/design/carriere/asset/bacheca/registro.md)",
+      "license": "Diritti riservati del progetto",
+      "modifications": "ridotto a 73×73 alla misura disegnata, WebP qualità 90, alfa 100"
+    },
+    {
+      "file": "bacheca/puntine/chiodino.webp",
+      "kind": "boardPin",
+      "source": "docs/design/carriere/asset/bacheca/puntine/chiodino.webp",
+      "sourceSha256": "b135bdce859ccea00d2adfa624d8618f3f69df27a0b039b7cd222824a452a5dc",
+      "sourceWidth": 1254,
+      "sourceHeight": 1254,
+      "width": 56,
+      "height": 56,
+      "bytes": 822,
+      "decodedBytes": 12544,
+      "sha256": "7a5722be161b0a89b6418582af66579cb6f4d4b4a4e21de3447b6525a90a9d0e",
+      "author": "imagegen, cornice e puntine approvate dal proprietario (registro in docs/design/carriere/asset/bacheca/registro.md)",
+      "license": "Diritti riservati del progetto",
+      "modifications": "ridotto a 56×56 alla misura disegnata, WebP qualità 90, alfa 100"
+    },
+    {
+      "file": "bacheca/puntine/ombrello.webp",
+      "kind": "boardPin",
+      "source": "docs/design/carriere/asset/bacheca/puntine/ombrello.webp",
+      "sourceSha256": "4ef7bfec264b2d1c390d8299723e8cd21db1d79c0732f875dbe6953efec7c615",
+      "sourceWidth": 1254,
+      "sourceHeight": 1254,
+      "width": 56,
+      "height": 56,
+      "bytes": 844,
+      "decodedBytes": 12544,
+      "sha256": "0627dd953d9e05fad32ace947124c9d53f7f72ebfcf4452a17d968f871d316a6",
+      "author": "imagegen, cornice e puntine approvate dal proprietario (registro in docs/design/carriere/asset/bacheca/registro.md)",
+      "license": "Diritti riservati del progetto",
+      "modifications": "ridotto a 56×56 alla misura disegnata, WebP qualità 90, alfa 100"
     }
   ],
   "fonts": [
@@ -736,7 +857,7 @@
       "bytes": 65972,
       "sha256": "3b0e998c9a0034222394ffecdd383e6948259ad037b95555b139a217629ce1d0",
       "modifications": "nessuna: file originale, senza sottoinsiemi (nomi riservati OFL)",
-      "use": "lettere della bacheca (G5); non ancora usato"
+      "use": "lettere della bacheca (G5)"
     },
     {
       "file": "font/caveatbrush/CaveatBrush-Regular.ttf",
@@ -752,7 +873,7 @@
       "bytes": 295568,
       "sha256": "e565bd7bffd895ca64f8d1cb77c816b9b38d9c010246386a07c9648592f6f282",
       "modifications": "nessuna: file originale, senza sottoinsiemi (nomi riservati OFL)",
-      "use": "cartoncini e post-it della bacheca (G5); non ancora usato"
+      "use": "cartoncini e post-it della bacheca (G5)"
     }
   ],
   "mouths": {

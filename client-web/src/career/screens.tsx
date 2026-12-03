@@ -1,7 +1,7 @@
 import React, {useEffect, useMemo, useRef, useState} from 'react';
 import {conNome, finali, indizio} from '../../../tools/carriere/src/gioco/motore.ts';
-import {statiMappa} from '../../../tools/carriere/src/gioco/mappa.ts';
 import {PressButton} from '../ui.tsx';
+import {CareerBoard} from './board.tsx';
 import {careerHash, careerHubHash} from './route.ts';
 import {CareerStage} from './scene.tsx';
 import {localCareerSource, type CareerAction, type CareerSnapshot, type CareerSource} from './source.ts';
@@ -69,20 +69,6 @@ function Encounter({snapshot, send, name}: {snapshot: CareerSnapshot; send: Send
   </article>;
 }
 
-function MapPanel({snapshot, send}: {snapshot: CareerSnapshot; send: Send}) {
-  const {state} = snapshot;
-  const career = snapshot.package.carriera;
-  const map = statiMappa(career, state);
-  const next = career.nodi.filter(node => map[node.id].stato === 'disponibile');
-  return <>
-    <h2>Prossima tappa</h2>
-    <div className="career-actions">{next.map(node => <PressButton className="primary" key={node.id}
-      onClick={() => send({type: 'enter', id: node.id})}>{node.titolo}</PressButton>)}</div>
-    {career.id === 'prova' && !state.account.achievement.includes(boardReward.id) &&
-      <PressButton onClick={() => send({type: 'achievement', id: boardReward.id})}>Rimetti la lettera al suo posto</PressButton>}
-  </>;
-}
-
 /** The views that show a panel over the scene; the lines, the narration and the messages show only the scene and its window. */
 const PANEL_VIEWS = new Set(['fine', 'scelta', 'partita', 'catena', 'sconfitta']);
 
@@ -118,13 +104,13 @@ function Panel({snapshot, send, player}: {snapshot: CareerSnapshot; send: Send; 
   }
 }
 
-function Progress({snapshot}: {snapshot: CareerSnapshot}) {
+function Progress({snapshot, expanded}: {snapshot: CareerSnapshot; expanded?: boolean}) {
   const {account} = snapshot.state;
   const career = snapshot.package.carriera;
   const endings = finali(career);
   const knownEndings = endings.filter(ending => account.finali.includes(ending.id));
   const earnedBoardReward = account.achievement.includes(boardReward.id);
-  return <details className="career-progress">
+  return <details className="career-progress" open={expanded}>
     <summary>Progressi · Finali {knownEndings.length}/{endings.length} · Achievement {account.achievement.length}/{career.achievement.length + Number(career.id === 'prova')}</summary>
     {knownEndings.length > 0 && <><h2>Finali raggiunti</h2><ul>{knownEndings.map(ending => <li key={ending.id}>{ending.titolo}</li>)}</ul></>}
     <h2>Achievement</h2>
@@ -179,22 +165,20 @@ export function CareerScreen({id, player, signedIn, source}: {
       </CareerStage>
     </main>;
   }
+  if (snapshot) return <CareerBoard snapshot={snapshot} busy={busy} error={error} exitHref={exitHref} progress={<Progress snapshot={snapshot} expanded/>}
+    reward={snapshot.package.carriera.id === 'prova' && !snapshot.state.account.achievement.includes(boardReward.id)
+      ? () => send({type: 'achievement', id: boardReward.id}) : undefined}
+    onEnter={id => send({type: 'enter', id})} onRestart={() => {
+      if (window.confirm('Cancellare tutti i progressi di questa carriera?')) send({type: 'restart'});
+    }}/>;
   return <main className="career-screen" aria-label="Carriera">
     <div className="career-content">
       <header className="career-header">
-        <h1>{snapshot?.package.carriera.titolo ?? 'Carriera'}</h1>
+        <h1>Carriera</h1>
         <a href={exitHref}>Esci</a>
       </header>
       {error && <p className="problem" role="alert">{error}</p>}
-      {snapshot ? <>
-        <fieldset className="career-scene" aria-label="Scena" disabled={busy}>
-          <MapPanel snapshot={snapshot} send={send}/>
-        </fieldset>
-        <Progress snapshot={snapshot}/>
-        <PressButton disabled={busy} onClick={() => {
-          if (window.confirm('Cancellare tutti i progressi di questa carriera?')) send({type: 'restart'});
-        }}>Ricomincia da capo</PressButton>
-      </> : !error && <p role="status">Caricamento della carriera…</p>}
+      {!error && <p role="status">Caricamento della carriera…</p>}
     </div>
   </main>;
 }

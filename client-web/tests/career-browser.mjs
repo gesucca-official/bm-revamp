@@ -25,10 +25,18 @@ try {
       await page.goto(`${base}/${hash}`);
       const screen = page.getByRole('main', {name: 'Carriera'});
       const scene = screen.getByRole('group', {name: 'Scena'});
-      const button = name => scene.getByRole('button', {name, exact: true});
+      const board = screen.locator('.career-board[data-ready=yes]');
+      const button = name => screen.getByRole('button', {name, exact: true});
+      const checkBoardProgress = async (label) => {
+        await button('Progressi').click();
+        const progress = screen.getByRole('dialog', {name: 'Progressi'});
+        await expect(progress.getByText(label, {exact: false})).toBeVisible();
+        await progress.getByRole('button', {name: 'Chiudi'}).click();
+      };
       await expect(screen.getByRole('heading', {name: title})).toBeVisible();
+      await expect(board).toBeVisible();
       await button('Rimetti la lettera al suo posto').click();
-      await expect(screen.getByText('Achievement 1/4', {exact: false})).toBeVisible();
+      await checkBoardProgress('Achievement 1/4');
 
       // The second G0 trace visits both endings and all eight nodes in two runs.
       for (const [index, move] of traces.casi[1].mosse.entries()) {
@@ -74,11 +82,11 @@ try {
       await expect(screen.getByText('Finali 2/2 · Achievement 4/4', {exact: false})).toBeVisible();
       // G2: «Ricomincia da capo» is on the map page; a new run goes back to it and keeps endings and achievements.
       await button('Nuovo giro').click();
-      await expect(screen.getByText('Finali 2/2 · Achievement 4/4', {exact: false})).toBeVisible();
+      await checkBoardProgress('Finali 2/2 · Achievement 4/4');
       page.once('dialog', dialog => dialog.accept());
       await screen.getByRole('button', {name: 'Ricomincia da capo'}).click();
       await expect(button(start)).toBeVisible();
-      await expect(screen.getByText('Finali 0/2 · Achievement 0/4', {exact: false})).toBeVisible();
+      await checkBoardProgress('Finali 0/2 · Achievement 0/4');
       await screen.getByRole('link', {name: 'Esci', exact: true}).click();
       await expect(page.getByTestId('home')).toBeVisible();
       assert.deepEqual(errors, []);

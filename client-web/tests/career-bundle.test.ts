@@ -20,13 +20,14 @@ test('production dist only contains career code, styles and assets with the swit
     assert.ok(sources.length > 0, 'production chunks provide a source inventory');
     assert.equal(sources.some(source => /\/tools\/carriere\/src\/converti\.ts$/.test(source)), false);
     assert.equal(sources.some(source => /\/src\/career\/source\.ts$/.test(source)), active);
+    assert.equal(sources.some(source => /\/src\/career\/board\.tsx$/.test(source)), active);
     assert.equal(sources.some(source => /\/tools\/carriere\/src\/gioco\/motore\.ts$/.test(source)), active);
     assert.equal(names.some(name => /^career-.+\.css$/.test(name)), active);
     const scripts = await Promise.all(names.filter(name => name.endsWith('.js')).map(name => readFile(join(assets, name), 'utf8')));
     assert.equal(scripts.some(script => script.includes('Modificatori non applicati fino a CA-0f.')), active);
     assert.equal(scripts.some(script => script.includes('prototipi/carriere/storie/prova.md')), active);
-    // CA-0g G2 (DC9 (4), DC11 (4)): the career assets reach dist only with the switch on, and then exactly the trial images and the font
-    // its styles use (Russo One); League Gothic and Caveat Brush wait for the board (G5). Recognised by SHA-256 against their inventory.
+    // DC9 (4), DC11 (4)-(5): only the enabled build ships the trial images, board and three original fonts.
+    // Recognised by SHA-256 against their inventory.
     const inventory = JSON.parse(await readFile(fileURLToPath(new URL('../career-assets/inventory.json', import.meta.url)), 'utf8'));
     const known = new Map<string, string>([...inventory.files, ...inventory.fonts].map((entry: {sha256: string; file: string}) => [entry.sha256, entry.file]));
     const shipped: string[] = [];
@@ -35,7 +36,8 @@ test('production dist only contains career code, styles and assets with the swit
       if (known.has(hash)) shipped.push(known.get(hash)!);
     }
     const trial = [...new Set(Object.values(inventory.careers.prova.nodes as Record<string, string[]>).flat())];
-    assert.deepEqual(shipped.sort(), active ? [...trial, 'font/russoone/RussoOne-Regular.ttf'].sort() : []);
+    const fonts = ['font/russoone/RussoOne-Regular.ttf', 'font/leaguegothic/LeagueGothic-Variabile.ttf', 'font/caveatbrush/CaveatBrush-Regular.ttf'];
+    assert.deepEqual(shipped.sort(), active ? [...trial, ...inventory.careers.prova.board, ...fonts].sort() : []);
     assert.equal(names.some(name => /\.(ttf|otf|woff2?|eot)$/i.test(name)), active, 'a font file only with the switch on');
   } finally {
     await rm(dist, {recursive: true, force: true});

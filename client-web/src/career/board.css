@@ -1,0 +1,222 @@
+@font-face {
+  font-family: 'League Gothic';
+  src: url('../../career-assets/font/leaguegothic/LeagueGothic-Variabile.ttf') format('truetype');
+  font-stretch: 75% 100%;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Caveat Brush';
+  src: url('../../career-assets/font/caveatbrush/CaveatBrush-Regular.ttf') format('truetype');
+  font-display: swap;
+}
+
+.career-screen.with-board {
+  --board-felt: #211d1a;
+  --board-felt-grain: color(srgb-linear .86 .8 .7);
+  --board-felt-patches: color(srgb-linear .62 .55 .45);
+  --board-frame-shadow: rgb(0 0 0 / .7);
+  --board-groove-shadow: rgb(0 0 0 / .22);
+  --board-groove: #0a0807;
+  --board-groove-light: rgb(255 236 210 / .075);
+  --board-worn-light: #7a6b5c;
+  --board-worn-middle: #5f5347;
+  --board-worn-edge: #4a4038;
+  --board-wine: #7a2232;
+  --board-coffee: #b38a5c;
+  --board-fingerprint: rgb(255 236 205 / .08);
+
+  --board-letter-ivory: #f6f3ea;
+  --board-letter-chalk: #f2efe4;
+  --board-letter-eggshell: #ece2c4;
+  --board-letter-parchment: #e6d9b2;
+  --board-letter-cream: #efe6cc;
+  --board-letter-wheat: #e2d2a4;
+  --board-letter-amber: #d9c48e;
+  --board-letter-ochre: #d2b97c;
+  --board-letter-sand: #ddca98;
+  --board-letter-tan: #c9ad6c;
+  --board-diffuse-light: #fff;
+  --board-specular-light: #fffaf0;
+  --board-highlighter: rgb(222 255 64 / .42);
+
+  --board-pin-shadow: rgb(0 0 0 / .55);
+  /* The prototype multiplies linear image luminance by the palette's channel fractions. */
+  --board-pin-blue: color(srgb-linear .184314 .435294 .709804);
+  --board-pin-green: color(srgb-linear .180392 .545098 .341176);
+  --board-pin-yellow: color(srgb-linear .878431 .701961 .125490);
+  --board-pin-white: color(srgb-linear .949020 .937255 .901961);
+  --board-pin-purple: color(srgb-linear .478431 .247059 .627451);
+  --board-pin-orange: color(srgb-linear .850980 .474510 .168627);
+  --board-pin-charcoal: color(srgb-linear .227451 .227451 .227451);
+  --board-twine: #cdb88c;
+  --board-twine-edge: #85785b;
+  --board-twine-defeat: #b4493b;
+  --board-twine-defeat-edge: #752f26;
+  --board-twine-shadow: rgb(0 0 0 / .5);
+
+  --board-paper-light: #fbe98a;
+  --board-paper-middle: #f2d65f;
+  --board-paper-edge: #e3c34c;
+  --board-note-shadow: rgb(0 0 0 / .45);
+  --board-note-fold: rgb(0 0 0 / .12);
+  --board-card-paper: #efe8d6;
+  --board-card-ink: #233a8f;
+  --board-card-button: #fff8e2;
+
+  position: fixed;
+  inset: 0;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--board-felt);
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+.career-board {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  isolation: isolate;
+  color: var(--board-letter-ivory);
+}
+
+.career-board-heading {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  margin: 0;
+}
+
+.career-board-art,
+.career-board-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.career-board-frame {
+  border-style: solid;
+  z-index: 1;
+}
+
+.career-board-letters {
+  font-family: 'League Gothic', 'Arial Narrow', sans-serif;
+  letter-spacing: .06em;
+}
+
+.career-board-ink {
+  font-family: 'Caveat Brush', 'Russo One', sans-serif;
+  fill: var(--board-card-ink);
+}
+
+.career-board-ink.closed { fill: #8a8a86; }
+
+.career-board-legend-ink {
+  font-family: 'Russo One', sans-serif;
+  fill: var(--board-card-ink);
+  stroke: var(--board-card-paper);
+  stroke-width: .03em;
+}
+
+.career-board-node {
+  position: absolute;
+  z-index: 2;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  border-radius: 6px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.career-board-node:hover,
+.career-board-node:active { background: transparent; }
+
+.career-board button:focus-visible,
+.career-board a:focus-visible,
+.career-board summary:focus-visible {
+  outline: 2px solid #fff3ac;
+  outline-offset: -2px;
+}
+
+.career-board-tools,
+.career-board-letter {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+}
+
+.career-board.vertical .career-board-tools {
+  top: 14px;
+  bottom: auto;
+}
+
+.career-board-tools a,
+.career-board-tools button,
+.career-board-letter button,
+.career-board-card button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 3px 9px;
+  border: 1px solid #65553c;
+  border-radius: 3px;
+  background: var(--board-card-paper);
+  color: var(--board-card-ink);
+  font-family: 'Russo One', sans-serif;
+  font-size: 13px;
+  line-height: 1.15;
+  text-align: center;
+  text-decoration: none;
+  touch-action: manipulation;
+}
+
+.career-board-card {
+  position: fixed;
+  inset: auto 0 max(80px, env(safe-area-inset-bottom));
+  margin: 0 auto;
+  transform: rotate(-1deg);
+  box-sizing: border-box;
+  max-width: min(calc(100% - 32px), 520px);
+  max-height: calc(100dvh - 100px);
+  padding: 14px 18px;
+  border: 0;
+  box-shadow: 3px 6px 14px rgb(0 0 0 / .6);
+  background: var(--board-card-paper);
+  color: var(--board-card-ink);
+  font-family: 'Caveat Brush', 'Russo One', sans-serif;
+  font-size: 21px;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.career-board-card::backdrop { background: transparent; }
+.career-board-card button { background: var(--board-card-button); }
+.career-board.horizontal .career-board-card[data-card='legend'] { right: auto; transform: rotate(1.5deg); }
+.career-board.vertical .career-board-card[data-card='legend'] { top: max(72px, env(safe-area-inset-top)); bottom: auto; }
+.career-board-card h2 { margin: 0 0 0.4em; font-size: 1.25em; }
+.career-board-card ul { margin-block: 0.4em 0.8em; padding-inline-start: 1.2em; }
+.career-board-card summary { min-height: 44px; }
+
+.career-board-status {
+  position: absolute;
+  z-index: 4;
+  inset: 50% 16px auto;
+  margin: 0;
+  text-align: center;
+}

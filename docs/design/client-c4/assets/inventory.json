@@ -282,7 +282,7 @@
         "modifications": "nessuna: file originale, senza sottoinsiemi (nomi riservati OFL)",
         "sha256": "3b0e998c9a0034222394ffecdd383e6948259ad037b95555b139a217629ce1d0",
         "bytes": 65972,
-        "use": "lettere della bacheca (G5); non ancora usato",
+        "use": "lettere della bacheca (G5)",
         "distributedIn": "build con l'interruttore delle carriere acceso, solo se il CSS delle carriere lo usa"
       },
       {
@@ -298,7 +298,7 @@
         "modifications": "nessuna: file originale, senza sottoinsiemi (nomi riservati OFL)",
         "sha256": "e565bd7bffd895ca64f8d1cb77c816b9b38d9c010246386a07c9648592f6f282",
         "bytes": 295568,
-        "use": "cartoncini e post-it della bacheca (G5); non ancora usato",
+        "use": "cartoncini e post-it della bacheca (G5)",
         "distributedIn": "build con l'interruttore delle carriere acceso, solo se il CSS delle carriere lo usa"
       }
     ]

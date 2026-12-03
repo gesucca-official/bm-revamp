@@ -7,10 +7,11 @@ import {mouths} from '../../career-assets/inventory.json';
 
 const urls = import.meta.glob('../../career-assets/tutorial/**/*.webp', {eager: true, query: '?url', import: 'default'}) as Record<string, string>;
 const PREFIX = '../../career-assets/tutorial/';
+const boardUrls = import.meta.glob('../../career-assets/bacheca/**/*.webp', {eager: true, query: '?url&no-inline', import: 'default'}) as Record<string, string>;
 
 /** The URL of an image, by its path relative to the cast asset root («ritratti/mara-neutra.webp»). */
 export function assetUrl(path: string): string {
-  const url = urls[PREFIX + path];
+  const url = urls[PREFIX + path] ?? boardUrls[`../../career-assets/${path}`];
   if (!url) throw new Error(`Immagine delle carriere mancante: ${path}`);
   return url;
 }

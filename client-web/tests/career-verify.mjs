@@ -7,19 +7,26 @@
 import {chromium} from '@playwright/test';
 import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
+import {createRequire} from 'node:module';
 import {mkdir, readFile, writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
+import {archi, caselle, statiMappa} from '../../tools/carriere/src/gioco/mappa.ts';
 
 const load = async path => JSON.parse(await readFile(new URL(path, import.meta.url), 'utf8'));
 const traces = await load('../../tools/carriere/tracce/prova.json');
 const trial = (await load('../../tools/carriere/pacchetti/prova.json')).carriera;
 const cast = await load('../../tools/carriere/cast.json');
+const inventory = await load('../career-assets/inventory.json');
+const boardImages = new Set(inventory.careers.prova.board ?? []);
+const boardBytes = inventory.files.filter(file => boardImages.has(file.file)).reduce((sum, file) => sum + file.decodedBytes, 0);
 const port = Number(process.env.BM_PORT ?? 4321);
 const base = `http://127.0.0.1:${port}`;
 const out = process.env.BM_OUT ?? join(tmpdir(), 'bm-career-verify');
 const measures = (process.env.BM_MEASURES ?? '1366x768,844x390,390x844').split(',').map(m => m.split('x').map(Number));
-const mouthOnly = process.env.BM_CAREER_MOUTH === '1';
+const mouthMode = process.env.BM_CAREER_MOUTH;
+const mouthOnly = mouthMode === '1' || mouthMode === 'g5';
+const prototypeUrl = process.env.BM_CAREER_PROTOTYPE;
 const MiB = 1024 * 1024, CEILING = 32 * MiB;
 const PANEL_VIEWS = new Set(['fine', 'scelta', 'partita', 'catena', 'sconfitta']);
 // Captures for the owner: the first line of node A (Piera alone), a cut of node A (two on stage), node B with the bike, node F at night.
@@ -32,6 +39,98 @@ async function openTrial(page) {
   await page.goto(`${base}/#/carriera/prova`);
   await page.getByRole('button', {name: trial.nodi[0].titolo, exact: true}).first().click();
   await page.locator('.career-stage[data-ready=yes]').waitFor();
+}
+
+async function keyboardPress(page, locator) {
+  await locator.waitFor();
+  for (let attempt = 0; attempt < 30; attempt++) {
+    if (await locator.evaluate(element => element === document.activeElement)) {
+      assert.equal(await locator.evaluate(element => element.matches(':focus-visible')), true, 'keyboard focus is visible');
+      await page.keyboard.press('Enter');
+      return;
+    }
+    const inBoardGroup = await page.evaluate(() => document.activeElement?.hasAttribute('data-board-node'));
+    const targetInBoard = await locator.getAttribute('data-board-node');
+    await page.keyboard.press(inBoardGroup && targetInBoard ? 'ArrowRight' : 'Tab');
+  }
+  throw new Error(`Tastiera: bersaglio irraggiungibile ${locator}`);
+}
+
+async function verifyBoard(page, state, check, tag) {
+  const expected = statiMappa(trial, state);
+  const visible = Object.fromEntries(Object.entries(expected).filter(([, point]) => point.stato !== 'nascosto').map(([id, point]) => [id, point.stato]));
+  const arcs = archi(trial).filter(link => link.da in visible && link.a in visible && !trial.nodi.find(node => node.id === link.da)?.tasca);
+  const current = await page.locator('.career-board[data-ready=yes]').evaluate(board => {
+    const attrs = (selector, property) => [...board.querySelectorAll(selector)].map(element => element.getAttribute(property));
+    const states = (attribute) => Object.fromEntries([...board.querySelectorAll(`[${attribute}]`)]
+      .map(element => [element.getAttribute(attribute), element.getAttribute('data-state')]));
+    const buttons = [...board.querySelectorAll('[data-board-node]')].map(element => {
+      const {x, y, width, height} = element.getBoundingClientRect();
+      return {id: element.dataset.boardNode, name: element.getAttribute('aria-label'), x, y, width, height,
+        hit: document.elementFromPoint(x + width / 2, y + height / 2) === element};
+    });
+    return {buttons, states: states('data-board-node'), drawings: states('data-board-drawing'),
+      pins: attrs('[data-board-pin]', 'data-board-pin'), links: attrs('[data-board-string]', 'data-board-string'), text: board.textContent,
+      markup: board.innerHTML,
+      scroll: document.documentElement.scrollWidth > innerWidth,
+      fonts: [...document.fonts].filter(font => font.status === 'loaded').map(font => font.family.replaceAll('"', ''))};
+  });
+  assert.deepEqual(current.states, visible, `${tag}: button states`);
+  assert.deepEqual(current.drawings, visible, `${tag}: drawing states`);
+  assert.deepEqual(current.pins.sort(), Object.keys(visible).sort(), `${tag}: pin per visible node`);
+  assert.deepEqual(current.links.sort(), arcs.map(arc => `${arc.da}>${arc.a}`).sort(), `${tag}: strings follow the arcs`);
+  for (const square of caselle(trial)) {
+    const point = expected[square.id];
+    const target = current.buttons.find(button => button.id === square.id);
+    if (point.stato === 'nascosto') {
+      check(!target && !current.text.toUpperCase().includes(square.titolo.toUpperCase()) &&
+        !current.markup.includes(`"${square.id}"`) && !current.markup.toUpperCase().includes(square.titolo.toUpperCase()),
+      `${tag}: undiscovered secret ${square.id} is absent`);
+      continue;
+    }
+    const known = point.noto || point.stato === 'disponibile' || point.stato === 'corrente';
+    check(target.name === (known ? square.titolo : `${square.etichetta} — ???`), `${tag}: accessible name of ${square.id}`);
+    check(target.hit && target.width >= 44 && target.height >= 44, `${tag}: reachable touch target ${square.id}`);
+  }
+  check(!current.scroll, `${tag}: no horizontal overflow`);
+  check(['League Gothic', 'Caveat Brush'].every(font => current.fonts.includes(font)), `${tag}: both board fonts loaded`);
+}
+
+async function comparePrototype(browser, viewport, state, clientPicture, destination) {
+  const page = await browser.newPage({viewport, reducedMotion: 'reduce'});
+  try {
+    await page.goto(prototypeUrl);
+    await page.getByTestId('apri-prova').click();
+    const board = page.getByTestId('mappa');
+    await board.waitFor();
+    const states = await board.locator('[data-stato]').evaluateAll(points => Object.fromEntries(points.map(point =>
+      [point.dataset.testid.slice('nodo-'.length), point.dataset.stato])));
+    assert.deepEqual(states, Object.fromEntries(Object.entries(statiMappa(trial, state))
+      .filter(([, point]) => point.stato !== 'nascosto').map(([id, point]) => [id, point.stato])), 'prototype state matches the G5 capture');
+    await page.evaluate(() => document.fonts.ready);
+    const prototypePicture = await page.screenshot({type: 'jpeg', quality: 78});
+    const sharp = createRequire(import.meta.url)('../../client-c0/revision/node_modules/sharp');
+    await sharp({create: {width: viewport.width * 2, height: viewport.height, channels: 3, background: '#211d1a'}})
+      .composite([{input: prototypePicture, left: 0, top: 0}, {input: clientPicture, left: viewport.width, top: 0}])
+      .jpeg({quality: 75, mozjpeg: true}).toFile(destination);
+  } finally { await page.close(); }
+}
+
+async function boardOpeningTimes(browser, viewport) {
+  const result = {};
+  for (const rate of [1, 4]) {
+    const page = await browser.newPage({viewport});
+    try {
+      const cdp = await page.context().newCDPSession(page);
+      await cdp.send('Emulation.setCPUThrottlingRate', {rate});
+      await page.goto(`${base}/#/carriera/prova`);
+      await page.locator('.career-board[data-ready=yes]').waitFor();
+      // Include the first paint after fonts, decoded rasters and the board are in the DOM.
+      result[`${rate}x`] = await page.evaluate(() => new Promise(resolve =>
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve(Math.round(performance.now()))))));
+    } finally { await page.close(); }
+  }
+  return result;
 }
 
 async function captureExpression(page, advance, label, result, check) {
@@ -235,22 +334,38 @@ async function measureMouthCadence(browser) {
       };
       requestAnimationFrame(frame);
     });
-    await openTrial(page);
     const stage = page.locator('.career-stage');
-    for (let attempt = 0; attempt < 50; attempt++) {
-      const step = await stage.getAttribute('data-step');
-      if (await stage.getAttribute('data-view') === 'scelta') break;
-      const stepSelector = `[data-step=${JSON.stringify(step)}]`;
-      const advance = stage.and(page.locator(stepSelector));
-      const interrupted = stage.and(page.locator(`:not(${stepSelector})`));
-      await advance.locator('.career-next.waiting').or(interrupted).first().waitFor({timeout: 20000});
-      if (await advance.locator('.career-next.cut').count()) await page.waitForTimeout(750);
-      if (await advance.count() && await advance.locator('.career-next.waiting').count()) {
-        await advance.getByRole('button', {name: 'Avanti', exact: true}).click();
-        await page.waitForTimeout(60);
+    const naturalWriting = async untilView => {
+      for (let attempt = 0; attempt < 50; attempt++) {
+        const step = await stage.getAttribute('data-step');
+        if (await stage.getAttribute('data-view') === untilView) return;
+        const stepSelector = `[data-step=${JSON.stringify(step)}]`;
+        const advance = stage.and(page.locator(stepSelector));
+        const interrupted = stage.and(page.locator(`:not(${stepSelector})`));
+        await advance.locator('.career-next.waiting:not(:disabled)').or(interrupted).first().waitFor({timeout: 20000});
+        if (await advance.locator('.career-next.cut').count()) await page.waitForTimeout(750);
+        if (await advance.locator('.career-next.waiting:not(:disabled)').count()) {
+          try { await advance.getByRole('button', {name: 'Avanti', exact: true}).click({timeout: 2000}); }
+          catch (error) { if (await advance.count()) throw error; }
+          await page.waitForTimeout(60);
+        }
       }
-    }
-    await stage.and(page.locator('[data-view=scelta]')).waitFor();
+      throw new Error(`La misura del ritmo non ha raggiunto ${untilView}`);
+    };
+    const click = name => page.getByRole('button', {name, exact: true}).first().click();
+    const enter = async id => {
+      await click(trial.nodi.find(node => node.id === id).titolo);
+      await stage.and(page.locator('[data-ready=yes]')).waitFor();
+    };
+    // The first line has many short cuts. Include node D to sample complete cycles of Piera's slow clock.
+    await openTrial(page);
+    await naturalWriting('scelta');
+    await click('con Mara');
+    await enter('nodo-b');
+    await naturalWriting('partita');
+    await click('Vinci');
+    await enter('nodo-d');
+    await naturalWriting('partita');
     const windows = await page.evaluate(() => window.__careerMouthWindows);
     const report = {};
     for (const who of ['piera', 'mara', 'spazienzio']) {
@@ -298,10 +413,15 @@ try {
   if (mouthOnly) {
     report.mouthCadence = await measureMouthCadence(browser);
     console.log(JSON.stringify(report.mouthCadence));
+    if (mouthMode === 'g5') for (const [who, cadence] of Object.entries(report.mouthCadence)) {
+      assert.equal(cadence.belowHalfPeriod, 0, `${who}: un cambio ha accorciato un semiperiodo durante la scrittura`);
+    }
   }
-  for (const [width, height] of mouthOnly ? [] : measures) {
-    const label = `${width}x${height}`;
-    const page = await browser.newPage({viewport: {width, height}});
+  for (const [width, height] of mouthOnly ? [] : measures) for (const reduced of [false, true]) {
+    const label = `${width}x${height}${reduced ? '-ridotto' : ''}`;
+    const viewport = {width, height};
+    const touch = !reduced && height > width;
+    const page = await browser.newPage({viewport, hasTouch: touch, reducedMotion: reduced ? 'reduce' : 'no-preference'});
     const errors = [], warnings = [], serverRequests = [], browserNotes = [];
     page.on('pageerror', error => errors.push(error.message));
     page.on('console', message => {
@@ -316,8 +436,9 @@ try {
     try {
       await page.goto(`${base}/#/carriera/prova`);
       const stage = page.locator('.career-stage');
-      const scene = page.getByRole('group', {name: 'Scena'});
-      const click = async name => { await page.getByRole('button', {name, exact: true}).first().click(); };
+      const board = page.locator('.career-board[data-ready=yes]');
+      const activation = locator => reduced ? keyboardPress(page, locator) : touch ? locator.tap() : locator.click();
+      const click = name => activation(page.getByRole('button', {name, exact: true}).first());
       const settled = async () => {
         await page.waitForFunction(() => {
           const el = document.querySelector('.career-stage');
@@ -374,8 +495,9 @@ try {
         return m;
       };
       const stats = () => page.evaluate(() => window.__bmCareerTextures?.() ?? null);
-      const capture = async (name) => {
-        await page.waitForTimeout(1600);  // entrances (Piera 1.5 s) finished
+      const capture = async (name, delay = 1600) => {
+        if (reduced) return;
+        if (delay) await page.waitForTimeout(delay);  // entrances (Piera 1.5 s) finished
         const file = `${label}-${name}.jpg`;
         await page.screenshot({path: join(out, file), type: 'jpeg', quality: 72});
         result.captures.push(file);
@@ -392,13 +514,45 @@ try {
         if (now.peak > result.peak) { result.peak = now.peak; result.peakNode = now.peakNode; }
       };
 
-      await click('Rimetti la lettera al suo posto');
       const moves = traces.casi[1].mosse;
+      await board.waitFor();
+      await verifyBoard(page, moves[0].stato, check, 'prima apertura');
+      check((await stats()).total === boardBytes && boardBytes > 0, 'board loads exactly the inventoried rasters');
+      observeMemory(await stats());
+      await capture('bacheca-prima', 0);
+      if (prototypeUrl && !reduced && (width === 1366 || width === 390)) {
+        const file = `${label}-confronto-prototipo.jpg`;
+        await comparePrototype(browser, viewport, moves[0].stato, join(out, `${label}-bacheca-prima.jpg`), join(out, file));
+        result.captures.push(file);
+      }
+      if (!reduced && width === 1366) {
+        const legend = page.getByRole('button', {name: 'Legenda', exact: true});
+        await click('Legenda');
+        check(await legend.getAttribute('aria-expanded') === 'false', 'the inline legend closes');
+        await click('Legenda');
+        check(await legend.getAttribute('aria-expanded') === 'true', 'the inline legend reopens');
+      }
+      if (!reduced && width === 390) {
+        await click('Legenda');
+        check(await page.getByRole('dialog', {name: 'Legenda'}).isVisible(), 'legend opens');
+        await capture('bacheca-legenda', 0);
+        await click('Chiudi');
+        await activation(board.locator('[data-board-node][data-state=aperto]').first());
+        const info = page.getByRole('dialog');
+        check((await info.textContent()).includes('???'), 'undiscovered node card preserves its unknown title');
+        await capture('bacheca-cartoncino', 0);
+        await click('Chiudi');
+      }
+      await click('Rimetti la lettera al suo posto');
       let lastNode = null;
+      let midpoint = false, secondRun = false;
       for (const [index, move] of moves.entries()) {
         if (index === 0) continue;
         const action = move.azione;
         const before = await step();
+        if (action.tipo === 'entra' || move.schermata.tipo === 'mappa') {
+          await page.evaluate(() => { window.__previousCareerTextures = window.__bmCareerTextures; });
+        }
         switch (action.tipo) {
           case 'nuovoGiro': await click('Nuovo giro'); break;
           case 'entra': await click(trial.nodi.find(node => node.id === action.nodo).titolo); break;
@@ -413,7 +567,7 @@ try {
             for (let i = 0; i < 60 && (await step()) === before; i++) {
               const cutting = await page.locator('.career-next.cut').count();
               if (cutting) await page.waitForTimeout(750);
-              await page.getByRole('button', {name: 'Avanti', exact: true}).click();
+              await click('Avanti');
               await page.waitForTimeout(60);
             }
             check((await step()) !== before || (await view()) !== 'battuta', `move ${index}: Avanti went on`);
@@ -440,22 +594,37 @@ try {
           const first = CAPTURES[node] && (await view()) === 'battuta' && !result.captures.some(c => c.endsWith(`${CAPTURES[node]}.jpg`));
           if (first) await capture(CAPTURES[node]);
           // The two on stage during Piera's first line: wait for the first cut, then capture and measure.
-          if (first && node === 'nodo-a') {
+          if (first && node === 'nodo-a' && !reduced) {
             await page.locator('.career-next.cut').waitFor({timeout: 30000});
             await page.waitForTimeout(900);
             const two = await measure('nodo-a:cut');
             check(two.figures.length === 2, `nodo-a:cut: two on stage (${two.figures.map(f => f.who)})`);
             await capture('a-due-in-scena');
           }
+          if (action.tipo === 'entra') {
+            const previous = await page.evaluate(() => window.__previousCareerTextures());
+            check(previous.node === null && previous.total === 0 && previous.contexts === 0, `enter ${node}: board released`);
+            result.released.push({from: 'bacheca', to: node, bytes: previous.total, contexts: previous.contexts});
+          }
           void m;
         } else {
-          // On the map: the scene is gone and so are its images and canvases.
+          await board.waitFor();
+          await verifyBoard(page, move.stato, check, `mappa ${index}`);
           const now = await stats();
-          if (now) {
-            check(now.node === null && now.total === 0 && now.contexts === 0, `map after ${lastNode}: all resources released (${now.total}, ${now.contexts} contexts)`);
-            result.released.push({from: lastNode, to: 'mappa', bytes: now.total, contexts: now.contexts});
+          check(now.node === 'bacheca' && now.total === boardBytes && now.contexts === 0, `map after ${lastNode}: board alone (${now.total}, ${now.contexts} contexts)`);
+          if (before !== null) {
+            const previous = await page.evaluate(() => window.__previousCareerTextures());
+            check(previous.node === null && previous.total === 0 && previous.contexts === 0, `map after ${lastNode}: scene released`);
+            result.released.push({from: lastNode, to: 'bacheca', bytes: previous.total, contexts: previous.contexts});
           }
-          await scene.first().waitFor();
+          if (!reduced && !midpoint && await board.locator('[data-board-node][data-state=escluso]').count()) {
+            midpoint = true;
+            await capture('bacheca-escluso', 0);
+          }
+          if (!reduced && !secondRun && giro.numero > 1) {
+            secondRun = true;
+            await capture('bacheca-secondo-giro', 0);
+          }
         }
         observeMemory(await stats());
       }
@@ -466,14 +635,34 @@ try {
       observeMemory(final);
       result.fallbacks = [...new Set([...(final?.fallbacks ?? []), ...warnings])];
       check(result.peak > 0 && result.peak <= CEILING, `texture peak ${(result.peak / MiB).toFixed(2)} MiB within 32 MiB`);
-      check(result.peakContexts === 2, `at most two live contexts and both seen (${result.peakContexts})`);
+      check(result.peakContexts === (reduced ? 0 : 2), `expected live WebGL contexts (${result.peakContexts})`);
       check(errors.length === 0, `no errors: ${errors.join(' | ')}`);
       check(serverRequests.length === 0, 'no request to the game server');
-      await page.getByRole('link', {name: 'Esci', exact: true}).first().click();
+      await activation(page.getByRole('link', {name: 'Esci', exact: true}).first());
       await page.getByTestId('home').waitFor();
       const afterExit = await stats();
       check(afterExit?.total === 0 && afterExit.contexts === 0, 'route exit also releases the images and WebGL objects');
-      await motionChecks(browser, width, height, result, check);
+      if (width === 390) {
+        await page.goto(`${base}/#/carriera/prova`);
+        await page.getByText('Finali 2/2 · Achievement 4/4', {exact: false}).waitFor();
+        await click('Nuovo giro');
+        await board.waitFor();
+        await click('Progressi');
+        check(await page.getByRole('dialog', {name: 'Progressi'}).getByText('Finali 2/2 · Achievement 4/4', {exact: false}).isVisible(),
+          'board progress is reachable and survives a new run');
+        await click('Chiudi');
+        page.once('dialog', dialog => dialog.accept());
+        await click('Ricomincia da capo');
+        await page.getByRole('button', {name: 'Rimetti la lettera al suo posto'}).waitFor();
+        await verifyBoard(page, moves[0].stato, check, 'dopo il riavvio');
+        await activation(page.getByRole('link', {name: 'Esci', exact: true}).first());
+        await page.getByTestId('home').waitFor();
+        check((await stats()).total === 0, 'route exit releases the board images');
+      }
+      if (!reduced) {
+        await motionChecks(browser, width, height, result, check);
+        if (width === 1366 || width === 390) result.boardOpeningMs = await boardOpeningTimes(browser, viewport);
+      }
       result.peakMiB = +(result.peak / MiB).toFixed(2);
       console.log(`${label}: ${result.steps} moves, ${result.checks} checks, peak ${result.peakMiB} MiB (${result.peakNode}), fallbacks ${result.fallbacks.length}, captures ${result.captures.length}`);
     } catch (error) {

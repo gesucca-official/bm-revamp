@@ -39,7 +39,7 @@ const BUDGET = 900_000;
 const SIZES = {o: {width: 1366, height: 768}, v: {width: 390, height: 844}};
 const VISIBLE = ['empty', 'flicker', 'jump', 'veil', 'mouth', 'expression'];
 const NAMES = {long: 'lunghi', empty: 'vuoti', flicker: 'lampeggi', jump: 'salti', veil: 'veli', mouth: 'bocche fuori battuta', expression: 'cambio espressione'};
-const NOT_COVERED = {bacheca: 'non coperta (G5, G6)'};
+const NOT_COVERED = {bacheca: 'non coperta (G6)'};
 
 const load = async path => JSON.parse(await readFile(new URL(path, import.meta.url), 'utf8'));
 const cast = await load('../../tools/carriere/cast.json');
@@ -198,7 +198,7 @@ async function record(name, sizeKey, cpu, defect, scenario) {
   page.on('request', request => { if (/^\/(rest|ws)\//.test(new URL(request.url()).pathname)) errors.push(`richiesta al server di gioco: ${request.url()}`); });
   const cdp = await context.newCDPSession(page);
   await page.goto(`${base}/#/carriera/prova`);
-  await page.getByRole('heading', {name: 'Prossima tappa'}).waitFor();
+  await page.locator('.career-board[data-ready=yes]').waitFor();
   await page.addStyleTag({content: '.career-stage{background:#808080!important}.career-bg,.career-sprite,.career-sign{visibility:hidden!important}'});
   if (scenario === 'expression') await prepareExpression(page);
   if (cpu > 1) await cdp.send('Emulation.setCPUThrottlingRate', {rate: cpu});
