@@ -1,6 +1,6 @@
 # CA-0g, fase G5 — Ritmo delle bocche e bacheca ferma
 
-**Esito al 3 dicembre 2026. G5 pronta per la revisione del proprietario.** Ritmo in Edge, sei giri di `VerifyCareers`, banco e `Size` verdi. La dist standard del main corrente è identica alla base su 30 file a parità di SB-33m. [Catture](#catture-e-revisione)
+**G5 accettata il 3 dicembre 2026 ([DC22](../../ca-plan.md#decisioni)).** Ritmo in Edge, sei giri di `VerifyCareers`, banco e `Size` verdi. La dist standard del main corrente è identica alla base su 30 file a parità di SB-33m. [Catture](#catture-e-revisione)
 
 ## Decisione del proprietario
 
@@ -15,6 +15,10 @@ Per lo STOP sulla cadenza il proprietario autorizza la diagnosi dei quattro inte
 Il proprietario ha autorizzato il clic nella scena dei giri G5 a condizione di riprodurre sulla base `14bd6e4` il doppio azionamento del nodo D a 390×844, col tocco. La sonda ha riprodotto lo stesso salto in 8 tap su 8 sia sulla base sia su G5. La bacheca resta provata col tocco e il limite della scena resta aperto per la regia.
 
 Il proprietario ha autorizzato «confronta a parità di SB-33m». Il commit `11be0aa` è entrato nel checkout durante G5 e modifica la build standard. Il confronto isola G5 tenendo fermi su entrambi i lati `client-web/src/scene.ts` e `client-web/src/dispose.ts` del main corrente.
+
+**Accettazione.** La regia ha letto il codice e le catture e rifatto client `Test` (473/473), link e regole. Non ha rifatto banco,
+`VerifyCareers`, `Size` e il confronto della `dist`. Differenza dal prototipo: manca «Continua verso…» e il cartoncino non ha «Entra»; si entra
+toccando il nodo disponibile. Il proprietario: «Sì, in G6». In G6 vanno quel pulsante e il tocco nel nodo D.
 
 ## Stato del lavoro
 
