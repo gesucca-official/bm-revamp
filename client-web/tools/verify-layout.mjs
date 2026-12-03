@@ -245,9 +245,17 @@ async function roundLinkPass(p,scope){const s=await p.state(),link=p.page.getByT
  const txt=await report.innerText(),cost=/Costo nominale|Nessun costo nominale/.test(txt),gain=/Guadagno nominale/.test(txt);if(!cost)bad(scope,'the last turn says no cost');if(withGain.length&&!gain)bad(scope,`the last turn says no gain for ${withGain}`);await p.shot(`${scope}-last-turn`);await p.page.keyboard.press('Escape');await p.page.waitForTimeout(120);
  return {link:true,size:`${Math.round(box.width)}×${Math.round(box.height)}`,opens:true,moves:s.lastMoves,withGain,cost,gain};}
 // C4-2 (D8): with a real finger path (emulated touch) each chip's content is reached from a target of 44 px or more: a tap on its character opens the inspection, which says what the chip says.
-async function scenarioChips(){const scope=`chips${tag}`,A=await open('A',{hasTouch:true});await login(A);const rec={chips:[]};evidence.scenarios.chips=rec;
- try{await joinFfa(A);await waitList(A,1);await addComputers(A,4);await table(A);
-  for(let t=0;t<6&&!rec.chips.length;t++){const s=await A.wait(x=>x&&(x.over||x.eliminated||(x.phase==='choose'&&!x.sequence.running)),60000,'turn');if(s.over||s.eliminated)break;
+// SB-33s R26 (D239 (3)): the only chip present from turn 0 is Celestina's starting immunity (S2 of docs/sets/base.md) and the characters are
+// drawn with repetition, so a game may have none: up to CHIP_TURNS turns (or the outcome) in a game, a new FFA if no chip showed, up to
+// CHIP_GAMES games. The evidence lists games, turns and characters; red «no chip seen in 3 games» only if none was ever seen.
+const CHIP_GAMES=3,CHIP_TURNS=12;
+async function scenarioChips(){const scope=`chips${tag}`,A=await open('A',{hasTouch:true});await login(A);const rec={chips:[],games:[]};evidence.scenarios.chips=rec;
+ const exitMatch=async()=>{const hub=A.page.getByRole('button',{name:'Torna all’hub'}).first();await hub.waitFor({timeout:15000}).catch(()=>{});if(await hub.count()){await hub.click();await A.page.getByTestId('quick').waitFor({timeout:15000});}else await leave(A);};
+ try{for(let game=1;game<=CHIP_GAMES&&!rec.chips.length;game++){
+  if(game>1){if(rec.games.at(-1).end)await exitMatch();else await leave(A);}
+  await joinFfa(A);await waitList(A,1);await addComputers(A,4);await table(A);
+  const g={game,turns:0,characters:(await A.state()).hits.filter(h=>h.kind==='person').map(h=>h.label.split(', ')[1]),end:null};rec.games.push(g);
+  for(let t=0;t<CHIP_TURNS&&!rec.chips.length;t++){const s=await A.wait(x=>x&&(x.over||x.eliminated||(x.phase==='choose'&&!x.sequence.running)),60000,'turn');if(s.over||s.eliminated){g.end=s.over?'over':'eliminated';break;}g.turns++;
    const chips=s.hits.filter(h=>h.kind==='status');
    for(const c of chips){const now=await A.state(),person=now.hits.find(h=>h.kind==='person'&&h.target.owner===c.target.owner),chipRow=now.hits.filter(h=>h.kind==='status'&&h.target.owner===c.target.owner);if(!person){bad(scope,`${c.id}: no character`);continue;}
     if(Math.min(person.w,person.h)<44)bad(scope,`${c.id}: character ${person.w}×${person.h}`);const y=person.y-person.h*.25;if(chipRow.some(k=>Math.abs(k.y-y)<=k.h/2))bad(scope,`${c.id}: the tap would land on a chip`);
@@ -258,7 +266,8 @@ async function scenarioChips(){const scope=`chips${tag}`,A=await open('A',{hasTo
     rec.chips.push({id:c.id,chip:`${Math.round(c.w)}×${Math.round(c.h)}`,character:`${Math.round(person.w)}×${Math.round(person.h)}`,label:c.label,inInspection:has});if(!has)bad(scope,`${c.id}: «${c.label}» not in the inspection: ${txt.slice(0,300)}`);
     await A.page.getByRole('button',{name:'Torna al tavolo'}).click().catch(()=>{});await A.page.waitForTimeout(650);}
    if(!rec.chips.length)await playOne(A);await A.page.waitForTimeout(200);}
-  if(!rec.chips.length)bad(scope,'no chip seen in six turns: nothing proved');
+  g.chips=rec.chips.length;}
+  if(!rec.chips.length)bad(scope,`no chip seen in ${rec.games.length} games (${rec.games.reduce((n,x)=>n+x.turns,0)} turns): nothing proved`);
   await leave(A);
  }catch(e){evidence.errors.push(`chips: ${e?.stack??e}`);await A.shot('failure-chips').catch(()=>{});}finally{await A.context.close().catch(()=>{});}}
 // C4-2: orientation and size changes on a real game (the limit of rule 1 declared in C3-7): with a card and a target chosen, to the other official measure, to portrait and back; a burst of sizes as a sliding browser bar gives. Nothing is sent by it, the table fits the measure it is at, ✓ and × stay reachable and off the target, and the game goes on.
