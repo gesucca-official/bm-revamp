@@ -112,3 +112,26 @@ Build corretta verde, Test **480/480**, mutazioni **6/6 rilevate**. Nuovo duello
 Nel solo metadato aggiuntivo firstDeadView dell’open lo script mescolava le viste della FFA precedente: campo escluso dal record open (lo stato finale e le coppie del pannello sono corretti), filtro per gameId corretto nello script. Nessun dato di gioco cambiato.
 
 Controlli globali ora verdi: git diff --check; check-rules.py su 2.5/1.0.6; check-links.py, 554 file e zero link rotti. [JSON del giro mirato iniziale](sb-33r/checks/targeted-initial/run-summary.json), completi e minificati nella stessa cartella, con percorso e impronte degli originali nell’index.json.
+
+### Confronto 750 — base in corso
+
+Copia esportata f4057ba: jar ricostruito offline dal suo pom (build 18,216 s, impronta breve bf9f41d16d307268), Build/Test **473/473**/Size verdi. Runner a un solo slot con split resolution,ffa; sessione 82233, log `%TEMP%/bm-sb33r-base-750.log`, dati `%TEMP%/bm-verify-all-2026-12-03T18-32-24-058Z-YA59Oh`. La copia esportata non ha .git: HEAD vuoto nel JSON originale è atteso e viene qualificato esplicitamente come f4057ba nel rapporto/indice. Anteprime isolate, nessun altro carico di verifica.
+
+### Base 750 conclusa e diagnosi
+
+Base f4057ba: **4/8 gruppi verdi**, Verify verde; Layout 47 problemi (R1), Aim un solo testo della mossa sul posto mirando un proprio oggetto (R25, indice 1), Ffa queue verde e sovrapposizioni note della misura minima nelle partite. Resolution: verdi report/reduced/interrupt/info/infoFfa/infoTouch; rossi quick/open per c4s (clear/toPile/toHand a zero perché a 750 manca L.played), ffa/jump/humans per d13 (primi piani sopra altri personaggi). Entrambe le firme sono già presenti sulla base, non sono nuove regressioni SB-33r. [Risultati completi](sb-33r/checks/base-750/run-summary.json), [diagnosi e impronte](sb-33r/checks/base-750/diagnosis.json).
+
+Scene, geometria, BASE_750 e i quattro verificatori sono identici fra base e HEAD (impronte dei sorgenti normalizzati a LF nella diagnosi). I limiti Resolution 750 e le varianti Ffa dello split non hanno una riga di registro esatta: da registrare con i risultati HEAD; non si correggono entrando nella scena o nei verificatori protetti. Nessun rosso rimasto senza spiegazione prima di avviare il confronto HEAD. Il turno macchina è ancora esclusivo, nessun Java rimasto attivo.
+
+### Ripresa dopo il giro base completato
+
+Il proprietario ha chiesto «riprendi pls»: base terminata regolarmente in 41 min 06 s, nessun processo residuo né modifica estranea. Avviato HEAD ef49e36 con lo stesso comando, un solo slot: sessione 32418, log `%TEMP%/bm-sb33r-head-750.log`, dati `%TEMP%/bm-verify-all-2026-12-03T20-46-31-618Z-bA3xAJ`. Build/Test 480/480/Size verdi; prima parte resolution.ffa rossa per d13, identica firma geometrica già diagnosticata sulla base. Nessun rilancio della base.
+
+
+## Confronto 750 concluso
+
+Base f4057ba e HEAD ef49e36: **4/8 gruppi verdi su entrambi** (Build, Test, Size, Verify). Test 473/473 contro 480/480. Layout: totale 47 sulla base e 40 su HEAD perché la FFA HEAD termina prima; duello 6/6/6 su entrambi, FFA 11/11 nei turni comuni (la base ha anche T2 con 12). Nessun peggioramento dei conteggi protetti, nessun credito di miglioramento dal diverso numero di turni. Aim: un solo rosso di R25 su entrambi, proprio oggetto (indice 1 sulla base, 0 su HEAD). Ffa: queue verde su entrambi, partite rosse di geometria minima (R4 e varianti R33). Resolution: stessi sei casi verdi e cinque rossi su entrambi, medesime firme d13/c4s; totali per partita variabili con carte e turni, cause preesistenti registrate in R32. Nessun rosso rimasto non attribuito prima della matrice.
+
+[Confronto numerico e firme](sb-33r/checks/comparison-750.json), [HEAD](sb-33r/checks/head-750/run-summary.json), [base](sb-33r/checks/base-750/run-summary.json). JSON finali minificati con impronte e percorsi degli originali nei rispettivi index.json. Verifiche serializzate dentro VerifyAll Parallel 1, parti resolution/ffa separate, aim e layout da sole dopo 15 s di quiete. Nessuna soglia, atteso o verificatore cambiato. Nuove sole righe R32 e R33 nel registro, non correggibili nel perimetro perché limiti della scena già sulla base.
+
+**Prossimo:** matrice completa finale, macchina ancora riservata; un solo VerifyAll Parallel 4 Split resolution,ffa, jar ricostruito. Eventuali rossi del pool da provare da soli prima di attribuirli.
