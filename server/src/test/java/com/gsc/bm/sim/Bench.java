@@ -598,13 +598,22 @@ final class Bench {
     /** Un numero senza zeri inutili, col punto (le descrizioni lo cambiano in virgola). */
     static String plain(double value) { return BigDecimal.valueOf(value).stripTrailingZeros().toPlainString(); }
 
-    /** La bozza come la scrive il rapporto: relativa alla radice del repository quando ci sta dentro, con le barre normali. */
+    /**
+     * La bozza come la scrive il rapporto: relativa alla radice del repository quando ci sta dentro; sotto la cartella
+     * temporanea (risolta con {@code toRealPath}, per i nomi brevi 8.3) come {@code %TEMP%/<resto>}, perché il rapporto
+     * non porti il nome utente della macchina (SB-33s, D239 (5)); con le barre normali.
+     */
     static String shownSource(Draft draft) {
         String source = draft.source;
         if (!source.startsWith("classpath:")) try {
             Path root = SimulationCatalog.outputDirectory().getParent().getParent();
             Path path = Path.of(source).toAbsolutePath().normalize();
             if (path.startsWith(root)) source = root.relativize(path).toString();
+            else {
+                Path temp = Path.of(System.getProperty("java.io.tmpdir")).toRealPath();
+                Path real = path.toRealPath();
+                if (real.startsWith(temp)) source = "%TEMP%/" + temp.relativize(real);
+            }
         } catch (Exception error) {
             // Resta il percorso dato.
         }
