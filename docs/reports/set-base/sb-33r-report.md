@@ -1,14 +1,12 @@
 # SB-33r — Rifiniture prima delle partite con gli amici
 
-**Verifiche riprese dopo il commit F3 48e1ee4.** Giro mirato iniziale 13/13 verde; affinamenti emersi dalla revisione verificati con Test 480/480, sei mutazioni e nuove partite. Confronto 750 e matrice finale ancora da eseguire: il blocco non è chiuso. Tre interventi in commit separati: rifiuti `1cc16ea` (completati da `baf3d55`), pannello `0c8eb4d` (completato da `be9bb9a`), testi jump `513c0e9`. Nessun push.
+**Rifiniture implementate, consegna in STOP 3.** Tutte le verifiche richieste sono state eseguite: matrice completa **24/25 gruppi verdi**, due parti rosse di Resolution 1366×768 non attribuite dopo diagnosi isolata e confronto base (**R34/R35**). Confronto 750 concluso, limiti preesistenti registrati. Nessun push.
 
-## Stato e diagnosi
+## Stato e ingressi
 
-3 dicembre 2026, macchina **GESUCCA_PC_UFF**, base `f4057ba`. Avvio con `git fetch`, `git log`, `git status`: HEAD avanti di 7 commit su origin/main. All'avvio solo generati estranei non tracciati (tsbuildinfo e bozza PDF/manifest), mai aggiunti. Il proprietario ha riservato la macchina a SB-33r. La sandbox non avvia processi (`setup refresh had errors`): i comandi locali sono stati eseguiti fuori sandbox tramite controllo automatico.
+3 dicembre 2026, macchina **GESUCCA_PC_UFF**, riservata esplicitamente dal proprietario. Base **f4057ba**; avvio con git fetch, log e status. Esclusi dai commit tsbuildinfo e bozza PDF/manifest già presenti. Durante il lavoro è entrato CA-0f F3: il proprietario ha autorizzato «Prosegui SB-33r, attendi stabilità per le verifiche» e poi la ripresa. F3 stabilizzato in **48e1ee4** prima delle verifiche globali: nessuna ulteriore modifica di altri attori durante le misure. Il suo STOP su AccountToolTest appartiene a F3: SB-33r non certifica tutti i test server.
 
-Durante SB-33r sono comparse modifiche CA-0f F3 a regolamento, set, server e copie. Il proprietario ha disposto: **«Prosegui SB-33r, attendi stabilità per le verifiche»**. Quelle modifiche non sono state toccate o committate da SB-33r. Verifiche globali e matrice non avviate sugli ingressi in mutazione.
-
-Censiti MoveCheckResult(false, …), IllegalMoveException e motivi di MoveCommandValidator in server/src/main. Nessun motivo dal significato oscuro da sottoporre al proprietario. Il pannello è stato corretto esclusivamente nel suo CSS: nessuna modifica a scene.ts o alla geometria del tavolo.
+Tre interventi in commit separati: rifiuti **1cc16ea**, pannello **0c8eb4d**, jump **513c0e9**; successivi affinamenti **baf3d55**, **be9bb9a**, **96a5258**, **ef49e36**. Matrice sullo stato committato **7c3b06e**, nessuna modifica di prodotto durante o dopo il giro. Regole, set, server, carriere, strumenti e verificatori non modificati da SB-33r.
 
 ## Cosa cambia
 
@@ -31,107 +29,72 @@ Unica modifica a un atteso esistente: nel test «illegalMove leaves the choice c
 
 Scelta visiva: il pannello copre parte della mano a partita conclusa, lasciando leggibili i posti avversari. A 375×812 resta l'avviso di ruotare il telefono: non si è aperto un intervento sul tavolo verticale.
 
-## Verifiche eseguite
+Il pannello ha inoltre altezza massima 166 px: testi lunghi (più forfait e jump) scorrono al suo interno, così non invadono i posti avversari. I comandi oltre il bordo richiedono scorrimento. Nessun cambio alla scena o ai nodi Pixi.
 
-| Verifica | Esito e limite |
-|---|---|
-| `./client-web/run.ps1 -Task Test`, dopo i primi rifiuti | **477/477**, prima dell'ultimo test sulla traccia; log `%TEMP%/bm-sb33r-test-refusals.log` |
-| `session.test.ts`, dopo la protezione della traccia | **55/55**, log `%TEMP%/bm-sb33r-session-unit.log` |
-| `resolution.test.ts`, dopo i testi jump | **48/48**, nessun atteso modificato, log `%TEMP%/bm-sb33r-resolution-unit.log` |
-| Mutazioni isolate | **5/5 rilevate**: motivo noto rimosso, originale esposto, console rimossa, modello troppo largo, traccia grezza. [Risultati](sb-33r/mutations.json), [script](sb-33r/mutations.mjs); nessuna mutazione al server |
-| Build server iniziale, `-Task Server -Offline` | verde, jar ricostruito prima di F3; `%TEMP%/bm-sb33r-server-build.log` |
-| Build client per le partite | verde, ultima su copia isolata; `%TEMP%/bm-sb33r-snapshot-build-final.log` |
-| `check-rules.py` iniziale | verde su regolamento 2.4 e Set Base 1.0.5; da rifare dopo stabilizzazione F3 |
-| `git diff --check` sui percorsi SB-33r | verde; quello globale vede anche PDF altrui in lavorazione, da riprendere dopo F3 |
-| Coppie del pannello | duello/open/FFA, 844×390, 1366×768, 375×812 e 1920×1080: scena e testata identiche; pannello identico sopra 550 px. A 844 zero sovrapposizioni coi blocchi avversari, pulsanti ≥44 px e pannello entro lo schermo |
+## Test
 
-Budget fissato prima delle misure: un giro mirato per misura e base, una matrice finale completa coi limiti ordinari degli strumenti; rilanci soltanto per diagnosi/attribuzione. **Heap-probe non richiesta:** nessuna modifica a creazione o distruzione dei nodi Pixi.
+Finale **480/480**; base 473/473. Nuova logica dei rifiuti: **6/6 mutazioni rilevate**, incluso il mancato uso del nome italiano della carta; nessuna mutazione al server. [Risultati](sb-33r/mutations.json), [script](sb-33r/mutations.mjs). Le sole correzioni a test nuovi hanno riguardato il loro setup.
 
-## Partite e catture
+## Build
 
-[Evidenze, impronte, metriche e testi](sb-33r/games-final.json), [duello](sb-33r/panel-duel.json), [script partite](sb-33r/partite.mjs), [confronto pannello](sb-33r/panel-captures.mjs). Giocatore scritto attraverso UI di produzione in Edge e server vero con database temporaneo: **non una persona né un telefono**.
+Verde nella matrice finale. Jar ricostruito dal runner: **8616299a8421b71e**; dist **655f743a06e1f541**, uguale al giro HEAD 750. Un primo avvio precedente si era fermato prima della build per PSModulePath ereditato da PowerShell 7: corretto soltanto l’ambiente del processo ai percorsi WindowsPowerShell, nessuna modifica agli strumenti.
 
-- **1v1, 844×390:** devAlice contro devBob, vittoria di devAlice, turno 11, entrambi all'esito. [Prima](sb-33r/screens/q1v1-before-844x390.jpg), [dopo](sb-33r/screens/q1v1-after-844x390.jpg).
-- **FFA, 1366×768:** devAlice eliminata, vince Computer 4 al turno 13. Il server ha risolto gli ultimi tre turni prima della vista finale: nessun pannello intermedio di eliminazione è apparso al giocatore scritto. Testo jump catturato nel pannello e in «Ultimo turno». [Rifiuto reale](sb-33r/screens/refusal-italian-A-1366x768.jpg), [esito](sb-33r/screens/qffa-after-1366x768.jpg), [testo FFA](sb-33r/screens/qffa-report-A-1366x768.jpg).
-- **Open, 1366×768:** mazzo creato nell'editor e salvato 20/2, partita persa contro il computer al turno 6; usata per le coppie del pannello. [Prima](sb-33r/screens/open-before-844x390.jpg), [dopo](sb-33r/screens/open-after-844x390.jpg).
+## Size
 
-Le 18 catture del pannello in `sb-33r/screens/` sono le coppie prima/dopo dei tre modi a 844×390, 1366×768 e 375×812. Il confronto usa la stessa partita e vista: «prima» disabilita soltanto la nuova media query, ripristinando il CSS del pannello della base f4057ba. A 1920×1080 le metriche restano nei JSON, le sei catture complete nelle cartelle TEMP indicate dalle evidenze. Circa **1,9 MB** di evidenze selezionate in git.
+Verde, BM_OUT sempre in TEMP: `docs/reports/client-c2/size.json` immutato. JS gzip **405868 B**, totale gzip **2937309 B**, texture decodificate **48700568 B**; tutti limiti e ceiling rispettati. [Impronta finale](sb-33r/checks/matrix/size.json).
 
-Le due partite finali girano su copia esportata di 513c0e9 aggiornata con session.ts di baf3d55 e il solo CSS finale; le quattro impronte dei sorgenti coincidono con il checkout finale. L'open precede il solo affinamento diagnostico della traccia. Node_modules copiati, nessun collegamento; preview propria su 4325, chiusa dopo le prove. La preview altrui preesistente su 4320 non è stata fermata.
+## Verify
 
-### Difetti trovati e corretti durante le prove
+Verde a **1366×768, 844×390, 1920×1080** nella matrice. Warning a 1920: unpayableSeen=0, senza cambiare attesi; il rifiuto reale per risorse insufficienti è stato provocato e catturato nelle partite dedicate.
 
-1. Primo script delle catture: contava otto selettori CSS invece dei sette reali; sostituito con attivazione/disattivazione della sola media query. Log `%TEMP%/bm-sb33r-games-844.log`, successivo giro verde.
-2. Preview isolata: 403 al login perché il solo --port non adegua l'origine del proxy; impostato BM_PORT=4325 prima delle partite riuscite. Log `%TEMP%/bm-sb33r-final-games-1366.log`.
-3. Prima versione del pannello: in FFA copriva il bordo basso di due carte a 844×390; corretti soltanto tipografia, spazi e griglia del pannello. Log `%TEMP%/bm-sb33r-final-games-1366-v2.log`, prova corretta e giochi finali verdi. Nessun cambiamento alla scena necessario.
+## VerifyFfa
 
-## Da riprendere dopo la stabilizzazione di F3
+Verde a **1366×768 e 844×390**, tutte le sette parti split. A 750: queue verde su base e HEAD; geometria minima rossa come R4 e R33.
 
-- Test, Build, Size finali del checkout; Size con BM_OUT fuori repo, senza toccare `docs/reports/client-c2/size.json`.
-- Verify, VerifyFfa, VerifyResolution, VerifyLayout alle misure ordinarie; a 750×292 confronto con f4057ba, compresa VerifyAim richiesta dalla tabella delle aree.
-- Matrice finale esclusiva `VerifyAll -Parallel 4 -Split 'resolution,ffa'`; ogni rosso attribuito al registro o corretto.
-- Controlli globali di regole, link e diff e chiusura del rapporto.
+## VerifyResolution
 
-Copie reali di confronto già predisposte in `%TEMP%/bm-sb33r-base-f4057ba` e `%TEMP%/bm-sb33r-head-513c0e9`; non sono worktree. Prima delle verifiche riallineare la copia HEAD al prodotto finale oppure usare il checkout stabilizzato e ricostruire il jar se F3 è entrato.
+Matrice: **844×390 interamente verde**; a **1366×768 nove parti verdi su undici**, rossi open/c32 e infoFfa/dettaglio agganciato. Diagnosi isolata **verde** per entrambe le parti, senza rilanciare la matrice. Giro mirato iniziale alle due misure interamente verde sul dist precedente agli ultimi affinamenti, quindi non presentato come certificazione del CSS finale. [Giro mirato](sb-33r/checks/targeted-initial/run-summary.json).
 
-**Rossi e non verificato:** nessuna voce nuova aggiunta al registro: i difetti propri trovati sono corretti; verifiche globali non avviate, quindi nessun loro verde dichiarato. Il pannello intermedio di eliminazione con quattro pulsanti non è stato osservato nelle partite finali (i computer hanno concluso prima della vista successiva). Nessuna prova del proprietario su telefono, nessun giudizio umano sul ritmo.
+## VerifyLayout e VerifyAim
 
-## Ripresa delle verifiche — 3 dicembre 2026
+Matrice: Layout verde a **1366×768, 844×390, 1920×1080**; Aim verde a **1366×768 e 844×390**, eseguiti da soli dopo 15 s di quiete. Nessuna soglia cambiata.
 
-F3 committato in `48e1ee4`: checkout tracciato pulito, nessun Java attivo; restano soltanto i generati estranei già esclusi. Il rapporto F3 dichiara lo STOP sul test server AccountToolTest e attende il suo turno: non è una certificazione server verde, non viene corretto da SB-33r. Il proprietario ha richiesto di riprendere le verifiche di SB-33r a macchina esclusiva: turno riservato da questa ripresa alla fine della matrice.
+## Confronto a 750×292
 
-Ingressi verificati: HEAD `48e1ee4`, regolamento 2.5, Set Base 1.0.6. Budget: un giro mirato completo alle misure ordinarie, un giro a 750×292 sulla base f4057ba e uno su HEAD (inclusa resolution richiesta dal prompt e aim dalla tabella); una matrice finale completa Parallel 4 Split resolution,ffa. Rossi del pool rilanciati da soli soltanto per attribuzione, secondo il metodo; nessun rilancio per ottenere un verde. Ogni giro usa cartelle TEMP, Size con BM_OUT esterno. Base esportata, senza collegamenti; jar base ricostruito dal suo pom con gli strumenti offline già presenti.
+Un giro base f4057ba e un giro HEAD ef49e36, un solo slot, split resolution,ffa: **4/8 gruppi verdi su entrambi** (Build, Test, Size, Verify). Comando: VerifyAll -ReuseJar -Parallel 1 -Split 'resolution,ffa' -Measures 750x292 -Only 'test,build,size,verify,ffa,resolution,aim,layout'. Base esportata con copie vere di node_modules, nessun link o worktree; jar della base ricostruito offline dal suo pom, impronta **bf9f41d16d307268**.
 
-### Verifiche mirate — in corso
+Layout: 47 problemi base e 40 HEAD perché la FFA HEAD termina prima; duello 6/6/6 su entrambi, FFA 11/11 nei turni comuni (base anche T2 con 12). Nessun miglioramento attribuito al diverso numero di turni. BASE_750 invariato e verde, R1. Aim: un rosso R25 su entrambi (mossa sopra il posto mirando un proprio oggetto). Ffa: stessi tipi di sovrapposizioni minime, R4/R33, conteggi variabili con oggetti e turni. Resolution: sei parti verdi e cinque rosse su entrambi, stessi c4s (clear/toPile/toHand assenti, manca L.played) e d13 (primo piano su altri personaggi), R32. Correggerli richiederebbe la scena, fuori dal pannello SB-33r.
 
-Runner attivo sul checkout 48e1ee4: sessione locale 5829, log `%TEMP%/bm-sb33r-targeted-v2.log`, evidenze `%TEMP%/bm-verify-all-2026-12-03T17-08-46-746Z-cNqMuJ/evidence`. Jar ricostruito (97618d16cadb3199), Build verde, Test 478/478, Size verde; Verify verde a 1366×768, 844×390 e 1920×1080; VerifyFfa 1366×768 verde. VerifyResolution 1366×768 ancora in corso (caso infoDuel 34 controlli, zero perdite). Nessun'altra verifica o misura avviata insieme.
+[Confronto numerico e firme](sb-33r/checks/comparison-750.json), [base](sb-33r/checks/base-750/run-summary.json), [HEAD](sb-33r/checks/head-750/run-summary.json). Impronte LF di scena, geometria e verificatori uguali nel [file di diagnosi](sb-33r/checks/base-750/diagnosis.json). Nessun rosso non attribuito prima di avviare la matrice.
 
-Primo avvio interrotto prima della build: PowerShell 5 lanciato da Node ereditava PSModulePath con moduli PowerShell 7 e non trovava Get-FileHash. Corretto soltanto PSModulePath del processo ai percorsi WindowsPowerShell; prova del comando verde, runner ripartito. Log iniziale `%TEMP%/bm-sb33r-targeted.log` e cartella `%TEMP%/bm-verify-all-2026-12-03T17-07-46-116Z-W59AKp`. Nessun file di strumento modificato.
+## Matrice finale esclusiva
 
-### Diagnosi visiva durante il giro mirato
+Comando esatto: `./client-web/run.ps1 -Task VerifyAll -Parallel 4 -Split 'resolution,ffa'`, senza Only, Measures o riusi. Macchina riservata, nessun altro Java o VerifyAll; porte del pool libere al preliminare. **Completa**, equivalentToConsolidation=true; **24/25 gruppi verdi**, durata **36 min 53 s**, pool 21 min 56 s, solo 14 min 16 s. Build, Test, Size, Verify, Modes, Lifecycle, Ffa, Decks, Public, Profile, Aim e Layout verdi alle loro misure ordinarie. Nessun conteggio rosso nascosto.
 
-VerifyFfa 844×390 verde, ma la sua cattura `ffa-leave-outcome-844x390.jpg` mostra una sovrapposizione residua col bordo basso della carta avversaria quando si aggiunge una riga di abbandono. Correzione predisposta nel solo CSS del pannello: righe brevi affiancate e altezza massima 166 px con scorrimento per testi più lunghi. Da provare su build nuova **prima** di confronto 750 e matrice; nessuna modifica alla scena richiesta. Il giro mirato ancora attivo usa il dist iniziale: non viene presentato come certificazione del CSS corretto.
+[JSON originale minificato](sb-33r/checks/matrix/run-summary.json), [indice e SHA degli originali](sb-33r/checks/matrix/index.json). Dati completi: `%TEMP%/bm-verify-all-2026-12-03T21-25-37-364Z-gkZvSh`; log `%TEMP%/bm-sb33r-matrix-final.log`. JSON finali conservati senza cambiare gli esiti.
 
-La guardia del nuovo test rifiuti viene inoltre ristretta ai soli tre siti Java di inoltro noti: una variabile `reason` in un nuovo produttore non viene più ignorata per il solo nome. Nessun atteso esistente cambiato. Test e mutazioni da rieseguire alla fine del runner corrente, poi matrice sullo stato committato.
+## Diagnosi dei rossi finali
 
-### Rifiuti — nomi delle carte
+**R34**, open C3 furti T3: un solo c32, **9569 ms contro 9250**, scarto 319 ms (69 oltre la tolleranza 250). **R35**, infoFfa: due controlli T7/T16 col dettaglio Requisire al Volo per card-1/2/3, azione «rest on the (i) of the card sent»; nessun hit mancante, tre ispezioni aperte correttamente per controllo. Entrambi i record restano rossi: [open](sb-33r/checks/matrix/red-parts/resolution-1366x768.open.json), [infoFfa](sb-33r/checks/matrix/red-parts/resolution-1366x768.infoFfa.json).
 
-Confermato che i due motivi con searchChoice trasportano un binding, non il nome stampato. Il traduttore accetta ora il risolutore del nome; la sessione usa catalogo e allegato già disponibili, mantenendo il valore originale se è già un nome. Aggiunti test per entrambi i modelli e per l'integrazione con il catalogo, più mutazione M6 (identificatore esposto al posto del nome). Test e mutazioni attendono la fine del runner attivo: nessuna verifica concorrente. Nessun testo server o atteso esistente cambiato.
+Una sola prova **isolata HEAD**, stesso build/jar, BM_SCENARIOS=open,infoFfa e BM_VIEWPORT=1366x768: **verde**, 17 round infoFfa comprese due prove dell’azione coinvolta e 17 sequenze completate nei due mazzi open senza violazioni. [Record](sb-33r/checks/head-alone/resolution-1366x768.json), [provenienza](sb-33r/checks/head-alone/index.json); log `%TEMP%/bm-sb33r-resolution-alone-1366.log`.
 
-### Chiusura del giro mirato iniziale
+Un solo confronto diagnostico con **client base f4057ba e stesso jar server 8616299a8421b71e** della matrice per isolare il client: runner della base, --reuse-jar --parallel=4 --split=resolution --measures=1366x768 --only=test,build,size,resolution. **4/4 gruppi e tutte le undici parti verdi**, durata effettiva 7 min 16 s. Non è una seconda matrice né un consolidamento. [Riepilogo](sb-33r/checks/base-resolution-pool/run-summary.json), [indice e qualificazione della copia esportata](sb-33r/checks/base-resolution-pool/index.json). Dati `%TEMP%/bm-verify-all-2026-12-03T22-12-59-027Z-X1txyw`; log `%TEMP%/bm-sb33r-base-resolution-pool.log`.
 
-13/13 verdi: Build, Test 478/478, Size, Verify alle tre misure, Ffa e Resolution a entrambe, Layout alle tre. Totale 71 min 52 s; nessun rosso geometrico o di cadenza. Due avvisi di copertura: unpayableSeen=0 in Verify 1366 e 1920; rifiuto reale già osservato nelle partite e nella misura 844, da controllare anche in matrice. Il runner dichiara correttamente il riuso della preview preesistente.
+**Limite decisivo:** la FFA della base è finita dopo due round (31 sorvoli, 6 aperture), prima dell’azione coinvolta: il verde non prova la preesistenza di R35. R34 non riprodotto sulla base. [Scena, table.tsx, geometria e verificatore](sb-33r/checks/matrix/source-isolation.json) sono identici alla base e la media query è inattiva a 1366, ma ciò non dimostra la causa dei due episodi. Nessuna attribuzione forzata a R17/R31, nessun cambio a strumenti o soglie. Nuove sole righe **R34/R35 non attribuite** nel [registro](../rossi-noti.md), oltre a R32/R33 provate sulla base a 750.
 
-La prima prova del nuovo test sui nomi falliva perché mandava il rifiuto senza una mossa in invio: Model.reject accetta solo lo stato sending. Corretto esclusivamente il setup del nuovo caso, inviando prima ciascuna mossa; attesi immutati. Test completo successivo e mutazioni eseguiti senza altri carichi (log `%TEMP%/bm-sb33r-corrections-test-v2.log`).
+Si applica lo **STOP 3** del [contratto](../../orchestrazione-lavoro.md#quattro-stop): «Un rosso nuovo resta non spiegato dopo la diagnosi che serve ad attribuirlo (confronto con il commit di base compreso)». Budget diagnostico concluso, nessun altro rilancio o lavoro dipendente. Per chiudere serve una diagnosi dedicata di timing e dettaglio carta; non una modifica al layout della scena nell’ambito SB-33r.
 
+## Partite e pannello
 
-### Prova delle correzioni prima delle misure
+Partite reali tramite UI di produzione Edge e server vero, database temporaneo; giocatore automatizzato, non una persona o un telefono. Nuovo **1v1 a 844×390**: A vince al turno 11. Nuova **FFA a 1366×768**: B abbandona, A eliminata e Computer 3 vince al turno 16; quattro rifiuti per risorse mostrati in italiano. Open con mazzo 20/2 salvato, sconfitta al turno 6. Le quattro impronte dei sorgenti coincidono col prodotto finale. [Record e metriche](sb-33r/games-final.json), [script](sb-33r/partite.mjs).
 
-Build corretta verde, Test **480/480**, mutazioni **6/6 rilevate**. Nuovo duello a 844×390: vittoria devAlice, turno 11. Nuova FFA a 1366×768 con abbandono di devBob: devAlice eliminata, vince Computer 3 al turno 16. Open col mazzo salvato: sconfitta al turno 6. Coppie prima/dopo rinnovate; zero blocchi avversari coperti a 844, pulsanti interamente dentro il pannello e almeno 44 px. La FFA di questa prova arriva all’eliminazione nell’ultimo turno, senza nota jump: il testo jump resta documentato dalle osservazioni precedenti e dalle prove reali di VerifyResolution. [Evidenze aggiornate](sb-33r/games-final.json), [pannello con abbandono](sb-33r/screens/qffa-leave-after-844x390.jpg).
+Coppie prima/dopo per **duello, open e FFA** a **844×390, 1366×768, 375×812**; anche metriche 1920×1080. Prima: solo la nuova media query disattivata, stessa partita e vista, CSS del pannello della base; dopo: riattivata. Scena e testata identiche; a desktop e ritratto anche pannello e controlli identici. A 844 nessun blocco avversario coperto, pulsanti dei tre casi misurati interamente visibili e almeno 44 px. Per contenuti più lunghi vale lo scorrimento, osservato nella matrice. [Metodo](sb-33r/panel-captures.mjs), [duello](sb-33r/panel-duel.json).
 
-Nel solo metadato aggiuntivo firstDeadView dell’open lo script mescolava le viste della FFA precedente: campo escluso dal record open (lo stato finale e le coppie del pannello sono corretti), filtro per gameId corretto nello script. Nessun dato di gioco cambiato.
+Catture scelte: [duello prima](sb-33r/screens/q1v1-before-844x390.jpg) / [dopo](sb-33r/screens/q1v1-after-844x390.jpg), [open prima](sb-33r/screens/open-before-844x390.jpg) / [dopo](sb-33r/screens/open-after-844x390.jpg), [FFA prima](sb-33r/screens/qffa-leave-before-844x390.jpg) / [dopo](sb-33r/screens/qffa-leave-after-844x390.jpg), [rifiuto](sb-33r/screens/refusal-italian-A-1366x768.jpg), [testo FFA jump corrente](sb-33r/screens/matrix-resolution-jump-dialog-1366x768.jpg), [esito lungo corrente](sb-33r/screens/matrix-resolution-jump-after-844x390.jpg). Le catture 1920 sono in TEMP, metriche nei record. Il metadato firstDeadView open era mescolato con la FFA precedente: escluso, filtro gameId corretto nello script; stato finale e coppie open corretti.
 
-Controlli globali ora verdi: git diff --check; check-rules.py su 2.5/1.0.6; check-links.py, 554 file e zero link rotti. [JSON del giro mirato iniziale](sb-33r/checks/targeted-initial/run-summary.json), completi e minificati nella stessa cartella, con percorso e impronte degli originali nell’index.json.
+## Controlli Sempre, limiti e consegna
 
-### Confronto 750 — base in corso
+Controlli finali **verdi**: git diff --check, check-rules.py (regolamento 2.5/Set Base 1.0.6) e check-links.py (**554 file, zero link rotti**). [Record](sb-33r/checks/closure.json). Heap-probe non richiesta: creazione/distruzione Pixi invariata. Budget: un giro per confronto e misura, una sola matrice; ulteriori prove soltanto per diagnosi dei due rossi, non per ottenere un verde.
 
-Copia esportata f4057ba: jar ricostruito offline dal suo pom (build 18,216 s, impronta breve bf9f41d16d307268), Build/Test **473/473**/Size verdi. Runner a un solo slot con split resolution,ffa; sessione 82233, log `%TEMP%/bm-sb33r-base-750.log`, dati `%TEMP%/bm-verify-all-2026-12-03T18-32-24-058Z-YA59Oh`. La copia esportata non ha .git: HEAD vuoto nel JSON originale è atteso e viene qualificato esplicitamente come f4057ba nel rapporto/indice. Anteprime isolate, nessun altro carico di verifica.
-
-### Base 750 conclusa e diagnosi
-
-Base f4057ba: **4/8 gruppi verdi**, Verify verde; Layout 47 problemi (R1), Aim un solo testo della mossa sul posto mirando un proprio oggetto (R25, indice 1), Ffa queue verde e sovrapposizioni note della misura minima nelle partite. Resolution: verdi report/reduced/interrupt/info/infoFfa/infoTouch; rossi quick/open per c4s (clear/toPile/toHand a zero perché a 750 manca L.played), ffa/jump/humans per d13 (primi piani sopra altri personaggi). Entrambe le firme sono già presenti sulla base, non sono nuove regressioni SB-33r. [Risultati completi](sb-33r/checks/base-750/run-summary.json), [diagnosi e impronte](sb-33r/checks/base-750/diagnosis.json).
-
-Scene, geometria, BASE_750 e i quattro verificatori sono identici fra base e HEAD (impronte dei sorgenti normalizzati a LF nella diagnosi). I limiti Resolution 750 e le varianti Ffa dello split non hanno una riga di registro esatta: da registrare con i risultati HEAD; non si correggono entrando nella scena o nei verificatori protetti. Nessun rosso rimasto senza spiegazione prima di avviare il confronto HEAD. Il turno macchina è ancora esclusivo, nessun Java rimasto attivo.
-
-### Ripresa dopo il giro base completato
-
-Il proprietario ha chiesto «riprendi pls»: base terminata regolarmente in 41 min 06 s, nessun processo residuo né modifica estranea. Avviato HEAD ef49e36 con lo stesso comando, un solo slot: sessione 32418, log `%TEMP%/bm-sb33r-head-750.log`, dati `%TEMP%/bm-verify-all-2026-12-03T20-46-31-618Z-bA3xAJ`. Build/Test 480/480/Size verdi; prima parte resolution.ffa rossa per d13, identica firma geometrica già diagnosticata sulla base. Nessun rilancio della base.
-
-
-## Confronto 750 concluso
-
-Base f4057ba e HEAD ef49e36: **4/8 gruppi verdi su entrambi** (Build, Test, Size, Verify). Test 473/473 contro 480/480. Layout: totale 47 sulla base e 40 su HEAD perché la FFA HEAD termina prima; duello 6/6/6 su entrambi, FFA 11/11 nei turni comuni (la base ha anche T2 con 12). Nessun peggioramento dei conteggi protetti, nessun credito di miglioramento dal diverso numero di turni. Aim: un solo rosso di R25 su entrambi, proprio oggetto (indice 1 sulla base, 0 su HEAD). Ffa: queue verde su entrambi, partite rosse di geometria minima (R4 e varianti R33). Resolution: stessi sei casi verdi e cinque rossi su entrambi, medesime firme d13/c4s; totali per partita variabili con carte e turni, cause preesistenti registrate in R32. Nessun rosso rimasto non attribuito prima della matrice.
-
-[Confronto numerico e firme](sb-33r/checks/comparison-750.json), [HEAD](sb-33r/checks/head-750/run-summary.json), [base](sb-33r/checks/base-750/run-summary.json). JSON finali minificati con impronte e percorsi degli originali nei rispettivi index.json. Verifiche serializzate dentro VerifyAll Parallel 1, parti resolution/ffa separate, aim e layout da sole dopo 15 s di quiete. Nessuna soglia, atteso o verificatore cambiato. Nuove sole righe R32 e R33 nel registro, non correggibili nel perimetro perché limiti della scena già sulla base.
-
-**Prossimo:** matrice completa finale, macchina ancora riservata; un solo VerifyAll Parallel 4 Split resolution,ffa, jar ricostruito. Eventuali rossi del pool da provare da soli prima di attribuirli.
+Non verificati: telefono vero e giudizio umano sul ritmo restano al proprietario (D240); nessun test completo server dichiarato verde. Nessun cambio di regola, verificatore, soglia o altro atteso. La consegna resta in STOP 3 per R34/R35. Nessun processo di verifica rimasto attivo, turno macchina SB-33r liberato dopo il confronto diagnostico; preview altrui preesistente non fermata. Al proprietario la revisione delle catture e la decisione sul seguito diagnostico, senza domande di prodotto aperte.
