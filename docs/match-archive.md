@@ -43,6 +43,23 @@ INITIAL.versions contiene rulesVersion, rulesSha256, sets, rulesCatalogSha256, c
 
 Bozza del Set Base (SB-8): col profilo di sviluppo `bozza` INITIAL.versions ha in più `draft`, con `sources` (percorso e SHA-256 di ogni file della bozza), `sets` (id, nome e versione, per il Set Base «bozza»), `pool`, `com` e `bot`; `catalogSha256` resta quello del cards.sqlite impacchettato, che in quelle partite non fornisce le carte. `configuration.botPolicy` è il nome della politica del primo computer: col profilo `bozza` quello dello stile configurato (per esempio `ResourceAwarePolicy`), «random» se il profilo gioca il computer casuale. Dal regolamento 2.2 (SB-30a) il computer della partita viva è un `BotPlayer`: `botPolicy` resta per compatibilità (`RandomPolicy` a Facile, `LethalAwarePolicy(SoughtHitPolicy(ALWAYS,<stile>))` a Normale) e `configuration.computers` elenca ogni computer, nell'ordine dei giocatori, come `{playerId, level, policy}`; `level` è `FACILE` o `NORMALE`, `null` col profilo `bozza` (che non applica i livelli); `policy` è «random» per un computer senza politica. Le partite della bozza stanno nel database `bm-bozza.sqlite`, separato. Senza il profilo `versions` è identico a prima (`BozzaProfileOffContextTest`). [Rapporto SB-8](reports/set-base/sb-8-report.md).
 
+## Partite di carriera (CA-0f F3)
+
+Da CA-0f F3 ([DC12](ca-plan.md#decisioni), regolamento 2.5) l'archivio registra anche `career1vCom` (la carriera nomina un avversario) e
+`careerFfa` (due o più), come quick e `open1vCom`: negli stessi tre punti (`MatchArchiveService.archived`, usato da
+`GameSessionServiceImpl` e `GameLoggingServiceImpl`), con LOG004 e la stessa chiusura al riavvio. Le altre modalità scrivono esattamente
+ciò che scrivevano (manifest invariati). INITIAL di una partita di carriera ha `configuration.scope` = «career1vCom/careerFfa engine events;
+no UI telemetry», `configuration.computers` con il livello di ogni computer (`NORMALE`) e in più `configuration.career`: `carriera`,
+`versione` e `impronta` del pacchetto, `giro`, `nodo`, `passo`, `partita` (id della partita o della catena nel pacchetto), `tentativo`,
+`alleato` (personaggio dell'umano), `mazzo` (id dello starter o `salvato:<id>`), `avversari` (`[{personaggio, starter, playerId}]`),
+`livello`, `modificatori` e `premi` (falso per `prova`).
+
+La riga di `CAR002_MATCHES` si scrive prima del primo evento. Quando l'OUTCOME è durevole l'archivio avvisa la carriera, che legge gli eventi
+della partita e scrive una volta esito, turni del giocatore (MOVE_ACCEPTED proprio seguito da ROUND_COMMITTED) e validità
+([api.md](api.md#carriere)). L'OUTCOME tecnico «riavvio server» chiude la riga come `riavvio`, senza esito per la storia; all'avvio le righe
+ancora aperte si chiudono dopo la finalizzazione degli attivi descritta sopra. V006 aggiunge a `CAR002_MATCHES` il segno `N_REWARDS` e i trigger
+che fanno l'esito scritto una volta sola, intero, mai cancellato.
+
 ## Persistenza compatibile
 
 V002 aggiunge LOG003_MATCH_EVENTS e trigger contro UPDATE/DELETE; V001 e dati legacy non vengono riscritti. Le versioni e i checksum installati devono essere un prefisso esatto delle migrazioni note. L’append grezzo di ogni batch usa una transazione SQLite con WAL/FULL e rifiuta sequenze duplicate/non contigue; un guasto a metà batch lascia il prefisso precedente intatto. I19b aggiunge sopra questo append il commit idempotente descritto sotto, che confronta le sovrapposizioni identiche prima di inserire il solo suffisso. La rilettura verifica sequenze e hash prima di restituire i dati. Prova V1→V2 su copia sintetica isolata, con originali byte per byte e righe di tutte e quattro le tabelle legacy preservati.

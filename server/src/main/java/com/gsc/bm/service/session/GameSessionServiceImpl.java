@@ -355,7 +355,7 @@ public class GameSessionServiceImpl implements GameSessionService, org.springfra
         Game before = copy(game);
         java.util.List<ActionLog> completedTurns = new java.util.ArrayList<>();
         java.util.List<ActionLog> archiveEvents = new java.util.ArrayList<>();
-        boolean archive = (game.getType().startsWith("quick") || game.getType().equals("open1vCom"));
+        boolean archive = MatchArchiveService.archived(game.getType());
         boolean resolved;
         try {
             // V2: the line the engine writes for a computer it asks in line (Game.autoSubmitComPlayersMove)

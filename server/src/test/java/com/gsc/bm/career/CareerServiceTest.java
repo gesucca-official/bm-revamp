@@ -58,7 +58,12 @@ class CareerServiceTest {
 
     private CareerProgressRepository repository() { return new CareerProgressRepository(jdbc, JSON); }
 
-    private CareerService service(CareerPackages packages, boolean prova) { return new CareerService(packages, repository(), prova); }
+    private CareerService service(CareerPackages packages, boolean prova) {
+        return new CareerService(packages, repository(), matches(), CareerTestSupport.cast(), prova);
+    }
+
+    /** F3: the matches of the careers on the same file; none is played here. */
+    private CareerMatchRepository matches() { return new CareerMatchRepository(jdbc); }
 
     private CareerService service() { return service(new CareerPackages(), true); }
 
@@ -79,7 +84,8 @@ class CareerServiceTest {
         assertEquals(List.of("principale", "tutorial"), off.list().stream().map(v -> v.id).collect(Collectors.toList()));
         assertEquals(List.of("principale", "prova", "tutorial"), service().list().stream().map(v -> v.id).collect(Collectors.toList()));
         Pacchetto p = new CareerPackages().get("prova").orElseThrow();
-        assertEquals(JSON.createObjectNode().put("id", "prova").put("titolo", p.carriera.titolo).put("versione", p.versione),
+        // F3 (DC17 (5)): and whether it can be played; the trial career can.
+        assertEquals(JSON.createObjectNode().put("id", "prova").put("titolo", p.carriera.titolo).put("versione", p.versione).put("giocabile", true),
                 JSON.valueToTree(service().list().get(1)));
         // Refused as a career that does not exist, even when it was already saved.
         service().open("alice", "prova");
@@ -104,6 +110,8 @@ class CareerServiceTest {
                 context.setEnvironment(environment);
                 context.registerBean(org.springframework.context.support.PropertySourcesPlaceholderConfigurer.class);
                 context.registerBean(CareerProgressRepository.class, this::repository);
+                context.registerBean(CareerMatchRepository.class, this::matches);
+                context.registerBean(CareerCast.class, CareerTestSupport::cast);
                 context.register(CareerPackages.class, CareerService.class);
                 context.refresh();
                 assertEquals(on, context.getBean(CareerService.class).list().stream().anyMatch(v -> v.id.equals("prova")));

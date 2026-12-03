@@ -147,28 +147,53 @@ Tutti i comandi sotto riportati richiedono il prefisso `/app`. Le destinazioni `
 
 ## Carriere
 
-Contratto di CA-0f F2 ([DC12 e DC17](ca-plan.md#decisioni)). Il server è l'autorità sul giro: il client manda azioni e riceve lo stato salvato.
+Contratto di CA-0f F2 e F3 ([DC12 e DC17](ca-plan.md#decisioni)). Il server è l'autorità sul giro: il client manda azioni e riceve lo stato salvato;
+da F3 le partite della carriera sono partite vere, create e lette dal server.
 Il nome dell'account è sempre quello del principal, mai del percorso o del corpo. Fonti:
 [CareerController](../server/src/main/java/com/gsc/bm/api/ws/CareerController.java),
-[CareerService](../server/src/main/java/com/gsc/bm/career/CareerService.java), tabella `CAR001_PROGRESS`
-([V005](../server/src/main/resources/db/application/V005__careers.sql)).
+[CareerService](../server/src/main/java/com/gsc/bm/career/CareerService.java), [CareerMatches](../server/src/main/java/com/gsc/bm/career/CareerMatches.java), tabelle `CAR001_PROGRESS` e `CAR002_MATCHES`
+([V005](../server/src/main/resources/db/application/V005__careers.sql), [V006](../server/src/main/resources/db/application/V006__career_match_outcome.sql)).
 
 | SEND | Corpo | Risposta privata |
 |---|---|---|
-| `/app/career/list` | ignorato | `/user/queue/career/list`: `[{id, titolo, versione}]` |
+| `/app/career/list` | ignorato | `/user/queue/career/list`: `[{id, titolo, versione, giocabile, motivo?}]` |
 | `/app/career/{id}/open` | ignorato | `/user/queue/career/state` |
 | `/app/career/{id}/act` | `{"revision": n, "azione": {"tipo": …}}` | `/user/queue/career/state` |
 
 Queste cinque destinazioni sono le sole aperte; `{id}` ha solo minuscole, cifre e trattini singoli. Ogni altra destinazione sotto
-`career`, comprese `play` e gli esiti, è rifiutata come le altre non previste.
+`career`, comprese `play` e gli esiti, è rifiutata come le altre non previste: «Gioca» è l'azione `gioca` di `act` (sotto).
 
-**Risposta di `state`:** `{carriera, versione, impronta, revision, stato, eventi}`. `impronta` è lo SHA-256 del file del pacchetto: il pacchetto
+**Elenco (F3, DC17 (5)).** `giocabile` dice se la carriera si può giocare; se no, `motivo` dice perché (modificatori di incontro che il gioco
+non applica ancora, personaggi senza starter nel set, R01 2.5) e manca quando è giocabile. Oggi `prova` e `tutorial` sono giocabili, `principale`
+no. Il legame personaggio→starter è `tools/carriere/cast.json`, nel jar come `career-cast/cast.json` e letto all'avvio; uno starter che non è
+vivo è scartato con un errore nel log.
+
+**Risposta di `state`:** `{carriera, versione, impronta, revision, stato, eventi, partita?}`. `impronta` è lo SHA-256 del file del pacchetto: il pacchetto
 non si trasmette, il client lo ha dalla build. `stato` è `{giro, account}` e `eventi` l'elenco della mossa, con la forma del motore
-([tracce](../tools/carriere/tracce/README.md)); la schermata si calcola dal pacchetto e dallo stato.
+([tracce](../tools/carriere/tracce/README.md)); la schermata si calcola dal pacchetto e dallo stato. `partita` (F3) è l'ultima partita giocata
+nella carriera, assente se non ce n'è: `{gameId, inCorso, giro, nodo, passo, tentativo, alleato, mazzo, modo, livello}` e, a partita finita,
+`esito` (`vittoria`, `sconfitta`, `pareggio`, `forfait`, `riavvio`), `turni` (turni del giocatore), `valida` e `motivo` (`valida`, o perché
+non lo è).
 
 **Azioni** (nomi e campi delle tracce): `nuovoGiro`, `entra` (`nodo`), `avanti`, `salta`, `scegli` (`indice`), `scegliGiocatore` e
 `scegliCatena` (`chi`), `ritenta`, `achievement` (`id`, solo quelli dell'interfaccia: oggi `al-suo-posto`). `vinci` e `perdi` non esistono
 per il client: l'esito di una partita lo registra il server.
+
+**`gioca` (F3, DC12, R01 2.5).** `{"tipo": "gioca", "mazzo"?: "id"}` sulla schermata di una partita (o di un duello di una catena, scelto chi
+gioca) crea una partita vera: `career1vCom` con un avversario, `careerFfa` con due o più. L'umano gioca il personaggio che il motore risolve,
+con il suo starter (prestato anche se l'account non lo ha ancora) o, con `mazzo`, un mazzo salvato dell'account per quel personaggio conforme a
+R02; ogni avversario è un computer con il proprio starter, a livello Normale, fisso. La risposta è lo stato a `revision` + 1 con `partita`
+in corso; la partita si gioca poi come le altre, con `partita.gameId` (sottoscrizioni e mosse come in quick, ripresa con `resume`).
+Finché la partita è in corso ogni azione della carriera, `gioca` compreso, è `in-partita`; per giocare la successiva il client esce prima
+dalla partita finita (`leave`), come dopo una quick.
+
+**Esito.** Il client non lo dice mai. Quando l'OUTCOME della partita è nell'archivio, il server lo legge: vince se il giocatore è il vincitore;
+sconfitta, pareggio, uscita e tempo scaduto (`forfait`) sono «perdi». Scrive una volta in `CAR002_MATCHES` esito, fine, turni del giocatore
+(una propria mossa accettata seguita da un turno risolto) e validità (almeno 3 turni e livello almeno Normale: una partita non valida fa
+comunque avanzare la storia) e, nella stessa transazione, muove il giro e alza `revision`; poi manda il nuovo stato su
+`/user/queue/career/state`. Ogni partita è un tentativo: un ritento o il duello successivo di una catena è una partita nuova. Una partita
+chiusa da un riavvio del server (R06) non ha esito: la riga è chiusa come `riavvio`, il giro resta alla partita e il tentativo non si conta.
+In `CAR002_MATCHES.T_DECK` c'è l'id dello starter o `salvato:` seguito dall'id del mazzo.
 
 **Revisione.** La prima apertura crea il giro a `revision` 1; ogni azione accettata la aumenta di uno, anche se non cambia la schermata. Un'azione
 con un'altra revisione (vecchia, doppia, insieme a un'altra) è un conflitto e non cambia nulla: il client riapre.
@@ -179,9 +204,10 @@ con un'altra revisione (vecchia, doppia, insieme a un'altra) è un conflitto e n
 |---|---|
 | `non-disponibile` | carriera che non c'è o nascosta |
 | `non-aperta` | `act` prima del primo `open` |
+| `in-partita` | azione mentre la partita della carriera è in corso (F3) |
 | `conflitto` | revisione diversa da quella salvata, o giro salvato con un'altra versione del pacchetto: si riapre |
 | `richiesta` | corpo o azione malformati, azione sconosciuta (`vinci` e `perdi` comprese) |
-| `rifiutata` | mossa non lecita in questo stato, achievement non dell'interfaccia |
+| `rifiutata` | mossa non lecita in questo stato, achievement non dell'interfaccia; `gioca` fuori da una partita, in una carriera non giocabile, con un mazzo di un altro personaggio o non conforme, o con una partita di quick ancora aperta |
 | `errore` | guasto del server, per esempio il database |
 
 **Versione salita.** `open` porta il giro salvato con un'altra versione (o impronta) del pacchetto a quella corrente, alza `revision` e lo registra

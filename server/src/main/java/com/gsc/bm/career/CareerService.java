@@ -1,5 +1,6 @@
 package com.gsc.bm.career;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.gsc.bm.career.engine.Account;
@@ -23,8 +24,9 @@ import java.util.stream.Collectors;
 
 /**
  * CA-0f, F2: the saved run of a career. The server is the authority: the engine decides the move and one conditional write keeps it, so a
- * request with an old revision (stale, doubled, concurrent) is a conflict and changes nothing. The outcome of a match comes only from
- * {@link #esito}, which no endpoint reaches: F3 calls it when the match ends.
+ * request with an old revision (stale, doubled, concurrent) is a conflict and changes nothing. F3: the outcome of a match comes only from
+ * {@link CareerMatches}, which reads it in the archive when the match ends; while a match is in progress no action moves the run.
+ * {@link #esito} stays for the tests of the run alone: no endpoint reaches it.
  */
 @Service
 public class CareerService {
@@ -37,31 +39,49 @@ public class CareerService {
 
     private final CareerPackages packages;
     private final CareerProgressRepository progress;
+    private final CareerMatchRepository matches;
+    private final CareerCast cast;
     private final boolean provaVisible;
 
-    public CareerService(CareerPackages packages, CareerProgressRepository progress,
+    public CareerService(CareerPackages packages, CareerProgressRepository progress, CareerMatchRepository matches, CareerCast cast,
                          @Value("${app.careers.prova-visible:false}") boolean provaVisible) {
         this.packages = packages;
         this.progress = progress;
+        this.matches = matches;
+        this.cast = cast;
         this.provaVisible = provaVisible;
     }
 
-    /** A career of the list; whether it can be played is F3's (DC17 (5)). */
-    @JsonPropertyOrder({"id", "titolo", "versione"})
+    /** A career of the list; F3 (DC17 (5)): whether it can be played, or why not ({@code motivo}, absent when it can). */
+    @JsonPropertyOrder({"id", "titolo", "versione", "giocabile", "motivo"})
     public static final class Voce {
         public final String id, titolo;
         public final int versione;
+        public final boolean giocabile;
+        @JsonInclude(JsonInclude.Include.NON_NULL)
+        public final String motivo;
 
-        Voce(Pacchetto p) {
+        Voce(Pacchetto p, String motivo) {
             this.id = p.id;
             this.titolo = p.carriera.titolo;
             this.versione = p.versione;
+            this.giocabile = motivo == null;
+            this.motivo = motivo;
         }
     }
 
     public List<Voce> list() {
-        return packages.all().values().stream().filter(p -> visible(p.id)).map(Voce::new).collect(Collectors.toList());
+        return packages.all().values().stream().filter(p -> visible(p.id)).map(p -> new Voce(p, motivo(p))).collect(Collectors.toList());
     }
+
+    /** F3: null if the career can be played (R01 2.5), otherwise why not. */
+    String motivo(Pacchetto p) { return CareerPlayability.motivo(p.carriera, cast.starters()); }
+
+    /** F3: the live starter of a character of the cast, if it has one. */
+    java.util.Optional<String> starter(String character) { return cast.starter(character); }
+
+    /** F3: the trial career gives no rewards and no unlocks to the account (DC12, question 4). */
+    static boolean premi(String id) { return !PROVA.equals(id); }
 
     /** The saved run; the first time a new one, and one saved with another version of the package is carried to this one. */
     public CareerState open(String username, String id) {
@@ -73,7 +93,7 @@ public class CareerService {
             saved = progress.find(username, id);
         }
         CareerProgressRecord r = saved.orElseThrow(() -> new IllegalStateException("career " + id + " not saved"));
-        if (current(p, r)) return state(p, r.getRevision(), new Motore.Risultato(stato(r), List.of()));
+        if (current(p, r)) return state(username, p, r.getRevision(), new Motore.Risultato(stato(r), List.of()));
         Ripresa ripresa = Ripresa.di(p.carriera, stato(r));
         CareerState now = write(username, p, r.getRevision(), new Motore.Risultato(ripresa.stato, ripresa.eventi));
         LOG.info("Career {} of {} carried from version {} ({}) to {} ({}): {}", id, username, r.getVersion(), r.getFingerprint(),
@@ -83,6 +103,9 @@ public class CareerService {
 
     /** An action of the player: {@code {tipo, …}} as in the traces, without {@code vinci} and {@code perdi}. */
     public CareerState act(String username, String id, int revision, JsonNode azione) {
+        // F3: while a match is in progress only its outcome moves the run (a doubled «gioca» included).
+        if (matches.open(username, id).isPresent())
+            throw new CareerException(CareerException.Codice.IN_PARTITA, "c'è una partita in corso: la carriera riprende alla sua fine");
         return move(username, id, revision, (c, s) -> applica(c, s, azione));
     }
 
@@ -108,7 +131,7 @@ public class CareerService {
 
     private CareerState write(String username, Pacchetto p, int from, Motore.Risultato fatto) {
         if (!progress.replace(record(username, p, from + 1, fatto.stato))) throw conflict();
-        return state(p, from + 1, fatto);
+        return state(username, p, from + 1, fatto);
     }
 
     private static Motore.Risultato applica(Carriera c, Stato s, JsonNode a) {
@@ -143,29 +166,30 @@ public class CareerService {
 
     private static CareerException richiesta(String motivo) { return new CareerException(CareerException.Codice.RICHIESTA, motivo); }
 
-    private static CareerException conflict() {
+    static CareerException conflict() {
         return new CareerException(CareerException.Codice.CONFLITTO, "la carriera è andata avanti: va riaperta");
     }
 
     private boolean visible(String id) { return provaVisible || !PROVA.equals(id); }
 
     /** A hidden career answers as one that does not exist. */
-    private Pacchetto offered(String id) {
+    Pacchetto offered(String id) {
         return packages.get(id).filter(p -> visible(p.id))
                 .orElseThrow(() -> new CareerException(CareerException.Codice.NON_DISPONIBILE, "carriera non disponibile"));
     }
 
-    private static boolean current(Pacchetto p, CareerProgressRecord r) {
+    static boolean current(Pacchetto p, CareerProgressRecord r) {
         return r.getVersion() == p.versione && r.getFingerprint().equals(p.impronta);
     }
 
-    private static Stato stato(CareerProgressRecord r) { return new Stato(r.getGiro(), r.getAccount()); }
+    static Stato stato(CareerProgressRecord r) { return new Stato(r.getGiro(), r.getAccount()); }
 
-    private static CareerProgressRecord record(String username, Pacchetto p, int revision, Stato s) {
+    static CareerProgressRecord record(String username, Pacchetto p, int revision, Stato s) {
         return new CareerProgressRecord(username, p.id, p.versione, p.impronta, revision, s.account, s.giro);
     }
 
-    private static CareerState state(Pacchetto p, int revision, Motore.Risultato r) {
-        return new CareerState(p.id, p.versione, p.impronta, revision, r.stato, r.eventi);
+    CareerState state(String username, Pacchetto p, int revision, Motore.Risultato r) {
+        return new CareerState(p.id, p.versione, p.impronta, revision, r.stato, r.eventi,
+                matches.last(username, p.id).map(CareerMatch::new).orElse(null));
     }
 }

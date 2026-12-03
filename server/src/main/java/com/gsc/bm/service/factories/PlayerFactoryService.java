@@ -29,4 +29,18 @@ public interface PlayerFactoryService {
      * (0: none). Nothing to do for the other computers, nor for a factory without these levels (profile bozza).
      */
     default void attachComputers(Game game, long maestroLimitNanos) { }
+
+    /**
+     * CA-0f, F3 (R01 2.5): the human of a career match, playing the character of the starter {@code deck}: that starter of the live set,
+     * lent by the story even if the account does not own it (D14), or, with {@code deckId}, a deck the account saved for the same character,
+     * conforming to R02. A saved deck of another character is an {@link IllegalArgumentException}.
+     */
+    default Player craftCareerAlly(String username, String deck, String deckId) {
+        throw new UnsupportedOperationException("Career matches are not available with this profile");
+    }
+
+    /** CA-0f, F3 (R01 2.5): a computer of a career match, playing the starter {@code deck} of its own character, at {@code level}. */
+    default Player craftCareerComputer(String deck, ComLevel level) {
+        throw new UnsupportedOperationException("Career matches are not available with this profile");
+    }
 }

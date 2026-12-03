@@ -1,0 +1,130 @@
+# CA-0f, F3 — Partite vere
+
+**Esito: fatto, fermo al punto 2 (STOP 2) in attesa del proprietario.** «Gioca» crea sul server una partita vera (`career1vCom` o
+`careerFfa`) con l'alleato che il motore risolve, il suo starter o un mazzo salvato conforme a R02, e i computer col proprio starter a
+Normale. Il server legge l'esito alla fine della partita, scrive una volta esito, turni del giocatore e validità in `CAR002_MATCHES` (V006) e
+muove il giro nella stessa transazione; un riavvio non dà esito né conta il tentativo. Regolamento **2.5**, Set Base **1.0.6**.
+**Fermo per due motivi:** un atteso protetto fuori dall'elenco autorizzato (`AccountToolTest`, la versione massima dello schema) e il
+turno delle verifiche esclusive, che non è ancora stato dato.
+
+## Stato del lavoro
+
+- 3 dicembre 2026, preliminare: `git fetch`, main avanti di 8 su origin/main, origin senza commit mancanti; base `1cc16ea` (dopo `f4057ba`).
+  Letture: contratto, Ripartenza, CA-0f (§4, §5, §9, DC12), F2, EC-1 §1 e §9, DC17, DC19, aree, CONTRIBUTING.
+- Diagnosi: `DestinationPolicy` (fuori perimetro) apre solo `list`, `open` e `act`: «Gioca» passa da `act` per non uscirne.
+- Modifica: regolamento 2.5 e Set Base 1.0.6 coi file che ne seguono, V006, cast nel jar, giocabilità, partite e esito, archivio, prove,
+  documenti. Compilazione col solo `javac` finché un'altra verifica Maven era in corso.
+- Verifica: Maven libero (nessun processo Java), suite `Test -Offline`, prove delle carriere ripetute, mutazioni. Le verifiche esclusive
+  (contesto completo, manifest, jar, client) attendono il turno del proprietario.
+
+## Cosa cambia
+
+| File | Contenuto |
+|---|---|
+| `docs/game-rules.md` 2.5, `tools/set-catalog/set_catalog.py` → `docs/sets/base.md` 1.0.6 | R01: le partite di carriera, chi gioca e con che mazzo, i computer col proprio starter, Normale fisso, quando non si gioca; R03: il livello delle partite di carriera. Il set richiede la 2.5, nessuna carta cambia |
+| generati e copie | `docs/rules-catalog.json`, `docs/sets/manifest.json`, copie in `client-debug/src/assets/docs/`, PDF di stampa e manifest (`output/pdf/botte-micidiali-carte*`, `-starter*`), versioni attese in `MatchArchiveTest`, tre script CLI, `tools/print-cards/test_generator.py`, `docs/setup.md` |
+| `db/application/V006__career_match_outcome.sql`, `ApplicationDatabase` | `N_REWARDS` (falso per `prova`); al più una partita aperta per account e carriera; identità fissa; esito scritto una volta, intero (cinque valori, `riavvio` mai valido); riga chiusa mai cancellata |
+| `server/pom.xml` | `tools/carriere/cast.json` nel jar come `career-cast/cast.json` |
+| `career/CareerCast` | all'avvio, personaggio → starter (solo `id` e `starter`); uno starter non vivo è scartato con un errore nel log |
+| `career/CareerPlayability`, `CareerService` | `giocabile` e `motivo` nell'elenco; `partita` nello stato; `in-partita` durante la partita |
+| `career/CareerMatches`, `CareerMatchRepository`, `CareerMatch`, `CareerOutcome` | «Gioca», chiusura all'OUTCOME durevole, chiusura all'avvio, passata periodica; esito, turni e validità come funzioni pure degli eventi |
+| `api/ws/CareerController` | `act` con `{tipo: "gioca", mazzo?}` va a `CareerMatches` |
+| `service/factories/*` | `craftCareerAlly`, `craftCareerComputer`, `craftCareerGame` (id dei computer distinti) |
+| `service/session/MatchArchiveService`, `GameSessionServiceImpl`, `GameLoggingServiceImpl` | `career*` archiviate nei tre punti come quick; `configuration.career` nell'INITIAL; avviso all'OUTCOME durevole |
+| `docs/api.md`, `docs/match-archive.md` | `gioca`, `partita`, `in-partita`, `giocabile`/`motivo`, esito e tentativi; tipi e contesto della carriera nell'archivio |
+
+## Attesi cambiati
+
+- **Conteggio delle migrazioni, da 5 a 6** ([DC17](../../ca-plan.md#decisioni) (3), come nel prompt): `ApplicationSchemaTest`,
+  `SetBaseDecksMigrationTest` (due volte), `MatchArchiveRecoveryTest`, `MatchArchiveTest`, `CareerMigrationTest`.
+- **Versioni del regolamento e del set** (2.4 → 2.5, 1.0.5 → 1.0.6), come chiede la riga regolamento-e-set: `MatchArchiveTest`, tre script
+  CLI, `test_generator.py`.
+- **Elenco delle carriere in `CareerServiceTest` e `CareerContextTest`:** in più `giocabile` (e `motivo` per `principale`). È il campo di
+  DC17 (5) che il prompt chiede; lo dichiaro perché tocca un atteso di F2.
+- **Non cambiato, e per questo fermo:** `AccountToolTest.refusesAnotherSchemaVersionAndNeverMigrates` (sotto, «Rossi»).
+
+## Prove
+
+| Classe | Prove | Che cosa |
+|---|---|---|
+| `CareerOutcomeTest` | 3 | esito per l'umano (vittoria, sconfitta, pareggio, forfait per uscita e tempo, forfait di un altro, riavvio); turni come funzione pura (mossa propria seguita da turno risolto; turni senza mossa, mosse altrui, mossa mai risolta non contano); validità (soglia 3, livello almeno Normale, il livello prima); premi |
+| `CareerPlayabilityTest` | 3 | il cast del jar (cinque personaggi con starter); uno starter non vivo scartato; cast illeggibile; `prova` e `tutorial` giocabili, `principale` no col motivo intero; ogni modo in cui una partita nomina un personaggio (diretto, segno, «gli altri fra») |
+| `CareerMatchesTest` | 4 | SQLite vero, sessioni, archivio e fabbriche veri. «Gioca» su partita-1: riga prima del primo evento, INITIAL con `configuration.career`, computer a Normale, LOG004 `career1vCom`; `in-partita` durante; uscita subito → forfait, 0 turni, non valida, giro alla sconfitta; ritento = tentativo 2, partita nuova, giocata fino alla fine (esito, fine e turni uguali agli eventi, lato giusto del giro). Riavvio a metà → `riavvio`, giro fermo, il prossimo è di nuovo il tentativo 1; riga mai avviata chiusa all'avvio; computer a 1 di salute → vittoria in un turno, non valida, la storia avanza. Trigger: una sola aperta, identità, esito intero, una volta, niente cancellazione, niente riga nata chiusa. Rifiuti senza effetti: `principale`, non aperta, schermata sbagliata, revisione vecchia, mazzo non testo, mazzo di un altro personaggio o inesistente; mazzo salvato di Mara → `salvato:mia` |
+| `CareerContextTest` | +1 (da eseguire) | via STOMP: elenco con `giocabile`/`motivo`; `gioca` sulla prima partita della traccia; `in-partita` e `vinci` rifiutati durante; partita giocata fino alla fine, stato spinto dal server con esito e giro dal lato giusto; riavvio a metà della partita di un altro account: `riavvio`, revisione invariata, tentativo 1 |
+
+`CareerMatchesTest` ripetuta tre volte: verde ogni volta, con la partita giocata vinta due volte e persa una (5, 8 e 14 turni del giocatore).
+
+Mutazioni: [mutazioni.txt](ca-0f-f3/mutazioni.txt), con le prove che uccidono ciascuna; log in `%TEMP%\ca0f-f3-mut-*.log`.
+
+## Verifiche
+
+| Verifica | Esito |
+|---|---|
+| `git diff --check`, `check-links.py` (554 file, 0 link rotti), `check-rules.py` | puliti e verdi; «Regolamento 2.5 e Set Base 1.0.6 allineati» |
+| `tools/print-cards`: `verify.py` sui due PDF, `test_generator.py` | verdi (14 prove) |
+| `-Dtest=Career*Test` | verde, 44 |
+| `./scripts/build.ps1 -Task Test -Offline` | server 1640, 23 saltati, **1 fallito: `AccountToolTest`** (sotto, «Rossi»); la suite si ferma lì, quindi il client di debug l'ho eseguito a parte con `-Task TestClient`: verde, 62 |
+| mutazioni (esito, validità, turni, una volta) | **9 su 9 uccise** (più la base, verde): forfait ignorato, pareggio come vittoria, riavvio come pareggio, soglia a 2 turni, livello ignorato, mossa contata senza turno risolto, mosse altrui, `close` senza `T_OUTCOME IS NULL`, trigger `CAR002_OUTCOME_ONCE` spento; file ripristinati dalle copie |
+| `TestServerContext` con lo scenario, `verify-match-manifests.py`, jar, aree client | **non eseguite: turno del proprietario** |
+
+## Rossi
+
+- **`AccountToolTest.refusesAnotherSchemaVersionAndNeverMigrates`, nuovo e causato da V006.** La prova fissa la versione massima dello
+  schema a 5 e inserisce a mano le versioni 5 («modified») e 6 («future»): con V006 la 6 esiste davvero e la prova non regge più. Non è fra
+  gli attesi che il prompt autorizza a cambiare, e il file è fuori dal perimetro: **STOP 2**. Correzione proposta: massima 6, versioni inserite
+  6 («modified») e 7 («future»), riga nel commento «CA-0f F3: V006». La sposta l'esecutore se il proprietario lo concede.
+- Rossi noti R27/R28: dipendono dal contesto completo, non eseguito.
+
+## Non verificato
+
+- Contesto completo, manifest, jar e client: attendono il turno.
+- **`careerFfa`** provata solo dalla fabbrica e dal codice comune: la «prova» e il tutorial giocabili hanno solo duelli, salvo il terzo incontro
+  del tutorial («gli altri fra»), non giocato nelle prove.
+- Un duello di una **catena**: il codice c'è (`scelto` e `avversario` della vista), nessuna carriera giocabile oggi ne ha una.
+- Due server sullo stesso database: non è uno scenario del progetto (come in F2).
+
+## Scelte prese
+
+1. **«Gioca» è un'azione di `act`**, non `/app/career/{id}/play`: `DestinationPolicy` è fuori dal perimetro e apre solo cinque destinazioni.
+   La risposta arriva sullo stesso canale dello stato. È una domanda (sotto).
+2. **Il giro non si muove durante la partita:** ogni azione è `in-partita`. «Gioca» alza la revisione e scrive la riga nella stessa
+   transazione; l'esito la alza di nuovo e il server spinge lo stato su `/user/queue/career/state`.
+3. **Per la partita successiva si esce dalla finita** (`leave`), come dopo una quick: la sessione tiene l'umano sulla partita finché non
+   esce, e «Gioca» lo rifiuta prima. Il client dovrà farlo dopo l'esito.
+4. **`T_DECK`** è l'id dello starter o `salvato:<id>`; `J_OPPONENTS` è `[{personaggio, starter, playerId}]`.
+5. **Validità:** `T_VALIDITY_REASON` vale `valida` se valida, altrimenti il motivo («meno di 3 turni del giocatore», «livello sotto
+   Normale», «riavvio server»). Il livello si controlla prima dei turni.
+6. **Riavvio:** la riga si chiude come `riavvio` con 0 o più turni contati, `N_VALID` 0; il conteggio dei tentativi esclude `riavvio`.
+7. **Una partita non avviata** (errore fra la riga e il primo evento) cancella la sua riga aperta; un arresto in quel punto la lascia aperta e
+   l'avvio la chiude come `riavvio`.
+8. **Esito durevole:** la carriera ascolta l'archivio («OUTCOME in SQLite»), su un proprio thread; una passata ogni 5 s
+   (`app.careers.sweep-ms`) riprende un avviso perso; lo stesso codice all'avvio chiude come `riavvio` le righe senza OUTCOME.
+9. **`customSeats`** (solo Maestro) non tiene conto del mazzo salvato di carriera: le partite di carriera sono a Normale.
+
+## Cosa serve dopo F3
+
+- **Istanza privata:** `deploy/server.Dockerfile` copia solo `tools/carriere/pacchetti`, ma il cast ora viaggia nel jar (`pom.xml`), quindi
+  l'immagine lo ha. Da controllare in DE se il Dockerfile o `deploy/prove/prova.py` (che simula la versione 6 dello schema) vanno allineati.
+- Il client (CA-0g) deve: chiamare `gioca`, seguire `partita.gameId` coi canali delle partite, uscire dopo l'esito, mostrare `motivo`.
+
+## Righe proposte per la tabella delle aree (§9 di CA-0f)
+
+- **Partita viva**, riga nuova: «`server/src/main/java/com/gsc/bm/career/**`, `tools/carriere/cast.json` o i pacchetti → `Test`,
+  `TestServerContext` con lo scenario della «prova» (`CareerContextTest`), `verify-match-manifests.py`; il jar si rifà prima del client».
+- **Archivio delle partite**, aggiunta: «i tipi `career1vCom`/`careerFfa` e `configuration.career` → `MatchArchiveTest`, `CareerMatchesTest`».
+- **Allineamento fra le macchine**, punto 2: il jar si rifà anche se cambia `tools/carriere/cast.json`.
+
+## Cosa giudica il proprietario
+
+Niente da guardare nel client: la carriera nel client è di CA-0g. Il diff del regolamento 2.5 e del Set Base 1.0.6 è nel commit
+(`git show` sui due documenti).
+
+## Domande
+
+1. **`AccountToolTest`.** Posso portare la versione massima a 6 e le versioni inserite a 6 e 7? **Raccomando:** sì, è la stessa modifica
+   del conteggio delle migrazioni in un file non elencato.
+2. **«Gioca» via `act`.** Va bene come contratto, o si apre `/play` in `DestinationPolicy` in un blocco a parte? **Raccomando:** `act`: una
+   destinazione in meno da proteggere, stesse regole di revisione.
+3. **Turno delle verifiche esclusive** (contesto con lo scenario, manifest, jar, aree client): quando?
+
+## Decisione del proprietario

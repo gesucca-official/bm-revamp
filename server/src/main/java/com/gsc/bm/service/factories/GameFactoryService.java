@@ -21,4 +21,13 @@ public interface GameFactoryService {
 
     Game craftQuickMultiPlayerGame(List<QueuedPlayer> players, String mode);
 
+    /**
+     * CA-0f, F3 (R01 2.5): a career match, {@code career1vCom} with one computer, {@code careerFfa} with two or more. The human plays the
+     * starter {@code allyDeck} or the saved deck {@code deckId} of the same character; every computer plays its starter, in this order, at
+     * {@code level}. The computers' ids are distinct.
+     */
+    default Game craftCareerGame(String username, String allyDeck, String deckId, List<String> computerDecks, ComLevel level) {
+        throw new UnsupportedOperationException("Career matches are not available with this profile");
+    }
+
 }

@@ -54,6 +54,28 @@ public class GameFactoryServiceImpl implements GameFactoryService {
         ), "open1vCom", Objects.equals(env.getProperty("log.db"), "N")));
     }
 
+    /** CA-0f, F3: the modes of the career matches (docs/match-archive.md). */
+    public static final String CAREER_1V_COM = "career1vCom", CAREER_FFA = "careerFfa";
+
+    @Override
+    public Game craftCareerGame(String username, String allyDeck, String deckId, List<String> computerDecks, ComLevel level) {
+        if (computerDecks.isEmpty()) throw new IllegalArgumentException("A career match needs at least one computer");
+        List<Player> players = new ArrayList<>(computerDecks.size() + 1);
+        players.add(playerFactoryService.craftCareerAlly(username, allyDeck, deckId));
+        java.util.Set<String> ids = new java.util.HashSet<>(java.util.List.of(username));
+        for (String deck : computerDecks) {
+            Player computer = playerFactoryService.craftCareerComputer(deck, level);
+            // The ids are drawn: two computers of one match never share one.
+            for (int i = 0; !ids.add(computer.getPlayerId()); i++) {
+                if (i == 100) throw new IllegalStateException("No distinct computer id");
+                computer = playerFactoryService.craftCareerComputer(deck, level);
+            }
+            players.add(computer);
+        }
+        String mode = computerDecks.size() == 1 ? CAREER_1V_COM : CAREER_FFA;
+        return withRules(new Game(players, mode, Objects.equals(env.getProperty("log.db"), "N")));
+    }
+
     @Override
     public Game craftQuickMultiPlayerGame(List<QueuedPlayer> queuedPlayers, String type) {
         List<Player> players = new ArrayList<>(queuedPlayers.size());

@@ -36,7 +36,7 @@ public class GameLoggingServiceImpl implements GameLoggingService {
 
     @Override
     public void log(Game game, String status, ActionLog actionLog) {
-        if ((game.getType().startsWith("quick") || game.getType().equals("open1vCom"))) {
+        if (MatchArchiveService.archived(game.getType())) {
             if (STARTED.equals(status)) { archive.start(game); }
             return;
         }
@@ -47,7 +47,7 @@ public class GameLoggingServiceImpl implements GameLoggingService {
 
     @Override
     public void flush(Game game) {
-        if ((game.getType().startsWith("quick") || game.getType().equals("open1vCom"))) { return; }
+        if (MatchArchiveService.archived(game.getType())) { return; }
         updateLogTable(game, GameLoggingService.ENDED, GAMES_LOG.get(game.getGameId()));
         GAMES_LOG.remove(game.getGameId());
     }

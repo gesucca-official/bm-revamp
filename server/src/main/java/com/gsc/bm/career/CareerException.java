@@ -5,7 +5,9 @@ public final class CareerException extends RuntimeException {
 
     /** The codes of docs/api.md, section «Carriere». */
     public enum Codice {
-        NON_DISPONIBILE("non-disponibile"), NON_APERTA("non-aperta"), CONFLITTO("conflitto"), RICHIESTA("richiesta"), RIFIUTATA("rifiutata");
+        NON_DISPONIBILE("non-disponibile"), NON_APERTA("non-aperta"), CONFLITTO("conflitto"), RICHIESTA("richiesta"), RIFIUTATA("rifiutata"),
+        /** CA-0f, F3: the career has a match in progress; only its outcome moves the run. */
+        IN_PARTITA("in-partita");
 
         public final String codice;
 

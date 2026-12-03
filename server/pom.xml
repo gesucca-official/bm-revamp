@@ -127,6 +127,11 @@
                 <directory>../tools/carriere/pacchetti</directory><targetPath>careers</targetPath>
                 <includes><include>*.json</include></includes>
             </resource>
+            <!-- CA-0f, F3: the cast, for the character -> starter link only (CareerCast), read from its only place. -->
+            <resource>
+                <directory>../tools/carriere</directory><targetPath>career-cast</targetPath>
+                <includes><include>cast.json</include></includes>
+            </resource>
         </resources>
         <testResources>
             <testResource><directory>src/test/resources</directory></testResource>

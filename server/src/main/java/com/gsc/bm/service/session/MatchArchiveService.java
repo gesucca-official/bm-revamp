@@ -25,6 +25,27 @@ public class MatchArchiveService {
         String failureAt;
     }
     private final Map<String, Stream> streams = new HashMap<>();
+    /** CA-0f, F3: the career context of a match about to start, written in its INITIAL and then forgotten. */
+    private final Map<String, Map<String, Object>> careers = new HashMap<>();
+    /** CA-0f, F3: told the gameId of every match whose OUTCOME is durable; they must only hand it over, never wait. */
+    private final List<java.util.function.Consumer<String>> outcomeListeners = new java.util.concurrent.CopyOnWriteArrayList<>();
+
+    /**
+     * The modes the archive records (docs/match-archive.md): quick, open 1vCom and, since CA-0f F3, the career matches. The three points
+     * that decide it (GameSessionServiceImpl, GameLoggingServiceImpl) ask here.
+     */
+    public static boolean archived(String mode) {
+        return mode.startsWith("quick") || mode.equals("open1vCom") || mode.startsWith("career");
+    }
+
+    /** CA-0f, F3: the career context of the match {@code gameId}, to write in {@code configuration.career} of its INITIAL. */
+    public synchronized void careerContext(String gameId, Map<String, Object> context) { careers.put(gameId, context); }
+
+    /** CA-0f, F3: a match that will not start: its career context is dropped. */
+    public synchronized void forgetCareerContext(String gameId) { careers.remove(gameId); }
+
+    /** CA-0f, F3: {@code listener} is told the gameId of every match whose OUTCOME is in SQLite (also more than once). */
+    public void onDurableOutcome(java.util.function.Consumer<String> listener) { outcomeListeners.add(listener); }
     private final MatchEventRepository repository;
     private final ObjectMapper mapper;
     private final MatchVersions versions;
@@ -121,9 +142,16 @@ public class MatchArchiveService {
                 if (data instanceof Game) { data = MatchSnapshot.state((Game) data); }
                 else if (data instanceof Move) { data = MatchSnapshot.move((Move) data); }
                 if (event.getWhat().equals("INITIAL")) {
-                    data = fields("versions", versions.get(), "configuration", fields("handSize", Player.CARDS_IN_HAND,
+                    var configuration = fields("handSize", Player.CARDS_IN_HAND,
                             "deckOrder", "next draw first", "playerOrder", "insertion", "botPolicy", botPolicy(game), "computers", computers(game),
-                            "scope", "quick1vCom/quick1v1/quickFFA/open1vCom engine events; no UI telemetry"), "state", data);
+                            "scope", "quick1vCom/quick1v1/quickFFA/open1vCom engine events; no UI telemetry");
+                    // CA-0f, F3: a career match says so and carries its career; the other modes write exactly what they wrote before.
+                    Map<String, Object> career = careers.remove(game.getGameId());
+                    if (game.getType().startsWith("career")) {
+                        configuration.put("scope", "career1vCom/careerFfa engine events; no UI telemetry");
+                        configuration.put("career", career);
+                    }
+                    data = fields("versions", versions.get(), "configuration", configuration, "state", data);
                 }
                 int sequence = stream.entries.size();
                 String previous = sequence == 0 ? "" : stream.entries.get(sequence - 1).getHash();
@@ -178,11 +206,18 @@ public class MatchArchiveService {
             durable(id, stream);
             if (stream.failed) { log.info("MATCH_ARCHIVE_RECOVERED game={} durableEvents={}", id, stream.persisted); }
             stream.failed = false; stream.failureAt = null;
+            if (stream.terminal && stream.persisted == stream.entries.size()) { durableOutcome(id); }
         } catch (Exception failure) {
             if (!stream.failed) { stream.failureAt = Instant.now().toString(); }
             stream.failed = true;
             log.error("MATCH_ARCHIVE_WRITE_FAILED game={} firstSequence={} durableEvents={} observedEvents={} failureType={}",
                     id, stream.persisted, stream.persisted, stream.entries.size(), failure.getClass().getSimpleName());
+        }
+    }
+    private void durableOutcome(String id) {
+        for (var listener : outcomeListeners) {
+            try { listener.accept(id); }
+            catch (RuntimeException failure) { log.error("Durable outcome listener failed for game {}", id, failure); }
         }
     }
     @org.springframework.scheduling.annotation.Scheduled(fixedDelayString = "${app.archive.retry-ms:1000}")

@@ -196,6 +196,34 @@ public class PlayerFactoryServiceImpl implements PlayerFactoryService {
     }
 
     @Override
+    public Player craftCareerAlly(String username, String deck, String deckId) {
+        String character = set.characterOf(starter(deck));
+        if (deckId == null) {
+            Starter s = new Starter(deck);
+            return new Player(username, s.character, s.basic, s.bound, s.lastResort, s.regular);
+        }
+        var saved = userDecksRepo.findById(new UserDeckRecordKey(username, deckId))
+                .orElseThrow(() -> new ValueNotFoundException("Deck unavailable")).getDeck();
+        if (!character.equals(saved.getCharacterClazz()))
+            throw new IllegalArgumentException("Il mazzo " + deckId + " non è di " + set.characterName(character));
+        return craftOpenPlayer(username, deckId); // R02, as open: a deck that breaks it is refused
+    }
+
+    @Override
+    public Player craftCareerComputer(String deck, ComLevel level) {
+        if (!level.offered()) throw new ComLevel.UnknownLevelException(level.name());
+        Starter s = new Starter(starter(deck));
+        return new BotPlayer("ComPlayer_" + random.nextInt(10000), s.character, s.basic, s.bound, s.lastResort, s.regular,
+                new Random(random.nextLong()), policies.policyFor(level, s.character.getBindingName()), level);
+    }
+
+    /** CA-0f, F3: a starter of the live set, or an {@link IllegalArgumentException}. */
+    private String starter(String deck) {
+        if (deck == null || !starters.contains(deck)) throw new IllegalArgumentException("Starter sconosciuto: " + deck);
+        return deck;
+    }
+
+    @Override
     public String checkCategory(String category) {
         if (category == null || category.isBlank()) return null;
         if (starters.stream().noneMatch(d -> category.equals(set.deckCategory(d))))

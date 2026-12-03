@@ -45,6 +45,18 @@ final class CareerTestSupport {
         }
     }
 
+    /** F3: the five live starters of the Set Base 1.0 (sets/base.json). */
+    static final List<String> STARTERS = List.of("starter-spazienzio", "starter-mara", "starter-tossico", "starter-pino", "starter-gigi");
+
+    /** F3: the cast of the careers as the jar carries it (career-cast/cast.json), against the live starters. */
+    static CareerCast cast() {
+        try (InputStream in = new org.springframework.core.io.ClassPathResource(CareerCast.RESOURCE).getInputStream()) {
+            return CareerCast.of(in.readAllBytes(), STARTERS);
+        } catch (IOException e) {
+            throw new IllegalStateException(e);
+        }
+    }
+
     /** Classpath resources by file name, sorted by name. */
     static Map<String, byte[]> risorse(String pattern) throws IOException {
         Map<String, byte[]> out = new LinkedHashMap<>();

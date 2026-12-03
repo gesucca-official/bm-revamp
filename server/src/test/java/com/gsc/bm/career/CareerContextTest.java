@@ -116,6 +116,13 @@ class CareerContextTest {
             return JSON.readTree(message);
         }
 
+        /** F3: the state the server sends by itself when a match of the career ends. */
+        JsonNode pushed() throws Exception {
+            byte[] message = states.poll(20, TimeUnit.SECONDS);
+            assertNotNull(message, "no state after the match");
+            return JSON.readTree(message);
+        }
+
         JsonNode list() throws Exception {
             session.send("/app/career/list", new byte[0]);
             return answer(lists);
@@ -210,6 +217,109 @@ class CareerContextTest {
         return revision;
     }
 
+    /** F3: from a new run to the first match of the trace, over the wire. Returns the revision. */
+    private static int toFirstMatch(Player player, JsonNode moves, int revision) throws Exception {
+        for (int i = 1; i < moves.size(); i++) {
+            JsonNode m = moves.get(i), azione = m.get("azione");
+            if (m.path("rifiutata").asBoolean(false)) continue;
+            String tipo = azione.get("tipo").asText();
+            if (tipo.equals("vinci") || tipo.equals("perdi")) return revision;
+            JsonNode answer = player.act("prova", revision, azione);
+            assertEquals(revision + 1, answer.path("revision").asInt(), "mossa " + (i + 1) + ": " + answer);
+            revision++;
+        }
+        throw new AssertionError("no match in the trace");
+    }
+
+    /** F3: the human plays as a Normale would, on a copy of the match, through the session service (the match channels are docs/api.md's). */
+    private static void playHuman(Server server, String user, String gameId, int rounds) {
+        var sessions = server.context.getBean(com.gsc.bm.service.session.GameSessionService.class);
+        var players = server.context.getBean(com.gsc.bm.service.factories.PlayerFactoryServiceImpl.class);
+        var policy = players.policies().policyFor(com.gsc.bm.model.game.bot.ComLevel.NORMALE,
+                sessions.snapshotGame(gameId).getPlayers().get(user).getCharacter().getBindingName());
+        var random = new java.util.Random(11);
+        for (int i = 0; i < rounds; i++) {
+            var snapshot = sessions.snapshotGame(gameId);
+            if (snapshot.isOver() || snapshot.isEliminated(user)) return;
+            var view = com.gsc.bm.model.game.bot.BotView.of(snapshot, user);
+            var legal = view.legalMoves();
+            var l = policy.choose(view, legal, random);
+            var choices = new java.util.EnumMap<com.gsc.bm.model.game.Move.AdditionalAction, String>(com.gsc.bm.model.game.Move.AdditionalAction.class);
+            if (l.getDiscard() != null) choices.put(com.gsc.bm.model.game.Move.AdditionalAction.DISCARD_ONE, l.getDiscard());
+            if (l.getItem() != null) choices.put(com.gsc.bm.model.game.Move.AdditionalAction.TARGET_ITEM, l.getItem());
+            var move = new com.gsc.bm.model.game.Move(l.getCard().getName(), user, l.getTargetId(), gameId, choices);
+            if (l.getSearch() != null) move.setSearchChoice(l.getSearch());
+            sessions.submitMoveToGame(move, () -> { });
+        }
+    }
+
+    /**
+     * CA-0f, F3 (DC12, E12): «Gioca» over the wire creates a real match; played to the end, the server reads the outcome, moves the run on
+     * the right side and sends the new state. A restart in the middle of a match gives no outcome and counts no attempt.
+     */
+    @Test
+    void aMatchOfTheTrialCareerIsPlayedOnTheServerAndARestartGivesNoOutcome() throws Exception {
+        JsonNode moves = JSON.readTree(CareerTestSupport.risorse("classpath*:career-traces/prova.json").get("prova.json"))
+                .get("casi").get(0).get("mosse");
+        int bobRevision;
+        try (Server server = new Server()) {
+            Player alice = server.player("careerAlice");
+            JsonNode list = alice.list();
+            assertEquals(List.of(false, true, true), List.of(list.get(0).get("giocabile").asBoolean(), list.get(1).get("giocabile").asBoolean(),
+                    list.get(2).get("giocabile").asBoolean()));
+            assertTrue(list.get(0).get("motivo").asText().contains("duccio, sergio"), list.toString());
+            int revision = toFirstMatch(alice, moves, alice.open("prova").get("revision").asInt());
+            JsonNode started = alice.act("prova", revision, json("{'tipo':'gioca'}"));
+            assertEquals(revision + 1, started.get("revision").asInt(), started.toString());
+            JsonNode partita = started.get("partita");
+            assertEquals(List.of(true, 1, "career1vCom", "NORMALE", "mara", "starter-mara"), List.of(partita.get("inCorso").asBoolean(),
+                    partita.get("tentativo").asInt(), partita.get("modo").asText(), partita.get("livello").asText(), partita.get("alleato").asText(),
+                    partita.get("mazzo").asText()));
+            String id = partita.get("gameId").asText();
+            assertEquals("in-partita", code(alice.act("prova", revision + 1, json("{'tipo':'avanti'}"))));
+            assertEquals("in-partita", code(alice.act("prova", revision + 1, json("{'tipo':'gioca'}"))));
+            // The client never says the outcome.
+            assertEquals("richiesta", code(alice.act("prova", revision + 1, json("{'tipo':'vinci'}"))));
+
+            playHuman(server, "careerAlice", id, 400);
+            JsonNode ended = alice.pushed();
+            assertEquals(revision + 2, ended.get("revision").asInt(), ended.toString());
+            JsonNode outcome = ended.get("partita");
+            assertEquals(id, outcome.get("gameId").asText());
+            assertEquals(false, outcome.get("inCorso").asBoolean());
+            String esito = outcome.get("esito").asText();
+            assertTrue(List.of("vittoria", "sconfitta", "pareggio").contains(esito), esito);
+            assertEquals(outcome.get("turni").asInt() >= 3, outcome.get("valida").asBoolean());
+            JsonNode giro = ended.get("stato").get("giro");
+            if (esito.equals("vittoria")) assertTrue(giro.get("vinti").toString().contains("nodo-b"), giro.toString());
+            else assertTrue(giro.get("sconfitta").asBoolean(), giro.toString());
+            System.out.println("CA-0f F3 scenario: match " + id + " " + esito + ", " + outcome.get("turni").asInt() + " player turns, valida "
+                    + outcome.get("valida").asBoolean() + ", revision " + ended.get("revision").asInt());
+            JsonNode reopened = alice.open("prova");
+            assertEquals(List.of(ended.get("revision"), ended.get("stato"), ended.get("partita")),
+                    List.of(reopened.get("revision"), reopened.get("stato"), reopened.get("partita")), "the same state, read again");
+            server.context.getBean(com.gsc.bm.service.session.GameSessionService.class).leaveGame(id, "careerAlice");
+
+            // Bob starts the same match and the server stops after his first turn.
+            Player bob = server.player("careerBob");
+            bobRevision = toFirstMatch(bob, moves, bob.open("prova").get("revision").asInt());
+            JsonNode bobs = bob.act("prova", bobRevision, json("{'tipo':'gioca'}"));
+            bobRevision++;
+            assertEquals(bobRevision, bobs.get("revision").asInt(), bobs.toString());
+            playHuman(server, "careerBob", bobs.get("partita").get("gameId").asText(), 1);
+        }
+        try (Server server = new Server()) {
+            Player bob = server.player("careerBob");
+            JsonNode after = bob.open("prova");
+            assertEquals(bobRevision, after.get("revision").asInt(), "the restart did not move the run");
+            assertEquals(List.of("riavvio", false, "riavvio server"), List.of(after.get("partita").get("esito").asText(),
+                    after.get("partita").get("valida").asBoolean(), after.get("partita").get("motivo").asText()));
+            JsonNode again = bob.act("prova", bobRevision, json("{'tipo':'gioca'}"));
+            assertEquals(1, again.get("partita").get("tentativo").asInt(), "the interrupted match is not an attempt");
+            System.out.println("CA-0f F3 scenario: restart closed bob's match as riavvio at revision " + bobRevision + "; the next is attempt 1");
+        }
+    }
+
     @Test
     void theTrialCareerIsHiddenAndRefusedWithThePropertyOffAndBadRequestsAreAnswered() throws Exception {
         try (Server server = new Server("--app.careers.prova-visible=false")) {
@@ -219,8 +329,12 @@ class CareerContextTest {
             for (JsonNode c : list) {
                 List<String> fields = new ArrayList<>();
                 c.fieldNames().forEachRemaining(fields::add);
-                assertEquals(List.of("id", "titolo", "versione"), fields);
                 assertTrue(List.of("principale", "tutorial").contains(c.get("id").asText()), c.toString());
+                // F3 (DC17 (5)): whether it can be played, and why not when it cannot.
+                boolean principale = c.get("id").asText().equals("principale");
+                assertEquals(principale ? List.of("id", "titolo", "versione", "giocabile", "motivo") : List.of("id", "titolo", "versione", "giocabile"),
+                        fields);
+                assertEquals(!principale, c.get("giocabile").asBoolean(), c.toString());
             }
             for (String id : List.of("prova", "nessuna")) {
                 assertEquals("non-disponibile", code(alice.open(id)));

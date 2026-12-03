@@ -89,7 +89,7 @@ client web non cambia: il server gli manda le carte e la collezione della bozza.
   Esempio: `./scripts/dev.ps1 -Task Server -Bozza -Com starter-spazienzio -Bot prudente`.
 - **Partite:** l'archivio le marca con `versions.draft` (fonti con SHA-256, set e versione «bozza», riserva, computer e stile),
   oltre al database separato.
-- Senza `-Bozza` il server gioca il set vivo (SB-28, SB-29): Set Base 1.0.5 col regolamento 2.4, dal file del set
+- Senza `-Bozza` il server gioca il set vivo (SB-28, SB-29): Set Base 1.0.6 col regolamento 2.5, dal file del set
   `server/src/main/resources/sets/base.json` impacchettato nel jar, coi cinque starter di D182 (quick ne assegna uno a caso).
   I mazzi di prova (`prova-*`, `iso-*`) e i numeri di una bozza diversa restano raggiungibili solo col profilo `bozza`.
 
