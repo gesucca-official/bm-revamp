@@ -60,7 +60,9 @@ async function open(name,touch=false){
  const p={name,user,password,page,context,sent:[],received:[],hand:new Set()};
  page.on('pageerror',e=>evidence.errors.push(`${name}: ${e}`));
  page.on('websocket',ws=>{ws.on('framesent',f=>p.sent.push(...stompFrames(f.payload)));ws.on('framereceived',f=>p.received.push(...stompFrames(f.payload)));});
- p.state=()=>page.evaluate(()=>window.__bm?.state??null);
+ // SB-33s R29 (D239 (1)): a projection without `stats`. The diagnostic arrays of the scene grow by about 11 KB a turn and a whole-state
+ // read every 100 ms made the tool itself slower turn after turn; nothing here reads `stats`.
+ p.state=()=>page.evaluate(()=>{const s=window.__bm?.state;if(!s)return null;const {stats,...rest}=s;return rest;});
  p.wait=async(pred,ms=20000,what='condition')=>{const end=Date.now()+ms;while(Date.now()<end){const s=await p.state();if(await pred(s))return s;await page.waitForTimeout(100);}throw new Error(`${name}: timeout ${what}`);};
  p.shot=async n=>{const c=await checkTouchControls(page,n);if(c)(evidence.touchControls??=[]).push(c);requireTouchControls(c);return page.screenshot({path:`${out}/screens/ffa-${n}${tag}.jpg`,type:'jpeg',quality:70});};
  p.views=(game)=>p.received.filter(f=>f.command==='MESSAGE'&&/\/user\/queue\/game\/[^/]+\/view$/.test(f.headers.destination)).map(f=>JSON.parse(f.body)).filter(v=>!game||v.gameId===game);
@@ -114,9 +116,17 @@ function sceneCheck(p,s,game,seats){
  return {turn:s.turn,seats:L.seats.length,hand:n,fans,objects:Object.fromEntries(ids.map(id=>[id,v.players[id].character.items.length])),problems};
 }
 
+// SB-33s R29 (D239 (1)): the tool's own player forfeited by move timeout: the tool was too slow for the 30 s clock. It stays red,
+// with its own message, instead of ending as «no playable card» or as a watched outcome.
+function selfTimeout(p,since){
+ const v=p.views().at(-1);
+ if(v?.forfeits?.[p.user]!=='move timeout')return;
+ throw new Error(`${p.name}: forfeited by move timeout, tool turn ${Math.round((Date.now()-since)/1000)} s (game turn ${v.turn}); the tool was too slow for the move clock`);
+}
+
 // One move through the UI (card, target, discard if bound, ✓); the server decides legality.
 async function playOne(p){
- const {page}=p,esc=()=>page.keyboard.press('Escape');
+ const {page}=p,esc=()=>page.keyboard.press('Escape'),since=Date.now();
  // Search only: wait for the input to be processed and the following scene state,
  // including a refused target (unchanged state). No clock or measured animation is
  // changed. At most 2 s per input; the normal path takes the next rendered frame.
@@ -148,6 +158,7 @@ async function playOne(p){
   if(r&&r.phase==='choose'&&r.message.startsWith('Rifiutata')&&r.turn===s.turn){await esc();continue;}
   return card.name;
  }
+ selfTimeout(p,since);
  throw new Error(`${p.name}: no playable card`);
 }
 
@@ -196,11 +207,12 @@ async function tryK7(p,game){
 
 // Plays every turn until the outcome, checking the scene at each turn; after the own death it watches (D11).
 async function playToEnd(p,game,{seats,checks,shots=true,beforeMove}={}){
- const turns=[];let watched=null,shot=0;
+ const turns=[];let watched=null,shot=0,turnStart=Date.now();
  while(true){
   const s=await p.wait(x=>x&&(x.over||x.eliminated||x.phase==='choose'),150000,'next turn');
   if(s.over)break;
   if(s.eliminated){
+   selfTimeout(p,turnStart);
    const panel=await p.text('.outcome');await p.shot(`${checks}-out`);
    if(await p.page.getByTestId('watch').count()){await p.page.getByTestId('watch').click();watched={turn:s.turn,panel};
     await p.page.waitForTimeout(400);const hint=await p.text('.hint');watched.hint=hint;await p.shot(`${checks}-watching`);
@@ -211,7 +223,7 @@ async function playToEnd(p,game,{seats,checks,shots=true,beforeMove}={}){
   if(shots&&(s.turn===0||s.turn===3))await p.shot(`${checks}-turn${s.turn}`);
   if(beforeMove)await beforeMove(p,s);
   await playOne(p);
-  await p.wait(x=>!x||x.over||x.eliminated||x.turn!==s.turn,150000,'turn resolved');
+  await p.wait(x=>!x||x.over||x.eliminated||x.turn!==s.turn,150000,'turn resolved');turnStart=Date.now();
  }
  const end=await p.state();
  return {turns,watched,end};
