@@ -5,7 +5,7 @@ Scritto il 20 novembre 2026, a banco fra il proprietario e la regia delle carrie
 regole attive (R00 del [regolamento](game-rules.md)). Il metodo è quello di [orchestrazione-lavoro.md](orchestrazione-lavoro.md); le
 verifiche si scelgono dalla [tabella delle aree](aree-protette.md).
 
-> **Ripartenza** (aggiornata il 2 dicembre 2026). La aggiorna chi chiude un blocco e la regia a ogni decisione.
+> **Ripartenza** (aggiornata il 3 dicembre 2026). La aggiorna chi chiude un blocco e la regia a ogni decisione.
 >
 > - **In vigore:** i confini di [DC1](#decisioni) sono superati: C5, SB-30 ed EC-0 sono chiusi; `client-web` e `server` si toccano nel
 >   perimetro delle fasi di CA-0g e CA-0f. Regolamento **2.4** col Set Base 1.0.5 (SB-30b); i modificatori di incontro (R08a, regolamento
@@ -14,11 +14,11 @@ verifiche si scelgono dalla [tabella delle aree](aree-protette.md).
 >   Il [prototipo](design/carriere/prototipo.md) (CA-0a) resta il posto dove provare le storie; il formato è il
 >   [formato delle carriere 0.2](carriere/formato.md) (CA-0b, CA-0e). Le carriere nel client stanno dietro un interruttore di build
 >   spento, che si toglie con CA-1; la «prova» non entra mai nella build degli amici ([DC12](#decisioni)).
-> - **In attesa:** la chiusura di SB-33, in corso su un'altra macchina su una build senza F2: fino ad allora **niente push** da qui e F3 non parte
->   ([DC19](#decisioni)). Dopo l'unione dei due rami: jar, `Test`, `TestServerContext` e manifest sullo stato comune. Nessun esecutore in corso.
+> - **In attesa:** G5 di CA-0g, avviata il 3 dicembre 2026 (in parallelo con SB-33s, che tocca solo documenti del Set Base). SB-33 è chiuso
+>   (D238) e unito in `dc3c244`; `Test`, contesto e manifest sullo stato comune sono già rifatti da DE-1b ([DC19](#decisioni)). Push solo su comando.
 > - **Prossimo:** CA-0g: proposta decisa ([DC9](#decisioni), [DC11](#decisioni)), G0, G1 e G2 accettate ([DC10](#decisioni),
 >   [DC13](#decisioni), [DC15](#decisioni)), G3 accettata ([DC18](#decisioni)); G4 accettata ([DC21](#decisioni)); prossima G5, col ritmo delle bocche. CA-0f: proposta decisa ([DC12](#decisioni)), F0 e F1 accettate
->   ([DC14](#decisioni), [DC16](#decisioni)), F2 accettata ([DC19](#decisioni)); prossima F3, dopo SB-33; fasi
+>   ([DC14](#decisioni), [DC16](#decisioni)), F2 accettata ([DC19](#decisioni)); prossima F3; fasi
 >   F0 → F1 → F2 → F3 → F5 → F4 → F6; prima di F3 si avvisa la regia del Set Base (regolamento 2.5 e Set Base 1.0.6). I prompt
 >   di F3 e F5 portano le richieste del §9 di [EC-1](reports/ec/ec-1.md) (E12). Da decidere all'avvio: in F3 una migrazione V006 («dà premi» sulla
 >   riga, esito scritto una volta; attesi da 5 a 6) e `GameLoggingServiceImpl` nel perimetro, poi V007 in F5 ed EC-1a da V008 (concordato con la regia
