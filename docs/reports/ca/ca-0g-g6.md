@@ -1,6 +1,14 @@
 # CA-0g, fase G6 — Bacheca viva
 
-**G6 fatta il 3 dicembre 2026. Mancano le verifiche esclusive, in attesa del turno del proprietario.** Il codice, i test del client a interruttore spento e acceso, `tsc`, link, regole e 8 mutazioni su 8 sono verdi. Il banco, `VerifyCareers`, `Build`, `Size`, il confronto della `dist`, la sonda del tocco e le catture non sono ancora stati eseguiti: girano uno alla volta, nel turno che dà il proprietario ([comandi](#verifiche-esclusive-da-fare-nel-turno-del-proprietario)).
+**G6 fatta il 3 dicembre 2026; verifiche esclusive eseguite tranne il banco.** Il turno esclusivo è stato dato dal proprietario il 3 dicembre 2026 («Yes, run them»). Esiti:
+
+- `VerifyCareers` verde nei sei giri;
+- `Build` e `Size` verdi con e senza carriere;
+- `dist` standard identica alla base su 30 file;
+- sonda del tocco nel nodo D: base 8/8, G6 0/8; col clic 0/3 in entrambe;
+- catture affiancate fatte.
+
+**`CareerBench` non è stato eseguito:** usa `sharp` da `client-c0/revision/node_modules`, che su questo portatile non è installato. La cache npm non lo contiene e installarlo richiede di scaricarlo dal registro npm; serve il permesso del proprietario ([verifiche esclusive](#verifiche-esclusive)).
 
 Base: `main` locale a `48e1ee4`, che contiene `f4057ba`; `origin/main` non ha commit in più (controllato con `git fetch`). Il lavoro è nel checkout `C:\_simone\claude\bm-revamp-on-laptop`, perché `E:\bm` non esiste su questa macchina. Dopo `f4057ba` sono entrati SB-33r (sorgenti standard del client: `session.ts`, `style.css` e altri) e F3 (server). La base del confronto della `dist` è quindi `48e1ee4`: G6 non tocca file standard, quindi il confronto è già alla pari.
 
@@ -48,21 +56,12 @@ Elementi portati:
 
 ### Strumenti e prove
 
-- `tests/career-board-motion.test.ts`, 10 prove sul confronto col prototipo. Coprono:
-  - tempi;
-  - fili;
-  - viaggio e fili penzolanti;
-  - post-it, strappi ed evidenziatore;
-  - la lettera su ogni bacheca delle due tracce;
-  - angolo e mosca;
-  - regole d'apertura;
-  - memoria;
-  - DC22 (1) e (2).
+- `tests/career-board-motion.test.ts`: 10 prove contro il prototipo (tempi, fili, viaggio, post-it, strappi, evidenziatore, lettera su ogni bacheca delle due tracce, angolo, mosca, apertura, memoria, DC22 (1) e (2)).
 - `tools/career-bench.mjs`: la bacheca è ora coperta. Si entra dal pulsante o dal cartoncino. Si aggiungono quattro giri «bacheca-prova» (1366×768 e 390×844, 1× e 4×), che registrano la bacheca dopo il nodo A e dopo il nodo B, mai le scene in mezzo. Il giro è valido se si vedono la lettera caduta, i post-it che si staccano e lo spillo in viaggio; lo strappo si riporta. Sulla bacheca, come nel prototipo, contano i fotogrammi lunghi: vuoti, lampeggi, salti, veli e bocche riguardano i ritratti, che lì non ci sono. Rilevatori e soglie restano invariati.
 - `tests/career-verify.mjs`: si entra da «Continua verso» o da cartoncino ed «Entra». La prima apertura rimette la lettera in posto: trascinandola col mouse o col dito, oppure con Invio se il movimento è ridotto. Il test controlla anche l'achievement e il pulsante verso il primo nodo disponibile di `statiMappa`.
 - `tests/career-browser.mjs`: si entra dal cartoncino; la lettera si rimette con Invio.
 - `tests/career-touch-probe.mjs`, nuova: la sonda di G5 riscritta nel repository, perché in G5 non era stata salvata. Usa Edge col tocco a 390×844, la seconda traccia fino al passo 12 e il nodo D. Fa 8 tap e 3 clic, ciascuno in un contesto nuovo, ed esce con 0 solo con 0/8 e 0/3.
-- `tests/career-board-captures.mjs`, nuova: prototipo e G6 affiancati nello stesso stato (prima apertura e dopo il nodo A) a 1366×768 e 390×844, più una breve registrazione `webm` della bacheca G6.
+- `tests/career-board-captures.mjs`, nuova: prototipo e G6 affiancati nello stesso stato (prima apertura e dopo il nodo A) a 1366×768 e 390×844, più un foglio di fotogrammi della bacheca G6 in movimento (il video richiederebbe `ffmpeg` di Playwright).
 
 ## Verifiche fatte
 
@@ -71,23 +70,37 @@ Elementi portati:
 - `python scripts/check-links.py`: 554 file, 0 link rotti.
 - `python scripts/check-rules.py` verde.
 - Mutazioni: [8 su 8 rilevate](ca-0g-g6/mutazioni-movimento.json). Riguardano la durata del viaggio, il periodo dei fili, la dissolvenza del post-it, la frequenza della lettera, i post-it col movimento ridotto, l'achievement alla seconda lettera, il diciassettesimo filo e «Vinci» di nuovo su `PressButton`. La M7 sopravviveva alla prima passata, perché la prova dei fili non arrivava oltre 16. Ho rafforzato la prova con 25 fili confrontati col prototipo; nessun atteso è cambiato.
-- Dal vivo, nell'anteprima di sviluppo (porta 4336, poi fermata) prima delle ultime modifiche agli strumenti:
-  - bacheca in movimento;
-  - lettera trascinata e achievement;
-  - cartoncino con «Entra»;
-  - «Continua verso»;
-  - movimento ridotto.
+- Dal vivo nell'anteprima di sviluppo: movimento, lettera trascinata con achievement, cartoncino con «Entra», «Continua verso» e movimento ridotto.
+- Dopo il turno esclusivo, client `Test` di nuovo 488/488 a interruttore spento e acceso, `git diff --check` e regole verdi.
 
-## Verifiche esclusive da fare nel turno del proprietario
+## Verifiche esclusive
 
-Da eseguire una alla volta, senza F3 su Maven, jar o porte:
+Eseguite una alla volta il 3 dicembre 2026, senza processi di F3 attivi. Ho controllato porte e processi prima di iniziare. La base è un'estrazione di `48e1ee4` (`git archive`) in una cartella temporanea, con le dipendenze del client collegate.
 
-1. `CareerBench` base (`48e1ee4`) contro G6, a 1× e 4× in entrambe le orientazioni, scene e bacheca. Riferimento: le cifre del prototipo in [bacheca.md](../../design/carriere/bacheca.md#il-movimento).
-2. `VerifyCareers` a 1366×768, 844×390 e 390×844, con mouse, tocco, tastiera e movimento ridotto, giocato dalla bacheca. Picco entro 32 MiB per schermata, bacheca inclusa.
-3. `Build` e `Size` con e senza carriere, poi il confronto della `dist` standard con la base: percorsi, byte e SHA-256.
-4. La sonda del tocco su base e G6. Attesi: base 8/8 e 0/3, G6 0/8 e 0/3.
-5. Le catture e la registrazione. Selezione in `docs/reports/ca/ca-0g-g6/`, entro 3 MB.
-6. Alla fine, la `dist` standard ripristinata e le porte libere.
+1. **`Build` e `Size`.** Verdi con e senza carriere. A interruttore spento: JS 405 841 B gzip, totale 2 937 235 B, texture 48 700 568 B, uguali alla base. A interruttore acceso il picco carriere è 32 231 208 B (30,74 MiB su 32) al nodo A, come in G4–G5. [Size spento](ca-0g-g6/size-off.json) · [Size acceso](ca-0g-g6/size-on.json)
+2. **`dist` standard.** Percorsi, byte e SHA-256 uguali alla base su tutti i 30 file, rifatta anche dopo la correzione del CSS. La `dist` lasciata nel checkout è quella standard. [Impronte](ca-0g-g6/dist-standard.json) · [Confronto](ca-0g-g6/dist-confronto.json)
+3. **`VerifyCareers`.** Verde a 1366×768, 844×390 e 390×844, con mouse, tocco e tastiera, anche col movimento ridotto: 34 mosse per giro, controlli 446/426, 443/426 e 470/448 (normale/ridotto).
+   - Picco a DPR 1 24,17 MiB, a DPR 2 30,30 MiB, al nodo A.
+   - La bacheca pesa 0,34 MiB in tutti i giri. Zero ripieghi.
+   - Lettera rimessa a posto col mouse, col dito e con Invio; `al-suo-posto` assegnato.
+   - [Matrice](ca-0g-g6/verify-g6.json)
+
+   Il primo giro a 390×844 col tocco era fallito: dopo il trascinamento della lettera, il tap su «Continua verso» non entrava. Diagnosi con prove mirate:
+   - il verificatore mandava i movimenti del dito tutti insieme. Chrome li legge come un lancio (fling), e il tap che ferma un lancio non produce il clic;
+   - succede uguale su un qualsiasi `div` con `touch-action: none`;
+   - con un trascinamento a passo di dito (25 ms fra i movimenti, fermo 150 ms prima di alzare) il tap entra, anche sulla lettera.
+
+   Ho corretto il passo del trascinamento nel verificatore. Il codice della bacheca e gli attesi non cambiano.
+4. **Sonda del tocco nel nodo D** (`tests/career-touch-probe.mjs`). Base `48e1ee4`: 8/8 tap saltano la scelta, come in G5. G6: 0/8. Col clic 0/3 in entrambe. [Base](ca-0g-g6/tocco-d-base.json) · [G6](ca-0g-g6/tocco-d-g6.json)
+5. **Catture.** Prototipo e G6 affiancati nella [prima apertura](ca-0g-g6/confronto-prima-apertura-1366.jpg) e [dopo il nodo A](ca-0g-g6/confronto-dopo-a-1366.jpg), anche a 390×844 ([prima](ca-0g-g6/confronto-prima-apertura-390.jpg), [dopo A](ca-0g-g6/confronto-dopo-a-390.jpg)). Dopo il nodo A le due bacheche lasciano cadere la stessa lettera, la «C» di «tracce»; coincidono anche il cerchio e la nota strappata.
+
+   Niente video: Playwright registra con un suo `ffmpeg`, non installato. Al suo posto un [foglio di 14 fotogrammi](ca-0g-g6/bacheca-in-movimento.jpg): post-it che cade, lettera che trema, cade e torna, spillo in viaggio, cerchio all'arrivo.
+
+   Il foglio ha mostrato due cose:
+   - **un cerchio chiaro sotto il dito durante il trascinamento.** Veniva dal `button:hover` condiviso e dall'ombra dei pulsanti. È corretto in `board.css`, come già per i nodi; `VerifyCareers` e la `dist` sono stati rifatti dopo;
+   - **due puntini verdi** all'inizio delle due passate dell'evidenziatore, prima che il tratto parta. Sono gli estremi tondi a lunghezza zero e il prototipo li disegna allo stesso modo (`Bacheca.tsx`, `risalto`): non li ho toccati, vedi la domanda 5.
+6. **`CareerBench`: non eseguito.** Lo strumento richiede `sharp` 0.35.5 da `client-c0/revision/node_modules`. Su questo portatile la cartella non esiste. `npm ci --offline` con la cache del progetto fallisce, perché il pacchetto non è in cache (`ENOTCACHED`). Per farlo girare serve `npm ci` in `client-c0/revision` dal registro npm, con le versioni del `package-lock.json`. Dopo: base contro G6, a 1× e 4× in entrambe le orientazioni, scene e bacheca.
+7. **Pulizia.** Anteprime fermate, porte 4320–4336 libere, `dist` standard ripristinata. Le evidenze complete sono in `%TEMP%m-ca-0g-g6-evidenze`; quelle selezionate occupano circa 1,5 MB.
 
 ## Scelte prese
 
@@ -103,8 +116,10 @@ Da eseguire una alla volta, senza F3 su Maven, jar o porte:
 
 1. Quanto movimento? Dal vivo i fili, la mosca e l'angolo rispettano «non troppo, se no disturba»? Si può ridurre il numero dei fili che oscillano o la frequenza di mosca e angolo senza cambiare il resto.
 2. «Continua verso ‹titolo›»: va bene la posizione (fra i comandi in orizzontale, sotto la bacheca in verticale) e il fatto che il tocco su un nodo apra sempre il cartoncino ([scelta 1](#scelte-prese))?
-3. Nodo D col tocco: dopo la sonda, al telefono il tap su «Vinci» lascia sullo schermo la scelta che segue?
+3. Nodo D col tocco: la sonda in Edge dà 0/8. Al telefono, il tap su «Vinci» lascia sullo schermo la scelta che segue?
 4. Le lampade del prototipo vanno portate ([scelta 3](#scelte-prese))?
+5. I due puntini dell'evidenziatore prima del tratto, presenti anche nel prototipo, vanno tolti?
+6. Posso installare `sharp` (e le altre dipendenze di `client-c0/revision`) dal registro npm per far girare `CareerBench`?
 
 ## Comandi per la prova dal vivo
 

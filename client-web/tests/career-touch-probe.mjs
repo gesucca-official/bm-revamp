@@ -39,7 +39,9 @@ async function reachD(page) {
     switch (action.tipo) {
       case 'entra':
         await button(trial.nodi.find(node => node.id === action.nodo).titolo).click();
-        await button('Entra').click();
+        // G6 opens the card and enters from «Entra»; the base (G5) enters from the node itself.
+        await page.locator('.career-stage').or(button('Entra')).first().waitFor();
+        if (await button('Entra').isVisible()) await button('Entra').click();
         break;
       case 'scegli': {
         const previous = moves[index - 1].stato.giro;

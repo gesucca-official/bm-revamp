@@ -54,12 +54,18 @@ async function dragLetterBack(page, touch) {
     const from = {x: grab.x + grab.width / 2, y: grab.y + grab.height / 2};
     return {from, to: {x: from.x - dx * scale, y: from.y - dy * scale}};
   });
-  const steps = 10, at = k => ({x: from.x + (to.x - from.x) * k / steps, y: from.y + (to.y - from.y) * k / steps});
+  const steps = 20, at = k => ({x: from.x + (to.x - from.x) * k / steps, y: from.y + (to.y - from.y) * k / steps});
   if (touch) {
+    // At a finger's pace, held still before lifting: moves sent all at once look like a fling to Chrome, and the tap that stops a fling
+    // makes no click, so the next tap (on «Continua verso») would be lost. Any touch-action: none surface does the same.
     const cdp = await page.context().newCDPSession(page);
     const point = q => [{x: q.x, y: q.y, id: 1}];
     await cdp.send('Input.dispatchTouchEvent', {type: 'touchStart', touchPoints: point(from)});
-    for (let k = 1; k <= steps; k++) await cdp.send('Input.dispatchTouchEvent', {type: 'touchMove', touchPoints: point(at(k))});
+    for (let k = 1; k <= steps; k++) {
+      await cdp.send('Input.dispatchTouchEvent', {type: 'touchMove', touchPoints: point(at(k))});
+      await page.waitForTimeout(25);
+    }
+    await page.waitForTimeout(150);
     await cdp.send('Input.dispatchTouchEvent', {type: 'touchEnd', touchPoints: []});
     await cdp.detach();
   } else {

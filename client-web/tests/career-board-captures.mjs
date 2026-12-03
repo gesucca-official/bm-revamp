@@ -1,10 +1,10 @@
-// CA-0g G6: the board of the prototype and of the client side by side, in the same state, and a short recording of the G6 board moving.
+// CA-0g G6: the board of the prototype and of the client side by side, in the same state, and a sheet of frames of the G6 board moving.
 // It needs both previews running: the prototype (BM_PROTO, default http://127.0.0.1:4330) and the Careers client (BM_CLIENT, default
-// http://127.0.0.1:4336). Pictures and video go to BM_CAPTURE_OUT (default %TEMP%/bm-career-captures).
+// http://127.0.0.1:4336). Pictures go to BM_CAPTURE_OUT (default %TEMP%/bm-career-captures).
 // States, each at 1366×768 and 390×844: the first opening, two seconds in (before the loose letter trembles); the board after node A with
 // «con Mara», eleven seconds in (notes come off, then the loose letter of this opening, prova:allenta:1:1, trembles and falls).
 import {chromium} from '@playwright/test';
-import {mkdir, readFile, readdir, rename, rm, writeFile} from 'node:fs/promises';
+import {mkdir, readFile, writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 
@@ -89,15 +89,18 @@ try {
     console.log(file);
   }
 
-  // The recording: the G6 board after node A (notes, the letter that trembles, falls and is dragged back), then node B and the pin's travel.
-  const videos = join(out, 'video');
-  await rm(videos, {recursive: true, force: true});
-  const context = await browser.newContext({viewport: {width: 960, height: 540}, deviceScaleFactor: 1,
-    recordVideo: {dir: videos, size: {width: 960, height: 540}}});
-  const page = await context.newPage();
+  // The board in motion, as a sheet of frames (a video needs Playwright's ffmpeg, not installed here): the G6 board after node A (notes
+  // coming off, the letter that trembles, falls and is dragged back), then node B and the pin's travel with the highlighter.
+  const frames = [];
+  const page = await browser.newPage({viewport: {width: 960, height: 540}, deviceScaleFactor: 1});
   page.setDefaultTimeout(30000);
+  const shoot = async label => frames.push({label, data: (await page.screenshot({type: 'jpeg', quality: 70})).toString('base64')});
+  const at = async (since, seconds, label) => { await page.waitForTimeout(Math.max(0, since + seconds * 1000 - Date.now())); await shoot(label); };
   await sides.g6.open(page);
   await sides.g6.nodeA(page);
+  let since = Date.now();
+  for (const [seconds, label] of [[0.2, 'dopo A, 0,2 s'], [0.9, '0,9 s: il post-it si piega'], [1.4, '1,4 s: cade'], [7.0, '7 s: la lettera trema'],
+    [9.0, '9 s: è caduta']]) await at(since, seconds, label);
   const live = page.locator('.career-board-live');
   await live.and(page.locator('[data-letter=down]')).waitFor();
   // Drag the letter from the ground to its place, as the player does (the offset of [data-loose] is in board units).
@@ -111,9 +114,12 @@ try {
   });
   await page.mouse.move(from.x, from.y);
   await page.mouse.down();
-  await page.mouse.move(to.x, to.y, {steps: 30});
+  await page.mouse.move((from.x + to.x) / 2, (from.y + to.y) / 2, {steps: 15});
+  await shoot('la lettera trascinata');
+  await page.mouse.move(to.x, to.y, {steps: 15});
   await page.mouse.up();
-  await page.waitForTimeout(1500);
+  await page.waitForTimeout(800);
+  await shoot('al suo posto');
   // Node B, from its card.
   await button(page, trial.nodi[1].titolo).click();
   await button(page, 'Entra').click();
@@ -124,14 +130,18 @@ try {
   }
   await win.click();
   await page.locator('.career-board[data-ready=yes]').waitFor();
-  await page.waitForTimeout(5000);
-  console.log(`lettera: ${await live.getAttribute('data-letter')}`);
-  await context.close();
-  const [video] = (await readdir(videos)).filter(f => f.endsWith('.webm'));
-  if (video) {
-    await rename(join(videos, video), join(out, 'bacheca-in-movimento.webm'));
-    saved.push(join(out, 'bacheca-in-movimento.webm'));
-  }
+  since = Date.now();
+  for (const [seconds, label] of [[0.3, 'dopo B, 0,3 s'], [1.5, '1,5 s: lo spillo viaggia'], [2.0, '2,0 s'], [2.5, '2,5 s: il cerchio si traccia'],
+    [3.5, '3,5 s: fermo']]) await at(since, seconds, label);
+  await page.close();
+  const sheet = await browser.newPage({viewport: {width: 4 * 480 + 5 * 8, height: Math.ceil(frames.length / 4) * (270 + 24 + 8) + 8}, deviceScaleFactor: 1});
+  await sheet.setContent(`<body style="margin:0;padding:8px;background:#222;color:#eee;font:13px sans-serif;display:grid;grid-template-columns:repeat(4,480px);gap:8px">${
+    frames.map(f => `<figure style="margin:0"><figcaption style="height:24px;line-height:24px">${f.label}</figcaption><img src="data:image/jpeg;base64,${f.data}" style="display:block;width:480px;height:270px"></figure>`).join('')}</body>`);
+  await sheet.waitForLoadState('load');
+  const file = join(out, 'bacheca-in-movimento.jpg');
+  await sheet.screenshot({path: file, type: 'jpeg', quality: 78, fullPage: true});
+  await sheet.close();
+  saved.push(file);
   await writeFile(join(out, 'catture.json'), JSON.stringify({proto, client, saved}, null, 1));
   console.log(`Catture in ${out}`);
 } finally {

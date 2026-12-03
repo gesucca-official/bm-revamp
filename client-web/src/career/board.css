@@ -273,7 +273,11 @@
   border: 0;
   border-radius: 50%;
   background: transparent;
+  box-shadow: none;
   cursor: grab;
   touch-action: none;
 }
 .career-board-loose[data-phase='drag'] { cursor: grabbing; }
+/* The shared button:hover gives it a background: on the board it stays invisible, like the nodes. */
+.career-board-loose:hover,
+.career-board-loose:active { background: transparent; }
