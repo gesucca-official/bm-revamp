@@ -2,6 +2,8 @@
 
 **Rifiniture implementate, consegna in STOP 3.** Tutte le verifiche richieste sono state eseguite: matrice completa **24/25 gruppi verdi**, due parti rosse di Resolution 1366×768 non attribuite dopo diagnosi isolata e confronto base (**R34/R35**). Confronto 750 concluso, limiti preesistenti registrati. Nessun push.
 
+**Esito della regia:** accettato il 3 dicembre 2026 ([D241](../../set-base-decisioni.md#decisioni-del-proprietario)): lo STOP 3 si chiude senza altra diagnosi; R34 va fra i tempi sotto carico (famiglia di R7, R17, R31), R35 resta aperto e non attribuito; resta la prova del proprietario su un telefono vero.
+
 ## Stato e ingressi
 
 3 dicembre 2026, macchina **GESUCCA_PC_UFF**, riservata esplicitamente dal proprietario. Base **f4057ba**; avvio con git fetch, log e status. Esclusi dai commit tsbuildinfo e bozza PDF/manifest già presenti. Durante il lavoro è entrato CA-0f F3: il proprietario ha autorizzato «Prosegui SB-33r, attendi stabilità per le verifiche» e poi la ripresa. F3 stabilizzato in **48e1ee4** prima delle verifiche globali: nessuna ulteriore modifica di altri attori durante le misure. Il suo STOP su AccountToolTest appartiene a F3: SB-33r non certifica tutti i test server.
