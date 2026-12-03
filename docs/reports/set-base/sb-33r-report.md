@@ -1,6 +1,6 @@
 # SB-33r — Rifiniture prima delle partite con gli amici
 
-**Modifiche e partite completate; verifiche globali in attesa di CA-0f F3**, su istruzione del proprietario. Non è una consegna verde né la chiusura del blocco. Tre interventi in commit separati: rifiuti `1cc16ea` (completati da `baf3d55`), pannello `0c8eb4d` (completato da `be9bb9a`), testi jump `513c0e9`. Nessun push.
+**Verifiche riprese dopo il commit F3 48e1ee4.** Giro mirato iniziale 13/13 verde; affinamenti emersi dalla revisione verificati con Test 480/480, sei mutazioni e nuove partite. Confronto 750 e matrice finale ancora da eseguire: il blocco non è chiuso. Tre interventi in commit separati: rifiuti `1cc16ea` (completati da `baf3d55`), pannello `0c8eb4d` (completato da `be9bb9a`), testi jump `513c0e9`. Nessun push.
 
 ## Stato e diagnosi
 
@@ -103,3 +103,12 @@ Confermato che i due motivi con searchChoice trasportano un binding, non il nome
 13/13 verdi: Build, Test 478/478, Size, Verify alle tre misure, Ffa e Resolution a entrambe, Layout alle tre. Totale 71 min 52 s; nessun rosso geometrico o di cadenza. Due avvisi di copertura: unpayableSeen=0 in Verify 1366 e 1920; rifiuto reale già osservato nelle partite e nella misura 844, da controllare anche in matrice. Il runner dichiara correttamente il riuso della preview preesistente.
 
 La prima prova del nuovo test sui nomi falliva perché mandava il rifiuto senza una mossa in invio: Model.reject accetta solo lo stato sending. Corretto esclusivamente il setup del nuovo caso, inviando prima ciascuna mossa; attesi immutati. Test completo successivo e mutazioni eseguiti senza altri carichi (log `%TEMP%/bm-sb33r-corrections-test-v2.log`).
+
+
+### Prova delle correzioni prima delle misure
+
+Build corretta verde, Test **480/480**, mutazioni **6/6 rilevate**. Nuovo duello a 844×390: vittoria devAlice, turno 11. Nuova FFA a 1366×768 con abbandono di devBob: devAlice eliminata, vince Computer 3 al turno 16. Open col mazzo salvato: sconfitta al turno 6. Coppie prima/dopo rinnovate; zero blocchi avversari coperti a 844, pulsanti interamente dentro il pannello e almeno 44 px. La FFA di questa prova arriva all’eliminazione nell’ultimo turno, senza nota jump: il testo jump resta documentato dalle osservazioni precedenti e dalle prove reali di VerifyResolution. [Evidenze aggiornate](sb-33r/games-final.json), [pannello con abbandono](sb-33r/screens/qffa-leave-after-844x390.jpg).
+
+Nel solo metadato aggiuntivo firstDeadView dell’open lo script mescolava le viste della FFA precedente: campo escluso dal record open (lo stato finale e le coppie del pannello sono corretti), filtro per gameId corretto nello script. Nessun dato di gioco cambiato.
+
+Controlli globali ora verdi: git diff --check; check-rules.py su 2.5/1.0.6; check-links.py, 554 file e zero link rotti. [JSON del giro mirato iniziale](sb-33r/checks/targeted-initial/run-summary.json), completi e minificati nella stessa cartella, con percorso e impronte degli originali nell’index.json.

@@ -16,7 +16,7 @@ export async function panelCaptures(p,game,{repo,out,originalSize}) {
  const metrics=()=>p.page.evaluate(()=>{
   const {stats,...s}=window.__bm.state,el=document.querySelector('.outcome'),r=el.getBoundingClientRect();
   return {panel:{x:r.x+r.width/2,y:r.y+r.height/2,w:r.width,h:r.height},seats:s.layout.seats,
-   buttons:[...el.querySelectorAll('button')].map(b=>{const r=b.getBoundingClientRect();return {text:b.textContent,w:r.width,h:r.height};}),
+   buttons:[...el.querySelectorAll('button')].map(b=>{const r=b.getBoundingClientRect();return {text:b.textContent,x:r.x,y:r.y,w:r.width,h:r.height};}),
    shell:[...document.querySelectorAll('.top-actions,.brand')].map(e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height};}),
    portrait:getComputedStyle(document.querySelector('.portrait')).display!=='none',text:el.innerText};
  });
@@ -40,7 +40,8 @@ export async function panelCaptures(p,game,{repo,out,originalSize}) {
   await writeFile(join(out,`panel-${game}.json`),JSON.stringify(evidence));
   if(size==='844x390'){
    assert.deepEqual(overlaps.after,[],'outcome clear of every opponent seat block');
-   for(const b of after.buttons)assert.ok(b.w>=44&&b.h>=44,`button below 44px: ${b.text}`);
+   for(const b of after.buttons){assert.ok(b.w>=44&&b.h>=44,`button below 44px: ${b.text}`);
+    assert.ok(b.x>=after.panel.x-after.panel.w/2&&b.x+b.w<=after.panel.x+after.panel.w/2&&b.y>=after.panel.y-after.panel.h/2&&b.y+b.h<=after.panel.y+after.panel.h/2,`button clipped by the panel: ${b.text}`);}
    assert.ok(after.panel.x-after.panel.w/2>=0&&after.panel.x+after.panel.w/2<=width&&after.panel.y-after.panel.h/2>=0&&after.panel.y+after.panel.h/2<=height,'panel on screen');
   }
  }

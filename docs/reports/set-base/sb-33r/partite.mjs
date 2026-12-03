@@ -127,9 +127,9 @@ async function playToEnd(p,game,{shotTurns=[1,4]}={}){
  await p.page.waitForTimeout(1500);
  await p.page.locator('.outcome').waitFor({timeout:24000});g.outcomeText=await p.text('.outcome');g.shots.push(await shot(p,game,'outcome'));
  if(p.name==='A')g.panelPairs=await panelCaptures(p,game,{repo,out,originalSize:size});
- if(game==='qffa'&&p.name==='A'){await p.page.getByRole('button',{name:'Ultimo turno',exact:true}).click();g.report=await p.text('dialog[open]');g.shots.push(await shot(p,game,'report'));await p.page.getByRole('button',{name:'Chiudi',exact:true}).click();}
+ if(game.startsWith('qffa')&&p.name==='A'){await p.page.getByRole('button',{name:'Ultimo turno',exact:true}).click();g.report=await p.text('dialog[open]');g.shots.push(await shot(p,game,'report'));await p.page.getByRole('button',{name:'Chiudi',exact:true}).click();}
  g.messages=[...g.messages].slice(0,40);
- const views=p.views();const last=views.at(-1);
+ const history=p.views(),last=history.at(-1),views=history.filter(v=>v.gameId===last?.gameId);
  if(last){g.outcomeReason=last.outcomeReason??null;g.characters=Object.fromEntries(Object.entries(last.players).map(([id,pl])=>[id,{character:pl.character?.name,dead:pl.character?.dead,level:pl.level??null}]));g.playerEliminated=!!last.players[p.user]?.character.dead;const first=views.find(v=>v.players[p.user]?.character.dead);g.firstDeadView=first?{turn:first.turn,over:first.over}:null;}
  g.refused=p.refused??[];p.refused=[];
  g.medianWaitMs=g.waitsMs.length?[...g.waitsMs].sort((a,b)=>a-b)[Math.floor(g.waitsMs.length/2)]:null;g.maxWaitMs=g.waitsMs.length?Math.max(...g.waitsMs):null;
@@ -189,6 +189,20 @@ try{
    await A.wait(x=>x&&x.hits.some(h=>h.id.startsWith('person-')),30000,'FFA table');
    const g=await playToEnd(A,'qffa',{shotTurns:[1,3]});await toHub(A);return {queue,...g};
   }catch(e){const leave=A.page.getByTestId('leave-queue');if(await leave.count())await leave.click().catch(()=>{});throw e;}
+ });
+
+ // Extra SB-33r case: the outcome also has the winner and a forfeit line; those must fit clear of the seats.
+ await run('qffa-leave',async()=>{
+  const B=await login('B');
+  for(const p of [A,B])await p.page.getByRole('radio',{name:'Tutti contro tutti',exact:true}).click();
+  await A.page.getByTestId('quick').click();await A.page.getByTestId('ffa-list').waitFor();
+  await B.page.getByTestId('quick').click();
+  const seats=k=>A.page.waitForFunction(k=>document.querySelectorAll('[data-testid=ffa-list] li:not(.free)').length===k,k,{timeout:10000});
+  await seats(2);for(let k=3;k<=5;k++){await A.page.getByTestId('add-computer').click();if(k<5)await seats(k);}
+  await Promise.all([A,B].map(p=>p.wait(x=>x&&x.hits.some(h=>h.kind==='person'),30000,'FFA table')));
+  await B.page.getByLabel('Apri menu').click();await B.page.getByRole('button',{name:'Abbandona la partita',exact:true}).click();
+  await B.page.getByRole('button',{name:'Sì, abbandona',exact:true}).click();await B.page.getByTestId('quick').waitFor();
+  const g=await playToEnd(A,'qffa-leave',{shotTurns:[1,3]});await toHub(A);await B.page.context().close();return g;
  });
 
  // 4. The editor: build and save a legal 20/2 deck; 5. open game with that deck against the computer.
