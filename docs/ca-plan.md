@@ -14,7 +14,9 @@ verifiche si scelgono dalla [tabella delle aree](aree-protette.md).
 >   Il [prototipo](design/carriere/prototipo.md) (CA-0a) resta il posto dove provare le storie; il formato è il
 >   [formato delle carriere 0.2](carriere/formato.md) (CA-0b, CA-0e). Le carriere nel client stanno dietro un interruttore di build
 >   spento, che si toglie con CA-1; la «prova» non entra mai nella build degli amici ([DC12](#decisioni)).
-> - **In attesa:** il via del proprietario al prompt di G6 o di F3. Nessun esecutore in corso. SB-33 è chiuso
+> - **In attesa:** G6 e F3, prompt consegnati il 3 dicembre 2026, insieme col turno delle verifiche esclusive dato dal proprietario.
+>   F3 parte dopo l'avviso alla regia del Set Base (regolamento 2.5, Set Base 1.0.6); avviarla conferma V006 e `GameLoggingServiceImpl`
+>   nel perimetro. Resta il blocco breve per R27 e R28 ([DC19](#decisioni)). SB-33 è chiuso
 >   (D238) e unito in `dc3c244`; `Test`, contesto e manifest sullo stato comune sono già rifatti da DE-1b ([DC19](#decisioni)). Push solo su comando.
 > - **Prossimo:** CA-0g: proposta decisa ([DC9](#decisioni), [DC11](#decisioni)), G0, G1 e G2 accettate ([DC10](#decisioni),
 >   [DC13](#decisioni), [DC15](#decisioni)), G3 accettata ([DC18](#decisioni)); G4 accettata ([DC21](#decisioni)); G5 accettata ([DC22](#decisioni)); prossima G6, con «Continua verso…» e il tocco nel nodo D. CA-0f: proposta decisa ([DC12](#decisioni)), F0 e F1 accettate
