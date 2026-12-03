@@ -149,3 +149,7 @@ node client-web/tests/career-board-captures.mjs
 ## Aree protette
 
 Nella riga carriere di [aree-protette.md](../../aree-protette.md) la bacheca è ora coperta al banco: due aperture vive per orientazione e CPU, in cui contano i fotogrammi lunghi. Si aggiunge la sonda del tocco al nodo D.
+
+## Decisione del proprietario
+
+Il 4 dicembre 2026, dopo la revisione della regia e la prova dal vivo: «va bene così, accetta G6» ([DC23](../../ca-plan.md#decisioni)). Le domande 1, 2, 4 e 5 si chiudono come consegnato; la 3, il tap su «Vinci» al telefono, passa alla prova su un telefono vero di G7.
