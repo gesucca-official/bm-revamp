@@ -7,28 +7,12 @@ verifiche si scelgono dalla [tabella delle aree](aree-protette.md).
 
 > **Ripartenza** (aggiornata il 4 dicembre 2026). La aggiorna chi chiude un blocco e la regia a ogni decisione.
 >
-> - **In vigore:** i confini di [DC1](#decisioni) sono superati: C5, SB-30 ed EC-0 sono chiusi; `client-web` e `server` si toccano nel
->   perimetro delle fasi di CA-0g e CA-0f. Regolamento **2.4** col Set Base 1.0.5 (SB-30b); i modificatori di incontro (R08a, regolamento
->   2.3) e il [catalogo](carriere/modificatori.md) 0.1 non sono applicati da nessuna partita fino al blocco dei modificatori, dopo CA-0
->   ([DC12](#decisioni)). Le storie restano nel [serbatoio](design/carriere/README.md), senza valore normativo ([DC4](#decisioni)).
->   Il [prototipo](design/carriere/prototipo.md) (CA-0a) resta il posto dove provare le storie; il formato è il
->   [formato delle carriere 0.3](carriere/formato.md) (CA-0b, CA-0e, F5 di CA-0f). Le carriere nel client stanno dietro un interruttore di build
->   spento, che si toglie con CA-1; la «prova» non entra mai nella build degli amici ([DC12](#decisioni)).
-> - **In attesa:** G7 di CA-0g: la prova del proprietario su un telefono vero è fatta ([DC35](#decisioni)); G7 fatta con le verifiche esclusive verdi ([rapporto](reports/ca/ca-0g-g7.md)): il nuovo accesso è un ricaricamento di Safari, la pagina d'accesso è corretta e confermata dalla riprova ([DC36](#decisioni)); il tocco lento sulla bacheca (DC36 (3)) è corretto in `career/**` con le verifiche esclusive verdi; G7 accettata e CA-0g chiusa ([DC37](#decisioni)); il tocco resta un po' lento in Safari e si riprende con l'app per iOS. Prossima F6, con il solo «Continua» a fine partita di carriera ([DC35](#decisioni) (2)). R37 diagnosticata: non si riproduce più, probabile stallo di Defender ([rapporto](reports/ca/r37-vite-build.md)); la voce resta aperta finché non ricompare o la regia la chiude. G6 accettata ([DC23](#decisioni)), F3 accettata ([DC26](#decisioni)), F5 accettata ([DC30](#decisioni)). Il blocco breve per R27 e R28 è attuato e le due voci sono
->   chiuse ([rapporto](reports/ca/r27-r28.md), in attesa della regia; [DC19](#decisioni)); la diagnosi di R36 è del Set Base ([DC25](#decisioni)). Push solo su comando.
-> - **Prossimo:** CA-0g: proposta decisa ([DC9](#decisioni), [DC11](#decisioni)), G0, G1 e G2 accettate ([DC10](#decisioni),
->   [DC13](#decisioni), [DC15](#decisioni)), G3 accettata ([DC18](#decisioni)); G4 accettata ([DC21](#decisioni)); G5 accettata ([DC22](#decisioni)); G6 accettata il 4 dicembre 2026 ([DC23](#decisioni), [rapporto](reports/ca/ca-0g-g6.md)); prossima G7, la chiusura, con la prova del proprietario su un telefono vero. CA-0f: proposta decisa ([DC12](#decisioni)), F0 e F1 accettate
->   ([DC14](#decisioni), [DC16](#decisioni)), F2 accettata ([DC19](#decisioni)), F3 accettata ([DC26](#decisioni)), F5 accettata il 4 dicembre 2026 ([DC30](#decisioni), [rapporto](reports/ca/ca-0f-f5.md)), F4 accettata lo stesso giorno ([DC34](#decisioni), [rapporto](reports/ca/ca-0f-f4.md)); prossima F6, dopo G7; fasi
->   F0 → F1 → F2 → F3 → F5 → F4 → F6. Il prompt di F5 porta le richieste del §9 di [EC-1](reports/ec/ec-1.md) (E12): V006 è di F3, V007 in F5 ed EC-1a da V008 (concordato con la regia
->   Economia); in F5 i suoi vincoli del §9 (catena, tappe e sblocchi senza validità, PvP, primo finale, 100%, calendario), che precisano il §5 di
->   [CA-0f](reports/ca/ca-0f.md). Sergio e Duccio trovati: richiesta ritirata. Verifiche esclusive (Maven, jar, porte, Playwright, banco) una alla volta sul portatile, mai durante
->   una misura del Set Base.
-> - **Fuori dal piano, nel serbatoio:** dialoghi della campagna principale completi e mockup alla 0.3.7 sui dialoghi veri
->   ([riga](product-roadmap.md#lavori-anticipati)); illustrazioni approvate e adottate dal prototipo il 21 novembre 2026, con i
->   ripieghi dell'[elenco](design/carriere/illustrazioni.md#campagna-principale) per le espressioni che non si generano; secondo giro delle
->   bocche adottato. Restano aperti la prova del prototipo su un telefono vero e l'idea, non decisa, di rinominare il nodo F1
->   ([prossimi passi](design/carriere/principale.md#prossimi-passi)).
-> - **Decisioni da leggere:** DC1–DC37 (DC11 corregge i punti 4 e 5 di DC9; DC12 legge il punto 2 di DC9).
+> - **In vigore:** regolamento **2.5** col Set Base 1.0.6 (F3: [DC12](#decisioni), [DC26](#decisioni)); [formato delle carriere 0.3](carriere/formato.md). Chiusi CA-0a–CA-0e, **CA-0g** (G7 accettata, [DC37](#decisioni): il tocco resta lento in Safari, lo riprende l'app per iOS) e CA-0f F0–F5 (F4: [DC34](#decisioni)). R27 e R28 chiusi ([rapporto](reports/ca/r27-r28.md)).
+> - **Tenuto fermo:** carriere nel client dietro un interruttore di build spento, che si toglie con CA-1; la «prova» non entra mai nella build degli amici ([DC12](#decisioni)). I modificatori di incontro ([catalogo](carriere/modificatori.md), R08a) non sono applicati da nessuna partita fino al blocco dei modificatori, dopo CA-0 (DC12). Le storie restano nel [serbatoio](design/carriere/README.md), senza valore normativo ([DC4](#decisioni)).
+> - **In attesa:** niente dal proprietario. [R36](reports/rossi-noti.md) aperta (diagnosi del Set Base, [DC25](#decisioni)); [R37](reports/rossi-noti.md) aperta ma non si riproduce ([rapporto](reports/ca/r37-vite-build.md)). Push solo su comando.
+> - **Prossimo:** **F6** di CA-0f (ultima fase), con un solo «Continua» a fine partita di carriera ([DC35](#decisioni) (2)) e il doppione del pacchetto da togliere ([DC34](#decisioni) (2)). Con la prova del proprietario sulla «prova» CA-0f chiude CA-0 ([risultato](#ca-0f--motore-delle-carriere-lato-server)). Verifiche esclusive a turno sul portatile ([contratto](orchestrazione-lavoro.md#contratto-dellesecutore)).
+> - **Fuori dal piano:** dialoghi, illustrazioni e bocche della campagna principale stanno nel serbatoio ([lavori anticipati](product-roadmap.md#lavori-anticipati)); idea non decisa di rinominare il nodo F1 ([prossimi passi](design/carriere/principale.md#prossimi-passi)).
+> - **Decisioni da leggere:** [DC35](#decisioni), [DC36](#decisioni) e [DC37](#decisioni) per F6; [DC12](#decisioni) per il quadro di CA-0f ([DC11](#decisioni) corregge i punti 4 e 5 di DC9). Registro DC1–DC37.
 
 ## Obiettivo e chiusura
 

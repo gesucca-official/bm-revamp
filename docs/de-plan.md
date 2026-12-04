@@ -4,22 +4,12 @@ Scritto il 2 dicembre 2026 dalla regia e approvato dal proprietario lo stesso gi
 della roadmap del prodotto. **Solo piano:** non introduce regole attive (R00 del [regolamento](game-rules.md)). Il metodo è quello di
 [orchestrazione-lavoro.md](orchestrazione-lavoro.md); le verifiche si scelgono dalla [tabella delle aree](aree-protette.md).
 
-> **Ripartenza** (aggiornata il 2 dicembre 2026). La aggiorna chi chiude un blocco e la regia a ogni decisione.
+> **Ripartenza** (aggiornata il 4 dicembre 2026). La aggiorna chi chiude un blocco e la regia a ogni decisione.
 >
-> - **In vigore:** piano e [proposta tecnica](reports/de/de-1.md) approvati ([DP3](#decisioni)). Nessun servizio esposto. DE-1a ([DP5](#decisioni)), DE-1b ([DP6](#decisioni)), DE-1c e DE-1d ([DP7](#decisioni)) accettate. Host scelto: Oracle Cloud «Always Free»
->   ([DP1](#decisioni)).
-> - **In attesa:** il proprietario per DE-1e (VM, chiave SSH, nome DuckDNS, push di `main`), prompt consegnato il 2 dicembre 2026. SB-33 è chiuso (D238) e unito in `dc3c244`; le verifiche sullo stato comune
->   chieste da DC19 sono in [DE-1b](reports/de/de-1b.md#verifiche). Il push resta solo su comando del proprietario.
->   Il 4 dicembre 2026 il proprietario non riesce a creare la VM su Oracle: «probabilmente cambieremo host», non ancora deciso. CA-0f F3 ha
->   aggiornato `deploy/server.Dockerfile` (il cast nel jar) e `prova.py` (migrazione simulata 6 → 7); `git init -b` in `prova.py` si corregge in
->   un blocco DE quando l'host è scelto ([DC26](ca-plan.md#decisioni) (6)).
->   Proposta del nuovo host pronta (4 dicembre 2026): [de-host.md](reports/de/de-host.md), corretta dopo la revisione della regia (Azure gratuito ha 1 GiB).
->   **Misura del server fatta il 4 dicembre 2026** ([de-misura.md](reports/de/de-misura.md), [DP8](#decisioni)) e rivista dalla regia: senza costruzione sulla VM bastano 2 GB, 1 GB senza margine,
-  servono 2 vCPU sostenute. La [proposta dell'host](reports/de/de-host.md) è aggiornata dopo la misura, con la costruzione fuori dalla VM, e rivista dalla regia. Scelte 1–4 rimandate dal
-  proprietario il 4 dicembre 2026: «Per il deploy vedremo in seguito».
-> - **Prossimo:** DE-1e, con le [prove sulla VM](../deploy/README.md#prove-di-de-1e); nella prova 4 anche percorsi anomali su `/ws`.
->   I due commit di DE-1a si pushano insieme; le altre macchine fanno poi una build Maven online ([rapporto](reports/de/de-1a.md#per-le-altre-macchine)).
-> - **Decisioni da leggere:** DP1–DP8.
+> - **In vigore:** piano e [proposta tecnica](reports/de/de-1.md) approvati ([DP3](#decisioni)); nessun servizio esposto. DE-1a–DE-1d accettate ([DP5](#decisioni), [DP6](#decisioni), [DP7](#decisioni)). **Host non scelto**: il 4 dicembre il proprietario non è riuscito a creare la VM su Oracle ([DP1](#decisioni)) e ha detto «probabilmente cambieremo host». La [proposta dell'host](reports/de/de-host.md) è aggiornata dopo la [misura del server](reports/de/de-misura.md) ([DP8](#decisioni)); scelte 1–4 rimandate dal proprietario: «Per il deploy vedremo in seguito».
+> - **In attesa:** il proprietario, per la scelta dell'host e poi per DE-1e (VM, chiave SSH, nome DuckDNS, push di `main`; prompt consegnato il 2 dicembre). Il push resta solo su comando.
+> - **Prossimo:** DE-1e, con le [prove sulla VM](../deploy/README.md#prove-di-de-1e) (nella prova 4 anche percorsi anomali su `/ws`). Con l'host scelto, un blocco DE corregge `git init -b` in `deploy/prove/prova.py` ([DC26](ca-plan.md#decisioni) (6)). Al push i due commit di DE-1a vanno insieme; le altre macchine fanno poi una build Maven online ([rapporto](reports/de/de-1a.md#per-le-altre-macchine)).
+> - **Decisioni da leggere:** DP1, DP3, DP7, DP8.
 
 ## Obiettivo e chiusura
 

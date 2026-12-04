@@ -7,15 +7,10 @@ dalla [tabella delle aree](aree-protette.md).
 
 > **Ripartenza** (aggiornata il 4 dicembre 2026). La aggiorna chi chiude un blocco e la regia a ogni decisione.
 >
-> - **In vigore:** EC-0 **chiuso** il 1 dicembre 2026: [modello 1.0](economia/modello.md), strada a di [E10](#decisioni),
->   [consegne](economia/consegne.md) e [rapporto finale](reports/ec/ec-0d.md). EC-0 resta solo progetto e simulatore (E3), senza regole attive.
->   EC-0d rivisto dalla regia il 2 dicembre 2026, senza rilievi bloccanti.
-> - **Deciso:** [piano EC-1](#ec-1--collezione-e-registro) (E11) e [proposta EC-1p](reports/ec/ec-1.md#decisione-del-proprietario) (E12).
-> - **Accettato:** EC-1a il 4 dicembre 2026 ([E14](#decisioni), [rapporto](reports/ec/ec-1a.md)): V008, registro append-only e collezione,
->   Spazienzio e Mara una volta a ogni account; nessun premio, nessuna vista. Push solo su comando del proprietario.
-> - **In attesa:** il proprietario, per l'avvio di EC-1b.
-> - **Prossimo:** EC-1b (fatti delle partite fuori carriera, accrediti, missioni, tappe, buste, set completo; R06, R06a, R08), poi EC-1c ed EC-2
->   con EC-1d. EC-1b scrive codice del server: non insieme ad altri blocchi che rifanno il jar nello stesso checkout.
+> - **In vigore:** EC-0 **chiuso** il 1 dicembre 2026 ([modello 1.0](economia/modello.md), strada a di [E10](#decisioni), [consegne](economia/consegne.md), [rapporto](reports/ec/ec-0d.md); rivisto dalla regia il 2 dicembre senza rilievi bloccanti): solo progetto e simulatore (E3), nessuna regola attiva. [Piano EC-1](#ec-1--collezione-e-registro) ([E11](#decisioni)) e [proposta EC-1p](reports/ec/ec-1.md#decisione-del-proprietario) ([E12](#decisioni)) decisi.
+> - **Accettato:** EC-1a il 4 dicembre 2026 ([E14](#decisioni), [rapporto](reports/ec/ec-1a.md)): V008, registro append-only e collezione, Spazienzio e Mara una volta a ogni account; nessun premio, nessuna vista.
+> - **In attesa:** il proprietario, per l'avvio di EC-1b. Push solo su comando.
+> - **Prossimo:** EC-1b (fatti delle partite fuori carriera, accrediti, missioni, tappe, buste, set completo; R06, R06a, R08), poi EC-1c ed EC-1d con EC-2. EC-1b scrive codice del server: non insieme ad altri blocchi che rifanno il jar nello stesso checkout.
 > - **Decisioni da leggere:** E5, E7, E9–E14; requisiti vigenti e punti aperti nel modello 1.0.
 
 ## Obiettivo e chiusura
