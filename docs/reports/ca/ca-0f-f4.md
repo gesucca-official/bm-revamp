@@ -324,5 +324,8 @@ schermo. Nei rapporti di G1 e G2 il collegamento a `career-browser.mjs` diventa 
 dava rotti); in quello di G6 restano citazioni senza collegamento.
 
 Verifiche fatte: `git diff --check` pulito, `node --check` sulla sonda, `check-links.py` 0 link rotti, nessun altro rimando ai due script
-tolti. **Da eseguire** a misura finita: la sonda (`./client-web/run.ps1 -Task Serve -Careers`, poi
-`node client-web/tests/career-touch-probe.mjs`, attesi 0/8 e 0/3) e `Test` del client.
+tolti. A misura finita, una alla volta con `java` e `node` fermi prima: la sonda
+(`./client-web/run.ps1 -Task Serve -Careers`, poi `node client-web/tests/career-touch-probe.mjs`) è **verde, saltato col tocco 0/8 e col
+clic 0/3**; in ognuna delle 11 pressioni un solo `pointerup` e un solo `click`, entrambi su «Gioca», poi la partita in corso e, dopo la
+vittoria spinta, la scelta del nodo D (`%TEMP%/bm-career-touch/tocco-d-f4.json`, log `bm-f4-probe.log`). Anteprima fermata dopo.
+`./client-web/run.ps1 -Task Test` verde, 505/505 (`bm-f4-test3.log`).
