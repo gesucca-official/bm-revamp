@@ -112,7 +112,9 @@ async function playOne(p){
 const drop=async p=>{await p.page.getByLabel('Apri menu').click();await p.page.getByRole('button',{name:'Strumenti'}).click();await p.page.getByRole('button',{name:'Simula disconnessione'}).click();await p.page.getByRole('button',{name:'Rientra'}).waitFor({timeout:10000});return Date.now();};
 const rejoin=async p=>{await p.page.getByRole('button',{name:'Rientra'}).click();await p.page.locator('.overlay').waitFor({state:'detached',timeout:15000});};
 const toHub=async p=>{await p.page.getByRole('button',{name:'Torna all’hub'}).click();await p.page.getByTestId('quick').waitFor({timeout:15000});};
-const clockText=async p=>(await p.page.locator('.clock:not(.away)').count())?p.text('.clock:not(.away)'):null;
+// The client removes its own clock within 250 ms of the player's move: the presence check and the read happen in ONE page evaluation, so
+// nothing can remove it between them (R28). Same text normalisation as p.text.
+const clockText=async p=>p.page.evaluate(()=>{const e=document.querySelector('.clock:not(.away)');return e?e.innerText.replace(/\s+/g,' ').trim():null;});
 const hubNotices=async p=>p.page.locator('.hub .notice').allInnerTexts();
 
 try{
