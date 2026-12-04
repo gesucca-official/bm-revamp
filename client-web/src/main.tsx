@@ -13,6 +13,7 @@ import {applySafeInsets} from './safe.ts';
 import {careerIdOf} from './career/route.ts';
 
 const CareerRoute=__BM_CAREERS__?lazy(()=>import('./career/screens.tsx')):null;
+const CareerLoginNote=__BM_CAREERS__?lazy(()=>import('./career/login-note.tsx')):null;
 if(__BM_CAREERS__)void import('./career/career.css');
 
 // C4-11 d (O28): the shell keeps inside the safe areas that viewport-fit=cover (index.html) opens to the page.
@@ -75,10 +76,12 @@ function App(){
   <Table key={model.view.gameId} session={session} model={model}/>
   {session.phase!=='game'&&<div className="overlay"><Lost/></div>}
  </>;
- if(__BM_CAREERS__&&CareerRoute&&(session.phase==='hub'||session.phase==='login')){
+ if(__BM_CAREERS__&&CareerRoute&&(session.phase==='hub'||session.phase==='login'||session.phase==='connecting')){
   const id=careerIdOf(route);
   // CA-0f F4: the server serves no guest; the login form stays on the career's page, which opens once signed in.
-  if(id&&session.phase==='login')return <div className="backdrop"><p className="small" role="status">Accedi per giocare la carriera.</p><Login/></div>;
+  // CA-0g G7 (DC35 (1)): the ordinary login card, its line inside it (beside it the card was pushed aside), and the same tree while
+  // connecting, so the form keeps what was typed when the login fails.
+  if(id&&session.phase!=='hub')return <div className="backdrop career-login"><Login/>{CareerLoginNote&&<Suspense fallback={null}><CareerLoginNote/></Suspense>}</div>;
   if(id)return <Suspense fallback={<p role="status">Caricamento della carriera…</p>}>
    <CareerRoute id={id} session={session}/>
   </Suspense>;

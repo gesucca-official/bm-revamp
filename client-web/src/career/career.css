@@ -340,3 +340,16 @@
   border-radius: 18px 18px 0 0;
   padding-bottom: max(8px, env(safe-area-inset-bottom));
 }
+
+/* CA-0g G7 (DC35 (1)): the career's login page is the ordinary login card with one line more, inside the card after the tagline
+   (src/career/login-note.tsx). The form's own children keep their order; the line goes between them through the flex order. */
+.career-login form.sheet > .public-head,
+.career-login form.sheet > h1,
+.career-login form.sheet > .tagline {
+  order: -2;
+}
+.career-login form.sheet > .career-login-note {
+  order: -1;
+  font-weight: bold;
+  color: var(--text);
+}
