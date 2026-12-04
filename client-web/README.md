@@ -127,6 +127,11 @@ e permettono di uscire o ricominciare. «Rimetti la lettera al suo posto» conce
   campi conservati dopo un rifiuto, hub → carriera sullo stesso documento anche dopo il secondo piano, «Linea caduta» a una caduta,
   accesso dopo un ricaricamento. Usa WebKit se Playwright lo ha installato, altrimenti Edge (`BM_BROWSER=edge` lo impone). Catture e
   JSON in `BM_PROBE_OUT` (`%TEMP%\bm-career-login\g7`). Esclusiva (CA-0g G7).
+- `node client-web/tests/career-board-tap-probe.mjs`, con la stessa anteprima e lo stesso doppio, misura in Edge a 390×844 e 844×390
+  (tocco, densità 3, CPU 4×) quanto lavoro fa il filo principale al tocco di un nodo della bacheca e al tocco di «Chiudi» del suo
+  cartoncino (Event Timing). Esce 1 se la mediana dei gestori dell'apertura più quella della chiusura supera `BM_TAP_LIMIT` (50 ms)
+  o se le pause col cartoncino aperto cambiano (evidenziatore che continua, mosca schiacciata ferma). JSON in `BM_PROBE_OUT`
+  (`%TEMP%\bm-career-tap\<etichetta>.json`). Esclusiva (CA-0g G7, DC36).
 - `-Task Size` sulla build accesa riporta in `careers` il picco per schermata (tetto 32 MiB, DC11) e il peso
   da scaricare per carriera. La scena conta immagini decodificate, tele, texture WebGL, buffer di disegno e buffer della maglia.
   La bacheca carica e rilascia cornice e puntine come una schermata separata. Il suo conto comprende i raster decodificati.
