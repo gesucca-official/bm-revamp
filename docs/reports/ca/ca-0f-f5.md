@@ -309,3 +309,9 @@ noto R36 nel contesto completo e un difetto di questa macchina: `vite build` non
   - Le prove dirette dei due motori, al posto della traccia di conformità.
 - **Non verificato:** quello che il rapporto elenca, cioè l'immagine Docker e due richieste concorrenti.
 - **Parere della regia:** F5 è accettabile.
+
+## Decisione del proprietario sull'attuazione
+
+Il 4 dicembre 2026, dopo la revisione della regia: «Yes, accept F5» ([DC30](../../ca-plan.md#decisioni)). **F5 accettata**, con le tre scelte
+come raccomandato: `J_DATA` di `vittoria:` per EC-1, prove dirette dei due motori al posto della traccia, riga nuova nella
+[tabella delle aree](../../aree-protette.md#partita-viva). Prossima fase di CA-0f: F4.
