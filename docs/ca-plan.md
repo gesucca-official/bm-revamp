@@ -14,16 +14,12 @@ verifiche si scelgono dalla [tabella delle aree](aree-protette.md).
 >   Il [prototipo](design/carriere/prototipo.md) (CA-0a) resta il posto dove provare le storie; il formato è il
 >   [formato delle carriere 0.2](carriere/formato.md) (CA-0b, CA-0e). Le carriere nel client stanno dietro un interruttore di build
 >   spento, che si toglie con CA-1; la «prova» non entra mai nella build degli amici ([DC12](#decisioni)).
-> - **In attesa:** F3 rivista dalla regia il 4 dicembre 2026 senza rilievi bloccanti ([rapporto](reports/ca/ca-0f-f3.md)); accettazione e domande 5 e 6 al proprietario. R36 scritto nel registro ([DC25](#decisioni)), diagnosi al Set Base; G6 accettata ([DC23](#decisioni)).
->   F3 parte dopo l'avviso alla regia del Set Base (regolamento 2.5, Set Base 1.0.6); avviarla conferma V006 e `GameLoggingServiceImpl`
->   nel perimetro. Resta il blocco breve per R27 e R28 ([DC19](#decisioni)). SB-33 è chiuso
->   (D238) e unito in `dc3c244`; `Test`, contesto e manifest sullo stato comune sono già rifatti da DE-1b ([DC19](#decisioni)). Push solo su comando.
+> - **In attesa:** nessuna fase in corso. G6 accettata ([DC23](#decisioni)), F3 accettata ([DC26](#decisioni)). Resta il blocco breve per R27 e R28
+>   ([DC19](#decisioni)); la diagnosi di R36 è del Set Base ([DC25](#decisioni)). Push solo su comando.
 > - **Prossimo:** CA-0g: proposta decisa ([DC9](#decisioni), [DC11](#decisioni)), G0, G1 e G2 accettate ([DC10](#decisioni),
 >   [DC13](#decisioni), [DC15](#decisioni)), G3 accettata ([DC18](#decisioni)); G4 accettata ([DC21](#decisioni)); G5 accettata ([DC22](#decisioni)); G6 accettata il 4 dicembre 2026 ([DC23](#decisioni), [rapporto](reports/ca/ca-0g-g6.md)); prossima G7, la chiusura, con la prova del proprietario su un telefono vero. CA-0f: proposta decisa ([DC12](#decisioni)), F0 e F1 accettate
->   ([DC14](#decisioni), [DC16](#decisioni)), F2 accettata ([DC19](#decisioni)); prossima F3; fasi
->   F0 → F1 → F2 → F3 → F5 → F4 → F6; prima di F3 si avvisa la regia del Set Base (regolamento 2.5 e Set Base 1.0.6). I prompt
->   di F3 e F5 portano le richieste del §9 di [EC-1](reports/ec/ec-1.md) (E12). Da decidere all'avvio: in F3 una migrazione V006 («dà premi» sulla
->   riga, esito scritto una volta; attesi da 5 a 6) e `GameLoggingServiceImpl` nel perimetro, poi V007 in F5 ed EC-1a da V008 (concordato con la regia
+>   ([DC14](#decisioni), [DC16](#decisioni)), F2 accettata ([DC19](#decisioni)), F3 accettata ([DC26](#decisioni)); prossima F5; fasi
+>   F0 → F1 → F2 → F3 → F5 → F4 → F6. Il prompt di F5 porta le richieste del §9 di [EC-1](reports/ec/ec-1.md) (E12): V006 è di F3, V007 in F5 ed EC-1a da V008 (concordato con la regia
 >   Economia); in F5 i suoi vincoli del §9 (catena, tappe e sblocchi senza validità, PvP, primo finale, 100%, calendario), che precisano il §5 di
 >   [CA-0f](reports/ca/ca-0f.md). Sergio e Duccio trovati: richiesta ritirata. Verifiche esclusive (Maven, jar, porte, Playwright, banco) una alla volta sul portatile, mai durante
 >   una misura del Set Base.
@@ -32,7 +28,7 @@ verifiche si scelgono dalla [tabella delle aree](aree-protette.md).
 >   ripieghi dell'[elenco](design/carriere/illustrazioni.md#campagna-principale) per le espressioni che non si generano; secondo giro delle
 >   bocche adottato. Restano aperti la prova del prototipo su un telefono vero e l'idea, non decisa, di rinominare il nodo F1
 >   ([prossimi passi](design/carriere/principale.md#prossimi-passi)).
-> - **Decisioni da leggere:** DC1–DC25 (DC11 corregge i punti 4 e 5 di DC9; DC12 legge il punto 2 di DC9).
+> - **Decisioni da leggere:** DC1–DC26 (DC11 corregge i punti 4 e 5 di DC9; DC12 legge il punto 2 di DC9).
 
 ## Obiettivo e chiusura
 
@@ -64,7 +60,7 @@ contro computer, progressi e achievement salvati lato server. Il tutorial vero �
 | [CA-0c](#ca-0c--strumento-delle-carriere) | Strumento: convertitore, validazione, controllo del grafo | dopo CA-0b | diretto | **Chiuso** il 21 novembre 2026 ([rapporto](reports/ca/ca-0c.md)) |
 | [CA-0d](#ca-0d--pacchetto-delle-carriere) | Pacchetto JSON con versione e impronte, controllato come `check-rules.py` controlla le carte | dopo CA-0c | diretto | **Chiuso** il 21 novembre 2026 ([rapporto](reports/ca/ca-0d.md)) |
 | [CA-0e](#ca-0e--modificatori-di-incontro) | Modificatori di incontro nel regolamento, con la precedenza di R00 | dopo SB-28 | con proposta | Proposta decisa ([DC5](#decisioni)); **Chiuso** il 26 novembre 2026 ([rapporto](reports/ca/ca-0e.md), [DC8](#decisioni)) |
-| [CA-0f](#ca-0f--motore-delle-carriere-lato-server) | Motore lato server: progressi, segni, achievement, ricompense protette dal farming | dopo SB-30 ed EC-0 | con proposta, poi a fasi | Proposta decisa il 1 dicembre 2026 ([rapporto](reports/ca/ca-0f.md), [DC12](#decisioni)); F0 accettata ([rapporto](reports/ca/ca-0f-f0.md), [DC14](#decisioni)); F1 accettata ([rapporto](reports/ca/ca-0f-f1.md), [DC16](#decisioni)); F2 accettata ([rapporto](reports/ca/ca-0f-f2.md), [DC19](#decisioni)); F3 fatta e chiusa il 4 dicembre 2026 dopo la ripresa ([DC24](#decisioni)), in revisione ([rapporto](reports/ca/ca-0f-f3.md)) |
+| [CA-0f](#ca-0f--motore-delle-carriere-lato-server) | Motore lato server: progressi, segni, achievement, ricompense protette dal farming | dopo SB-30 ed EC-0 | con proposta, poi a fasi | Proposta decisa il 1 dicembre 2026 ([rapporto](reports/ca/ca-0f.md), [DC12](#decisioni)); F0 accettata ([rapporto](reports/ca/ca-0f-f0.md), [DC14](#decisioni)); F1 accettata ([rapporto](reports/ca/ca-0f-f1.md), [DC16](#decisioni)); F2 accettata ([rapporto](reports/ca/ca-0f-f2.md), [DC19](#decisioni)); F3 accettata ([rapporto](reports/ca/ca-0f-f3.md), [DC26](#decisioni)); prossima F5 |
 | [CA-0g](#ca-0g--client-delle-carriere) | Scena di dialogo e bacheca nella shell React, banco della fluidità nel client | dopo C5 | con proposta, poi a fasi | Proposta decisa il 30 novembre 2026 ([rapporto](reports/ca/ca-0g.md), [DC9](#decisioni)); G0 accettata ([rapporto](reports/ca/ca-0g-g0.md), [DC10](#decisioni)); G1 accettata ([rapporto](reports/ca/ca-0g-g1.md), [DC13](#decisioni)); G2 accettata ([rapporto](reports/ca/ca-0g-g2.md), [DC15](#decisioni)); G3 accettata ([rapporto](reports/ca/ca-0g-g3.md), [DC18](#decisioni)); G4 accettata ([rapporto](reports/ca/ca-0g-g4.md), [DC20](#decisioni), [DC21](#decisioni)); G5 accettata ([rapporto](reports/ca/ca-0g-g5.md), [DC22](#decisioni)); G6 accettata ([rapporto](reports/ca/ca-0g-g6.md), [DC23](#decisioni)); prossima G7 |
 
 ### CA-0b — Formato delle carriere 0.1
@@ -173,8 +169,7 @@ partite vere create e lette dal server, V006, regolamento 2.5 e Set Base 1.0.6. 
 `AccountToolTest` alla versione 6, cast nell'immagine Docker e `prova.py` sulla V007 simulata, righe nella tabella delle aree; `Test`,
 manifest, jar e client eseguiti; `CareerContextTest` (F3, mai eseguita prima) corretta alla riga 282 con la risposta del proprietario
 alla domanda 4 e verde. Nel secondo contesto completo un rosso nuovo e intermittente del Maestro (`LiveNoHiddenInformationTest`),
-fuori dal percorso di F3: con la domanda 7 va nel registro e a un blocco breve del Set Base, e F3 si chiude. In revisione; aperte le
-domande 5 e 6 del rapporto.
+fuori dal percorso di F3: con la domanda 7 va nel registro e a un blocco breve del Set Base, e F3 si chiude. **F3 accettata** il 4 dicembre 2026 ([DC26](#decisioni)). **Prossimo:** F5.
 
 ## Decisioni
 
@@ -205,3 +200,4 @@ domande 5 e 6 del rapporto.
 | DC23 | 4 dicembre 2026 | G6 di CA-0g accettata dopo la revisione della regia e la prova dal vivo ([rapporto](reports/ca/ca-0g-g6.md#decisione-del-proprietario)): bacheca viva coi tempi e i semi del prototipo, «Continua verso…» ed «Entra», pulsanti nativi nei pannelli della scena. Le domande 1–5 del rapporto si chiudono così come consegnato: movimento invariato, posizione di «Continua verso» e cartoncino al tocco del nodo, nessuna lampada, puntini dell'evidenziatore come nel prototipo. La domanda 3 (tap su «Vinci» al telefono) passa alla prova su un telefono vero di G7. Il rosso del banco a CPU 4× sul portatile resta quello chiuso dal proprietario («Accept G6 as is») | Proprietario: «va bene così, accetta G6» |
 | DC24 | 4 dicembre 2026 | STOP 2 di CA-0f F3 ([rapporto](reports/ca/ca-0f-f3.md#decisione-del-proprietario)), domande come raccomandato dalla regia: (1) `AccountToolTest.refusesAnotherSchemaVersionAndNeverMigrates` passa alla versione massima 6, con le versioni inserite 6 («modified») e 7 («future»): è lo stesso cambiamento del conteggio delle migrazioni di DC17 (3), in un file non elencato; (2) «Gioca» resta un'azione di `act` (`{tipo: "gioca", mazzo?}`), senza aprire `/play` in `DestinationPolicy`; (3) le verifiche esclusive mancanti (contesto completo con lo scenario, manifest, jar, aree del client) partono subito: G6 è chiusa e non ne usa | Proprietario: «Sì, come raccomandi» |
 | DC25 | 4 dicembre 2026 | Risposte del proprietario nella sessione dell'esecutore della ripresa di F3, ritrovate dalla regia nella trascrizione ([rapporto](reports/ca/ca-0f-f3.md#decisione-del-proprietario)): (1) domanda 4: `CareerContextTest` entra nel perimetro per la sola riga 282, atteso `in-partita` come in `docs/api.md`, poi contesto e manifest rifatti; (2) domanda 7: il rosso intermittente di `LiveNoHiddenInformationTest` (Maestro) va nel registro come [R36](reports/rossi-noti.md), scritto dalla regia; F3 si chiude e la diagnosi va a un blocco breve del Set Base | Proprietario: «Yes, as recommended» (due volte) |
+| DC26 | 4 dicembre 2026 | F3 di CA-0f accettata dopo la revisione della regia ([rapporto](reports/ca/ca-0f-f3.md#decisione-del-proprietario)): partite vere create e lette dal server, V006, regolamento 2.5 e Set Base 1.0.6, cast nell'immagine Docker. Domande: (5) sì, il punto 2 dell'[allineamento fra le macchine](orchestrazione-lavoro.md#allineamento-fra-le-macchine) comprende anche `tools/carriere/pacchetti`, scritto dalla regia; (6) `git init -b` in `deploy/prove/prova.py` si corregge in un blocco del deploy, quando l'host è scelto. Prossima F5 | Proprietario: «Sì, accetta F3» |

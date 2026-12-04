@@ -225,3 +225,5 @@ Sempre il 4 dicembre 2026, nella sessione dell'esecutore, il proprietario ha ris
 recommended». Il rosso intermittente di `LiveNoHiddenInformationTest` va nel registro dei rossi noti (voce scritta dalla regia), F3 si
 chiude e la diagnosi (riprodurlo sotto carico, salvare la posizione, capire se la memoria del Maestro diverge davvero) va a un blocco breve
 del Set Base.
+
+Il 4 dicembre 2026, dopo la revisione della regia, il proprietario ha accettato F3: «Sì, accetta F3» ([DC26](../../ca-plan.md#decisioni)). Domanda 5: sì, i pacchetti entrano nel punto 2 dell'allineamento (scritto dalla regia). Domanda 6: in un blocco del deploy, quando l'host è scelto. La voce del rosso del Maestro è [R36](../rossi-noti.md) ([DC25](../../ca-plan.md#decisioni)).

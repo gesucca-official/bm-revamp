@@ -10,6 +10,9 @@ della roadmap del prodotto. **Solo piano:** non introduce regole attive (R00 del
 >   ([DP1](#decisioni)).
 > - **In attesa:** il proprietario per DE-1e (VM, chiave SSH, nome DuckDNS, push di `main`), prompt consegnato il 2 dicembre 2026. SB-33 è chiuso (D238) e unito in `dc3c244`; le verifiche sullo stato comune
 >   chieste da DC19 sono in [DE-1b](reports/de/de-1b.md#verifiche). Il push resta solo su comando del proprietario.
+>   Il 4 dicembre 2026 il proprietario non riesce a creare la VM su Oracle: «probabilmente cambieremo host», non ancora deciso. CA-0f F3 ha
+>   aggiornato `deploy/server.Dockerfile` (il cast nel jar) e `prova.py` (migrazione simulata 6 → 7); `git init -b` in `prova.py` si corregge in
+>   un blocco DE quando l'host è scelto ([DC26](ca-plan.md#decisioni) (6)).
 > - **Prossimo:** DE-1e, con le [prove sulla VM](../deploy/README.md#prove-di-de-1e); nella prova 4 anche percorsi anomali su `/ws`.
 >   I due commit di DE-1a si pushano insieme; le altre macchine fanno poi una build Maven online ([rapporto](reports/de/de-1a.md#per-le-altre-macchine)).
 > - **Decisioni da leggere:** DP1–DP7.
