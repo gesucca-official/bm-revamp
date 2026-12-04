@@ -14,7 +14,8 @@ dalla [tabella delle aree](aree-protette.md).
 > - **In attesa:** nulla da CA-0f: F5 accettata il 4 dicembre 2026 ([rapporto](reports/ca/ca-0f-f5.md), [DC30](ca-plan.md#decisioni)), EC-1a può partire su indicazione del proprietario; F3 accettata il 4 dicembre 2026 ([DC26](ca-plan.md#decisioni)), SB-33 chiuso (D238).
 >   Push solo su comando del proprietario. Le richieste a F3 e F5 sono nel [§9 del rapporto](reports/ec/ec-1.md#9-che-cosa-serve-da-f3-e-f5); la
 >   regia carriere le porta nel suo piano.
-> - **Prossimo:** EC-1a, dopo aver riletto il rapporto sul codice uscito da F3, F5 e DE-1b. Poi EC-1b, EC-1c ed EC-2 con EC-1d.
+> - **Prossimo:** EC-1a, rapporto riletto sul codice di F3, F5 e DE-1b il 4 dicembre 2026 ([sotto](#riletto-dopo-f3-f5-e-de-1b)); parte dopo la consegna
+>   di CA-0f F4, che lavora nello stesso checkout e rifà il jar, su indicazione del proprietario. Poi EC-1b, EC-1c ed EC-2 con EC-1d.
 > - **Decisioni da leggere:** E5, E7, E9–E12; requisiti vigenti e punti aperti nel modello 1.0.
 
 ## Obiettivo e chiusura
@@ -148,6 +149,24 @@ Letto il 2 dicembre 2026; F2 era in lavorazione nello stesso checkout, quindi EC
   l'idempotenza. Un arresto fra esito e accredito si recupera all'avvio. Giocatore, livello e turni validi vanno verificati in EC-1p.
 - **Carriera:** CA-0f registra i fatti, EC-1 li accredita ([proposta](reports/ca/ca-0f.md#6-ricompense-e-anti-farming)); di quelli
   precedenti all'accensione solo gli una tantum (E12). F5 fissa lo schema che EC-1 legge.
+
+#### Riletto dopo F3, F5 e DE-1b
+
+La regia, 4 dicembre 2026, sui commit accettati di F3 ([DC26](ca-plan.md#decisioni)), F5 ([DC30](ca-plan.md#decisioni)) e DE-1b ([DP6](de-plan.md#decisioni)).
+La proposta [EC-1p](reports/ec/ec-1.md) regge; cambiano solo numeri e attesi.
+
+- **Migrazione:** V007 è di F5 (`CAR003_FACTS`), quindi EC-1a è **V008** ed EC-1b V009. Agli attesi da autorizzare del §8 si aggiungono
+  `AccountToolTest` (massima 8, versioni inserite 8 «modified» e 9 «future»), `CareerFactsTest` se conta le migrazioni, e
+  `deploy/prove/prova.py` (migrazione simulata `V009__prova.sql`, versione inserita 9, schema atteso 8/9), come in F3 e F5.
+- **F3:** `CAR002_MATCHES` ha esito, fine, turni, validità e il segno dei premi della carriera sulla riga, come chiedeva il §9; la «prova» non dà premi.
+- **F5:** i fatti del §9 ci sono tutti, ripetizione compresa (`ripetizione:<gameId>`, una per catena). Calendario in `com.gsc.bm.calendar.RomeCalendar`.
+  Rarità in `J_DATA` di `vittoria:` coi codici di `cards.sqlite` (`COMMON`, `UNCOMMON`, `RARE`). Gli sblocchi degli starter sono
+  `sblocco:starter-<personaggio>` con lo starter in `J_DATA.starter`: è quello che EC-1b trasforma in `starter:<starter>`.
+  Le cinque tappe hanno gli id del rapporto di F5. Servono a EC-1b, non a EC-1a.
+- **DE-1b:** lo strumento degli account ha solo `crea` e `password`, nessuna cancellazione; `DevelopmentAccounts` è del profilo `local`.
+  Nessuna strada di creazione cambia: `ensure` all'avvio e prima di ogni operazione copre anche gli account creati dallo strumento a server acceso.
+- **Coordinamento:** EC-1a scrive codice del server nello stesso checkout in cui F4 rifà il jar per le sue verifiche: parte dopo la consegna di F4.
+  Così si evita che il jar di F4 contenga lavoro a metà.
 
 ### Confini
 
