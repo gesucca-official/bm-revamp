@@ -91,6 +91,19 @@ export function encounterStep(snapshot: CareerSnapshot): 'choose' | 'play' | 'pl
   return (view.tipo === 'catena' ? view.scelto : view.giocatore) ? 'play' : 'choose';
 }
 
+/** DC33: the question «Ricomincia la carriera» asks when the run is not finished. */
+export const RESTART_QUESTION = 'Ricominciare la carriera dall’inizio? Il giro in corso si perde; i progressi restano.';
+
+/**
+ * DC33, «Ricomincia la carriera» on the board: a new run from the start (`nuovoGiro`, the account stays), also in the middle of a run but
+ * only after `confirm` says yes; a finished run asks nothing. Never during a match: the server would answer `in-partita`.
+ */
+export function restartAction(snapshot: CareerSnapshot, confirm: (question: string) => boolean): CareerAction | null {
+  if (snapshot.match?.inProgress) return null;
+  if (!snapshot.state.giro.fine && !confirm(RESTART_QUESTION)) return null;
+  return {type: 'newRun'};
+}
+
 function matchOf(raw: unknown): CareerMatch | null {
   if (!isRecord(raw) || typeof raw.gameId !== 'string') return null;
   return {gameId: raw.gameId, inProgress: raw.inCorso === true,

@@ -5,7 +5,7 @@ import {builtPackages} from './builtin.ts';
 import {careerHash, careerHubHash} from './route.ts';
 import {CareerStage} from './scene.tsx';
 import {
-  encounterStep, serverCareerSource, type CareerAction, type CareerChannel, type CareerSnapshot, type CareerSource,
+  encounterStep, restartAction, serverCareerSource, type CareerAction, type CareerChannel, type CareerSnapshot, type CareerSource,
 } from './source.ts';
 
 const messageOf = (error: unknown) => error instanceof Error ? error.message : 'Carriera non disponibile.';
@@ -221,10 +221,9 @@ export function CareerScreen({id, player, source}: {id: string; player: string; 
       reward={snapshot.package.carriera.id === 'prova' && !snapshot.state.account.achievement.includes(boardReward.id)
         ? () => send({type: 'achievement', id: boardReward.id}) : undefined}
       onEnter={node => send({type: 'enter', id: node})} onRestart={() => {
-        // DC33: a new run from the start, also in the middle of one (never during a match: the board is not shown then). The account
-        // stays: explored branches, unlocks, achievements, endings. A run not finished asks first.
-        if (!snapshot.state.giro.fine && !window.confirm('Ricominciare la carriera dall’inizio? Il giro in corso si perde; i progressi restano.')) return;
-        send({type: 'newRun'});
+        // DC33: a new run from the start; the account stays (explored branches, unlocks, achievements, endings). A run not finished asks first.
+        const action = restartAction(snapshot, question => window.confirm(question));
+        if (action) send(action);
       }}/>;
   }
   return <main className="career-screen" aria-label="Carriera">

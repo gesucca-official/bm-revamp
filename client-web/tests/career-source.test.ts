@@ -6,7 +6,7 @@ import {careerPackages, readPackage, readPackageText, sceneCast} from '../src/ca
 import {careerHash, careerIdOf, careerHubHash} from '../src/career/route.ts';
 import {sha256} from '../src/career/sha256.ts';
 import {
-  CareerError, encounterStep, REOPENED, serverAction, serverCareerSource, type CareerAction, type CareerChannel, type CareerSnapshot,
+  CareerError, encounterStep, REOPENED, RESTART_QUESTION, restartAction, serverAction, serverCareerSource, type CareerAction, type CareerChannel, type CareerSnapshot,
   type CareerTimers,
 } from '../src/career/source.ts';
 // @ts-expect-error: a plain JavaScript double shared with the browser verifications.
@@ -169,6 +169,38 @@ test('during the match every action reopens with the match in progress; the outc
   assert.equal(ended.revision, atMatch.revision + 2);
   assert.equal(ended.match?.outcome, 'sconfitta');
   assert.notEqual(encounterStep(ended), 'playing');
+});
+
+test('DC33: «Ricomincia la carriera» sends nuovoGiro; in the middle of a run only after the confirmation; the account stays', async () => {
+  const double = careerServerDouble();
+  const link = wire(double);
+  const source = serverCareerSource(link.channel, built);
+  await source.open(id);
+  await source.act(id, {type: 'enter', id: 'nodo-a'});
+  await source.act(id, {type: 'skip'});
+  await source.act(id, {type: 'achievement', id: 'al-suo-posto'});
+  const midRun = await source.act(id, {type: 'choose', index: 1});
+  assert.equal(midRun.state.giro.fine, null, 'the run is not finished');
+  const asked: string[] = [];
+  assert.equal(restartAction(midRun, question => { asked.push(question); return false; }), null, 'refused: nothing to send');
+  assert.deepEqual(asked, [RESTART_QUESTION], 'a run not finished asks first');
+  const action = restartAction(midRun, () => true);
+  assert.deepEqual(action, {type: 'newRun'});
+  assert.deepEqual(serverAction(action!), {tipo: 'nuovoGiro'});
+  const before = link.sent.length;
+  const restarted = await source.act(id, action!);
+  assert.equal(JSON.parse(link.sent.at(-1)!.body).azione.tipo, 'nuovoGiro');
+  assert.equal(link.sent.length, before + 1);
+  assert.equal(restarted.state.giro.numero, midRun.state.giro.numero + 1, 'a new run');
+  assert.equal(restarted.state.giro.nodo, null, 'from the beginning');
+  assert.deepEqual(restarted.state.giro.visti, []);
+  assert.deepEqual(restarted.state.account, midRun.state.account, 'the account stays');
+  assert.ok(restarted.state.account.achievement.includes('al-suo-posto'));
+  // A finished run asks nothing; during a match there is nothing to send.
+  const finished = {...restarted, state: {...restarted.state, giro: {...restarted.state.giro, fine: 'completata'}}} as CareerSnapshot;
+  assert.deepEqual(restartAction(finished, () => assert.fail('no question at the end of a run')), {type: 'newRun'});
+  const playing = {...restarted, match: {gameId: 'g', inProgress: true}} as CareerSnapshot;
+  assert.equal(restartAction(playing, () => true), null);
 });
 
 test('a state not newer than the one shown is stale: the open answered after the pushed outcome keeps the outcome', async () => {

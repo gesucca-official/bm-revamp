@@ -200,7 +200,8 @@ file. Verifiche verdi, nessun rosso nuovo; R37 non si è ripresentata.
   la carriera conta come una sconfitta.»). Di ritorno dal tavolo, se lo stato riaperto ha ancora la partita in corso, la scena aspetta
   quello spinto e riapre una volta dopo 5 s.
 - **Bacheca** (`board.tsx`, DC33). Il pulsante diventa **«Ricomincia la carriera»**: manda `nuovoGiro`, anche a metà giro, con la
-  conferma «Ricominciare la carriera dall’inizio? Il giro in corso si perde; i progressi restano.» se il giro non è finito. L'account
+  conferma «Ricominciare la carriera dall’inizio? Il giro in corso si perde; i progressi restano.» se il giro non è finito; durante una
+  partita non manda niente. La decisione sta in `restartAction` (`source.ts`), che la schermata usa e le prove unitarie provano. L'account
   resta. L'azzeramento totale locale non c'è più.
 - **Sessione** (`session.ts`, DC32 (1)). Tutto il codice delle carriere sta in un blocco finale dietro `__BM_CAREERS__`, che a
   interruttore spento sparisce: `careerChannel()` (sottoscrive e manda sul collegamento della sessione, finché vive),
@@ -216,7 +217,9 @@ file. Verifiche verdi, nessun rosso nuovo; R37 non si è ripresentata.
 - `career-source.test.ts` riscritto: le quattro tracce passano dalla fonte del server e da un canale finto che parla col doppio
   (`vinci`/`perdi` delle tracce diventano «Gioca» e l'esito deciso dal doppio e spinto); più conflitto, `in-partita`, ordine delle
   revisioni, stato spinto non perso, impronta e versione diverse, tempo scaduto e riapertura, canale assente, filtro dell'elenco, busta
-  del pacchetto, SHA-256 contro `node:crypto`. 16 prove.
+  del pacchetto, SHA-256 contro `node:crypto`; e DC33: «Ricomincia la carriera» a metà giro chiede la conferma, rifiutata non manda
+  niente, accettata manda `nuovoGiro` e il giro riparte dall'inizio con l'account intatto; a giro finito non chiede, durante una partita
+  non manda niente. 17 prove.
 - `career-board-motion.test.ts`, prova di DC22 (2): i pulsanti nativi attesi sono «Gioca», «Torna al tavolo», «Nuovo giro», «Ritenta»;
   nessun «Vinci» o «Perdi».
 - `career-bundle.test.ts`: il segno della build accesa è «Modificatori non ancora applicati dal gioco.»; `/app/career/` c'è solo
@@ -237,17 +240,17 @@ Esclusive una alla volta, con i processi `java` e `node` guardati prima di ognun
 
 | Verifica | Esito | Prove |
 |---|---|---|
-| `./client-web/run.ps1 -Task Test` | verde, 504/504 (dopo DC33) | `bm-f4-test.log` |
+| `./client-web/run.ps1 -Task Test` | verde, 505/505 (codice finale, con la prova di DC33) | `bm-f4-test2.log` |
 | `tsc --noEmit` e `vite build` (dentro `Build`, `VerifyCareers`, `CareerBench`) | verdi; ogni `vite build` è uscito da solo in 1–4 s | log delle singole verifiche |
 | Build a interruttore spento contro la base | **identica**: SHA-256 dei 30 file di `dist` uguali a quelli della build del commit di partenza, senza le modifiche di F4, anche dopo DC33 | elenchi `dist-base-off.sha`, `dist-f4b-off.sha` nella cartella di lavoro dell'esecutore |
-| `-Task Build` (interruttore spento, rifatta alla fine) | verde; `dist` ancora identico alla base | |
+| `-Task Build` (interruttore spento, rifatta alla fine) | verde; `dist` ancora identico alla base (anche dopo l'ultima modifica di DC33) | |
 | `-Task Size` (BM_OUT) | verde: JS gzip 405 868 B, totale gzip 2 937 309 B, texture 48 700 568 B (96,8% del tetto), limiti e tetti rispettati; uguale alla base perché `dist` è identico | `bm-f4-size` |
-| `-Task VerifyCareers` (esclusiva), parte col doppio | verde: 1366×768 447 prove, ridotto 427; 844×390 444, ridotto 427; 390×844 476, ridotto 454; 34 mosse per giro, picco di texture 24,17 MiB (nodo A), nessun ripiego. A 390 anche «Ricomincia la carriera» (rifiutata: nessun invio; accettata: giro nuovo dall'inizio, account intatto, bacheca giusta) | `bm-f4-verify2` (catture e `career-verify.json`) |
-| `-Task VerifyCareers`, parte col server vero | verde, 13 prove: elenco dal server (solo la «prova»), apertura a revisione 1, «Gioca» al tavolo vero (revisione 7), ricaricamento a metà partita con ripresa dello stesso `gameId`, forfait letto dal server (revisione 8, `esito` `forfait`, la riga della scena), nessuna coda rapida, «Ritenta» (revisione 9), ricaricamento nella scena alla stessa revisione e stato, nessun `vinci`/`perdi` inviato, nessun errore di pagina | `bm-f4-verify2/server-*.jpg`, log del server indicato nel JSON |
+| `-Task VerifyCareers` (esclusiva), parte col doppio | verde sul codice finale: 1366×768 447 prove, ridotto 427; 844×390 444, ridotto 427; 390×844 476, ridotto 454; 34 mosse per giro, picco di texture 24,17 MiB (nodo A), nessun ripiego. A 390 anche «Ricomincia la carriera» (rifiutata: nessun invio; accettata: giro nuovo dall'inizio, account intatto, bacheca giusta) | `bm-f4-verify3` (catture e `career-verify.json`) |
+| `-Task VerifyCareers`, parte col server vero | verde, 13 prove: elenco dal server (solo la «prova»), apertura a revisione 1, «Gioca» al tavolo vero (revisione 7), ricaricamento a metà partita con ripresa dello stesso `gameId`, forfait letto dal server (revisione 8, `esito` `forfait`, la riga della scena), nessuna coda rapida, «Ritenta» (revisione 9), ricaricamento nella scena alla stessa revisione e stato, nessun `vinci`/`perdi` inviato, nessun errore di pagina | `bm-f4-verify3/server-*.jpg`, log del server indicato nel JSON |
 | `-Task CareerBench` (esclusiva, contro il doppio) | verde: 12 giri, difetti visibili 0 (vuoti, lampeggi, salti, veli, bocche fuori battuta, cambio espressione); fotogrammi lunghi 60 in tutto, p95 17 ms salvo la bacheca orizzontale (34 ms a 1×, 50 ms a 4×); le quattro animazioni della bacheca viste in ogni giro | `bm-f4-bench/bench.md` |
 | `-Task VerifyPublic`, interruttore spento | verde (modo normale) | `bm-f4-public` |
 | `-Task VerifyModes`, interruttore spento, jar `local` con gli account di prova | verde: presenza, uscita dalla coda, partita 1v1 intera, viste private, «Nuova partita» ripete il modo, join rifiutato con partita riprendibile, forfait | `bm-f4-modes` |
-| Mutazioni (5) | 5/5 rilevate: (1) `conflitto` senza riapertura; (2) stato con revisione vecchia mostrato; (3) `encounterStep` che ignora la partita in corso (la scena la darebbe per finita); (4) `leave` senza la guardia della partita di carriera; (5) `leave` senza `careerReturn` (partita ripresa non della carriera) | prove unitarie che cadono, script nella cartella di lavoro |
+| Mutazioni (7) | 7/7 rilevate: (1) `conflitto` senza riapertura; (2) stato con revisione vecchia mostrato; (3) `encounterStep` che ignora la partita in corso (la scena la darebbe per finita); (4) `leave` senza la guardia della partita di carriera; (5) `leave` senza `careerReturn` (partita ripresa non della carriera); DC33, chiesta dalla regia: (6) `restartAction` senza conferma, la prova unitaria di DC33 cade; (7) la bacheca che manda `newRun` senza passare da `restartAction`, cade `VerifyCareers` a 390 (entrambi i giri: «a refused «Ricomincia la carriera» sends nothing») | (1)–(6) prove unitarie che cadono; (7) `bm-f4-mut7.log`; script nella cartella di lavoro |
 | `tools/career-ending.mjs` (da solo, prova in più) | **vinto** in 9 minuti e mezzo, col jar vero e il client a interruttore acceso: 22 partite (17 sconfitte e una vittoria nel nodo B, 3 sconfitte e una vittoria nel nodo D), ognuna con l'esito letto dal server e il ritorno alla scena; dopo la vittoria in D la scena mostra la scelta verso i finali. Una partita di 2 turni è segnata non valida («meno di 3 turni del giocatore»), le altre valide. Nessun `vinci`/`perdi` inviato, nessun errore di pagina. Due correzioni dello strumento prima del giro buono: aspettare il pannello di fine partita, e fermarsi con una cattura dopo 30 s senza controlli noti | `bm-f4-ending` |
 | Sempre: `git diff --check`, `check-links.py`, `check-rules.py` | `git diff --check` pulito (e nessuno spazio in coda nei file nuovi); `check-links.py` 0 link rotti su 559 file; `check-rules.py` verde | |
 
@@ -256,7 +259,7 @@ tabella). R37: non si è ripresentata, ogni `vite build` è uscito da solo.
 
 **Non verificato.** La «prova» su un telefono vero (`Physical` con l'interruttore acceso: è G7 di CA-0g, dopo F4). L'avviso di
 versione diversa e il tempo scaduto solo nelle prove unitarie, non nel browser. I finali dopo il nodo D col server vero: lo strumento
-si ferma alla vittoria in D. La mutazione di DC33 (conferma saltata) non è stata fatta: la prova a 390 la coprirebbe, ma non l'ho dimostrato.
+si ferma alla vittoria in D.
 
 ### Scelte prese
 
