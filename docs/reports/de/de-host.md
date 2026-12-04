@@ -101,3 +101,25 @@ I 4 GB non si sfruttano per la costruzione: restano margine; i valori di DE-1d (
 - I termini di servizio dei fornitori su giochi e processi sempre accesi **non sono stati letti per intero**; nei testi letti non ho trovato divieti.
 - Forme A1 piccole di Oracle e capacità per Italy North; forum, non fonti.
 - Tutti i limiti della misura ([de-misura.md](de-misura.md) «Non verificato»): niente Docker, tre partite al massimo, un core del portatile più veloce di un vCPU economico.
+
+## Revisione della regia e decisione
+
+4 dicembre 2026. La prima stesura (`43cb279b`) raccomandava Azure gratuito con un dato non letto: B2pts v2 ha 1 GiB, non 4
+([pagina Bpsv2](https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/general-purpose/bpsv2-series)). Il rapporto è stato
+corretto in `c3e19206`. Il proprietario ha poi proposto di costruire l'immagine fuori dalla VM, per poter usare host più economici;
+la regia ha raccomandato di misurare prima il server. Decisione ([DP8](../../de-plan.md#decisioni)): misura dopo CA-0f F4, poi
+questa proposta si aggiorna e le domande 1–4 tornano al proprietario.
+
+## Revisione della regia dopo la misura
+
+4 dicembre 2026, sul commit `93e8e3b1`. La proposta usa i numeri di [de-misura.md](de-misura.md) senza forzarli, e dice chiaro il punto
+che conta: **sui VPS a pagamento la misura non fa risparmiare**, perché un 2 GB credibile non costa meno di un 4 GB con 2 vCPU; il
+risparmio vero c'è solo se Oracle dà una forma piccola. La sezione precedente di revisione, tolta nella riscrittura, è ripristinata sopra.
+
+- **Scelta 3, dove si costruisce.** Con un 4 GB la costruzione sulla VM (c) è già scritta e provata in DE-1d e non chiede un blocco
+  nuovo, ma non è mai stata provata su 2 vCPU con il server acceso accanto. GitHub Actions (a) chiede un blocco DE breve (il workflow, il
+  `pull` in `rilascia.sh`, il controllo dell'immagine), che può girare mentre il proprietario apre l'account; in cambio libera la VM e
+  rende usabile anche una forma Oracle da 2 GB. La regia concorda con (a); (c) resta la riserva se il blocco tardasse.
+- **Disponibilità di CX23.** La pagina diceva «currently unavailable»: si vede solo al momento dell'ordine. La riserva CAX11 funziona solo
+  con (a) o (c), perché dal PC Windows un'immagine ARM richiederebbe l'emulazione.
+- **Prezzi con IVA** calcolati dall'esecutore al 22 %: per un privato in Italia è l'aliquota che si paga, ma conta la cifra del carrello.
