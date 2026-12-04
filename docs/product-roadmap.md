@@ -1,6 +1,6 @@
 # Roadmap del prodotto — dopo C5 e il Set Base
 
-Scritta il 10 novembre 2026 (versione 8 del 4 dicembre 2026: QI-1 anticipata, D24), a partire dalle idee del proprietario raccolte e riordinate con la regia lo stesso giorno.
+Scritta il 10 novembre 2026 (versione 9 del 4 dicembre 2026: QI-3a anticipato, D25), a partire dalle idee del proprietario raccolte e riordinate con la regia lo stesso giorno.
 **Solo roadmap:** come ogni roadmap (R00 del [regolamento](game-rules.md)), non introduce regole attive; le tappe che cambiano il
 gioco aggiornano prima il regolamento o il documento interessato. Lo stato del progetto resta nell'[indice](README.md#stato-corrente);
 qui ci sono l'ordine delle tappe, le decisioni prese e i punti critici. I piani di dettaglio, con blocchi e verifiche, si scrivono
@@ -304,7 +304,7 @@ dettaglio si scrive all'avvio. Questa previsione non avvia lavori né verifiche 
 di C5, del Set Base e di CA-0, sulle aree chiuse; economia (EC-1) e deploy (DE) vi entrano come censimento parziale, da riprendere alla
 loro chiusura. QI-2 e QI-3, che cambiano codice e test, restano dove li mette D23. Il rapporto di QI-1 propone il piano di dettaglio.
 QI-1 è consegnata e accettata lo stesso giorno: [rapporto](reports/qi/qi-1.md) con 102 rilievi, piano proposto di QI-2 e QI-3 e
-domande al proprietario.
+domande al proprietario. **QI-3a** (sicurezza del filo, con i test di QI-2c) è anticipato prima dell'esposizione di DE ([D25](#decisioni-del-proprietario)).
 
 **Obiettivo:** ridurre il debito accumulato fra i filoni e rendere attendibile la rete di verifiche. La ricognizione copre server,
 client, bot, simulazioni, script e relativa documentazione; gli interventi procedono in blocchi piccoli, con priorità e perimetro
@@ -401,6 +401,7 @@ Del 10 novembre 2026, nella conversazione che ha prodotto questa roadmap, salvo 
 | D22 | (11 novembre 2026) Il lavoro sulle carriere che non tocca il client né i piani in corso procede in anticipo, in parallelo a C5 e al Set Base: storie, identikit, materiale visivo e ora il prototipo («potremmo cominciare a fare il prototipo che si diceva per le carriere?»). La roadmap tiene traccia di questi lavori («utilizziamola per segnarci quello che facciamo»). |
 | D23 | (16 novembre 2026) «Sì, aggiungi QI alla roadmap dopo C, SB, CA, VE e DE, con gli obiettivi e i criteri di chiusura che abbiamo discusso. Occhio al lavoro in corso su SB-17, non interferire». 1. QI è previsto dopo la chiusura delle tappe di questi filoni; ricognizione completa e bonifiche si svolgono allora. 2. Obiettivi e chiusura sono nella sezione QI: intera codebase, test orientati ai comportamenti, bonifiche prioritarie e rinvii motivati. 3. Restano le responsabilità ordinarie dei blocchi e le verifiche preventive di DE; nessun intervento sul lavoro SB-17. |
 | D24 | (4 dicembre 2026) «Sì, avvia QI-1», alla proposta della regia di usare Fable per la sola ricognizione. 1. QI-1 parte ora, senza correzioni al codice né verifiche esclusive, sulle aree chiuse (client fino a C5, Set Base e partita viva, carriere di CA-0, strumenti, script e documentazione); economia e deploy come censimento parziale. 2. QI-2 e QI-3 restano dopo la chiusura dei filoni, come D23. 3. Il rapporto di QI-1 riporta per ogni rilievo evidenza, conseguenza, priorità e intervento proposto, più il piano di dettaglio di QI-2 e QI-3. |
+| D25 | (4 dicembre 2026) Risposte alle domande della revisione di QI-1. Sulla carta dei riflessi (QI-R41): «segnamocelo come cosa da fare, non aprirei un blocco per farlo ora». Sulla sicurezza del filo (QI-R20, QI-R21, QI-R22): «sì questa cosa va corretta». 1. QI-R41 resta un lavoro da fare dell'area Set Base, senza blocco ora: la verifica (dedotta, non provata) si apre su istruzione del proprietario. 2. Il blocco **QI-3a** (sicurezza del filo) è anticipato rispetto a D23, prima che DE esponga il servizio. Per decisione della regia comprende i test di QI-2c: un blocco solo, test prima (rossi sul codice di partenza dove il difetto è vero), poi la correzione (domanda 17 del rapporto). 3. La domanda 1 (QI-R40, lettura di R01 2.5) resta aperta. Le domande 3–18 aspettano l'apertura di QI-2 e QI-3. |
 
 ## Domande aperte
 
@@ -432,3 +433,5 @@ Del 10 novembre 2026, nella conversazione che ha prodotto questa roadmap, salvo 
   chiusura; ricognizione e bonifiche rinviate alla loro conclusione, senza interferire con SB-17.
 - **Versione 8 — 4 dicembre 2026:** QI-1, la sola ricognizione, anticipata sulle aree chiuse (D24); QI-2 e QI-3 restano dopo la
   chiusura dei filoni.
+- **Versione 9 — 4 dicembre 2026:** QI-1 consegnata; QI-3a, la sicurezza del filo con i suoi test, anticipato prima
+  dell'esposizione di DE; la verifica della carta dei riflessi (QI-R41) segnata come lavoro da fare del Set Base (D25).

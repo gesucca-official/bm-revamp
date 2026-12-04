@@ -963,3 +963,11 @@ nessuna verifica eseguita, come chiedeva il prompt ([D24](../../product-roadmap.
   - La domanda 16 (verifica dell'economia) va alla regia EC all'avvio di EC-1b.
 - **Seguito:** i rilievi che il rapporto lascia ai filoni (QI-R50 e R104 a CA-1, QI-R55 e R163 a EC, QI-R145 a DE) si leggono all'avvio di
   quei blocchi. Il piano di QI-2 e QI-3 resta una proposta finché il proprietario non decide.
+
+## Decisione del proprietario
+
+[D25](../../product-roadmap.md#decisioni-del-proprietario), 4 dicembre 2026:
+- **QI-R41:** segnato come lavoro da fare del Set Base, nessun blocco ora.
+- **QI-3a (sicurezza del filo, QI-R20, QI-R21, QI-R22):** anticipato, con i test di QI-2c, prima dell'esposizione di DE.
+- **Domanda 1 (QI-R40):** resta aperta.
+- **Domande 3–18:** aspettano l'apertura di QI-2 e QI-3.
