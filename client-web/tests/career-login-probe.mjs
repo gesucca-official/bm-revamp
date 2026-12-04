@@ -7,7 +7,8 @@
 // Checks, per viewport:
 // 1. layout: the career's login card is the ordinary one (same width, same centre, nothing beside it in the backdrop) and its line
 //    «Accedi per giocare la carriera.» is inside the card, after the tagline (the phone showed it beside the card, the card pushed aside);
-// 2. a refused login on the career's page keeps what was typed in the form (it used to be remounted while connecting);
+// 2. a refused login on the career's page keeps what was typed in the form (it used to be remounted while connecting), and while
+//    connecting the page stays the career's, with its line;
 // 3. signed in at the hub, «Carriera» → «Dov'è Grappino?» opens the career on the same document, with no login form, also after the page
 //    goes to the background and comes back, and the career still answers;
 // 4. a drop of the link on the career's page shows «Linea caduta», as on the hub, and «Rientra» goes back without typing anything;
@@ -106,10 +107,13 @@ for (const [width, height] of VIEWPORTS) {
     check(career.form && Math.abs(centre(career.form) - centre(ordinary.form)) <= 1 && Math.abs(centre(career.form) - career.vw / 2) <= 2,
       'the card is centred like the ordinary login', [career.form && centre(career.form), centre(ordinary.form), career.vw / 2]);
 
-    // 2. A refused login keeps the form as typed (the double refuses this one).
-    const refuse = route => route.fulfill({contentType: 'application/json', body: 'false'});
+    // 2. A refused login keeps the form as typed (the double refuses this one, after 1 s), and the career's line stays while connecting.
+    const refuse = async route => { await new Promise(resolve => setTimeout(resolve, 1000)); await route.fulfill({contentType: 'application/json', body: 'false'}); };
     await page.route('**/rest/sign-in/validate', refuse);
     await signIn(page, 'sbagliata');
+    await page.getByRole('button', {name: 'Mi siedo…', exact: true}).waitFor();
+    check(await page.evaluate(note => !!document.querySelector('form[aria-label="Accesso"]')?.textContent.includes(note), NOTE),
+      'while connecting the career line stays inside the card');
     await page.getByRole('alert').waitFor();
     check(await page.getByLabel('Nome').inputValue() === 'Prova', 'a refused login keeps the name typed on the career page',
       await page.getByLabel('Nome').inputValue());
