@@ -73,12 +73,17 @@ ogni altra origine passa invariata e il server continua a rifiutarla. Il server 
 
 Le partite e gli account restano in `server/data/bm.sqlite` fra un avvio e l'altro.
 
-## Carriere (CA-0g G1–G5)
+## Carriere (CA-0g G1–G7)
 
 `./client-web/run.ps1 -Task Serve -Careers` compila e serve la variante con la scheda **Carriera** nell'hub. Da CA-0f F4 la fonte è
 il server: la «prova» (`#/carriera/prova`, visibile col profilo `local` o `test`) chiede l'accesso, i progressi sono salvati sul server e
 «Gioca» apre una partita vera, il cui esito lo legge il server. «Nuovo giro» a fine giro e «Ricomincia la carriera» sulla bacheca
 ripartono dall'inizio e conservano l'account (finali, achievement, rami esplorati).
+
+Sulla pagina di una carriera senza sessione (un indirizzo aperto direttamente, o dopo un ricaricamento) compare l'accesso ordinario
+con la riga «Accedi per giocare la carriera.» dentro la scheda; dopo l'accesso la carriera si apre. Dall'hub si entra senza nuovo
+accesso. Sul telefono Safari può ricaricare la pagina da solo (trascinamento in cima, ritorno da un'altra app): allora l'accesso
+si chiede di nuovo, come nel resto del client, che non conserva la password (CA-0g G7, DC35).
 
 Per verificare la variante, usare `-Task Build -Careers`, poi `-Task Size` con `BM_OUT` e `-Task Test` con `BM_CAREERS=1`.
 Dopo aver tolto `BM_CAREERS` dall'ambiente, `-Task Build` ripristina la build standard in `dist`, che `Serve` usa senza ricompilarla.
@@ -117,6 +122,11 @@ e permettono di uscire o ricominciare. «Rimetti la lettera al suo posto» conce
   della scena. Rapporto e catture in `BM_OUT`. Con `BM_CAREER_MOUTH=1` misura a parte il ritmo in battuta e con `g5` verifica anche
   che nessuno stato interno alla scrittura duri meno di un semiperiodo. Usa Playwright:
   una prova esclusiva alla volta sulla macchina. Dopo, `-Task Build` senza `BM_CAREERS` ripristina la build standard.
+- `node client-web/tests/career-login-probe.mjs`, con un'anteprima `-Task Serve -Careers` su `BM_CLIENT` (4320), prova l'ingresso nelle
+  carriere a 390×844 e 844×390 col tocco, contro il doppio del server: scheda dell'accesso della carriera composta come quella ordinaria,
+  campi conservati dopo un rifiuto, hub → carriera sullo stesso documento anche dopo il secondo piano, «Linea caduta» a una caduta,
+  accesso dopo un ricaricamento. Usa WebKit se Playwright lo ha installato, altrimenti Edge (`BM_BROWSER=edge` lo impone). Catture e
+  JSON in `BM_PROBE_OUT` (`%TEMP%\bm-career-login\g7`). Esclusiva (CA-0g G7).
 - `-Task Size` sulla build accesa riporta in `careers` il picco per schermata (tetto 32 MiB, DC11) e il peso
   da scaricare per carriera. La scena conta immagini decodificate, tele, texture WebGL, buffer di disegno e buffer della maglia.
   La bacheca carica e rilascia cornice e puntine come una schermata separata. Il suo conto comprende i raster decodificati.
