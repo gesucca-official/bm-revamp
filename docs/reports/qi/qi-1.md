@@ -942,3 +942,24 @@ aspetta:** QI-2a, QI-2b, QI-2c, QI-2f e QI-3e non toccano percorsi di altri filo
   `deploy/prove/prova.py` oltre la testa, `tools/economia` oltre la struttura, le fixture JSON. L'economia e il deploy sono censiti solo in
   parte per scelta del prompt.
 - **Conteggi** («19 file», «una decina», «23 volte») sono ricerche testuali, non misure esatte.
+
+## Revisione della regia
+
+Letta il 4 dicembre 2026 sul commit `0dbadcfc`. **Consegna accettata** come ricognizione: il commit tocca il solo `docs/reports/qi/qi-1.md`,
+nessuna verifica eseguita, come chiedeva il prompt ([D24](../../product-roadmap.md#decisioni-del-proprietario)).
+
+- **Conteggio:** 102 rilievi intestati, 16 di priorità alta.
+- **Citazioni ricontrollate dalla regia su HEAD:**
+  - `AuthChannelInterceptorAdapter.java:33,66` e `DestinationPolicy.java:49` (QI-R20, QI-R21);
+  - `UserAccountServiceImpl.java:145-153` (QI-R27);
+  - `CareerMatchRepository.java:83` (QI-R46);
+  - `SpeedBoostedReflexes.java:31` (QI-R41).
+
+  Reggono. L'effetto di QI-R20 e QI-R41 resta dedotto, come dichiara il rapporto.
+- **Domande, divise dalla regia:**
+  - Al proprietario ora vanno le domande 1 (QI-R40) e 2 (QI-R41), più una che il rapporto pone solo implicitamente: se anticipare
+    rispetto a D23 la sicurezza del filo, cioè QI-2c e QI-3a (QI-R20, QI-R21, QI-R22), che il rapporto vuole prima dell'esposizione di DE.
+  - Le domande 3–18 aspettano l'apertura di QI-2 e QI-3: nessuna blocca un filone oggi.
+  - La domanda 16 (verifica dell'economia) va alla regia EC all'avvio di EC-1b.
+- **Seguito:** i rilievi che il rapporto lascia ai filoni (QI-R50 e R104 a CA-1, QI-R55 e R163 a EC, QI-R145 a DE) si leggono all'avvio di
+  quei blocchi. Il piano di QI-2 e QI-3 resta una proposta finché il proprietario non decide.
