@@ -217,3 +217,8 @@ Se il punto 1 chiede ancora l'accesso, l'ora della prova basta per ritrovarlo ne
 ## Domande
 
 1. ~~WebKit per Playwright~~: chiusa, non si installa (la regia, 4 dicembre 2026: il proprietario non l'ha chiesto); vale la prova sul telefono.
+
+## Decisione del proprietario
+
+4 dicembre 2026, dopo la terza prova sul telefono: «È sempre lento, ma forse è un po' meglio. Lasciamo fare, lo sistemeremo quando poi faremo
+l'app per iOS» ([DC37](../../ca-plan.md#decisioni)). **G7 accettata, CA-0g chiusa**, con il residuo del tocco in Safari rimandato all'app per iOS. Nessun push.
