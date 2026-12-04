@@ -264,7 +264,7 @@ documento della carriera elenca quelli concreti, con la stessa precedenza fra re
 regole con cui i bot della FFA scelgono i bersagli. Di norma non si accaniscono tutti sul giocatore né si ignorano fra loro; «ce l'hanno
 tutti con te» è una variante dichiarata.
 
-**CA-1 Tutorial:** tre partite guidate, scriptate col runner con seme: duello con Mara contro Spazienzio, duello con Spazienzio contro
+**CA-1 Tutorial** ([piano](ca-plan.md#ca-1--tutorial), DC40: cancello per i nuovi account, indizi detti dall'alleato, computer Normali senza copione, last resort nella partita 2 col mazzo corto; la scaletta qui sotto è quella di partenza): tre partite guidate: duello con Mara contro Spazienzio, duello con Spazienzio contro
 Piera, FFA a tre col personaggio scelto in silenzio fra i due. Insegnano costi e precedenza, bound, V e annullamento, FFA e last resort, e
 sbloccano i due starter base; il tutorial si chiude con la risposta del giocatore ai messaggi della combriccola, che lo completa o lo fa
 fallire. Scaletta e dialoghi in [carriere/tutorial.md](design/carriere/tutorial.md), dentro il

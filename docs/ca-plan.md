@@ -1,7 +1,7 @@
-# Piano CA-0 — Motore e formato delle carriere
+# Piano CA — Carriere (CA-0 e CA-1)
 
 Scritto il 20 novembre 2026, a banco fra il proprietario e la regia delle carriere, e approvato dal proprietario lo stesso giorno
-(«Approvo»). È il piano di [CA-0](product-roadmap.md#ca--carriera-single-player) della roadmap del prodotto. **Solo piano:** non introduce
+(«Approvo»). È il piano di [CA-0](product-roadmap.md#ca--carriera-single-player) della roadmap del prodotto, esteso a CA-1 il 4 dicembre 2026 ([sezione](#ca-1--tutorial), [DC40](#decisioni)). **Solo piano:** non introduce
 regole attive (R00 del [regolamento](game-rules.md)). Il metodo è quello di [orchestrazione-lavoro.md](orchestrazione-lavoro.md); le
 verifiche si scelgono dalla [tabella delle aree](aree-protette.md).
 
@@ -10,9 +10,9 @@ verifiche si scelgono dalla [tabella delle aree](aree-protette.md).
 > - **In vigore:** regolamento **2.5** col Set Base 1.0.6 (F3: [DC12](#decisioni), [DC26](#decisioni)); [formato delle carriere 1.0](carriere/formato.md). **CA-0 chiusa** il 4 dicembre 2026 ([DC38](#decisioni)): CA-0a–CA-0g tutti chiusi (il tocco della bacheca resta lento in Safari, lo riprende l'app per iOS, [DC37](#decisioni)).
 > - **Tenuto fermo:** carriere nel client dietro un interruttore di build spento, che si toglie con CA-1; la «prova» non entra mai nella build degli amici ([DC12](#decisioni)). I modificatori di incontro ([catalogo](carriere/modificatori.md), R08a) non sono applicati da nessuna partita fino al blocco dei modificatori, dopo CA-0 (DC12). Le storie restano nel [serbatoio](design/carriere/README.md), senza valore normativo ([DC4](#decisioni)).
 > - **In attesa:** niente dal proprietario. [R36](reports/rossi-noti.md) aperta, con una seconda firma da F6 (diagnosi del Set Base, [DC25](#decisioni), [DC38](#decisioni)); [R37](reports/rossi-noti.md) aperta ma non si riproduce ([rapporto](reports/ca/r37-vite-build.md)). Push solo su comando.
-> - **Prossimo:** nessun blocco delle carriere avviato (`career-ending.mjs` controlla il pannello «Continua» da `7b021f3f`, [DC38](#decisioni) (2)): il blocco dei modificatori (prima di CA-2) e CA-1, il tutorial vero che toglie l'interruttore, si pianificano col proprietario. EC-1b dell'[economia](ec-plan.md) accredita i fatti che CA-0f registra. Da attuare nel prossimo blocco sul server delle carriere: rifiuto dell'apertura delle carriere non giocabili ([DC39](#decisioni)).
+> - **Prossimo:** nessun blocco delle carriere avviato (`career-ending.mjs` controlla il pannello «Continua» da `7b021f3f`, [DC38](#decisioni) (2)): [CA-1](#ca-1--tutorial), il tutorial vero, è pianificata ([DC40](#decisioni)): prima CA-1m0 (misure col runner) quando QI-3a libera la macchina; i blocchi sul server dopo EC-1b. Il resto dei modificatori resta al blocco prima di CA-2. EC-1b dell'[economia](ec-plan.md) accredita i fatti che CA-0f registra. Il rifiuto dell'apertura delle carriere non giocabili ([DC39](#decisioni)) entra in CA-1a.
 > - **Fuori dal piano:** dialoghi, illustrazioni e bocche della campagna principale stanno nel serbatoio ([lavori anticipati](product-roadmap.md#lavori-anticipati)); idea non decisa di rinominare il nodo F1 ([prossimi passi](design/carriere/principale.md#prossimi-passi)).
-> - **Decisioni da leggere:** [DC38](#decisioni) per la chiusura di CA-0; [DC12](#decisioni) per il quadro di CA-0f e l'interruttore ([DC11](#decisioni) corregge i punti 4 e 5 di DC9). [DC39](#decisioni) per la lettura di R01 2.5 sulle carriere non giocabili (da attuare). Registro DC1–DC39.
+> - **Decisioni da leggere:** [DC38](#decisioni) per la chiusura di CA-0; [DC12](#decisioni) per il quadro di CA-0f e l'interruttore ([DC11](#decisioni) corregge i punti 4 e 5 di DC9). [DC39](#decisioni) per la lettura di R01 2.5 sulle carriere non giocabili (da attuare). [DC40](#decisioni) per il piano di CA-1. Registro DC1–DC40.
 
 ## Obiettivo e chiusura
 
@@ -172,6 +172,89 @@ sola nel chunk delle carriere, formato delle carriere 1.0 (il giro salvato ripar
 righe delle aree; l'interruttore resta fino a CA-1 ([DC12](#decisioni)). Rivista dalla regia; prova del proprietario sul telefono superata.
 **F6 accettata** il 4 dicembre 2026 ([DC38](#decisioni)): **CA-0f e CA-0 chiuse**.
 
+## CA-1 — Tutorial
+
+Piano scritto il 4 dicembre 2026 dalla regia e approvato dal proprietario lo stesso giorno («Sì, scrivilo», [DC40](#decisioni)). Parte dalle
+precisazioni del proprietario e da un confronto con un secondo parere (Fable, sola lettura), le cui quattro proposte il proprietario ha
+accolto. La scaletta e i dialoghi restano nel [serbatoio](design/carriere/tutorial.md), senza valore normativo ([DC4](#decisioni)). Dove il
+serbatoio parla di «mosse scriptate» o di last resort nella partita a tre, vale questo piano.
+
+**Che cosa c'è già.** Il pacchetto `tutorial` si gioca da CA-0:
+- cinque scene e tre partite semplici contro il computer;
+- la scelta muta «con chi stai» e la risposta alla combriccola;
+- l'epilogo del fallimento con l'achievement nascosto.
+
+**Criterio di chiusura di CA-1:**
+- un account nuovo gioca il tutorial prima di ogni altra cosa, guidato da indizi, e alla fine trova aperto il resto del gioco;
+- chi lo salta ha le stesse ricompense, senza gli achievement;
+- gli account esistenti non restano chiusi fuori;
+- le carriere sono nella build degli amici senza interruttore, e la «prova» non ci entra;
+- il proprietario l'ha provato sul telefono.
+
+### Scelte
+
+1. **Il tutorial è il cancello.** Si gioca all'inizio, prima di ogni altra cosa: gioco libero, negozio, bacheca degli achievement e ogni
+   altra modalità si aprono solo dopo. Gli sblocchi degli starter di Mara e Spazienzio nelle scene sono scenografici, perché ogni account li ha
+   già ([E11](ec-plan.md#decisioni) (4)).
+   - **Lato server:** il cancello vale almeno per code, partite fuori carriera e negozio; nel client da solo sarebbe cosmetico.
+   - **Se il tutorial non è giocabile** (per esempio un modificatore che il server non applica, [DC39](#decisioni)), il cancello non c'è:
+     non deve chiudere fuori tutti.
+2. **Tre stati per account:** `da fare`, `saltato`, `completato`; il cancello si apre con gli ultimi due.
+   - **Chi salta** ottiene tutte le ricompense del tutorial ma non i suoi achievement:
+     - gli starter, che ha comunque;
+     - lo sblocco della carriera principale, senza il segno `tutorial_con`, quindi la principale avrà battute di ripiego;
+     - il premio del [modello economico](economia/modello.md), oggi 1 jolly; altre cifre si decidono in EC.
+   - **Il premio si paga una volta sola**, legato a un fatto unico «tutorial chiuso»: chi salta e poi gioca il tutorial non incassa due volte.
+   - **«Salta»** sta all'inizio e anche nella schermata di ritento, con una conferma che dice che cosa si perde.
+   - **Salto a metà:** gli achievement già presi restano.
+   - **Rigioco:** il tutorial si rigioca dall'elenco delle carriere, da scena 0; si possono ancora prendere gli achievement.
+   - **Gli account esistenti** passano a `saltato`: nessun amico resta chiuso fuori.
+   - **Il finale fallito** riporta alla scelta di scena 4, anche dopo la chiusura dell'app; il cancello resta chiuso finché non si sceglie
+     di restare.
+3. **Guida: indizi detti dall'alleato, su eventi.** L'indizio è un fumetto del personaggio che ha preso le parti del giocatore, nella sua
+   voce, scritto nel pacchetto.
+   - **Quando scatta:** su ciò che succede, non sul numero del turno. Prima della mossa: prima bound giocabile, colpo grosso
+     dell'avversario, «Fermati!» in mano, last resort che entra. Dopo la risoluzione: «è arrivata prima lei», carta annullata, parata che
+     carica V. Gli eventi sono una lista chiusa, definita dal formato.
+   - **Quanti:** ciascuno una volta, al più uno per turno, mai al ritento ([D15](product-roadmap.md#decisioni-del-proprietario)); 5–6 per
+     partita al massimo.
+   - **Bagliore:** un bagliore leggero sulla carta che l'indizio nomina.
+   - **Niente mosse suggerite o forzate**, niente «cosa farebbe Mara?».
+4. **Computer normali.** Livello Normale, come vuole R01 2.5, senza mosse a copione: i bot e il motore non cambiano.
+   - **Se il giocatore alle prime armi perde troppo**, la leva è la lista del mazzo corto; in subordine il livello Facile in una partita.
+5. **Last resort nella partita 2, col «mazzo corto».**
+   - **Primitiva nuova del regolamento:** `Mazzo`. Un posto parte con le N carte regolari del suo starter elencate dal catalogo, una lista
+     dichiarata e non casuale; basic, bound e last resort restano. È il caso che [DC5](#decisioni) (5) aspettava.
+   - **Nome in tono**, per esempio «Grappino s'è mangiato mezzo mazzo», dichiarato e mostrato come vuole R08a.
+   - **Partita 2 (Spazienzio contro Piera), su entrambi i posti,** con 8–10 carte: la last resort entra verso il turno 6–8 e chiudono le
+     due last resort dei personaggi. N e la lista li decidono le misure. La lista garantisce anche che si vedano le carte da insegnare.
+   - **Ripiego:** se la partita 2 risulta troppo carica, il mazzo corto va anche nella partita 1.
+   - **Mazzi:** nel tutorial l'alleato gioca solo il suo starter, non un mazzo salvato; il regolamento lo dice insieme alla primitiva.
+   - **La FFA resta,** perché è la rissa e la firma del gioco, e insegna solo bersagli, frecce e «chi colpisce chi». Se le misure la danno
+     troppo lunga, mazzo corto anche lì, non bot diversi.
+   - **Le altre cinque primitive** restano non applicate fino al blocco dei modificatori, prima di CA-2.
+
+### Blocchi di CA-1
+
+| Blocco | Cosa | Quando | Passo | Stato |
+|---|---|---|---|---|
+| CA-1m0 | **Misure** col runner, senza codice: durata dei due duelli e della FFA; turno d'ingresso della last resort con N = 8, 10, 12; vittorie di un giocatore ingenuo (Facile al posto dell'umano) contro il Normale. Propone N, la lista e se serve il Facile | quando la macchina è libera (dopo QI-3a) | con proposta | — |
+| CA-1m | **Mazzo corto:** revisione del regolamento (primitiva `Mazzo`, mazzo dell'alleato nel tutorial, precisazione di R01 2.5 per [DC39](#decisioni)), catalogo dei modificatori, applicazione sul server della sola `Mazzo` | dopo CA-1m0 ed EC-1b | con proposta | — |
+| CA-1a | **Server:** tre stati del tutorial, fatto unico «tutorial chiuso» e fatto «saltato» per l'economia, account esistenti a `saltato`, cancello lato server, rifiuto dell'apertura delle carriere non giocabili ([DC39](#decisioni)) | dopo EC-1b; con CA-1m o subito dopo | diretto | — |
+| CA-1b | **Formato e strumento:** formato 1.1 con gli indizi su eventi (lista chiusa), pacchetto del tutorial con indizi e mazzo corto | dopo CA-1m | diretto | — |
+| CA-1c | **Client:** indizi sul tavolo con bagliore, ingresso e «Salta», cancello nelle schermate, build degli amici con le carriere e senza «prova» | dopo CA-1a e CA-1b | a fasi | — |
+| CA-1d | **Prova del proprietario sul telefono;** poi, come ultimo atto, si toglie l'interruttore e il cancello si accende per gli amici | dopo CA-1c | — | — |
+
+**Dipendenze.**
+- I blocchi sul server (CA-1m, CA-1a) vanno dopo EC-1b: stessi file, stessa transazione, un jar alla volta nella stessa cartella. Le
+  revisioni del regolamento di EC-1b e di CA-1m prendono il numero di versione nell'ordine in cui si fanno.
+- Il pacchetto che usa `Mazzo` (CA-1b) entra solo dopo che il server la applica: altrimenti il tutorial diventa ingiocabile (R01 2.5).
+- Il premio del tutorial: se EC-1b lo lega al finale, CA-1a lo sposta sul fatto unico «tutorial chiuso».
+
+**Da allineare quando si toccano:**
+- la riga di CA-1 nella [roadmap](product-roadmap.md#ca--carriera-single-player) («scriptate col runner con seme»);
+- la scaletta del serbatoio (`design/carriere/tutorial.md`, partite 1–3 e domanda aperta 2).
+
 ## Decisioni
 
 | Id | Data | Decisione | Fonte |
@@ -215,3 +298,4 @@ righe delle aree; l'interruttore resta fino a CA-1 ([DC12](#decisioni)). Rivista
 | DC37 | 4 dicembre 2026 | Terza prova del proprietario sul telefono, dopo la correzione del tocco sulla bacheca (`408539d4`): «sempre lento, ma forse un po' meglio». Il proprietario lascia il resto all'app per iOS. Lettura della regia: **G7 accettata e CA-0g chiusa**, con un residuo dichiarato, il tocco su nodo e «Chiudi» della bacheca ancora lento in Safari su iPhone, da riprendere con l'app per iOS ([AP](product-roadmap.md#ap--app-e-client-desktop)); non è misurabile dal portatile (WebKit non installato, DC36). Prossima F6 di CA-0f, col solo «Continua» a fine partita di carriera ([DC35](#decisioni) (2)) | Proprietario: «È sempre lento, ma forse è un po' meglio. Lasciamo fare, lo sistemeremo quando poi faremo l'app per iOS» |
 | DC38 | 4 dicembre 2026 | F6 di CA-0f accettata ([rapporto](reports/ca/ca-0f-f6.md#decisione-del-proprietario)) dopo la revisione della regia e la prova del proprietario sul telefono (Safari su iPhone, server `local` del portatile col jar di F6, build `Physical` a interruttore acceso): la «prova» si gioca nell'app vera con scena, bacheca, partite contro computer, progressi e achievement sul server, e a fine partita c'è un solo «Continua». **Criterio di chiusura di CA-0 soddisfatto: CA-0f e CA-0 chiuse.** Domande dell'esecutore: (1) la seconda firma del Maestro sotto carico (`MaestroThinkingTest…AcrossItsCopies:270`) entra nella voce R36 del registro, stesso blocco breve del Set Base; (2) `career-ending.mjs` clicca «Continua» e una prova del repository guarda il pannello della fine di una partita di carriera: lo sistema l'esecutore di F6, a parte; (3) la Ripartenza dice formato 1.0 (regia) | Proprietario: «Tutto ok, CA-0 si può chiudere» |
 | DC39 | 4 dicembre 2026 | Lettura di R01 2.5 ([QI-R40 di QI-1](reports/qi/qi-1.md#server-carriere-calendario-economia-parziale)): «(a) Rifiuta anche l'apertura». 1. Una carriera non giocabile (personaggio senza starter nel set, o partita con modificatori di incontro che il gioco non applica) non si gioca per intero: il server rifiuta anche l'apertura e l'avanzamento, non solo l'avvio della partita, come già fa il client che non la rende cliccabile. 2. Il blocco che lo attua precisa prima la frase di R01 2.5 nel regolamento, con versione e motivazione, poi adegua server, test e `docs/api.md`. 3. Nessun blocco ora: entra nel prossimo blocco delle carriere sul server (con CA-1 o con QI-3d), dopo EC-1b. |
+| DC40 | 4 dicembre 2026 | **Piano di CA-1 approvato** ([sezione](#ca-1--tutorial)). Precisazioni del proprietario: «la carriera tutorial è quella che si gioca (o si giocherà) all'inizio, prima di poter fare qualunque altra cosa come nuovo giocatore […] il gioco libero, il negozio, bacheca degli achivement e tutte le altre modalità si potranno accedere solo dopo aver completato il tutorial»; «se uno salta il tutorial per scelta, ottiene tutte le ricompense del tutoial […] ma non gli achivement ad esso legato»; la last resort non in una partita lunga ma «in un 1v1, magari con mazzo ridotto». Sulle raccomandazioni della regia: «confrontiamoci con fable». Il secondo parere ne conferma l'impianto e propone quattro cambiamenti, accolti: indizi detti dall'alleato e legati agli eventi, anche dopo la risoluzione; primitiva nuova `Mazzo` con lista dichiarata, nella partita 2 (supera DC5 (5)); tre stati del tutorial, premio pagato una volta, account esistenti a `saltato`, cancello che non scatta se il tutorial non è giocabile; un blocco di misure prima di tutto. Blocchi CA-1m0, CA-1m, CA-1a, CA-1b, CA-1c, CA-1d | Proprietario: «Sì, scrivilo» |
