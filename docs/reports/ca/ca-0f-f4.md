@@ -148,3 +148,16 @@ la scena; `conflitto` riapre senza chiedere; gli ospiti vedono il modulo di acce
   `git diff --check` pulito, `check-links.py` 0 link rotti su 557 file; `check-rules.py` non dovuto. La riga «Decisioni da leggere» della
   Ripartenza (DC1–DC30) resta alla regia. **STOP:** in attesa della decisione del proprietario
   sulle domande 1–5, tramite la regia.
+
+## Revisione della regia
+
+4 dicembre 2026, sui commit `825df1aa` e `1ca0cce6`: solo `docs/ca-plan.md` e questo rapporto, dentro il perimetro della fase di proposta.
+La proposta copre ciò che il prompt chiedeva (fonte, revisioni, impronta, errori, «Gioca» e ritorno, ricaricamento, ospiti, verifiche,
+perimetro) e resta dentro il contratto di `docs/api.md`, senza toccare il server. Raccomandazioni della regia: domande 1–5 come
+raccomandato dall'esecutore, con due precisazioni.
+
+- **Domanda 1:** il codice delle carriere in `session.ts` sta dietro `__BM_CAREERS__`, così la build a interruttore spento resta uguale
+  alla base, come chiede il «Fatto quando». Se una parte non può starci, il rapporto lo dice e `Size` mostra la differenza.
+- **Domanda 3:** lo strumento che gioca a caso fino al finale è una prova in più, non una condizione: se entro i 45 minuti non vince, non è
+  un rosso. Lo dice il rapporto e il finale col server vero resta alla partita del proprietario. Gira da solo sulla macchina, come le
+  verifiche esclusive.

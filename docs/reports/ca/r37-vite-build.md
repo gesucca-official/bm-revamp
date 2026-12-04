@@ -102,3 +102,11 @@ thread: `WaitReason`). Non so se in quel tempo anche altri processi (Java, `git`
   processo altrui toccato.
 - Non fatto (di proposito): nessuna scrittura fuori dal perimetro; nessuna misura esclusiva.
 - Domande: nessuna. La regia può aggiornare la voce come al punto 2 (già fatto qui sotto, solo nella riga R37) e decidere se tenerla aperta.
+
+## Revisione della regia
+
+4 dicembre 2026, sul commit `686634a2`: solo il rapporto e la riga R37, dentro il perimetro. Diagnosi accettata come proposta al §5:
+nessuna modifica al repository, voce aperta come «non riproducibile», traccia del punto 3 se ricompare. Due prove della regia confermano la
+finestra: `vite build` col Node 26 di sistema e col Node 24.13.0 isolato, entrambe ferme dopo aver scritto `dist` alle 03:37 e alle 03:41
+del 4 dicembre (limite di 90 s), dentro lo stallo di Defender fra le 01:50 e le 04:42. Le esclusioni di Defender e il collegamento di rete
+sul Desktop sono una scelta del proprietario sulla sua macchina, da fare solo se il blocco ricompare.
