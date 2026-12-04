@@ -75,14 +75,15 @@ Le partite e gli account restano in `server/data/bm.sqlite` fra un avvio e l'alt
 
 ## Carriere (CA-0g G1–G5)
 
-`./client-web/run.ps1 -Task Serve -Careers` compila e serve la variante con la scheda **Carriera** nell'hub. La «prova»
-(`#/carriera/prova`) si può aprire anche prima dell'accesso, senza server di gioco. Le partite sono simulate e i progressi restano
-nel browser per utente (o ospite), carriera e versione del pacchetto. «Nuovo giro» conserva finali e achievement. «Ricomincia da capo»
-cancella i progressi della carriera aperta.
+`./client-web/run.ps1 -Task Serve -Careers` compila e serve la variante con la scheda **Carriera** nell'hub. Da CA-0f F4 la fonte è
+il server: la «prova» (`#/carriera/prova`, visibile col profilo `local` o `test`) chiede l'accesso, i progressi sono salvati sul server e
+«Gioca» apre una partita vera, il cui esito lo legge il server. «Nuovo giro» a fine giro e «Ricomincia la carriera» sulla bacheca
+ripartono dall'inizio e conservano l'account (finali, achievement, rami esplorati).
 
 Per verificare la variante, usare `-Task Build -Careers`, poi `-Task Size` con `BM_OUT` e `-Task Test` con `BM_CAREERS=1`.
 Dopo aver tolto `BM_CAREERS` dall'ambiente, `-Task Build` ripristina la build standard in `dist`, che `Serve` usa senza ricompilarla.
-Con l'anteprima della variante attiva, `node client-web/tests/career-browser.mjs` prova i due finali in Edge a 844×390 e 390×844.
+`./client-web/run.ps1 -Task VerifyCareers` prova la «prova» intera in Edge nelle tre viewport, contro un doppio del server e poi col
+jar vero (va rifatto prima).
 
 ### Scena con le immagini (CA-0g G2–G5)
 

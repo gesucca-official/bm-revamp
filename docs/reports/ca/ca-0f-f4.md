@@ -311,3 +311,18 @@ in D a caso, non ha giudicato niente), e G7 su un telefono vero.
 Il 4 dicembre 2026: «Accetto, andiamo avanti» ([DC34](../../ca-plan.md#decisioni)). **F4 accettata.** Prima di chiudere, questo esecutore toglie
 `career-browser.mjs` e `career-board-captures.mjs` con la riga del README del client, e adatta `career-touch-probe.mjs` alla fonte del server,
 perché la tabella delle aree la usa per la sonda del tocco. Il doppione del pacchetto si toglie in F6.
+
+## Pulizia dopo DC34
+
+4 dicembre 2026, durante una misura del server sulla macchina, quindi senza esecuzioni. Tolti `client-web/tests/career-browser.mjs` e
+`client-web/tests/career-board-captures.mjs`; nel README del client la riga del primo rimanda a `VerifyCareers`, e il paragrafo delle
+carriere, che descriveva ancora la fonte locale, dice quella del server. `client-web/tests/career-touch-probe.mjs` adattato alla fonte del
+server come `career-verify.mjs`: doppio instradato in Playwright, accesso prima, la partita del nodo C della traccia giocata con «Gioca»
+e l'esito spinto dal doppio. Il pulsante premuto nel nodo D è «Gioca» (prima «Vinci»): il pannello che lo sostituisce mostra «Torna al
+tavolo» sotto il dito, quindi un secondo clic lì è il salto; dopo, il doppio spinge la vittoria e la scelta del nodo D deve essere sullo
+schermo. Nei rapporti di G1 e G2 il collegamento a `career-browser.mjs` diventa testo con «tolto in CA-0f F4» (`check-links.py` li
+dava rotti); in quello di G6 restano citazioni senza collegamento.
+
+Verifiche fatte: `git diff --check` pulito, `node --check` sulla sonda, `check-links.py` 0 link rotti, nessun altro rimando ai due script
+tolti. **Da eseguire** a misura finita: la sonda (`./client-web/run.ps1 -Task Serve -Careers`, poi
+`node client-web/tests/career-touch-probe.mjs`, attesi 0/8 e 0/3) e `Test` del client.

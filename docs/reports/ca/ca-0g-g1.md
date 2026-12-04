@@ -56,7 +56,7 @@ Maven e Playwright sono stati eseguiti in serie nel turno confermato dal proprie
   eventi e rifiuti. Controlla anche validazione, persistenza, isolamento delle chiavi, azzeramento, ripiego in memoria e percorso.
 - [Bundle](../../../client-web/tests/career-bundle.test.ts): produce un `dist` temporaneo di produzione con inventario dei
   sorgenti, verifica presenza di schermate, motore e pacchetto solo a interruttore acceso ed esclude il convertitore in entrambi i giri.
-- [Browser](../../../client-web/tests/career-browser.mjs): percorre due giri della «prova» tramite i controlli visibili, verifica
+- Browser (`client-web/tests/career-browser.mjs`, tolto in CA-0f F4): percorre due giri della «prova» tramite i controlli visibili, verifica
   il cartoncino, l'assenza di scorrimento orizzontale, i progressi dopo ricarica e il ritorno all'hub.
 - Mutazioni rilevate e ripristinate: tolto dalla chiave ciascuno dei tre campi a turno, scambiata vittoria con sconfitta,
   accettato un formato diverso. Log in `%TEMP%/bm-ca-0g-g1-mutations.txt`.

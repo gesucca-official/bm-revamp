@@ -38,7 +38,7 @@ carriere. [Proposta](ca-0g.md), [G1](ca-0g-g1.md), [DC9–DC14](../../ca-plan.md
 - **Size** ([size.mjs](../../../client-web/tools/size.mjs)): i file delle carriere (riconosciuti dall'impronta dell'inventario) escono
   dalle somme della build normale; con la build accesa il rapporto `careers` dà picco per schermata, margine e peso per carriera, e
   fallisce sopra i 32 MiB (DC11 (4)).
-- `run.ps1`: `CareerAssets` e `VerifyCareers`. [career-browser.mjs](../../../client-web/tests/career-browser.mjs) di G1 adattata alla
+- `run.ps1`: `CareerAssets` e `VerifyCareers`. `career-browser.mjs` di G1 (tolto in CA-0f F4) adattata alla
   scena (Avanti ripetuto fino al passo successivo; «Ricomincia da capo» dalla mappa dopo «Nuovo giro»).
 
 ## Size
