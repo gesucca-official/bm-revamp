@@ -6,3 +6,4 @@
 !docs/rules-catalog.json
 !docs/sets/*.md
 !tools/carriere/pacchetti/*.json
+!tools/carriere/cast.json

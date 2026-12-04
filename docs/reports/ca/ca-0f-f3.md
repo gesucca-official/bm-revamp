@@ -1,11 +1,15 @@
 # CA-0f, F3 — Partite vere
 
-**Esito: fatto, fermo al punto 2 (STOP 2) in attesa del proprietario.** «Gioca» crea sul server una partita vera (`career1vCom` o
+**Esito: fatto, di nuovo fermo al punto 2 (STOP 2): un rosso nuovo nella prova di contesto scritta in F3.** «Gioca» crea sul server una partita vera (`career1vCom` o
 `careerFfa`) con l'alleato che il motore risolve, il suo starter o un mazzo salvato conforme a R02, e i computer col proprio starter a
 Normale. Il server legge l'esito alla fine della partita, scrive una volta esito, turni del giocatore e validità in `CAR002_MATCHES` (V006) e
 muove il giro nella stessa transazione; un riavvio non dà esito né conta il tentativo. Regolamento **2.5**, Set Base **1.0.6**.
-**Fermo per due motivi:** un atteso protetto fuori dall'elenco autorizzato (`AccountToolTest`, la versione massima dello schema) e il
-turno delle verifiche esclusive, che non è ancora stato dato.
+**Ripresa del 4 dicembre 2026** ([DC24](../../ca-plan.md#decisioni)): `AccountToolTest` alla versione 6 e `Test` verde; il cast entra
+nell'immagine Docker e `prova.py` segue la V006 (20 su 20); manifest PASS; jar con cast e V006; client verde salvo `VerifyLifecycle` 1366×768, rosso noto R28.
+**Fermo perché** `CareerContextTest.aMatchOfTheTrialCareerIsPlayedOnTheServerAndARestartGivesNoOutcome`, scritta in F3 e mai eseguita prima,
+si ferma alla riga 282: aspetta `richiesta` per un `vinci` mandato durante la partita, ma il server risponde `in-partita`, come dicono
+`docs/api.md` («ogni azione della carriera, `gioca` compreso, è `in-partita`») e la scelta 2. È la prova a sbagliare; il file è fuori dal
+perimetro e protetto: domanda 4. Il resto dello scenario (partita fino alla fine, riavvio a metà) non ha ancora mai girato.
 
 ## Stato del lavoro
 
@@ -16,6 +20,9 @@ turno delle verifiche esclusive, che non è ancora stato dato.
   documenti. Compilazione col solo `javac` finché un'altra verifica Maven era in corso.
 - Verifica: Maven libero (nessun processo Java), suite `Test -Offline`, prove delle carriere ripetute, mutazioni. Le verifiche esclusive
   (contesto completo, manifest, jar, client) attendono il turno del proprietario.
+- 4 dicembre 2026, ripresa dopo lo STOP 2 con [DC24](../../ca-plan.md#decisioni): `git fetch`, main avanti di 3 su origin/main, origin
+  senza commit mancanti; base `cd5ec81`. `AccountToolTest` alla versione 6 (DC24 (1)), `Test -Offline` verde. Deploy: cast nell'immagine,
+  `prova.py` sulla V007 simulata; 20 su 20 con un lanciatore per git 2.24 (sotto, «Verifiche»). Poi le verifiche esclusive, una alla volta.
 
 ## Cosa cambia
 
@@ -32,6 +39,9 @@ turno delle verifiche esclusive, che non è ancora stato dato.
 | `service/factories/*` | `craftCareerAlly`, `craftCareerComputer`, `craftCareerGame` (id dei computer distinti) |
 | `service/session/MatchArchiveService`, `GameSessionServiceImpl`, `GameLoggingServiceImpl` | `career*` archiviate nei tre punti come quick; `configuration.career` nell'INITIAL; avviso all'OUTCOME durevole |
 | `docs/api.md`, `docs/match-archive.md` | `gioca`, `partita`, `in-partita`, `giocabile`/`motivo`, esito e tentativi; tipi e contesto della carriera nell'archivio |
+| ripresa: `AccountToolTest` | versione massima 6, versioni inserite 6 e 7 ([DC24](../../ca-plan.md#decisioni) (1)) |
+| ripresa: `deploy/server.Dockerfile`, `.dockerignore`, `deploy/prove/prova.py` | il cast nella fase di build e nel contesto; migrazione simulata dalla 6 alla 7 |
+| ripresa: `docs/aree-protette.md`, `docs/orchestrazione-lavoro.md` | due righe nella [partita viva](../../aree-protette.md#partita-viva) (carriere, archivio); punto 2 dell'allineamento col cast |
 
 ## Attesi cambiati
 
@@ -41,7 +51,9 @@ turno delle verifiche esclusive, che non è ancora stato dato.
   CLI, `test_generator.py`.
 - **Elenco delle carriere in `CareerServiceTest` e `CareerContextTest`:** in più `giocabile` (e `motivo` per `principale`). È il campo di
   DC17 (5) che il prompt chiede; lo dichiaro perché tocca un atteso di F2.
-- **Non cambiato, e per questo fermo:** `AccountToolTest.refusesAnotherSchemaVersionAndNeverMigrates` (sotto, «Rossi»).
+- **Nella ripresa:** `AccountToolTest.refusesAnotherSchemaVersionAndNeverMigrates`, versione massima da 5 a 6 ([DC24](../../ca-plan.md#decisioni)
+  (1)); in `prova.py` gli attesi dello schema da 5/6 a 6/7, con la correzione del deploy approvata dal proprietario (sotto, «Decisione»).
+- **Non cambiato, e per questo fermo:** `CareerContextTest`, riga 282 (sotto, «Rossi», e domanda 4).
 
 ## Prove
 
@@ -65,19 +77,42 @@ Mutazioni: [mutazioni.txt](ca-0f-f3/mutazioni.txt), con le prove che uccidono ci
 | `-Dtest=Career*Test` | verde, 44 |
 | `./scripts/build.ps1 -Task Test -Offline` | server 1640, 23 saltati, **1 fallito: `AccountToolTest`** (sotto, «Rossi»); la suite si ferma lì, quindi il client di debug l'ho eseguito a parte con `-Task TestClient`: verde, 62 |
 | mutazioni (esito, validità, turni, una volta) | **9 su 9 uccise** (più la base, verde): forfait ignorato, pareggio come vittoria, riavvio come pareggio, soglia a 2 turni, livello ignorato, mossa contata senza turno risolto, mosse altrui, `close` senza `T_OUTCOME IS NULL`, trigger `CAR002_OUTCOME_ONCE` spento; file ripristinati dalle copie |
-| `TestServerContext` con lo scenario, `verify-match-manifests.py`, jar, aree client | **non eseguite: turno del proprietario** |
+| **Ripresa, 4 dicembre 2026** | |
+| `./scripts/build.ps1 -Task Test -Offline` | verde: server 1640, 0 falliti, 23 saltati (`AccountToolTest` compresa); client di debug 62 |
+| `-Task TestServerContext -Offline` (esclusiva) | **1862, 1 fallito, 23 saltati: `CareerContextTest`** riga 282 (sopra e «Rossi»); le altre due prove di `CareerContextTest` verdi; R27 non comparso; log `%TEMP%\ca0f-f3-context.log` |
+| `python scripts/verify-match-manifests.py` (esclusiva, sui log del contesto appena eseguito) | `allChecks` PASS, regolamento 2.5: 12 partite del ciclo di vita, 12 al riavvio, 7 ordinarie |
+| `-Task Server -Offline` (esclusiva) | jar rifatto; contiene `career-cast/cast.json` e `db/application/V006__career_match_outcome.sql` |
+| `client-web`: `Test`, `Build`, `Size` (`BM_OUT` in `%TEMP%\ca0f-f3-client`) | verdi: 490 prove; `Size` entro i limiti (JS gzip 405.868 B, texture 96,8% del tetto C4), `BASE_750` non toccato |
+| `Verify` a 1366×768, 844×390, 1920×1080 (con `Serve` e `./scripts/dev.ps1 -Task Server -SeedAccounts` su un database in `%TEMP%`) | verdi tutte e tre: due partite fino all'esito per viewport (quattro a 1920×1080), legame, oggetto, trascinamento, tocco, riordino, rifiuto e controllo periodico veri |
+| `VerifyLifecycle` 844×390 | verde |
+| `VerifyLifecycle` 1366×768 | **rosso noto, voce R28:** `TimeoutError` su `.clock:not(.away)` in `clockText` (`verify-lifecycle.mjs:127`), stessa firma |
+| `bash -n` sugli script di `deploy/` | puliti (7 script) |
+| `python deploy/prove/prova.py` | **20 su 20 verdi**, con un lanciatore per git 2.24 (sotto); sulla base, stesso lanciatore, 16 su 20: rossi i due casi con la migrazione simulata dopo un rilascio rotto, il ritorno con migrazione e il ripristino, perché la V006 vera faceva già 6 versioni |
+| build dell'immagine Docker | **non eseguita qui:** si prova sulla VM in DE-1e (tabella in `deploy/README.md`) |
+| `git diff --check`, `check-links.py`, `check-rules.py` | puliti e verdi: 555 file, 0 link rotti; «Regolamento 2.5 e Set Base 1.0.6 allineati» |
+
+**`prova.py` su questa macchina.** Il git del portatile è il 2.24, e `git init -b main` (dal 2.28), che `prova.py` usa per il repository
+finto, esce con 129: senza aiuto i 20 casi sono rossi prima di qualsiasi controllo, anche sulla base. L'ho eseguito con un lanciatore
+fuori dal repository (`%TEMP%\claude\s\690776694254\scratchpad\prova-git224.py`) che riscrive solo quella chiamata in `git init` più
+`git symbolic-ref HEAD refs/heads/main`; gli script di `deploy/` usano solo `archive`, `cat-file`, `fetch`, `ls-tree`, `merge-base` e
+`rev-parse`, che il 2.24 ha. DE-1d l'aveva eseguito su un'altra macchina. Log in `%TEMP%\ca0f-f3-prova.log` e `ca0f-f3-prova-base.log`.
 
 ## Rossi
 
-- **`AccountToolTest.refusesAnotherSchemaVersionAndNeverMigrates`, nuovo e causato da V006.** La prova fissa la versione massima dello
-  schema a 5 e inserisce a mano le versioni 5 («modified») e 6 («future»): con V006 la 6 esiste davvero e la prova non regge più. Non è fra
-  gli attesi che il prompt autorizza a cambiare, e il file è fuori dal perimetro: **STOP 2**. Correzione proposta: massima 6, versioni inserite
-  6 («modified») e 7 («future»), riga nel commento «CA-0f F3: V006». La sposta l'esecutore se il proprietario lo concede.
-- Rossi noti R27/R28: dipendono dal contesto completo, non eseguito.
+- **`AccountToolTest.refusesAnotherSchemaVersionAndNeverMigrates`, causato da V006: chiuso nella ripresa.** Massima 6, versioni inserite
+  6 («modified») e 7 («future»), riga «CA-0f F3: V006» ([DC24](../../ca-plan.md#decisioni) (1)); `Test` verde.
+- **`CareerContextTest.aMatchOfTheTrialCareerIsPlayedOnTheServerAndARestartGivesNoOutcome`, nuovo, di F3: aperto, STOP 2.** «expected:
+  <richiesta> but was: <in-partita>» alla riga 282. `CareerService.act` controlla la partita aperta prima di leggere l'azione, quindi durante
+  la partita anche `vinci` è `in-partita`: è il contratto di `docs/api.md` e della scelta 2, e la prova non lo segue. Deterministico, non
+  dipende dal caso; sulla base `cd5ec81` prova e codice sono gli stessi (la ripresa non tocca `career/**`). Correzione proposta
+  (domanda 4): atteso `in-partita`. Non l'ho provata nemmeno a parte: la modifica temporanea del file, fuori dal perimetro, è stata
+  rifiutata dal controllo dei permessi, giustamente; quindi la parte dopo la riga 282 non ha mai girato.
+- Rossi noti: R27 non comparso nel contesto (`QuickDuelCliTest` 11 su 11); R28 comparso in `VerifyLifecycle` 1366×768, stessa firma (verde a 844×390).
 
 ## Non verificato
 
-- Contesto completo, manifest, jar e client: attendono il turno.
+- Lo scenario di contesto di F3 dopo la riga 282: partita giocata fino alla fine via STOMP, stato spinto dal server, riavvio a metà.
+- La build dell'immagine Docker col cast: sulla VM in DE-1e.
 - **`careerFfa`** provata solo dalla fabbrica e dal codice comune: la «prova» e il tutorial giocabili hanno solo duelli, salvo il terzo incontro
   del tutorial («gli altri fra»), non giocato nelle prove.
 - Un duello di una **catena**: il codice c'è (`scelto` e `avversario` della vista), nessuna carriera giocabile oggi ne ha una.
@@ -101,10 +136,24 @@ Mutazioni: [mutazioni.txt](ca-0f-f3/mutazioni.txt), con le prove che uccidono ci
    (`app.careers.sweep-ms`) riprende un avviso perso; lo stesso codice all'avvio chiude come `riavvio` le righe senza OUTCOME.
 9. **`customSeats`** (solo Maestro) non tiene conto del mazzo salvato di carriera: le partite di carriera sono a Normale.
 
+Nella ripresa:
+
+10. **La riga dell'archivio** sta come riga a sé nella [partita viva](../../aree-protette.md#partita-viva): la tabella non ha un'area
+    «Archivio delle partite» (in CA-0f §9 era solo una nota sulle versioni) e il codice dell'archivio è in `server/src/main`.
+11. **Punto 2 dell'allineamento:** solo il cast, come proposto qui. I pacchetti, proposti per F1 in CA-0f §9, mancano ancora: domanda 5.
+12. **`Serve`:** l'anteprima su 4320 attiva all'inizio (non mia) si è chiusa durante `Build`/`Size`, e il primo giro delle cinque Playwright
+    è uscito subito con `ERR_CONNECTION_REFUSED` (log in `%TEMP%\ca0f-f3-client\senza-serve`). Ho avviato `Serve` io e rifatto le cinque. `Verify` chiede anche il server locale con gli account di prova (il suo commento in testa),
+    che nel secondo giro mancava («Server non raggiungibile», log in `senza-server`): l'ho avviato con `BM_DATABASE_PATH` in `%TEMP%` e
+    rifatto le tre `Verify`. Alla fine ho fermato server e anteprima: porte 8080 e 4320 libere.
+
 ## Cosa serve dopo F3
 
-- **Istanza privata:** `deploy/server.Dockerfile` copia solo `tools/carriere/pacchetti`, ma il cast ora viaggia nel jar (`pom.xml`), quindi
-  l'immagine lo ha. Da controllare in DE se il Dockerfile o `deploy/prove/prova.py` (che simula la versione 6 dello schema) vanno allineati.
+- **Istanza privata, corretto nella ripresa.** Qui avevo scritto che l'immagine aveva il cast perché viaggia nel jar: era sbagliato. Il jar
+  lo prende da `../tools/carriere/cast.json` (`pom.xml`), ma `server.Dockerfile` copiava nella fase di build solo i pacchetti e il
+  `.dockerignore` lasciava fuori il cast: il jar dell'immagine sarebbe uscito senza. Ora il Dockerfile copia `tools/carriere/cast.json` in
+  `/src/tools/carriere/cast.json` e il `.dockerignore` lo ammette (`rilascia.sh` lo metteva già fra i sorgenti). `prova.py` simula la
+  migrazione dalla 6 alla 7 (`V007__prova.sql`) e gli attesi dello schema seguono (6 prima, 7 dopo). La build vera dell'immagine si prova
+  sulla VM in DE-1e.
 - Il client (CA-0g) deve: chiamare `gioca`, seguire `partita.gameId` coi canali delle partite, uscire dopo l'esito, mostrare `motivo`.
 
 ## Righe proposte per la tabella delle aree (§9 di CA-0f)
@@ -127,6 +176,19 @@ Niente da guardare nel client: la carriera nel client è di CA-0g. Il diff del r
    destinazione in meno da proteggere, stesse regole di revisione.
 3. **Turno delle verifiche esclusive** (contesto con lo scenario, manifest, jar, aree client): quando?
 
+## Domande della ripresa
+
+4. **`CareerContextTest`, riga 282.** Posso cambiare l'atteso da `richiesta` a `in-partita` e rifare `TestServerContext` con i manifest?
+   **Raccomando:** sì: la prova va allineata al contratto di `docs/api.md`, non il server alla prova. Il resto dello scenario girerà per la
+   prima volta e potrebbe mostrare altro; se succede, lo riporto senza toccarlo.
+5. **Punto 2 dell'allineamento, i pacchetti.** Aggiungo anche `tools/carriere/pacchetti` (nel jar da F1)? **Raccomando:** sì, nella stessa
+   ripresa: oggi un pull che cambia solo un pacchetto non fa rifare il jar.
+6. **`prova.py` e git 2.24.** Sostituire `git init -b main` con `git init` più `git symbolic-ref` dentro `prova.py`, così gira su ogni
+   macchina senza lanciatore? **Raccomando:** sì, in un blocco DE (è uno strumento dell'istanza privata), non qui.
+
 ## Decisione del proprietario
 
 Il 4 dicembre 2026 il proprietario ha risposto alle domande 1–3 come raccomandato dalla regia: «Sì, come raccomandi» ([DC24](../../ca-plan.md#decisioni)).
+Lo stesso giorno, nella chat della regia, ha approvato la correzione del deploy: il cast copiato nella fase di build di
+`deploy/server.Dockerfile` e ammesso nel `.dockerignore`, `prova.py` con la migrazione simulata dalla 6 alla 7 (riportata dal prompt della
+ripresa).

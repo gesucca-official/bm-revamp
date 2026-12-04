@@ -246,8 +246,9 @@ dopo aver ricevuto il lavoro di un'altra.
 **Dopo ogni pull, prima di lavorare:**
 
 1. `git log --oneline ORIG_HEAD..HEAD` e la tabella «Filoni attivi»: cosa è arrivato.
-2. Se sono cambiati server, catalogo, regolamento o documento del set, **rifare il jar** prima di qualsiasi verifica del client:
-   `git diff --stat ORIG_HEAD HEAD -- server docs/game-rules.md docs/sets` non vuoto → `./scripts/build.ps1 -Task Server -Offline`.
+2. Se sono cambiati server, catalogo, regolamento, documento del set o il cast delle carriere (nel jar dal CA-0f F3), **rifare il jar**
+   prima di qualsiasi verifica del client: `git diff --stat ORIG_HEAD HEAD -- server docs/game-rules.md docs/sets tools/carriere/cast.json`
+   non vuoto → `./scripts/build.ps1 -Task Server -Offline`.
 3. `python scripts/check-rules.py` verde.
 4. Se sono cambiati strumenti di verifica, leggere la sezione per le altre macchine del rapporto che li ha cambiati prima di usarli.
 5. Conflitti tipici al pull: le righe di stato dell'indice e le righe aggiunte alla tabella delle aree. Si tengono entrambe: ogni

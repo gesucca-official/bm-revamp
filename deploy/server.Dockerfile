@@ -8,9 +8,10 @@ COPY --from=maven /usr/share/maven /usr/share/maven
 WORKDIR /src/server
 COPY server/pom.xml ./
 COPY server/src/main src/main
-# Risorse che pom.xml copia nel jar (../docs e ../tools/carriere/pacchetti).
+# Risorse che pom.xml copia nel jar (../docs, ../tools/carriere/pacchetti e, da CA-0f F3, ../tools/carriere/cast.json).
 COPY docs /src/docs
 COPY tools/carriere/pacchetti /src/tools/carriere/pacchetti
+COPY tools/carriere/cast.json /src/tools/carriere/cast.json
 RUN --mount=type=cache,id=bm-m2,target=/root/.m2 \
     /usr/share/maven/bin/mvn -B -ntp -Dmaven.test.skip=true package
 
