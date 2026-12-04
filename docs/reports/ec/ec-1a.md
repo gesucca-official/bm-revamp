@@ -1,6 +1,6 @@
 # EC-1a — Registro, collezione, dotazioni
 
-**Esito: consegnato il 4 dicembre 2026, da rivedere.** Passo diretto dalla proposta decisa ([EC-1p](ec-1.md), [E12](../../ec-plan.md#decisioni)),
+**Esito: accettato il 4 dicembre 2026 ([E14](../../ec-plan.md#decisioni)).** Passo diretto dalla proposta decisa ([EC-1p](ec-1.md), [E12](../../ec-plan.md#decisioni)),
 avviato con [E13](../../ec-plan.md#decisioni). V008 aggiunge le cinque tabelle dell'economia, append-only per trigger (UPDATE, DELETE e
 REPLACE rifiutati); ogni account, esistente o creato da qualunque strada, riceve Spazienzio e Mara una volta sola; saldi e copie sono somme
 di movimenti. Nessun premio, nessuna strada di creazione degli account toccata, collezione visibile e mazzi invariati. `Test` verde;
@@ -168,3 +168,7 @@ Nulla da vedere o giocare: il registro non ha ancora interfaccia. Le domande sot
   ([DC26](../../ca-plan.md#decisioni) (6)), non un rosso nuovo.
 - **Da sistemare nel piano:** la riga «Prossimo» della Ripartenza parla ancora di EC-1a come di un blocco da avviare; la aggiorna la regia
   con la decisione.
+
+## Decisione del proprietario
+
+4 dicembre 2026: «Sì, accetto EC-1a» ([E14](../../ec-plan.md#decisioni)). **EC-1a accettato**, con le domande 1–3 come raccomandato. Nessun push.

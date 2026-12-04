@@ -5,19 +5,18 @@ Scritto il 30 novembre 2026, a banco fra il proprietario e la regia dell'economi
 [regolamento](game-rules.md)). Il metodo è quello di [orchestrazione-lavoro.md](orchestrazione-lavoro.md); le verifiche si scelgono
 dalla [tabella delle aree](aree-protette.md).
 
-> **Ripartenza** (aggiornata il 2 dicembre 2026). La aggiorna chi chiude un blocco e la regia a ogni decisione.
+> **Ripartenza** (aggiornata il 4 dicembre 2026). La aggiorna chi chiude un blocco e la regia a ogni decisione.
 >
 > - **In vigore:** EC-0 **chiuso** il 1 dicembre 2026: [modello 1.0](economia/modello.md), strada a di [E10](#decisioni),
 >   [consegne](economia/consegne.md) e [rapporto finale](reports/ec/ec-0d.md). EC-0 resta solo progetto e simulatore (E3), senza regole attive.
 >   EC-0d rivisto dalla regia il 2 dicembre 2026, senza rilievi bloccanti.
 > - **Deciso:** [piano EC-1](#ec-1--collezione-e-registro) (E11) e [proposta EC-1p](reports/ec/ec-1.md#decisione-del-proprietario) (E12).
-> - **In attesa:** nulla da CA-0f: F5 accettata il 4 dicembre 2026 ([rapporto](reports/ca/ca-0f-f5.md), [DC30](ca-plan.md#decisioni)), EC-1a può partire su indicazione del proprietario; F3 accettata il 4 dicembre 2026 ([DC26](ca-plan.md#decisioni)), SB-33 chiuso (D238).
->   Push solo su comando del proprietario. Le richieste a F3 e F5 sono nel [§9 del rapporto](reports/ec/ec-1.md#9-che-cosa-serve-da-f3-e-f5); la
->   regia carriere le porta nel suo piano.
-> - **In attesa (EC-1a):** revisione del [rapporto EC-1a](reports/ec/ec-1a.md), domande 1–3; V008 e il registro sono nel codice, nessun premio.
-> - **Prossimo:** EC-1a, rapporto riletto sul codice di F3, F5 e DE-1b il 4 dicembre 2026 ([sotto](#riletto-dopo-f3-f5-e-de-1b)); parte dopo la consegna
->   di CA-0f F4, che lavora nello stesso checkout e rifà il jar, su indicazione del proprietario. Poi EC-1b, EC-1c ed EC-2 con EC-1d.
-> - **Decisioni da leggere:** E5, E7, E9–E12; requisiti vigenti e punti aperti nel modello 1.0.
+> - **Accettato:** EC-1a il 4 dicembre 2026 ([E14](#decisioni), [rapporto](reports/ec/ec-1a.md)): V008, registro append-only e collezione,
+>   Spazienzio e Mara una volta a ogni account; nessun premio, nessuna vista. Push solo su comando del proprietario.
+> - **In attesa:** il proprietario, per l'avvio di EC-1b.
+> - **Prossimo:** EC-1b (fatti delle partite fuori carriera, accrediti, missioni, tappe, buste, set completo; R06, R06a, R08), poi EC-1c ed EC-2
+>   con EC-1d. EC-1b scrive codice del server: non insieme ad altri blocchi che rifanno il jar nello stesso checkout.
+> - **Decisioni da leggere:** E5, E7, E9–E14; requisiti vigenti e punti aperti nel modello 1.0.
 
 ## Obiettivo e chiusura
 
@@ -131,7 +130,7 @@ ripetere la richiesta o riavviare il server non li duplica né li perde; saldi e
 | Blocco | Cosa | Quando | Passo | Stato |
 |---|---|---|---|---|
 | EC-1p | Proposta tecnica sul codice vero: schema, punto di accredito, API, testi del regolamento, perimetri | dopo F2 accettata | con proposta, soli documenti | decisa il 2 dicembre 2026 (E12) · [rapporto](reports/ec/ec-1.md) |
-| EC-1a | Registro, collezione, dotazioni iniziali e degli account esistenti; nessun premio | dopo CA-0f F5 e SB-33 | diretto, dalla proposta decisa | consegnato il 4 dicembre 2026 (E13), da rivedere · [rapporto](reports/ec/ec-1a.md) |
+| EC-1a | Registro, collezione, dotazioni iniziali e degli account esistenti; nessun premio | dopo CA-0f F5 e SB-33 | diretto, dalla proposta decisa | **accettato** il 4 dicembre 2026 (E14) · [rapporto](reports/ec/ec-1a.md) |
 | EC-1b | Fatti delle partite fuori carriera, accrediti, missioni, tappe, buste da aprire, set completo; regolamento (R06, R06a, R08) | dopo EC-1a | diretto | — |
 | EC-1c | Saldi, collezione, movimenti e scelta della carta del nodo nel client | dopo EC-1b, col turno della regia carriere | con proposta | — |
 | EC-1d | Mazzi con le sole carte possedute: regolamento (R02, R08), mazzi salvati | insieme a EC-2 | con proposta | — |
@@ -205,3 +204,4 @@ Approvate con [E11](#decisioni).
 | E11 | 2 dicembre 2026 | **Piano EC-1 approvato**, con le scelte prese dalla regia e le cinque raccomandazioni. 1. **Limite alle carte possedute:** si prepara in EC-1 e si accende con EC-2, e solo quando gli starter avanzati si ottengono dalla carriera. 2. **Starter avanzati e jolly** non si vendono: vale il modello 1.0, la roadmap si allinea. 3. **Premi** per ora solo a quick contro computer, open contro computer e carriera; 1v1 e FFA quick con PV-1. 4. **Account esistenti:** stessa dotazione dei nuovi (Spazienzio e Mara), nessun premio per le partite passate; i mazzi non si cancellano e, acceso il limite, quelli con carte mancanti si vedono ma non si usano. 5. **Set completo:** una copia di ogni carta del set, personaggi compresi e token escluso. | proprietario, in sessione, alle raccomandazioni della regia: «Sì, approvo» |
 | E12 | 2 dicembre 2026 | **Proposta EC-1p approvata** ([rapporto](reports/ec/ec-1.md#decisione-del-proprietario)), con quattro raccomandazioni della regia. 1. **Missione giornaliera:** una partita valida, vinta o persa, chiude una sola missione, la più vecchia. 2. **Cifre:** R06a dice quando un premio spetta e come si contano giorni e limiti; gli importi restano nel [modello](economia/modello.md), che R06a cita, perché un ritocco non alzi le versioni di regolamento e set. 3. **Tempi:** R06, R06a e R08 cambiano in EC-1b, R02 e la parte di R08 sui mazzi in EC-1d. 4. **Fatti di carriera precedenti ai premi:** si accreditano solo gli una tantum (prime vittorie, tappe, sblocchi), non le ripetizioni. Restano le scelte del rapporto: tre carte del nodo dall'intero set, personaggi esclusi, scelta senza scadenza; limite sui mazzi solo nel profilo `online`; tre turni e poi abbandono valgono come sconfitta. | proprietario, in sessione, alle raccomandazioni della regia: «Sì, approvo» |
 | E13 | 4 dicembre 2026 | **Avvio di EC-1a dopo CA-0f F4.** Alla domanda se EC-1a dovesse partire dopo F4, il proprietario: «Yes, after F4». Accettata F4 ([DC34](ca-plan.md#decisioni)) e fatte le sue verifiche, il proprietario: «Facciamo ec1a». EC-1a parte col passo diretto, migrazione V008, dalla proposta decisa (E12). | proprietario, alla regia dell'economia, riportato nel prompt dell'esecutore |
+| E14 | 4 dicembre 2026 | **EC-1a accettato** dopo la revisione della regia ([rapporto](reports/ec/ec-1a.md#decisione-del-proprietario)), domande 1–3 come raccomandato. 1. Il registro rifiuta ogni riscrittura, anche `INSERT … ON CONFLICT DO NOTHING`; il codice controlla l'origine prima di scrivere, nella transazione `IMMEDIATE`, ed EC-1b usa lo stesso `EconomyLedger.write`. 2. La dotazione gira anche nel profilo `bozza`, dal set vivo. 3. Base e ultima risorsa di ogni starter sono copie possedute (modello 1.0 §1); se il «set completo» le conti lo decide EC-1b. Nessun push | proprietario: «Sì, accetto EC-1a», alla domanda «Accetti EC-1a con le domande 1–3 come raccomandato?» |
