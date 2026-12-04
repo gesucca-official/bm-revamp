@@ -1,15 +1,17 @@
 # CA-0f, F3 — Partite vere
 
-**Esito: fatto, di nuovo fermo al punto 2 (STOP 2): un rosso nuovo nella prova di contesto scritta in F3.** «Gioca» crea sul server una partita vera (`career1vCom` o
+**Esito: fatto; fermo allo STOP 3 per un rosso nuovo e intermittente del Maestro, che F3 non tocca (domanda 7).** «Gioca» crea sul server una partita vera (`career1vCom` o
 `careerFfa`) con l'alleato che il motore risolve, il suo starter o un mazzo salvato conforme a R02, e i computer col proprio starter a
 Normale. Il server legge l'esito alla fine della partita, scrive una volta esito, turni del giocatore e validità in `CAR002_MATCHES` (V006) e
 muove il giro nella stessa transazione; un riavvio non dà esito né conta il tentativo. Regolamento **2.5**, Set Base **1.0.6**.
 **Ripresa del 4 dicembre 2026** ([DC24](../../ca-plan.md#decisioni)): `AccountToolTest` alla versione 6 e `Test` verde; il cast entra
 nell'immagine Docker e `prova.py` segue la V006 (20 su 20); manifest PASS; jar con cast e V006; client verde salvo `VerifyLifecycle` 1366×768, rosso noto R28.
-**Fermo perché** `CareerContextTest.aMatchOfTheTrialCareerIsPlayedOnTheServerAndARestartGivesNoOutcome`, scritta in F3 e mai eseguita prima,
-si ferma alla riga 282: aspetta `richiesta` per un `vinci` mandato durante la partita, ma il server risponde `in-partita`, come dicono
-`docs/api.md` («ogni azione della carriera, `gioca` compreso, è `in-partita`») e la scelta 2. È la prova a sbagliare; il file è fuori dal
-perimetro e protetto: domanda 4. Il resto dello scenario (partita fino alla fine, riavvio a metà) non ha ancora mai girato.
+`CareerContextTest`, scritta in F3 e mai eseguita prima, si fermava alla riga 282 (`richiesta` dove `docs/api.md` dà `in-partita`):
+corretta con la risposta del proprietario alla domanda 4, ora è verde per intero (partita giocata fino alla sconfitta, 16 turni, valida;
+riavvio a metà chiuso come `riavvio`, tentativo 1). **Fermo perché** nel secondo contesto completo è caduta
+`LiveNoHiddenInformationTest.maestroOnTheLivePathWithItsMemoryAcrossCopies` (anti-barare del Maestro, SB-30b V2), verde nella suite `Test`,
+nel primo contesto e in 5 esecuzioni da sola sullo stesso codice di prodotto. La variazione viene dal tempo; se ci sia una posizione in cui
+la memoria del Maestro diverge davvero fra le due copie resta da capire («Rossi»).
 
 ## Stato del lavoro
 
@@ -23,6 +25,8 @@ perimetro e protetto: domanda 4. Il resto dello scenario (partita fino alla fine
 - 4 dicembre 2026, ripresa dopo lo STOP 2 con [DC24](../../ca-plan.md#decisioni): `git fetch`, main avanti di 3 su origin/main, origin
   senza commit mancanti; base `cd5ec81`. `AccountToolTest` alla versione 6 (DC24 (1)), `Test -Offline` verde. Deploy: cast nell'immagine,
   `prova.py` sulla V007 simulata; 20 su 20 con un lanciatore per git 2.24 (sotto, «Verifiche»). Poi le verifiche esclusive, una alla volta.
+- Stesso giorno: domanda 4 risolta dal proprietario, riga 282 corretta; secondo contesto completo, poi i manifest. Rosso nuovo del Maestro:
+  diagnosi (5 esecuzioni da solo, lettura del limite di tempo e del diff di F3), poi STOP 3.
 
 ## Cosa cambia
 
@@ -53,7 +57,8 @@ perimetro e protetto: domanda 4. Il resto dello scenario (partita fino alla fine
   DC17 (5) che il prompt chiede; lo dichiaro perché tocca un atteso di F2.
 - **Nella ripresa:** `AccountToolTest.refusesAnotherSchemaVersionAndNeverMigrates`, versione massima da 5 a 6 ([DC24](../../ca-plan.md#decisioni)
   (1)); in `prova.py` gli attesi dello schema da 5/6 a 6/7, con la correzione del deploy approvata dal proprietario (sotto, «Decisione»).
-- **Non cambiato, e per questo fermo:** `CareerContextTest`, riga 282 (sotto, «Rossi», e domanda 4).
+- **`CareerContextTest`, riga 282:** da `richiesta` a `in-partita` per un `vinci` durante la partita, con la risposta del proprietario alla
+  domanda 4 (sotto, «Decisione»), più il commento che rimanda a `docs/api.md`.
 
 ## Prove
 
@@ -62,7 +67,7 @@ perimetro e protetto: domanda 4. Il resto dello scenario (partita fino alla fine
 | `CareerOutcomeTest` | 3 | esito per l'umano (vittoria, sconfitta, pareggio, forfait per uscita e tempo, forfait di un altro, riavvio); turni come funzione pura (mossa propria seguita da turno risolto; turni senza mossa, mosse altrui, mossa mai risolta non contano); validità (soglia 3, livello almeno Normale, il livello prima); premi |
 | `CareerPlayabilityTest` | 3 | il cast del jar (cinque personaggi con starter); uno starter non vivo scartato; cast illeggibile; `prova` e `tutorial` giocabili, `principale` no col motivo intero; ogni modo in cui una partita nomina un personaggio (diretto, segno, «gli altri fra») |
 | `CareerMatchesTest` | 4 | SQLite vero, sessioni, archivio e fabbriche veri. «Gioca» su partita-1: riga prima del primo evento, INITIAL con `configuration.career`, computer a Normale, LOG004 `career1vCom`; `in-partita` durante; uscita subito → forfait, 0 turni, non valida, giro alla sconfitta; ritento = tentativo 2, partita nuova, giocata fino alla fine (esito, fine e turni uguali agli eventi, lato giusto del giro). Riavvio a metà → `riavvio`, giro fermo, il prossimo è di nuovo il tentativo 1; riga mai avviata chiusa all'avvio; computer a 1 di salute → vittoria in un turno, non valida, la storia avanza. Trigger: una sola aperta, identità, esito intero, una volta, niente cancellazione, niente riga nata chiusa. Rifiuti senza effetti: `principale`, non aperta, schermata sbagliata, revisione vecchia, mazzo non testo, mazzo di un altro personaggio o inesistente; mazzo salvato di Mara → `salvato:mia` |
-| `CareerContextTest` | +1 (da eseguire) | via STOMP: elenco con `giocabile`/`motivo`; `gioca` sulla prima partita della traccia; `in-partita` e `vinci` rifiutati durante; partita giocata fino alla fine, stato spinto dal server con esito e giro dal lato giusto; riavvio a metà della partita di un altro account: `riavvio`, revisione invariata, tentativo 1 |
+| `CareerContextTest` | +1 (verde dalla ripresa) | via STOMP: elenco con `giocabile`/`motivo`; `gioca` sulla prima partita della traccia; `in-partita` e `vinci` rifiutati durante; partita giocata fino alla fine, stato spinto dal server con esito e giro dal lato giusto; riavvio a metà della partita di un altro account: `riavvio`, revisione invariata, tentativo 1 |
 
 `CareerMatchesTest` ripetuta tre volte: verde ogni volta, con la partita giocata vinta due volte e persa una (5, 8 e 14 turni del giocatore).
 
@@ -81,6 +86,9 @@ Mutazioni: [mutazioni.txt](ca-0f-f3/mutazioni.txt), con le prove che uccidono ci
 | `./scripts/build.ps1 -Task Test -Offline` | verde: server 1640, 0 falliti, 23 saltati (`AccountToolTest` compresa); client di debug 62 |
 | `-Task TestServerContext -Offline` (esclusiva) | **1862, 1 fallito, 23 saltati: `CareerContextTest`** riga 282 (sopra e «Rossi»); le altre due prove di `CareerContextTest` verdi; R27 non comparso; log `%TEMP%\ca0f-f3-context.log` |
 | `python scripts/verify-match-manifests.py` (esclusiva, sui log del contesto appena eseguito) | `allChecks` PASS, regolamento 2.5: 12 partite del ciclo di vita, 12 al riavvio, 7 ordinarie |
+| `-Task TestServerContext -Offline`, secondo giro dopo la domanda 4 | **1862, 1 fallito, 23 saltati:** `CareerContextTest` verde (3 su 3), R27 non comparso; **rosso nuovo `LiveNoHiddenInformationTest.maestroOnTheLivePathWithItsMemoryAcrossCopies`** («la memoria resta la stessa, punto 0 ==> array lengths differ, expected: <1097> but was: <1129>», riga 250); log `%TEMP%\ca0f-f3-context-2.log` |
+| `verify-match-manifests.py` sul secondo contesto | `allChecks` PASS, regolamento 2.5, stessi conteggi |
+| `LiveNoHiddenInformationTest` da sola, 5 volte (diagnosi) | 5 su 5 verdi; log `%TEMP%\ca0f-f3-lnhi-head-*.log` |
 | `-Task Server -Offline` (esclusiva) | jar rifatto; contiene `career-cast/cast.json` e `db/application/V006__career_match_outcome.sql` |
 | `client-web`: `Test`, `Build`, `Size` (`BM_OUT` in `%TEMP%\ca0f-f3-client`) | verdi: 490 prove; `Size` entro i limiti (JS gzip 405.868 B, texture 96,8% del tetto C4), `BASE_750` non toccato |
 | `Verify` a 1366×768, 844×390, 1920×1080 (con `Serve` e `./scripts/dev.ps1 -Task Server -SeedAccounts` su un database in `%TEMP%`) | verdi tutte e tre: due partite fino all'esito per viewport (quattro a 1920×1080), legame, oggetto, trascinamento, tocco, riordino, rifiuto e controllo periodico veri |
@@ -101,17 +109,27 @@ fuori dal repository (`%TEMP%\claude\s\690776694254\scratchpad\prova-git224.py`)
 
 - **`AccountToolTest.refusesAnotherSchemaVersionAndNeverMigrates`, causato da V006: chiuso nella ripresa.** Massima 6, versioni inserite
   6 («modified») e 7 («future»), riga «CA-0f F3: V006» ([DC24](../../ca-plan.md#decisioni) (1)); `Test` verde.
-- **`CareerContextTest.aMatchOfTheTrialCareerIsPlayedOnTheServerAndARestartGivesNoOutcome`, nuovo, di F3: aperto, STOP 2.** «expected:
-  <richiesta> but was: <in-partita>» alla riga 282. `CareerService.act` controlla la partita aperta prima di leggere l'azione, quindi durante
+- **`CareerContextTest.aMatchOfTheTrialCareerIsPlayedOnTheServerAndARestartGivesNoOutcome`, nuovo, di F3: chiuso con la domanda 4.**
+  «expected: <richiesta> but was: <in-partita>» alla riga 282. `CareerService.act` controlla la partita aperta prima di leggere l'azione, quindi durante
   la partita anche `vinci` è `in-partita`: è il contratto di `docs/api.md` e della scelta 2, e la prova non lo segue. Deterministico, non
   dipende dal caso; sulla base `cd5ec81` prova e codice sono gli stessi (la ripresa non tocca `career/**`). Correzione proposta
   (domanda 4): atteso `in-partita`. Non l'ho provata nemmeno a parte: la modifica temporanea del file, fuori dal perimetro, è stata
-  rifiutata dal controllo dei permessi, giustamente; quindi la parte dopo la riga 282 non ha mai girato.
+  rifiutata dal controllo dei permessi, giustamente. Dopo la risposta del proprietario, atteso `in-partita`: verde per intero.
+- **`LiveNoHiddenInformationTest.maestroOnTheLivePathWithItsMemoryAcrossCopies`, nuovo e intermittente: aperto, STOP 3.** Nel secondo
+  contesto completo la memoria del Maestro, al punto 0, ha lunghezze diverse nelle due copie (1097 e 1129 byte). Verde nella suite `Test`
+  e nel primo contesto della ripresa, verde 5 volte su 5 da sola; fra il primo e il secondo contesto è cambiata solo la riga 282 di
+  `CareerContextTest`. Diagnosi: la prova ricava le posizioni da partite giocate attraverso `GameSessionServiceImpl`, che dà al Maestro il
+  limite di tempo vivo (`MaestroPolicy.LIVE_LIMIT_NANOS`, 800 ms, controllato prima di ogni mondo); quindi quali posizioni nascono dipende
+  dal carico della macchina, mentre il confronto delle due copie gira senza limite. F3 non tocca questo percorso: aggiunge
+  `craftCareerAlly`, `craftCareerComputer` e `craftCareerGame` e allarga la condizione dell'archivio a `career*`, e la prova usa
+  connessioni e registro finti. Non spiegato: se in qualche posizione la memoria diverga davvero fra copia uguale e copia col nascosto
+  cambiato (un difetto dell'anti-barare) o sia un effetto della prova. Non l'ho riprodotto sul commit prima di F3: da sola non cade
+  nemmeno sul codice attuale, quindi un giro sulla base senza carico non dimostrerebbe nulla. Area del Set Base (Maestro, SB-30b V2):
+  domanda 7. Fuori dal perimetro: non aggiungo la voce al registro.
 - Rossi noti: R27 non comparso nel contesto (`QuickDuelCliTest` 11 su 11); R28 comparso in `VerifyLifecycle` 1366×768, stessa firma (verde a 844×390).
 
 ## Non verificato
 
-- Lo scenario di contesto di F3 dopo la riga 282: partita giocata fino alla fine via STOMP, stato spinto dal server, riavvio a metà.
 - La build dell'immagine Docker col cast: sulla VM in DE-1e.
 - **`careerFfa`** provata solo dalla fabbrica e dal codice comune: la «prova» e il tutorial giocabili hanno solo duelli, salvo il terzo incontro
   del tutorial («gli altri fra»), non giocato nelle prove.
@@ -185,6 +203,11 @@ Niente da guardare nel client: la carriera nel client è di CA-0g. Il diff del r
    ripresa: oggi un pull che cambia solo un pacchetto non fa rifare il jar.
 6. **`prova.py` e git 2.24.** Sostituire `git init -b main` con `git init` più `git symbolic-ref` dentro `prova.py`, così gira su ogni
    macchina senza lanciatore? **Raccomando:** sì, in un blocco DE (è uno strumento dell'istanza privata), non qui.
+7. **`LiveNoHiddenInformationTest`, rosso intermittente del Maestro.** Lo si registra come rosso nuovo (voce scritta dalla regia, come R27
+   e R28 con [DC19](../../ca-plan.md#decisioni)) e F3 si chiude, con la diagnosi in un blocco breve del Set Base: riprodurlo sotto carico,
+   salvare la posizione e capire se la memoria del Maestro diverge davvero fra le due copie? **Raccomando:** sì. F3 non tocca il percorso e
+   il resto è verde; se fosse un difetto dell'anti-barare è della partita viva e non delle carriere, e va guardato comunque, non coperto da
+   un rilancio.
 
 ## Decisione del proprietario
 
@@ -192,3 +215,7 @@ Il 4 dicembre 2026 il proprietario ha risposto alle domande 1–3 come raccomand
 Lo stesso giorno, nella chat della regia, ha approvato la correzione del deploy: il cast copiato nella fase di build di
 `deploy/server.Dockerfile` e ammesso nel `.dockerignore`, `prova.py` con la migrazione simulata dalla 6 alla 7 (riportata dal prompt della
 ripresa).
+
+Sempre il 4 dicembre 2026, nella sessione dell'esecutore, il proprietario ha risposto alla domanda 4 come raccomandato: «Yes, as
+recommended». `CareerContextTest` entra nel perimetro per la sola riga 282 (atteso `in-partita`) e si rifanno `TestServerContext` e i
+manifest. Le domande 5 e 6 restano aperte; la 7 nasce dopo.

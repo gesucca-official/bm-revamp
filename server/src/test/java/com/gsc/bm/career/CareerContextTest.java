@@ -278,8 +278,8 @@ class CareerContextTest {
             String id = partita.get("gameId").asText();
             assertEquals("in-partita", code(alice.act("prova", revision + 1, json("{'tipo':'avanti'}"))));
             assertEquals("in-partita", code(alice.act("prova", revision + 1, json("{'tipo':'gioca'}"))));
-            // The client never says the outcome.
-            assertEquals("richiesta", code(alice.act("prova", revision + 1, json("{'tipo':'vinci'}"))));
+            // The client never says the outcome: during the match even «vinci» is in-partita, as docs/api.md says (CA-0f F3, question 4).
+            assertEquals("in-partita", code(alice.act("prova", revision + 1, json("{'tipo':'vinci'}"))));
 
             playHuman(server, "careerAlice", id, 400);
             JsonNode ended = alice.pushed();

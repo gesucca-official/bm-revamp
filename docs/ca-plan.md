@@ -14,7 +14,7 @@ verifiche si scelgono dalla [tabella delle aree](aree-protette.md).
 >   Il [prototipo](design/carriere/prototipo.md) (CA-0a) resta il posto dove provare le storie; il formato è il
 >   [formato delle carriere 0.2](carriere/formato.md) (CA-0b, CA-0e). Le carriere nel client stanno dietro un interruttore di build
 >   spento, che si toglie con CA-1; la «prova» non entra mai nella build degli amici ([DC12](#decisioni)).
-> - **In attesa:** revisione del [rapporto F3](reports/ca/ca-0f-f3.md), di nuovo fermo allo STOP 2 dopo la ripresa con [DC24](#decisioni): domande 4–6 (`CareerContextTest` riga 282); G6 accettata ([DC23](#decisioni)).
+> - **In attesa:** revisione del [rapporto F3](reports/ca/ca-0f-f3.md), fermo allo STOP 3 dopo la ripresa con [DC24](#decisioni): domande 5–7 (7: rosso intermittente del Maestro in `LiveNoHiddenInformationTest`); G6 accettata ([DC23](#decisioni)).
 >   F3 parte dopo l'avviso alla regia del Set Base (regolamento 2.5, Set Base 1.0.6); avviarla conferma V006 e `GameLoggingServiceImpl`
 >   nel perimetro. Resta il blocco breve per R27 e R28 ([DC19](#decisioni)). SB-33 è chiuso
 >   (D238) e unito in `dc3c244`; `Test`, contesto e manifest sullo stato comune sono già rifatti da DE-1b ([DC19](#decisioni)). Push solo su comando.
@@ -64,7 +64,7 @@ contro computer, progressi e achievement salvati lato server. Il tutorial vero �
 | [CA-0c](#ca-0c--strumento-delle-carriere) | Strumento: convertitore, validazione, controllo del grafo | dopo CA-0b | diretto | **Chiuso** il 21 novembre 2026 ([rapporto](reports/ca/ca-0c.md)) |
 | [CA-0d](#ca-0d--pacchetto-delle-carriere) | Pacchetto JSON con versione e impronte, controllato come `check-rules.py` controlla le carte | dopo CA-0c | diretto | **Chiuso** il 21 novembre 2026 ([rapporto](reports/ca/ca-0d.md)) |
 | [CA-0e](#ca-0e--modificatori-di-incontro) | Modificatori di incontro nel regolamento, con la precedenza di R00 | dopo SB-28 | con proposta | Proposta decisa ([DC5](#decisioni)); **Chiuso** il 26 novembre 2026 ([rapporto](reports/ca/ca-0e.md), [DC8](#decisioni)) |
-| [CA-0f](#ca-0f--motore-delle-carriere-lato-server) | Motore lato server: progressi, segni, achievement, ricompense protette dal farming | dopo SB-30 ed EC-0 | con proposta, poi a fasi | Proposta decisa il 1 dicembre 2026 ([rapporto](reports/ca/ca-0f.md), [DC12](#decisioni)); F0 accettata ([rapporto](reports/ca/ca-0f-f0.md), [DC14](#decisioni)); F1 accettata ([rapporto](reports/ca/ca-0f-f1.md), [DC16](#decisioni)); F2 accettata ([rapporto](reports/ca/ca-0f-f2.md), [DC19](#decisioni)); F3 fatta, ripresa il 4 dicembre 2026 ([DC24](#decisioni)) e di nuovo ferma al punto 2 ([rapporto](reports/ca/ca-0f-f3.md)) |
+| [CA-0f](#ca-0f--motore-delle-carriere-lato-server) | Motore lato server: progressi, segni, achievement, ricompense protette dal farming | dopo SB-30 ed EC-0 | con proposta, poi a fasi | Proposta decisa il 1 dicembre 2026 ([rapporto](reports/ca/ca-0f.md), [DC12](#decisioni)); F0 accettata ([rapporto](reports/ca/ca-0f-f0.md), [DC14](#decisioni)); F1 accettata ([rapporto](reports/ca/ca-0f-f1.md), [DC16](#decisioni)); F2 accettata ([rapporto](reports/ca/ca-0f-f2.md), [DC19](#decisioni)); F3 fatta, ripresa il 4 dicembre 2026 ([DC24](#decisioni)), ferma al punto 3 ([rapporto](reports/ca/ca-0f-f3.md)) |
 | [CA-0g](#ca-0g--client-delle-carriere) | Scena di dialogo e bacheca nella shell React, banco della fluidità nel client | dopo C5 | con proposta, poi a fasi | Proposta decisa il 30 novembre 2026 ([rapporto](reports/ca/ca-0g.md), [DC9](#decisioni)); G0 accettata ([rapporto](reports/ca/ca-0g-g0.md), [DC10](#decisioni)); G1 accettata ([rapporto](reports/ca/ca-0g-g1.md), [DC13](#decisioni)); G2 accettata ([rapporto](reports/ca/ca-0g-g2.md), [DC15](#decisioni)); G3 accettata ([rapporto](reports/ca/ca-0g-g3.md), [DC18](#decisioni)); G4 accettata ([rapporto](reports/ca/ca-0g-g4.md), [DC20](#decisioni), [DC21](#decisioni)); G5 accettata ([rapporto](reports/ca/ca-0g-g5.md), [DC22](#decisioni)); G6 accettata ([rapporto](reports/ca/ca-0g-g6.md), [DC23](#decisioni)); prossima G7 |
 
 ### CA-0b — Formato delle carriere 0.1
@@ -171,8 +171,9 @@ e motore del giro in Java, uguali al TS sulle tracce. **F2** accettata il 2 dice
 STOMP, la «prova» giocata fino al finale e ritrovata dopo il riavvio. **F3** fatta il 3 dicembre 2026, ferma al punto 2 ([rapporto](reports/ca/ca-0f-f3.md)):
 partite vere create e lette dal server, V006, regolamento 2.5 e Set Base 1.0.6. Ripresa il 4 dicembre 2026 ([DC24](#decisioni)):
 `AccountToolTest` alla versione 6, cast nell'immagine Docker e `prova.py` sulla V007 simulata, righe nella tabella delle aree; `Test`,
-manifest, jar e client eseguiti. Di nuovo ferma allo STOP 2: `CareerContextTest` (F3, mai eseguita prima) aspetta `richiesta` dove il
-contratto dà `in-partita` (domande 4–6 del rapporto).
+manifest, jar e client eseguiti; `CareerContextTest` (F3, mai eseguita prima) corretta alla riga 282 con la risposta del proprietario
+alla domanda 4 e verde. Ferma allo STOP 3: nel secondo contesto completo un rosso nuovo e intermittente del Maestro
+(`LiveNoHiddenInformationTest`), fuori dal percorso di F3 (domande 5–7 del rapporto).
 
 ## Decisioni
 
