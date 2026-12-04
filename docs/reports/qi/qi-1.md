@@ -1,34 +1,37 @@
 # QI-1 — Ricognizione della qualità della codebase
 
-**Esito: parziale, interrotto dal limite d'uso.** Censito il server (motore, bot, partita viva, carriere; economia parziale); client, strumenti, script, deploy e documenti restano da fare ([cosa resta](#cosa-resta-sessione-interrotta-dal-limite-duso-delle-5-ore)). Ricognizione senza correzioni ([D24](../../product-roadmap.md#decisioni-del-proprietario)): questo rapporto è la
-proposta, nulla è stato corretto. Il solo percorso scritto è `docs/reports/qi/**`.
+**Esito: completato.** Censite tutte le aree del prompt (economia e deploy in parte, come chiesto); 18 domande in fondo, le prime due
+su possibili scostamenti da regolamento e Set Base. Ricognizione senza correzioni ([D24](../../product-roadmap.md#decisioni-del-proprietario)):
+questo rapporto è la proposta, nulla è stato corretto. Il solo percorso scritto è `docs/reports/qi/**`.
 
 - **HEAD censito:** `0f45383115f8f7086c12956ac7e02a9db0ae9780` (main, 4 dicembre 2026). Tutti i `percorso:riga` del rapporto valgono
-  su questo commit.
+  su questo commit. Le aree lette dopo la ripresa (client, strumenti, script, deploy, documenti) sono state lette su `b1e72207`: fra i due
+  commit il solo codice cambiato è `client-web/tools/career-ending.mjs`, citato qui con le righe del secondo.
 - **Mezzi:** sola lettura (`git`, ricerca, lettura dei file, `scripts/check-links.py`). Nessun Maven, nessuna build, nessun server,
-  nessuna Playwright: ciò che richiederebbe di eseguire qualcosa è dichiarato in «Non verificato».
+  nessuna Playwright: ciò che richiederebbe di eseguire qualcosa è dichiarato in «[Non verificato](#non-verificato)».
+  I lettori di area erano agenti in sola lettura; le loro citazioni sono state ricontrollate come detto sotto.
 - **Identificativi:** i rilievi si chiamano `QI-Rnn` per non confonderli con le tappe QI-1, QI-2 e QI-3.
 
-## Stato del lavoro
+## Stato del lavoro e copertura
 
-Aggiornato a ogni commit del rapporto: dice da dove ripartire se la sessione si interrompe.
+Lavoro **chiuso**: non resta nulla da riprendere. Il dettaglio di ciò che è stato letto è in testa a ogni sezione dei rilievi.
 
-| Area | Stato |
-|---|---|
-| Server: motore e regole | **fatto** (QI-R41, QI-R60…R72; citazioni da rileggere) |
-| Server: bot e simulazioni | **fatto** (QI-R01…R12) |
-| Server: partita viva, API, configurazione, persistenza, account, archivio | **fatto** (QI-R20…R35) |
-| Server: carriere, calendario; economia (parziale) | **fatto** (QI-R40, QI-R42…R55; citazioni da rileggere) |
-| `client-web` (C0–C5) | da fare |
-| `client-web` carriere e `tools/carriere` | da fare |
-| Strumenti di verifica di `client-web` (`tools`, `tests`, `run.ps1`) | da fare |
-| `client-debug` | da fare |
-| `scripts/` | da fare |
-| `tools/` (economia, stampa, catalogo del set) | da fare |
-| `deploy/` (parziale) | da fare |
-| Documentazione contro il codice | da fare |
-| `prototipi/`, `client-c0/` | da fare |
-| Elenco per QI-2, piano di QI-2 e QI-3, domande | da fare |
+| Area | Copertura | Limiti | Rilievi |
+|---|---|---|---|
+| Server: motore e regole | `S/model/**`, `S/sim/**`, fabbriche, catalogo: per intero | `base.json` e test a campione | QI-R41, R60…R72 |
+| Server: bot e simulazioni | 21 file dei bot, `bozza`, profili: per intero | `T/sim` a campione (intestazioni, riferimenti) | QI-R01…R12 |
+| Server: partita viva, API, configurazione, persistenza, account, archivio | per intero, con `V001`–`V004` e `pom.xml` | — | QI-R20…R35 |
+| Server: carriere, calendario | 30 file di `S/career/**`, `V005`–`V007`: per intero | — | QI-R40, R42…R54 |
+| Economia (**parziale**) | 4 file e `V008` al commit censito; `tools/economia` solo struttura | area aperta da EC: da riprendere alla sua chiusura | QI-R55, R163 |
+| `client-web` (C0–C5) | `src` fuori da `career`: per intero | `style.css` e README a campione | QI-R90…R98 |
+| `client-web` carriere, `tools/carriere` | `src/career` e gran parte dello strumento: per intero | `converti.ts`, `grafo.ts`, test a campione; `mappa.ts` non letto | QI-R100…R105 |
+| Strumenti di verifica di `client-web` | `run.ps1`, orchestratore, aiuti condivisi: per intero | gli altri strumenti e le sonde a campione; corpi dei test non letti | QI-R120…R130 |
+| `client-debug` | manifesto, servizi, `app.component`: per intero | componenti a campione; HTML e CSS non letti | QI-R82, R141, R147 |
+| `scripts/`, CI | per intero | corpi di nove `cli-*-test.cjs` a campione | QI-R80, R140…R147 |
+| `deploy/` (**parziale**) | script, compose, Caddyfile, Dockerfile: per intero, solo aspetti indipendenti dall'host | `prova.py` solo la testa; scelte di DE non giudicate | QI-R145 |
+| `tools/` (stampa, catalogo del set) | per intero | `symbols_pdf.py`, `test_generator.py` a campione | QI-R160…R167 |
+| Documentazione contro il codice | sette documenti per intero, una trentina di affermazioni confrontate | quattro documenti storici a campione; i piani dei filoni non confrontati | QI-R35, R72, R81, R93, R162 |
+| `prototipi/`, `client-c0/` | configurazione, dipendenze, riferimenti dal resto del repository | sorgenti a campione | QI-R100, R170 |
 
 ## Possibili scostamenti dalle regole
 
@@ -93,7 +96,7 @@ Non è una regola violata: il motore applica R05 correttamente; sbaglia la previ
 - Conseguenza: il cancello più costoso del metodo non esercita né le regole 2.x né i bot della partita viva: li coprono solo il passo 0 e i
   test di fedeltà. Il nome fa credere il contrario a regia ed esecutori.
 - Intervento (QI-2): rinominarla «identità storica» nella tabella, oppure aggiungere un'identità sul set vivo con `Ruleset.LIVE` (nuova base,
-  serve una decisione). Rischio: nullo per il nome. Verifiche: SEM; per la nuova base una misura esclusiva. → domanda 1.
+  serve una decisione). Rischio: nullo per il nome. Verifiche: SEM; per la nuova base una misura esclusiva. → domanda 3.
 
 **QI-R04 — Le regole del motore sono riscritte due volte nei bot (tre con i test).** Media · verificata.
 - Evidenza: `S/model/game/bot/TurnForecast.java:322-513` e `ViewTable.java:408-736` hanno copie parallele di risoluzione, consumo,
@@ -115,7 +118,7 @@ Non è una regola violata: il motore applica R05 correttamente; sbaglia la previ
 - Conseguenza: gli stili possono ritenere pagabile un costo che li ucciderebbe; il filtro delle mosse legali protegge la legalità, non la scelta.
 - Intervento (QI-3): un solo aiutante. Rischio: cambia l'identità del banco. Verifiche: SEM, IDV, P0, FED.
 
-**QI-R07 — Il profilo `bozza` costa codice vivo ed è rimasto indietro.** Media · verificata. → domanda 2.
+**QI-R07 — Il profilo `bozza` costa codice vivo ed è rimasto indietro.** Media · verificata. → domanda 4.
 - Evidenza: la fabbrica viva lo importa (`GameFactoryServiceImpl.java:3,29-33`); ganci in `MatchVersions`, `UserAccountServiceImpl.java:135`,
   `OnlineProfile.java:15`, `MatchArchiveService.java:110`; legge a runtime una risorsa di test (`application-bozza.yml:8`); 6 classi di test e
   `scripts/cli-draft-complete-test.cjs`. Ignora il livello, non ha Difficile né Maestro, la carriera lancia eccezione, usa casualità senza seme.
@@ -142,7 +145,7 @@ Non è una regola violata: il motore applica R05 correttamente; sbaglia la previ
 - Evidenza: `WorldSampler.java:180-186` prende il primo da un `Map.copyOf`; `DataCards.java:713` passa `Set.copyOf` iterato in `ViewTable.java:451`.
 - Conseguenza: una misura «byte per byte» può cambiare fra JVM senza che cambi il codice. Intervento (QI-3): ordinare. Verifiche: SEM, P0.
 
-**QI-R12 — Test e risorse superati nel banco.** Bassa · verificata col conteggio dei riferimenti. → domanda 3.
+**QI-R12 — Test e risorse superati nel banco.** Bassa · verificata col conteggio dei riferimenti. → domanda 6.
 - Evidenza: `T/sim/Sb30bWorld.java` e `Sb30bProbeTest.java` (1.317 righe, prototipo sostituito da `ViewTable`, tutto dietro `sim.sb30b`);
   `server/src/test/resources/set-base/sb-21z/candidata-z2.json` (88 KB) non è citata da codice né script; circa 40 test «storici»
   (`Bozza16Test`, `Correzione15Test`, `Sb17`–`Sb23*`…) girano a ogni build su bozze congelate e sono citati solo dai rapporti; circa 18 misure
@@ -202,7 +205,7 @@ Nessun segreto trovato: le password di `S/conf/DevelopmentAccounts.java` sono si
 **QI-R26 — Tutti i comandi STOMP del server passano da un solo lucchetto.** Media · verificata (impatto dedotto).
 - Evidenza: `S/conf/ws/ActiveSessions.java:33-37` torna tenendo `gate`, rilasciato in `AuthChannelInterceptorAdapter.java:47`; sopra, servizio e controller `synchronized`.
 - Conseguenza: un gestore lento (attesa di SQLite fino a 5 s, esportazione di una partita lunga) ferma comandi e connessioni di tutti mentre corrono gli orologi di 30 s.
-- Intervento (QI-3, solo con una misura): lucchetto per utente. Rischio: riapre la corsa chiusa in I06. Verifiche: SEM, CTX. → domanda 4.
+- Intervento (QI-3, solo con una misura): lucchetto per utente. Rischio: riapre la corsa chiusa in I06. Verifiche: SEM, CTX. → domanda 7.
 
 **QI-R27 — Un mazzo salvato con una carta uscita dal set fa fallire il caricamento di tutto l'account.** Alta · verificata alla lettura.
 - Evidenza: `S/service/account/UserAccountServiceImpl.java:145-153` costruisce ogni carta senza protezione;
@@ -225,7 +228,7 @@ Nessun segreto trovato: le password di `S/conf/DevelopmentAccounts.java` sono si
   `S/service/session/AuthServiceImpl.java:26,53,65-69` (mappa non sincronizzata, `new Random()`, nessuna scadenza né limite, codice non legato
   all'indirizzo), `@CrossOrigin` sui due controller REST, `spring-boot-starter-mail` e le chiavi SMTP.
 - Conseguenza: un flusso insicuro a una proprietà di distanza dall'esposizione; dipendenza e configurazione morte.
-- Intervento (QI-3): togliere, oppure correggere prima di riaccendere. Rischio: pagina di registrazione di `client-web` e i suoi test. → domanda 5.
+- Intervento (QI-3): togliere, oppure correggere prima di riaccendere. Rischio: pagina di registrazione di `client-web` e i suoi test. → domanda 8.
 
 **QI-R31 — Residui Heroku; l'identità di amministratore non è configurabile in nessun profilo vivo.** Bassa · verificata.
 - Evidenza: `heroku` compare solo in `server/Procfile`, `server/system.properties`, `application-heroku.yml` e nelle guardie
@@ -242,7 +245,7 @@ Nessun segreto trovato: le password di `S/conf/DevelopmentAccounts.java` sono si
 - Evidenza: `server/pom.xml:50-54,61-70` (dialetto SQLite di terzi), usati solo da `S/service/catalog/SqliteCatalogSource.java:29-45` e
   `CardFactoryServiceImpl.java:75`; `S/repo/internal/StarterDeck*` (4 file) senza riferimenti; `pom.xml:99-103` commons-collections4 per una
   sola coda; `ViewExtractorServiceImpl.java:41-45` interroga il catalogo per giocatore a ogni vista. Spring Boot 2.7.18 (`pom.xml:8`) è l'ultima della linea 2.7.
-- Intervento (QI-3): `JdbcTemplate` e mappa in memoria. Rischio basso. Verifiche: SEM, CTX. L'aggiornamento di Spring Boot è una decisione a parte. → domanda 6.
+- Intervento (QI-3): `JdbcTemplate` e mappa in memoria. Rischio basso. Verifiche: SEM, CTX. L'aggiornamento di Spring Boot è una decisione a parte. → domanda 9.
 
 **QI-R34 — L'estrazione delle viste clona più volte; i computer di una FFA non hanno id garantiti distinti.** Bassa · verificata.
 - Evidenza: i chiamanti passano già una copia (`GameSessionServiceImpl.java:233,335`), poi `ViewExtractorServiceImpl.java:99-100,128-129,191-192`
@@ -285,8 +288,7 @@ Priorità da decidere · **dedotta** alla lettura, non eseguita, **non approfond
   mossa contro chi li ha giocati, che per R04 si risolve comunque, non verrebbe annullata. Molto raro.
 
 I rilievi che seguono (QI-R42…R55) vengono dal lettore dell'area, che ha letto per intero i 30 file di `S/career/**`, `S/calendar`,
-`CareerController`, `V005`–`V008` e il motore TypeScript (`tools/carriere/src/gioco/**`, `formato.ts`, `valida.ts`). **Le loro citazioni non
-sono state rilette da me** (la finestra d'uso era al limite): vanno rilette prima di aprire il blocco che le tratta. I due motori, Java e
+`CareerController`, `V005`–`V008` e il motore TypeScript (`tools/carriere/src/gioco/**`, `formato.ts`, `valida.ts`). Delle loro citazioni ho riletto **un campione** (QI-R44, R45, R46, R51 e le righe del formato: reggono); le altre vanno rilette aprendo il blocco che le tratta. I due motori, Java e
 TypeScript, confrontati a mano risultano oggi fedeli.
 
 **QI-R42 — Il formato normativo dice che alcuni costrutti sono rifiutati; ogni strato li accetta.** Media.
@@ -301,7 +303,7 @@ TypeScript, confrontati a mano risultano oggi fedeli.
 - Evidenza: nessun uso di `Mappa.` in `server/src/main`; il client disegna col TS (`client-web/src/career/board-model.ts:4`);
   `T/career/CareerMapTest.java:22-23` («computed once with the TS engine»), lo script stava in `%TEMP%`.
 - Conseguenza: una modifica a `mappa.ts` non è vista da nulla; una a `Mappa.java` fa fallire un test che non si può ribasare.
-- Intervento (QI-3): togliere `Mappa` coi suoi campi, oppure committare il generatore delle impronte. Verifiche: CAR, SEM. → domanda 9.
+- Intervento (QI-3): togliere `Mappa` coi suoi campi, oppure committare il generatore delle impronte. Verifiche: CAR, SEM. → domanda 11.
 
 **QI-R44 — Una partita di carriera che non parte lascia la revisione avanzata pur rispondendo `rifiutata`.** Media.
 - Evidenza: `S/career/CareerMatches.java:191-195` committa giro e riga, la compensazione `:216-223` cancella solo la riga; `docs/api.md:201`
@@ -369,19 +371,18 @@ TypeScript, confrontati a mano risultano oggi fedeli.
 ### Server: motore e regole
 
 Letti per intero dal lettore dell'area `S/model/**` (bot esclusi), `S/sim/**`, `S/service/factories`, `S/service/catalog`,
-`docs/domain-model.md`; a campione `base.json` e i test. **Citazioni non rilette da me**, salvo QI-R41 (sopra) e le righe di `Game.java` già
-citate. Da rileggere prima dei blocchi.
+`docs/domain-model.md`; a campione `base.json` e i test. Citazioni rilette **a campione** (QI-R41, R60, R61, R62, R66, R69, R70, R71: reggono); le altre vanno rilette aprendo i blocchi.
 
 **QI-R60 — Il vocabolario «playground / vivo» è rovesciato dopo SB-28.** Media.
 - Evidenza: `S/model/game/Ruleset.java:30,42`: `LIVE = D50` e `playground()` è vero per la partita viva; commenti che chiamano «non vivi»
   quei rami in `Move.java:47-48,91-92`, `Player.java:33,162`, `Character.java:56,136,189`, `Status.java:37`, `Card.java:48-49`,
   `S/api/ws/MoveCommandValidator.java:51`, `application-bozza.yml:12` («1.13 (the live rules)»), e `docs/aree-protette.md:47-48,81-82`.
 - Conseguenza: chi legge conclude che il codice del gioco vivo sia morto o di prova; la tabella che sceglie le verifiche chiama playground le regole vive.
-- Intervento (QI-3): rinominare `playground()` e ripassare commenti e documenti; 34 punti in `main`, bot compresi. Verifiche: SEM, CTX, IDV, P0.
+- Intervento (QI-3): rinominare `playground()` e ripassare commenti e documenti; 35 punti in `main`, bot compresi. Verifiche: SEM, CTX, IDV, P0.
 
-**QI-R61 — Il lato 1.13 di ogni ramo è irraggiungibile dalle partite vive, e i valori di difetto sono quelli vecchi.** Alta. → domanda 7.
-- Evidenza: 34 usi di `playground()` in `main` (`Game.java` 11, `Character.java` 3, `Move.java` 3, bot 11, altri); LEGACY si raggiunge solo dal
-  profilo `bozza` (`BozzaDraft.java:94`) e dai test; `Game.java:60` e `Character.java:37` hanno LEGACY per difetto; `S/sim/Draft.java:672` mette
+**QI-R61 — Il lato 1.13 di ogni ramo è irraggiungibile dalle partite vive, e i valori di difetto sono quelli vecchi.** Alta. → domanda 5.
+- Evidenza: 35 usi di `playground()` in `main` (`Game.java` 11, `Character.java` 3, `Move.java` 3, bot 11, altri); LEGACY si raggiunge solo dal
+  profilo `bozza` (`BozzaDraft.java:94`) e dai test; `Game.java:60` e `S/model/Character.java:37` hanno LEGACY per difetto; `S/sim/Draft.java:672` mette
   `searchShuffle` falso per difetto benché R02a lo imponga (`base.json` lo mette vero, `LiveSet` non lo asserisce).
 - Conseguenza: doppia manutenzione in motore e bot; un percorso di costruzione che dimentica `setRuleset` gioca in silenzio le regole 1.13.
 - Intervento (QI-3): decidere se la 1.13 sopravvive; se sì, difetto a LIVE e asserzione in `LiveSet`. Rischio: una decina di classi di test
@@ -446,18 +447,352 @@ e 9 bozze JSON lo citano. Esistono solo per lui in `main`: il ripiego `CardClass
 `Character(int,int,int)`, il formato `sb-6a/1` di `Draft` e LEGACY. Indizi storici **non più veri**: `Status` statici condivisi, `resolveMoves`
 senza ripristino, fabbriche che tornano `null`.
 
-## Elenco per QI-2 (provvisorio)
+### `client-web`: nucleo (C0–C5)
 
-Debolezze dei test notate in passata, senza revisione: `T/sim/BotViewTest.java:141` (legalità solo su LEGACY e 0.1);
-i test di fedeltà etichettati «1.6» su file 1.7 e dipendenti da `DECKS` di un test di misura; `T/sim/LiveLevelInputsTest.java:56-65` fissa
-una discrepanza nota; `MaestroThinkingTest`/`MaestroLoadTest` senza esiti «rifiutata» o «errore»; `WebSocketIdentityTest` e
-`DestinationPolicyTest` solo con SEND/SUBSCRIBE ben formati (`:57` asserisce `ffa/start` per chiunque); `MatchArchiveTest.java:65-75` usa
-`append` con JSON che `commit` rifiuterebbe; `RulesConformanceTest` (22 test) su LEGACY e vecchie carte; `CareerMapTest` non riproducibile;
-`CareerFactsTest.java:53` legge un percorso relativo alla cartella di lavoro; `CareerConformanceTest.java:63` conta 8 casi a mano;
-4 classi di misura senza asserzioni nel giro ordinario (`BotStylesMeasureTest`, `ListinoMeasureTest`, `PlaygroundMeasureTest`,
-`SimulationMeasureTest`: da controllare se sono escluse); attese con `Thread.sleep` in 12 classi di contesto.
+Letti per intero dal lettore dell'area tutti i `.ts`/`.tsx` di `client-web/src` fuori da `career/`, `package.json`, `vite.config.ts`,
+`tsconfig.json`, `index.html`; **a campione** `style.css`, `client-web/README.md`, `docs/architecture.md`; di `symbols.ts` le righe lunghe
+dei dati di forma solo in parte. Confrontati `contracts.ts` e le stringhe di rifiuto con i DTO di `S/service/view` e con
+`MoveCommandValidator`/`Move`: **combaciano**. Dipendenze di `package.json` tutte usate e fissate; ogni file di `public/` è citato.
 
-## Rilievi trasversali già verificati da me
+**QI-R90 — Una mossa inviata e rimasta senza risposta lascia il giocatore fermo su «Invio in corso».** Alta · **dedotta** (codice verificato, guasto del server non riprodotto).
+- Evidenza: `client-web/src/session.ts:285-292` invia senza alcun timer; `src/model.ts:55` mette `phase='sending'`, da cui si esce solo con
+  un rifiuto (`:59`), una vista o un turno nuovo. Il server risponde solo a `IllegalMoveException` (`S/api/ws/GameController.java:57-61`):
+  ogni altro errore non produce nulla (vedi QI-R70), e dopo l'invio il client non rilegge la vista.
+- Conseguenza: contro il computer (nessun orologio) il tavolo resta bloccato fino a ricaricare; fra persone scade l'orologio dei 30 secondi.
+- Intervento (QI-2 il test del modello; QI-3 un tempo d'attesa dopo l'invio che rilegge la vista, senza reinvio automatico). Rischio basso.
+  Verifiche: CW (`Verify`, `VerifyLifecycle`).
+
+**QI-R91 — Niente battito STOMP e niente riconnessione: una connessione mezza morta non si vede.** Alta · **dedotta**.
+- Evidenza: `client-web/src/net/stomp.ts:21` (`reconnectDelay: 0, heartbeatIncoming: 0, heartbeatOutgoing: 0`); nessuna impostazione di battito
+  in `S/conf` (`grep heartbeat` vuoto).
+- Conseguenza: su telefono (sospensione, cambio di rete) la chiusura può non arrivare mai; «Linea caduta» non compare prima che scada la
+  finestra di rientro di R06 e il giocatore abbandona senza saperlo. Pesa quando il servizio sarà esposto (DE).
+- Intervento (QI-3, con DE): battito in ingresso sul client e battito del server. Rischio medio: tocca il trasporto, area protetta.
+  Verifiche: SEM, CTX, CW (`VerifyLifecycle`, `VerifyModes`).
+
+**QI-R92 — Il server di sviluppo di Vite probabilmente non può leggere `docs/sets/base.md`.** Media · **dedotta**, non eseguita.
+- Evidenza: `client-web/vite.config.ts:86` ammette solo `../docs/game-rules.md` e `../docs/rules-catalog.json`; `src/public.tsx:3` importa
+  `../../docs/sets/base.md?raw`, aggiunto dopo senza toccare la configurazione.
+- Conseguenza: `run.ps1 -Task Dev` potrebbe non caricare l'applicazione; `Build` e `Serve` non ne risentono (per questo nessuna verifica lo vede).
+- Intervento (QI-3): aggiungere il percorso. Rischio nullo. Verifiche: CW, più un avvio di `Dev`.
+
+**QI-R93 — `client-web/README.md` descrive comportamenti che il codice non ha più.** Media · verificata dal lettore.
+- Evidenza: `README.md:292-297` (editor dei mazzi: legate fino a cinque, «Svuota», «nessun limite di copie, nessun 20+2») contro
+  `src/deck.ts:154,275-297` (R02: 20 regolari, due copie, due legate diverse); `:285` (priorità nel catalogo) contro `src/collection.tsx:20`;
+  `:353-355` (riga di riepilogo dopo ogni turno) tolta in C4-10 (`src/table.tsx:136-138`).
+- Intervento (QI-3, documenti). Verifiche: SEM.
+
+**QI-R94 — La soglia «compatto» e la geometria della cornice sono scritte due volte, e non coincidono.** Media · evidenza verificata, effetto dedotto.
+- Evidenza: `h<550` in `src/readability.ts:241,378` e `src/scene.ts:498,549,700`; `@media(max-height:550px)`, inclusivo, in 13 regole di
+  `src/style.css` (`:416,759,976`…). `shellBoxes` (`readability.ts:207-208`) riserva 230 px al suggerimento, il CSS lo lascia crescere fino a
+  `min(380px,30vw)` (`style.css:187`).
+- Conseguenza: a 550 px esatti la cornice è compatta e il tavolo no; un suggerimento lungo esce dal riquadro che il layout gli riserva.
+- Intervento (QI-3): una costante sola, col CSS controllato da un test. Rischio basso. Verifiche: CW (`VerifyLayout`).
+
+**QI-R95 — Numeri del regolamento e tabelle delle risorse copiati in più punti del client.** Media · verificata dal lettore.
+- Evidenza: i 30 secondi in `session.ts:106,334` e `lifecycle.ts:6-7`; i cinque posti in `session.ts:20` e come letterali in `hub.tsx:13,39,93`;
+  i numeri di R02 in `deck.ts:154`. Ordine e nomi delle risorse in `readability.ts:7,9,94`, `resolution.ts:82,202`, `scene.ts:64,271`.
+  Tre predicati «regolare» con due significati (`model.ts:7`, `deck.ts:162`, `table.tsx:118`); due `hitAt` diversi (`resolution.ts:699`, `readability.ts:757`).
+- Conseguenza: un cambio di regola chiede ritocchi che `check-rules.py` non vede. Intervento (QI-3): una costante per regola, un modulo delle risorse.
+
+**QI-R96 — Le carriere modificano la classe `Session` dall'interno di `session.ts`.** Media · verificata.
+- Evidenza: `client-web/src/session.ts:370-393` riscrive `Session.prototype` (anche `leave`) sotto `__BM_CAREERS__`; `link` e `attach` sono
+  stati resi pubblici per questo (`:55-56,248`).
+- Conseguenza: il comportamento della sessione dipende da un interruttore di build in un blocco in fondo al file.
+- Intervento (QI-3, dopo CA): un aggancio esplicito. Rischio medio. Verifiche: CW, CAR (`VerifyCareers`).
+
+**QI-R97 — Ganci di prova e strumenti di debug nel pacchetto di produzione.** Bassa · verificata. → domanda 14.
+- Evidenza: `window.__bm` con lo stato intero (`src/table.tsx:71`), `__bmReports` (`main.tsx:28`), `__bmSafe` (`safe.ts:9`), i globali audio
+  (`sound.ts:373,390`); «Log JSON» e «Simula disconnessione» offerti al giocatore (`table.tsx:193`).
+- Conseguenza: solo dati propri, ma un giocatore può staccarsi per errore. Gli strumenti di verifica dipendono dai ganci.
+
+**QI-R98 — Residui e minori.** Bassa · verificati con `grep` dal lettore.
+- Esportazioni morte: `scene.ts:59` `SEATS`, `resolution.ts:686` `decisiveMove`, `art.ts:9` `setAtlas`, `sound.ts:5` `SOUND_FILES`,
+  `scene.ts:677` `cue`, `deck.ts:198` `clearBound` (solo test); `readability.ts:418-423` `confirmBox` riserva un'area dove da C4-2 non si disegna nulla.
+- `JSON.parse` senza protezione nei gestori STOMP (`session.ts:126,129,130,203,257`).
+- Vettori di statistiche della scena senza tetto (`scene.ts:78-96`: `inputMs`, `sequencePlans`, `schedule`, `closeUps`, `impacts`, `darks`).
+- Testi di stato «0.1» forse irraggiungibili (`readability.ts:81-92,104`): dipende da QI-R61.
+- `docs/architecture.md:1` e `docs/technical-debt.md:1` dicono ancora che il client corrente è `client-debug/`.
+
+Nessuno scostamento dalle regole trovato nel client. Una nota: `model.ts:7` rifiuta un oggetto come scarto di una carta legata, che R02
+non vieta; un oggetto pescato va però subito in tavola, quindi il caso non si presenta.
+
+### `client-web`: carriere, `tools/carriere`, `prototipi/carriere`
+
+Letti per intero i 28 `.ts`/`.tsx` di `client-web/src/career` (i due CSS a campione) e, di `tools/carriere`, `run.ps1`, `package.json`,
+`carriere.json`, `strumenti/*`, `src/{formato,valida,nomi,pacchetto,pacchetti,serbatoio,starter}.ts`; **a campione** `grafo.ts`, `converti.ts`,
+`gioco/motore.ts` (già letto col server), i test dello strumento; **non letto** `gioco/mappa.ts`. Del prototipo: configurazione, strumenti,
+import e costanti dei file portati.
+
+**QI-R100 — La storia della carriera pubblicata e i font del client stanno nella cartella che i documenti chiamano «usa e getta».** Media · verificata.
+- Evidenza: `tools/carriere/carriere.json:3` prende `prova` da `prototipi/carriere/storie/prova.md`; il percorso entra nel campo `fonte` del
+  pacchetto, quindi nell'impronta, e `client-web/tests/career-bundle.test.ts:34` lo asserisce. `client-web/tools/career-assets.mjs:156` e
+  `career-assets/inventory.json` prendono i font da `prototipi/carriere/font`. `docs/aree-protette.md:121` dice «Il prototipo non è parte del prodotto».
+- Conseguenza: chi toglie o sposta il prototipo rompe pacchetto, impronta del server, asset del client e test dello strumento.
+- Intervento (QI-3, da concordare con CA): spostare `prova.md` e i font; chiede nuova versione di `prova`, pacchetti rigenerati, jar rifatto.
+  Rischio medio. Verifiche: CAR, CW, SEM. → domanda 12.
+
+**QI-R101 — Gran parte del TypeScript dello strumento non è mai controllata nei tipi, e `run.ps1` dice il contrario.** Media · inclusioni verificate, effetto dedotto.
+- Evidenza: `tools/carriere/run.ps1:2` («le sue tipizzazioni le controlla `tsc` del prototipo, che lo importa»); `prototipi/carriere/tsconfig.json`
+  include solo `src`, che importa `formato`, `motore`, `mappa`, `modificatori`, `valida`; non esiste `tools/carriere/tsconfig.json`.
+  `converti.ts`, `grafo.ts`, `pacchetto.ts`, `pacchetti.ts`, `serbatoio.ts`, `starter.ts`, `strumenti/*` e i test girano con la sola rimozione dei tipi.
+- Conseguenza: una deriva di tipo in `Pacchetto` passa inosservata; togliere il prototipo toglie uno dei due controllori del motore condiviso.
+- Intervento (QI-2): un `tsconfig.json` e un task `tsc --noEmit` nello strumento. Rischio: può far emergere errori latenti. Verifiche: CAR.
+
+**QI-R102 — La regola dell'id di carriera è diversa fra strumento, client e server.** Media, latente · espressioni verificate, effetto dedotto.
+- Evidenza: `tools/carriere/src/valida.ts:7` e `client-web/src/career/route.ts:5` ammettono `-` e `_`;
+  `S/conf/ws/DestinationPolicy.java:16` solo `-`.
+- Conseguenza: una carriera con `_` nell'id passa lo strumento, viene impacchettata e instradata, e ogni suo comando è rifiutato dal server.
+  Gli id di oggi (`tutorial`, `prova`, `principale`) non ne hanno. Intervento (QI-2 il test; QI-3 una regola sola). Verifiche: CAR, CTX.
+
+**QI-R103 — Costanti dell'involucro e elenco dei pacchetti scritti più volte.** Media · verificata dal lettore.
+- Evidenza: forma 2 in `tools/carriere/src/pacchetto.ts:9`, `client-web/src/career/package-reader.ts:15,26`, `S/career/CareerPackageReader.java:34`;
+  `FORMATO` in `formato.ts:6` e `CareerPackageReader.java:35`; `CARTE`/`TAPPE` in `formato.ts:9,16` e `CareerPackageReader.java:39,41`
+  (vedi QI-R47). I pacchetti distribuiti sono elencati in `client-web/src/career/builtin.ts:3,6` e in `packages.ts:3,10`.
+- Conseguenza: aggiungere `tutorial` al client chiede due elenchi; se si aggiorna solo `builtin.ts` il pacchetto esce senza il controllo di build.
+- Intervento (QI-3): `FORMA_PACCHETTO` in `formato.ts`; un elenco solo di id. Verifiche: CAR, CW.
+
+**QI-R104 — L'achievement della bacheca e il caso speciale di «prova» sono cablati in tre punti del client.** Media · verificata.
+- Evidenza: `client-web/src/career/screens.tsx:12` (id, titolo, descrizione di `al-suo-posto`), `:143` (conteggio `+ Number(career.id === 'prova')`),
+  `:221` (premio solo se `id === 'prova'`); `board-motion.ts:142` `LETTER_REWARD`, copia morta; lato server `S/career/CareerService.java:37` (QI-R50).
+- Intervento: a CA-1, col campo del pacchetto di QI-R50. Non è lavoro di QI, salvo togliere la copia morta.
+
+**QI-R105 — Minori.** Bassa · verificati dal lettore (l'ultima voce da me).
+- `client-web/src/career/screens.tsx:178`: la riapertura dopo la partita è tentata una volta e l'errore è ingoiato (`.then(show, () => {})`);
+  se l'esito spinto si è perso il pannello resta su «Partita in corso».
+- Morti: `board-motion.ts:333` `forgetMemory`; `prototipi/carriere/segnaposto/{beppe,celestina,duccio,sergio}.webp`;
+  `tools/carriere/cast.json:81` dà a `grappino` un ritratto che esiste solo nel prototipo.
+- Commenti superati: `tools/carriere/tests/converti.test.ts:2`, `src/formato.ts:95`, `src/valida.ts:1` («il JSON Schema arriva in CA-0»: non esiste).
+- `tools/carriere/src/pacchetti.ts:28-36` impacchetta senza il controllo del grafo, che fa solo `strumenti/controlla.ts:28`: `-Task Package`
+  può scrivere il pacchetto di una storia col grafo rotto (`Check` poi fallisce).
+- Le tracce di conformità confrontano una `schermata` ridotta (`tools/carriere/tests/conformita.test.ts:39`), non i campi di `vista` che il
+  client legge: i due motori (QI-R47) possono divergere lì senza che nulla lo veda. → QI-2.
+- Il client non manda mai `mazzo` in «gioca» e mostra fisso «Mazzo: Starter del personaggio» (`screens.tsx:77`), mentre R01 2.5 e `docs/api.md`
+  ammettono un mazzo salvato per l'alleato: opzione mancante, non scostamento.
+
+**Prototipo e client: le copie.** `client-web/src/career` è un porto di `prototipi/carriere/src` (fermo a `e1c48bde`, 30 novembre): `bacheca.ts` →
+`board-model.ts`, `movimentiBacheca.ts` → `board-motion.ts`, `ui/maglia.ts` → `mesh.ts`, `animazione.ts` → `motion.ts`, `ui/testo.ts` → `text.ts`,
+`ui/Ritratto.tsx` e `Gioco.tsx` → `portrait.tsx` e `scene.tsx` (riscritti), `ui/Bacheca.tsx` e `disegno.tsx` → `board*.tsx`,
+`strumenti/banco.mjs` → `client-web/tools/career-bench.mjs`. Le costanti a campione coincidono; il client è andato avanti (G6, G7, F6), il prototipo
+simula ancora la partita in locale e non rappresenta più il prodotto.
+
+### `client-web`: strumenti di verifica e test
+
+Letti per intero `client-web/run.ps1`, `package.json`, `docs/verifiche-client.md`, le parti di `client-web/README.md` sulle verifiche,
+`verify.mjs`, `verify-all*.mjs`, `verify-processes.mjs`, `controls-checks.mjs`, `heap-probe.mjs`, `space-probe.mjs`, le due sonde audio,
+`compare-runs.mjs`, `size.mjs`, `image-size.mjs`, `atlas.mjs`, `career-ending.mjs` (a HEAD: l'albero era pulito), tre test; **a campione**
+(testa, avvio del server, uscite, verdetto, filtro degli scenari) tutti gli altri strumenti e le sonde in `tests/*.mjs`; **non letti** i
+corpi della maggior parte dei `*.test.ts` e le fixture JSON. Le credenziali negli strumenti sono gli account di sviluppo seminati.
+
+**QI-R120 — `Verify` può uscire verde senza aver esercitato ciò che dichiara di coprire.** Alta · verificata.
+- Evidenza: `client-web/tools/verify.mjs:190` gioca fino a 8 partite finché non ha visto scarto legato, bersaglio oggetto, effetto periodico,
+  trascinamento, tocco e due personaggi (`want`), ma `:221` scrive `want` nell'evidenza e `:222` asserisce soltanto
+  `c2a.turnsChecked>0 && c2a.hover?.raised`. Le mosse sono casuali senza seme.
+- Conseguenza: con una pesca sfortunata la verifica di base del client è verde senza aver provato scarto legato, oggetti o effetti periodici.
+- Intervento (QI-2): asserire ogni voce di `want` dopo il ciclo, oppure uscire «non conclusiva» (3). Rischio: qualche rosso in più
+  finché le partite non sono guidate. Verifiche: STR (`Verify` su base e su nuovo).
+
+**QI-R121 — `VerifyLayout` spegne tutti i suoi controlli se la cartella d'uscita contiene «before».** Alta · verificata.
+- Evidenza: `client-web/tools/verify-layout.mjs:41` (`const old=out.includes('before')`); sette controlli sono sotto `!old`.
+- Conseguenza: il confronto base contro nuovo chiesto da `docs/aree-protette.md:114` porta naturalmente a una cartella «…before»: quella
+  corsa è verde con zero problemi qualunque cosa mostri, e nessuna riga lo dice.
+- Intervento (QI-2): una variabile esplicita «solo misura», stampata nel verdetto. Rischio basso. Verifiche: STR.
+
+**QI-R122 — Un nome di scenario sbagliato in `BM_SCENARIOS` dà una corsa verde sul nulla.** Alta · verificata.
+- Evidenza: `const run=name=>!only||only.includes(name)` in `verify-ffa.mjs:257`, `verify-layout.mjs:224`, `verify-aim.mjs:363`,
+  `verify-resolution.mjs:516`; i nomi non sono mai confrontati con quelli esistenti (li estrae già `verify-all-parallel.mjs:22`).
+- Conseguenza: è la trappola «0 su 0 verde» che `docs/verifiche-client.md` nomina, ancora aperta nelle corse singole.
+- Intervento (QI-2): rifiutare i nomi sconosciuti e pretendere almeno uno scenario eseguito. Rischio basso. Verifiche: STR.
+
+**QI-R123 — `discard-checks` porta una copia superata della regola di pagabilità.** Media · codice verificato, effetto dedotto.
+- Evidenza: `client-web/tools/discard-checks.mjs:17` usa `>=` per ogni risorsa; `client-web/src/readability.ts:17` applica R03 2.0
+  (la Salute dev'essere strettamente maggiore del costo), come `tools/verify.mjs:69`.
+- Conseguenza: con Salute uguale al costo `VerifyLayout` aspetta una carta piena dove il client la mostra attenuata: rosso falso, raro.
+- Intervento (QI-2): importare la regola da `src/readability.ts`. Verifiche: STR.
+
+**QI-R124 — `heap-probe`: uscita 0 con metà misura, e la soglia dei turni non è quella della tabella.** Media · verificata.
+- Evidenza: `client-web/tools/heap-probe.mjs:88` esce 0 se un giocatore è OK e l'altro non conclusivo; `:20` ha per difetto 10 turni,
+  mentre `docs/aree-protette.md:115` chiede «almeno 15 turni».
+- Intervento (QI-2): 3 se non sono OK entrambi; allineare numero e tabella. Verifiche: STR.
+
+**QI-R125 — Gli strumenti lanciati da soli scrivono per difetto dentro le evidenze storiche tracciate.** Media · verificata a campione.
+- Evidenza: `BM_OUT` per difetto punta a `docs/reports/…` in `verify.mjs:13`, `verify-modes.mjs:11`, `verify-lifecycle.mjs:17`,
+  `verify-ffa.mjs:18`, `verify-decks.mjs:22` e altri sei; `run.ps1` non lo imposta. `heap-probe.mjs:66` scrive una copia modificata di sé in `tools/`.
+- Conseguenza: la corsa di blocco prescritta dalla tabella sovrascrive evidenze di fasi chiuse e sporca l'albero (e `VerifyAll` rifiuta l'albero sporco).
+- Intervento (QI-2): difetto in `%TEMP%`, come fanno già gli strumenti recenti.
+
+**QI-R126 — `VerifyCareers` è descritta «senza server di gioco» ma avvia il jar vero sulla 8080; solo `VerifyAll` ha un lucchetto di macchina.** Media · verificata (collisioni dedotte).
+- Evidenza: `client-web/run.ps1:55` e il README dicono «no game server»; `tests/career-verify.mjs:916` chiama sempre la metà col server
+  salvo `BM_CAREER_SERVER=0` (che la salta e resta verde); `tests/career-verify-server.mjs:19` fissa 8080. Il lucchetto è solo in
+  `tools/verify-all.mjs:80-98`; otto strumenti fissano 8080 ignorando `BM_SERVER_PORT`.
+- Conseguenza: chi organizza le corse esclusive fra sessioni legge una promessa falsa; una corsa singola può girare durante un `VerifyAll` parallelo e falsarne le misure.
+- Intervento (QI-2): correggere i due testi, onorare `BM_SERVER_PORT`, lucchetto comune, salto dichiarato nel verdetto.
+
+**QI-R127 — Avvio del server, accesso e gioco sono copiati in una ventina di strumenti.** Media · verificata a campione.
+- Evidenza: lo stesso `spawn(java, ['-jar', …, '--app.dev.seed-accounts=true'])` con l'attesa su `sign-in/validate` in 19 file;
+  `stompFrames` in 6 strumenti e in `tests/career-verify-server.mjs:47`; il gestore del dialogo di conferma in 8; `playOut` copiato in
+  `career-ending.mjs:28`. Il commit `af4817d8` (SB-30a) ha dovuto ritoccare 11 strumenti per un pulsante dell'atrio.
+- Intervento (QI-3, dopo QI-2): una libreria `tools/lib` per server e tavolo. Rischio medio: `docs/aree-protette.md` chiede base e nuovo
+  per ogni verificatore toccato, cioè molte corse esclusive. Verifiche: STR per ciascuno.
+
+**QI-R128 — `run.ps1 -Task Test -Careers` ignora `-Careers` in silenzio.** Media · verificata.
+- Evidenza: `client-web/run.ps1:10` imposta `BM_CAREERS` solo per `Build`, `Serve`, `VerifyCareers`, `CareerBench`; `docs/aree-protette.md:113`
+  chiede `Test` con e senza l'interruttore.
+- Conseguenza: la metà «accesa» dei test non gira con il comando ovvio. Intervento (QI-2): aggiungere `Test` o rifiutare l'opzione.
+
+**QI-R129 — Script di una volta, col nome di fasi chiuse, ancora in `tools/`.** Bassa · verificata con `git grep`.
+- Evidenza: `c4-12-captures.mjs` e `sb31-f3-captures.mjs` sono citati solo da `docs/reports/`; `sb30a-hub.mjs`, `sb30b-hub.mjs`,
+  `sb31-f4-captures.mjs`, `draw-probe.mjs`, `guide-captures.mjs`, `space-probe.mjs` solo da piani chiusi o proposte di design.
+  `career-ending.mjs` è citato solo da `docs/ca-plan.md` e non ha un task in `run.ps1`.
+- Conseguenza: ognuno costa i ritocchi di QI-R127. Intervento (QI-3): toglierli (restano nella storia) o spostarli in una cartella d'archivio. → domanda 13.
+
+**QI-R130 — Minori.** Bassa · verificati dal lettore.
+- `docs/verifiche-client.md:38` dà 32 MiB di tetto alle texture, `tools/size.mjs:14` ne usa 48 (D197).
+- `tools/verify-audio-probe.mjs:19` fissa l'origine 4320: su un'altra porta la sonda fallisce.
+- Sonde Playwright e pilota delle carriere stanno in `client-web/tests/` accanto ai test unitari, gli strumenti gemelli in `tools/`.
+
+### `client-debug`, `scripts/`, CI, `deploy/` (parziale)
+
+Letti per intero dal lettore dell'area: di `scripts/` tutto salvo i corpi di nove `cli-*-test.cjs` (a campione, con l'indice delle funzioni);
+`.github/workflows/verify.yml`; di `deploy/` tutto salvo `prove/prova.py` (solo la testa) e `README.md` (solo ricerche); di `client-debug`
+manifesto, `server.js`, `Procfile`, servizi e `app.component`; **a campione** `debug-client.component.ts`, accesso, tre spec; **non letti** HTML
+e CSS dei componenti, registrazione, editor dei mazzi, collezione. Nessun segreto: solo le password di sviluppo documentate e i segnaposto di `.env.example`.
+
+**QI-R140 — Il controllo dei manifesti delle partite può passare su evidenze vecchie.** Alta · verificata.
+- Evidenza: `scripts/verify-match-manifests.py:87-89` confronta le impronte di regole e catalogo, ma di `codeSha256` controlla solo la lunghezza;
+  le evidenze in `.build-logs` sono sovrascritte solo quando uno scenario riesce (`T/../ArchiveLifecycleCliTest.java:102`, dopo le asserzioni).
+- Conseguenza: dopo un `TestServerContext` fallito o parziale, o dopo un cambio di codice senza quella corsa, il controllo (parte di `CTX`)
+  resta verde sulle evidenze di una build precedente.
+- Intervento (QI-2): confrontare `codeSha256` col jar corrente, oppure svuotare le evidenze all'inizio di `TestServerContext`. Rischio basso.
+  Verifiche: SEM, CTX.
+
+**QI-R141 — `client-debug` regge la CLI e le prove di contesto: non si può togliere né aggiornare senza prima staccarle.** Media (alta il giorno in cui lo si tocca) · verificata. → domanda 10.
+- Evidenza: `scripts/bm-cli.cjs:4` carica `sockjs-client` e `stompjs` da `client-debug/node_modules`, installati solo da `build.ps1 -Task Install`
+  (`scripts/build.ps1:36-41`); una decina di test Java di contesto fissano `.tools/node-v12.22.12-win-x64/node.exe`; i test unitari della CLI
+  stanno in `client-debug/tests/cli-*.spec.ts`; `client-web/tools/verify-public.mjs:61` legge le fonti della home di `client-debug`;
+  `tools/set-catalog/set_catalog.py:60` vi scrive una copia del set e `scripts/check-rules.py:29,37-42` la pretende.
+  La [checklist di parità](../../client-c0-parity.md) ha 44 righe spuntate e nessuna aperta.
+- Conseguenza: completa QI-R82. La domanda «serve ancora il client di debug?» ha un costo preciso: prima va data alla CLI una casa propria.
+- Intervento (QI-3): `package.json` e lockfile propri per la CLI, spostare le sue spec; solo dopo decidere di `client-debug`. Rischio medio. Verifiche: SEM, CTX.
+
+**QI-R142 — Script documentati come verifiche che non possono più passare, e script citati solo dai rapporti storici.** Media · percorsi verificati, fallimento dedotto.
+- Evidenza: `scripts/i22-candidate.py:59-61` cerca `bm-server/target/…` e `bm-web-client/dist/…`, cartelle che non esistono, ma
+  `README.md:56,70`, `docs/setup.md:151` e `docs/publishing.md:41` lo danno come verifica. `scripts/smoke-server.py:75` asserisce versioni di schema
+  `[1,2,3]` (oggi V001–V008). Senza citazioni fuori da `docs/history` e `docs/reports`: `check-local-proxy.py`, `smoke-server.py`,
+  `smoke-dev-accounts.py`, `smoke.cjs`; `cli-baseline.cjs` serve solo a `measure-cli.ps1`.
+- Intervento (QI-3): toglierli o dichiararli storici, correggere i tre documenti. Rischio nullo. Verifiche: SEM.
+
+**QI-R143 — Costanti della catena degli strumenti ripetute in decine di punti.** Media · verificata a campione.
+- Evidenza: il percorso di Node 12 nei test Java e in `scripts/measure-cli.ps1:6,10` invece che da `scripts/toolchain.json`; il nome
+  `bm-server-0.0.1-SNAPSHOT.jar` in `scripts/dev.ps1:25`, `deploy/server.Dockerfile:21,28`, `deploy/account.sh:16` e 23 volte in `client-web`;
+  Node 24.13.0 in `client-web/package.json`, `client-web/run.ps1:5`, `deploy/web.Dockerfile`. La CI prova con Zulu 11.0.29, l'immagine usa
+  Temurin 11.0.33 (`deploy/server.Dockerfile:5`): scelta di DE, solo registrata.
+- Intervento (QI-3, insieme a QI-R127): un aiuto che legge `toolchain.json`; `finalName` in Maven.
+
+**QI-R144 — Gli script di prova della CLI copiano gli stessi aiuti e lo stesso controllo della catena di impronte.** Media · verificata dal lettore.
+- Evidenza: la catena è ricalcolata in 8 script (`cli-quick-duel-test.cjs:60`, `cli-restart-test.cjs:12`, `cli-draft-complete-test.cjs:78`…) e in
+  `verify-match-manifests.py:68`; le righe 9–17 di `cli-quick-duel-test.cjs` e `cli-quick-ffa-test.cjs` sono identiche.
+- Intervento (QI-3): `scripts/cli-test-lib.cjs`. Verifiche: SEM, CTX.
+
+**QI-R145 — L'elenco dei file che entrano nelle immagini di deploy vive in cinque posti.** Media · verificata dal lettore; tocca DE.
+- Evidenza: `deploy/rilascia.sh:98-102`, i due `.dockerignore`, le righe `COPY` dei Dockerfile, `deploy/prove/prova.py:23-26`, le risorse del pom.
+  Oggi concordano (controllati gli import di `client-web` fuori dalla sua cartella).
+- Conseguenza: un nuovo import fuori da `client-web` (come quello di QI-R92) fallirebbe solo al rilascio, sulla macchina.
+- Intervento (a DE, o QI-3 dopo DE): un controllo in `prova.py` che gli elenchi coincidano.
+
+**QI-R146 — La CLI nasconde gli errori.** Bassa · verificata dal lettore.
+- Evidenza: `scripts/bm-cli.cjs:225` sostituisce ogni errore con un messaggio generico; `:57` non si iscrive a `/user/queue/game/error`, così un
+  ingresso in coda rifiutato esce come «Event timeout»; `:156` dice «FACILE or NORMALE» (i livelli sono quattro).
+- Conseguenza: un test di contesto rosso non dice perché. Intervento (QI-2): stampare `error.message`, iscriversi alla destinazione.
+
+**QI-R147 — Debolezze dei controlli a script e minori.** Bassa · verificate dal lettore (`check-links.py:19` da me).
+- `scripts/check-links.py:19` non guarda `README.md` di radice, `deploy/README.md`, `client-debug/README.md`.
+- `scripts/check-rules.py`: ogni controllo è un `assert` (con `python -O` tacciono tutti); a `:197` il confronto dei mazzi è saltato in silenzio se
+  l'espressione sulla tabella non trova nulla.
+- `scripts/review-block.py:25-29` classifica `deploy/`, `client-c0/`, `tools/carriere` come «altro»: lì non segnala soglie né righe di test.
+- La CI esegue due volte i test unitari (`Test` e `TestServerContext`) e due volte `check-rules.py` (completa QI-R80).
+- `scripts/build.ps1:70-72` lancia da `finally` e copre l'errore originale; `scripts/bootstrap.py:20-27` tiene per sempre un archivio scaricato corrotto.
+- `client-debug`: `net` mai usato; `express` e `http-proxy-middleware` solo per `server.js` (Heroku) e `smoke.cjs`; `npm run lint` è rotto
+  (`angular.json` punta a `e2e/tsconfig.json`, che non esiste); `client-debug/README.md:28` dice «C1 non è iniziata»; `docs/setup.md:5` dice che
+  il client corrente è `client-debug/`.
+
+**Deploy:** nei percorsi di backup, rilascio, ritorno e ripristino il lettore non ha trovato casi che distruggano dati vivi a metà guasto (i dati sono
+accantonati, non cancellati; i backup sono verificati; il rilascio ha il ritorno). Nomi delle variabili, sonda `/api/ws/v1/info`, porta 8080 e
+profilo `online` coincidono fra script, `application-online.yml`, `Caddyfile` e `vite.config.ts`. Un solo minore: `deploy/ripristina.sh:67` dà un
+messaggio fuorviante se manca lo schema registrato del rilascio. Il resto dell'area è di DE e non è stato giudicato.
+
+### `tools/` (stampa, catalogo del set, economia parziale) e documenti contro il codice
+
+Letti per intero dal lettore dell'area `tools/set-catalog/` e `tools/print-cards/` (di `symbols_pdf.py` e `test_generator.py` solo struttura e
+testa); `tools/economia/` **parziale**, da HEAD: intestazioni, ingressi e uscite, nessuna revisione. Documenti letti per intero e confrontati
+col codice su una trentina di affermazioni: `docs/architecture.md`, `setup.md`, `data-model.md`, `technical-debt.md`, `CONTRIBUTING.md`,
+`README.md`, `server/README.md`; `docs/cli.md` (8 affermazioni, tutte vere); **a campione** `rules-conformance.md`, `implementation-status.md`,
+`feature-inventory.md`, `overview.md`.
+
+**QI-R160 — Il test della stampa passa saltando la sua suite principale se manca `pypdf`.** Alta · verificata.
+- Evidenza: `tools/print-cards/test_generator.py:17-20,39` mette `BozzaModeTest` sotto `skipIf(PdfReader is None)`;
+  `tools/print-cards/requirements.txt` elenca solo `reportlab`. `docs/aree-protette.md:91` chiede soltanto che il comando sia verde.
+- Conseguenza: su una macchina senza `pypdf` la verifica dell'area esce 0 avendo provato solo i simboli: bozza, mazzi, traboccamento e
+  segnaposto non girano.
+- Intervento (QI-2): `pypdf` nei requisiti e fallimento, non salto, se manca. Rischio nullo. Verifiche: quelle della riga di stampa.
+
+**QI-R161 — `set_catalog.py --out CARTELLA` cancella ogni file della cartella che non ha generato.** Media · codice verificato, danno dedotto.
+- Evidenza: `tools/set-catalog/set_catalog.py:895-897` elimina tutto ciò che sta sotto `--out` e non è fra i file generati;
+  `CONTRIBUTING.md:33` documenta l'opzione senza avviso.
+- Conseguenza: un `--out docs` o `--out .` per errore cancella in silenzio file tracciati e non tracciati.
+- Intervento (QI-3): rifiutare una cartella non vuota senza il `manifest.json` del generatore. Rischio basso. Verifiche: SEM (`check-rules.py`
+  rigenera e confronta).
+
+**QI-R162 — Le intestazioni «correnti» dei documenti tecnici contraddicono il codice (completa QI-R35 e QI-R72).** Media · verificata a campione.
+- Evidenza: `docs/README.md:83-89` dice che hanno in testa una sintesi corrente. Invece: «il client corrente è `client-debug/`» alla riga 1 di
+  `architecture.md`, `api.md`, `feature-inventory.md`, `implementation-status.md`, `technical-debt.md` e in `setup.md:5`; regolamento «ora 1.6»
+  in `architecture.md:40`, `data-model.md:29`, `implementation-status.md:75`, `overview.md:18` (è 2.5); schema «V001–V003» in `data-model.md:6`
+  (sono V001–V008); 37 carte e 2 personaggi in `data-model.md:68-72`; `architecture.md:135` e `technical-debt.md:32` dicono
+  `anyMessage().permitAll()` mentre `S/conf/ws/WebSocketAuthorizationSecurityConfig.java:16` ha `denyAll()`; fabbriche che «ritornano null»
+  (`architecture.md:137`) mentre lanciano; `rules-conformance.md:1` si ferma al regolamento 1.13.
+- Conseguenza: chi parte da quei documenti prende decisioni su uno stato di ottobre. `README.md:38` e `setup.md:49` mandano all'avvio rapido
+  sul client di debug (porta 4200), mentre `setup.md:38` dice che si gioca su `client-web`.
+- Intervento (QI-3, soli documenti): ridurre ogni testa a un riquadro datato «storico» che rimanda all'indice, oppure aggiornarla. → domanda 15.
+
+**QI-R163 — La verifica documentata dell'economia esegue il modello superato.** Media · **dedotta** (letto solo HEAD; l'area è di EC).
+- Evidenza: `CONTRIBUTING.md:72-79` e `docs/aree-protette.md:134` prescrivono `tools/economia/run.py`, che usa `parametri.json` e scrive in
+  `docs/reports/ec/ec-0c` (`run.py:15-16`); il modello scelto è l'1.0 (`docs/economia/modello.md:33`), eseguito da `run_modello_10.py`.
+- Conseguenza: seguire la riga dell'area riscrive un rapporto storico e non prova il modello 1.0. → domanda 16 (a EC).
+
+**QI-R164 — Dati di rilascio del set cablati nel generatore; copie del catalogo tenute a mano senza controllo.** Media · verificata dal lettore.
+- Evidenza: `tools/set-catalog/set_catalog.py:46-49` (versione, data, regole) e `:562-595` (la storia delle revisioni, come codice); l'aiuto a
+  `:835` dice ancora «base=1.0». Copie a mano: `server/src/test/resources/rules-card-types.tsv` e `rules-card-roles.tsv` (id del Set Base 0.1:
+  `T/CardRulesContractTest.java:22,55` ne asserisce i conteggi, quindi il contratto R07 copre solo carte vecchie);
+  `tools/print-cards/bozza.py:455-491` `KEYWORD_RULES`; `tools/economia/dati.py:13-18`; `S/economy/EconomyService.java:42` `BASE_STARTERS`.
+- Conseguenza: ogni revisione del set chiede quattro ritocchi nel codice del generatore; le copie a mano derivano in silenzio.
+- Intervento (QI-3): un file di dati per versione e revisioni (le uscite devono restare identiche byte per byte); generare o controllare
+  le copie. Il test del contratto → QI-2. Verifiche: SEM.
+
+**QI-R165 — La stampa di un'altra bozza prende testi completi e slot di quella del repository.** Media · verificata dal lettore.
+- Evidenza: `tools/print-cards/bozza.py:503-506,657` legge sempre `docs/design/set-base/testi/testi-completi.json` e `:186` sempre `slot.json`,
+  qualunque file indichi `--bozza`; il README (`:53`) pubblicizza `--bozza altra-bozza.json`.
+- Conseguenza: il libretto dei testi completi, che in stampa prevale sul testo breve, descrive un'altra bozza senza che nulla lo segnali.
+
+**QI-R166 — Testo delle parole chiave in inglese ancora generato e servito; tabelle di `cards.sqlite` che nessuno legge.** Bassa · verificata dal lettore.
+- Evidenza: `set_catalog.py:91-97` scrive `CRD002_KEYWORDS` («Quick Move (you act first…)»); `S/service/factories/CardFactoryServiceImpl.java:58-68`
+  lo antepone all'HTML di ogni carta; `client-web/src/ui.tsx:11` lo scarta tenendo `p:last-child`; `client-debug` lo mostra. `DCK001_STARTERS` e
+  `DCK002_STARTERS_CH` sono letti solo da `check-rules.py` e da un test; `T_GUI_IMAGE` e `T_GUI_SPRITE` sono sempre NULL.
+- Conseguenza: `client-web` dipende in silenzio dall'ordine dei paragrafi. Intervento (QI-3): toglierli in una revisione del catalogo; cambia
+  il testo sul filo, quindi test e i due client insieme.
+
+**QI-R167 — Minori della stampa.** Bassa · verificati dal lettore.
+- `tools/print-cards/verify.py:30-90` è fatto di soli `assert`, come `check-rules.py` (QI-R147).
+- `tools/print-cards/VERIFICATION.md` è la verifica del 25 ottobre di un generatore che non esiste più; il README dice «regolamento 2.0, Set
+  Base 1.0» e «nella radice `E:\bm`».
+- I PDF committati in `output/pdf` non sono confrontati col set da nessun controllo (oggi coincidono: Set Base 1.0.6, regolamento 2.5).
+
+**Da dove vengono le copie del catalogo.** Fonte a mano: `server/src/test/resources/set-base/bozza.json`, con `testi/slot.json`,
+`tools/set-catalog/nomi-classi.json` e le classi Java. Generati da `set_catalog.py --vivo`, e ricontrollati da `check-rules.py` che rigenera e
+confronta: `server/src/main/resources/sets/base.json`, `docs/sets/base.md`, la copia in `client-debug/src/assets`, `docs/rules-catalog.json`,
+`cards.sqlite`, `SetBaseIds.java`, `docs/sets/manifest.json`. `client-web` importa `docs/rules-catalog.json` alla build. Copia a mano ma
+controllata: `client-debug/src/assets/docs/rules.md`. A mano e **non** controllate: quelle di QI-R164 e i PDF.
+
+### Rilievi trasversali
 
 **QI-R80 — La CI copre solo server e client di debug.** Media · verificata.
 - Evidenza: `.github/workflows/verify.yml` esegue solo `scripts/build.ps1` (`All`, `Test`, `TestServerContext`), `check-rules.py` e
@@ -474,7 +809,97 @@ una discrepanza nota; `MaestroThinkingTest`/`MaestroLoadTest` senza esiti «rifi
 
 **QI-R82 — `client-debug` è fermo a Node 12 e Angular 11 con residui Heroku.** Bassa · verificata sul manifesto (codice non letto).
 - Evidenza: `client-debug/package.json` (`engines` Node 12.22.12, `protractor`, `tslint`, `codelyzer`, `net`, `express`,
-  `start:heroku`), `client-debug/Procfile`, `client-debug/server.js`. → domanda 8.
+  `start:heroku`), `client-debug/Procfile`, `client-debug/server.js`. Vedi QI-R141. → domanda 10.
+
+### `prototipi/` e `client-c0/`
+
+- **`prototipi/carriere/` (178 file): si svuota, poi va.** Oggi non è «usa e getta»: tiene la storia della sola carriera pubblicata e i font
+  del client (QI-R100), e il suo `tsc` è uno dei due controllori del motore condiviso (QI-R101). Spostati quei tre pezzi resta una copia ferma
+  del client delle carriere, con la riga di verifica in `docs/aree-protette.md:126` da togliere insieme. → domanda 12.
+- **`client-c0/` (50 file): resta finché `client-web` ne dipende, poi va.** **QI-R170** (Media · verificata): `client-web/run.ps1:5-7` usa il
+  Node isolato che scarica solo `client-c0/run.ps1 -Task Bootstrap` (con il suo `client-c0/toolchain.json`), e quattro strumenti di `client-web`
+  caricano `sharp` da `client-c0/revision/node_modules` (`tools/atlas.mjs:10`, `tools/career-assets.mjs:21`, `tools/career-bench.mjs:54`,
+  `tests/career-verify.mjs:203`): `sharp` non è fra le dipendenze di `client-web`. Chi clona e non installa la scena C0 non può rifare atlanti né
+  verificare le carriere, e nessun documento lo dice. Intervento (QI-3): `Bootstrap` di Node 24 in `scripts/` accanto a `toolchain.json`, `sharp`
+  fra le dipendenze di sviluppo di `client-web`; la scena congelata e il laboratorio Angular restano poi come evidenza del gate C0 o vanno
+  nella storia. Verifiche: CW. → domanda 12.
+
+## Elenco per QI-2
+
+Debolezze dei test e delle verifiche, **senza revisione dei test**: sono indizi raccolti in passata, da confermare aprendo ciascun blocco.
+
+- **Verifiche che possono passare senza provare nulla** (le più urgenti): QI-R120, QI-R121, QI-R122, QI-R124, QI-R128, QI-R140, QI-R160;
+  `scripts/check-rules.py` e `tools/print-cards/verify.py` fatti di soli `assert` e il salto silenzioso a `check-rules.py:197` (QI-R147);
+  `client-web/tests/assets.test.ts:53` passa in silenzio senza `dist` e legge un `dist` vecchio; `tools/verify-resolution.mjs:887,896` registra
+  senza asserire i casi non esercitati; `tests/career-board-tap-probe.mjs:43` passa con zero misure; `tools/career-ending.mjs:160-161` calcola
+  errori che non toccano l'uscita; `tools/verify-all.mjs:269` esce 0 anche senza risultati (dedotto); `verify.mjs` e `verify-modes.mjs` non
+  scrivono evidenza quando falliscono.
+- **Sicurezza del filo:** `WebSocketIdentityTest` e `DestinationPolicyTest` solo con SEND e SUBSCRIBE ben formati (`DestinationPolicyTest:57`
+  asserisce `ffa/start` per chiunque): servono il frame grezzo di QI-R20, il caso di QI-R21, la regola dell'id di QI-R102.
+- **Bot e fedeltà:** `T/sim/BotViewTest.java:141` (legalità solo su LEGACY e 0.1); test di fedeltà etichettati «1.6» su file 1.7 e dipendenti
+  da `DECKS` di un test di misura (QI-R05); `T/sim/LiveLevelInputsTest.java:56-65` fissa una discrepanza nota; `MaestroThinkingTest` e
+  `MaestroLoadTest` senza esiti «rifiutata» o «errore»; catalogo pubblico costruito tre volte (QI-R67); l'«identità viva» gira con le regole
+  1.13 (QI-R03).
+- **Motore e catalogo:** `RulesConformanceTest` (22 test) su LEGACY e carte vecchie; `CardRulesContractTest` su id del Set Base 0.1 (QI-R164);
+  nessun test che `Game.restoreFrom` copi ogni campo (QI-R70); test che costruiscono i giocatori per una via che la partita viva non prende (QI-R64).
+- **Carriere:** tracce senza `tappa`, `carta`, `perso`, `uno` e conformità che non passa da `CareerService.applica` (QI-R47); tracce che
+  confrontano una schermata ridotta (QI-R105); `CareerMapTest` non riproducibile (QI-R43); `CareerFactsTest.java:53` legge un percorso relativo
+  alla cartella di lavoro; `CareerConformanceTest.java:63` conta 8 casi a mano; `CareerService.esito` usato dai test al posto del vero percorso
+  (QI-R49); nessuna prova al confine del giorno (QI-R54); componenti React delle carriere senza test unitari; `mappa.test.ts` copre solo `prova`;
+  lo strumento non è controllato nei tipi (QI-R101).
+- **Client:** `net/stomp.ts` senza alcun test; nessun test per la mossa senza risposta (QI-R90) né per frame malformati; test che controllano
+  il testo dei sorgenti con espressioni regolari (`tests/annex.test.ts:96`, `guide.test.ts:141`, `symbols.test.ts:107`); `hub.tsx`,
+  `profile.tsx`, `public.tsx`, `main.tsx` coperti solo dalle Playwright; mosse casuali senza seme in `verify.mjs` e `verify-modes.mjs`;
+  `tests/sb16i-client.test.ts` ha il nome di una fase.
+- **Server, igiene:** `MatchArchiveTest.java:65-75` usa `append` con JSON che `commit` rifiuterebbe; quattro classi di misura senza asserzioni
+  (`BotStylesMeasureTest`, `ListinoMeasureTest`, `PlaygroundMeasureTest`, `SimulationMeasureTest`: da controllare se il giro ordinario le
+  esclude); attese con `Thread.sleep` in 12 classi di contesto; la CLI che nasconde il motivo di un rosso (QI-R146).
+- **CI:** QI-R80 (`client-web`, `tools/carriere`, `check-links.py` fuori dalla CI; test unitari e `check-rules.py` eseguiti due volte).
+
+## Piano proposto di QI-2 e QI-3
+
+È una proposta: nulla parte senza la decisione del proprietario ([D24](../../product-roadmap.md#decisioni-del-proprietario)). I blocchi sono
+piccoli, uno per sessione; ciascuno dice perimetro, verifiche (sigle sopra), con chi confligge e che cosa aspetta. **Regola comune:** un blocco
+che tocca uno strumento di verifica lo esegue su base e su nuovo (STR), e le corse Playwright o di banco sono esclusive sulla macchina:
+vanno messe in fila con quelle di CA, EC e DE dalla regia.
+
+### QI-2 — test e verifiche
+
+| Ordine | Blocco | Rilievi | Perimetro | Verifiche | Conflitti e attese |
+|---|---|---|---|---|---|
+| 1 | **QI-2a** Verifiche del client che passano sul nulla | QI-R120, R121, R122, R124, R128; uscite senza evidenza | `client-web/tools/verify*.mjs`, `heap-probe.mjs`, `run.ps1`, `docs/verifiche-client.md`, la riga in `docs/aree-protette.md` | STR per ogni strumento toccato (esclusive) | CA usa `VerifyCareers` e `career-ending.mjs`: non toccarli qui. Può far emergere rossi veri: si registrano, non si correggono |
+| 2 | **QI-2b** Controlli a script | QI-R140, R146, R147, R160 | `scripts/verify-match-manifests.py`, `check-rules.py`, `check-links.py`, `review-block.py`, `bm-cli.cjs`, `tools/print-cards/` (test e requisiti) | SEM, CTX; verifiche della stampa | `review-block.py` e `check-links.py` sono usati da tutte le regie: cambiare in un commit solo, annunciato |
+| 3 | **QI-2c** Sicurezza del filo: i test che decidono | QI-R20, R21, R102 | soli test in `T/conf/ws`, `T/api/ws` | SEM, CTX | Nessuno. Se un test nasce rosso si ferma e passa a QI-3a (domanda 17) |
+| 4 | **QI-2d** Verifiche del client: uscite e porte | QI-R125, R126, R130 | `client-web/tools/*.mjs` (difetto di `BM_OUT`, `BM_SERVER_PORT`, lucchetto comune), `tests/career-verify*.mjs`, README | STR (esclusive) | Tocca `VerifyCareers`: dopo la chiusura di CA-0, o concordato con la regia CA |
+| 5 | **QI-2e** Carriere: tracce e tipi | QI-R47, R101, R105, R49; `CareerFactsTest`, `CareerConformanceTest` | `tools/carriere/tests`, `tracce`, `tsconfig.json` nuovo, `T/career` | CAR, SEM | CA (formato e pacchetti) ed EC-1b (`CareerFacts`): aspetta che siano fermi; `CareerMapTest` aspetta la domanda 11 |
+| 6 | **QI-2f** Client: test unitari mancanti | QI-R90 (solo il test del modello), `net/stomp.ts`, frame malformati, `assets.test.ts` | `client-web/tests/*.test.ts` | CW (`Test`) | Nessuno |
+| 7 | **QI-2g** Bot e fedeltà | QI-R05, R67; `BotViewTest`, test del Maestro | `T/sim` | SEM, FED | Set Base: non toccare attesi di misura. QI-R03 (identità viva sulle regole vive) chiede una misura esclusiva lunga e la domanda 3 |
+| 8 | **QI-2h** Motore, catalogo, igiene | QI-R64, R70 (test), R164 (contratto R07), `RulesConformanceTest`, classi di misura, `Thread.sleep` | `T/` fuori da `sim` e `career` | SEM, CTX | I test su LEGACY aspettano la domanda 5 |
+| 9 | **QI-2i** CI | QI-R80, R147 (doppie esecuzioni) | `.github/workflows/verify.yml`, `scripts/build.ps1` | la CI stessa | La prima corsa su GitHub non è mai stata verificata (`docs/publishing.md`): forse è lavoro di ST-1 (domanda 18) |
+
+### QI-3 — correzioni
+
+| Ordine | Blocco | Rilievi | Perimetro | Verifiche | Conflitti e attese |
+|---|---|---|---|---|---|
+| 1 | **QI-3a** Sicurezza del filo | QI-R20, R21, R22 | `S/conf/ws`, `S/api/ws`, `QueueServiceImpl` | SEM, CTX, CW (`VerifyFfa`, `VerifyModes`) | **Prima** che DE esponga il servizio. Dopo QI-2c |
+| 2 | **QI-3b** La partita non si blocca | QI-R02, R27, R23, R69, R70 | `S/model/game`, `S/service/session`, `S/service/account` | SEM, CTX, IDV, P0 | IDV è una misura esclusiva lunga: mettere in fila con Set Base ed EC. QI-R23 tocca i file che DE mette nel backup |
+| 3 | **QI-3c** Il client non resta fermo | QI-R90, R91, R92 | `client-web/src/session.ts`, `model.ts`, `net/stomp.ts`, `vite.config.ts`; per QI-R91 anche `S/conf/ws` | SEM, CTX, CW (`Verify`, `VerifyLifecycle`, `VerifyModes`) | QI-R91 va concordato con DE (il proxy deve lasciar passare il battito) |
+| 4 | **QI-3d** Carriere: partita che non parte o non si chiude | QI-R44, R45, R46, R48, R54 | `S/career` | CAR, CTX, SEM | **Aspetta EC-1b** (stessi file e stessa transazione) e la chiusura di CA-0 |
+| 5 | **QI-3e** Documenti | QI-R35, R72, R81, R93, R130, R142 (testi), R162, R167; il resto di R147 | soli documenti e README | SEM | `docs/README.md` e `docs/aree-protette.md` li toccano tutte le regie: un commit breve, in un momento concordato. Dipende dalla domanda 15 |
+| 6 | **QI-3f** Strumenti: una casa per ciò che è copiato | QI-R127, R143, R144, R129, R142 (script), R141 (CLI), R170 | `client-web/tools/lib` nuovo, `scripts/`, `client-c0`, poi `client-debug` | STR per ogni verificatore toccato, SEM, CTX | Molte corse esclusive: da spezzare in tre (client, script e CLI, `client-c0`). Dopo QI-2a e QI-2d. Domande 10, 12, 13 |
+| 7 | **QI-3g** Carriere: formato e dati | QI-R42, R43, R51, R52, R53, R100, R102, R103 | `tools/carriere`, `S/career`, `client-web/src/career`, `docs/carriere/formato.md` | CAR, CW, SEM | Con CA: QI-R100 cambia la versione di `prova` e il jar. Domande 11 e 12 |
+| 8 | **QI-3h** Vocabolario «vivo» e rami 1.13 | QI-R60, R61, R62, R65, R07, R09, R12 | `S/model`, `S/sim`, `S/bozza`, bot, commenti, `docs/aree-protette.md` | SEM, CTX, IDV, P0, FED | **Aspetta le domande 4 e 5** e una finestra senza misure del Set Base. Il blocco più largo: da spezzare (prima i nomi e i commenti, poi i rami) |
+| 9 | **QI-3i** Bot: regole riscritte | QI-R01, R04, R06, R11 | `S/model/game/bot` | SEM, IDV, P0, FED, più una misura di forza | QI-R01 cambia come gioca il Maestro: serve una misura esclusiva e l'accordo di chi tiene il bilanciamento |
+| 10 | **QI-3l** Server: strati e residui | QI-R08, R10, R24, R25, R26, R28, R29, R30, R31, R32, R33, R34, R63, R64, R71 | `S/` fuori da motore e carriere | SEM, CTX | Domande 7, 8, 9. Da spezzare per servizio |
+| 11 | **QI-3m** Catalogo e strumenti del set | QI-R66, R68, R161, R164, R165, R166 | `tools/set-catalog`, `tools/print-cards`, `S/service/catalog`, `S/model/cards` | SEM, FED; le uscite del generatore identiche byte per byte | Set Base: nessuna revisione del set aperta nello stesso momento |
+| 12 | **QI-3n** Client: duplicazioni e residui | QI-R94, R95, R96, R97, R98 | `client-web/src` | CW (`VerifyLayout` e le altre toccate) | QI-R96 dopo CA. Domanda 14 |
+
+**Non sono lavoro di QI, restano al loro filone:** QI-R50 e QI-R104 (premio di «prova»: CA-1); QI-R55 e QI-R163 (economia: EC); QI-R145 e la scelta
+del JDK dell'immagine (DE); QI-R40 e QI-R41 (regolamento e Set Base: proprietario).
+
+**Che cosa deve aspettare:** tutto ciò che tocca `S/economy`, `S/career/CareerFacts` e la transazione delle carriere aspetta EC-1b; i blocchi sulle
+carriere aspettano CA-0; nulla di `deploy/` si tocca finché DE è aperto; QI-3h e QI-3i aspettano decisioni e macchina libera. **Che cosa non
+aspetta:** QI-2a, QI-2b, QI-2c, QI-2f e QI-3e non toccano percorsi di altri filoni; QI-3a conviene prima dell'esposizione.
 
 ## Domande
 
@@ -484,12 +909,36 @@ una discrepanza nota; `MaestroThinkingTest`/`MaestroLoadTest` senza esiti «rifi
    precisare la frase del regolamento. Quale lettura vale?
 2. **QI-R41 (Set Base, carta dei riflessi).** La verifica (un test o uno scenario che gira) spetta a un blocco a parte dell'area Set Base, non
    a QI-1. Si apre quel blocco?
+3. **QI-R03.** La verifica chiamata «identità viva» gira con le regole 1.13. Si rinomina soltanto, o si fonda una nuova base sulle regole vive
+   (una misura esclusiva lunga)?
+4. **QI-R07.** Il profilo `bozza` serve ancora? Se sì va riallineato, se no si toglie con il suo codice.
+5. **QI-R61.** Le regole 1.13 (`LEGACY`) devono sopravvivere nel codice? Da qui dipendono i rami doppi di motore e bot, il vecchio set di carte
+   dei test e una decina di classi di test.
+6. **QI-R12.** I test e le risorse storiche del banco si tolgono o si conservano come archivio?
+7. **QI-R26.** Il lucchetto unico dei comandi: si misura prima di decidere se passare a un lucchetto per utente, o resta com'è?
+8. **QI-R30.** La registrazione per email, spenta ovunque: si toglie dal codice o si tiene per riaccenderla (e allora va corretta prima)?
+9. **QI-R33.** L'aggiornamento di Spring Boot 2.7 è fuori da QI: va messo in roadmap?
+10. **QI-R82, QI-R141.** Il client di debug serve ancora? La parità è completa (44 righe su 44). Toglierlo chiede prima una casa propria per la
+    CLI (QI-3f); tenerlo vuol dire restare su Node 12 e Angular 11.
+11. **QI-R43.** `Mappa` in Java non ha consumatori: si toglie, o si tiene committando il generatore delle impronte del suo test?
+12. **QI-R100, QI-R170.** `prototipi/carriere` e `client-c0`: va bene svuotarli di ciò che il prodotto usa (storia di `prova`, font, `sharp`,
+    avvio di Node 24) e poi toglierli dall'albero, lasciandoli nella storia di git?
+13. **QI-R129, QI-R142.** Gli script di una volta (catture di fasi chiuse, `i22-candidate.py`, gli `smoke*`): si tolgono, o si vuole una cartella d'archivio?
+14. **QI-R97.** I ganci di prova e i comandi «Log JSON» e «Simula disconnessione» devono restare nel pacchetto che va ai giocatori?
+15. **QI-R162.** I documenti tecnici di ottobre (`architecture.md`, `data-model.md`, `technical-debt.md`, `implementation-status.md`,
+    `feature-inventory.md`, `overview.md`, `rules-conformance.md`): si dichiarano storici con un riquadro, o si riscrivono sullo stato di oggi?
+16. **QI-R163 (a EC).** Qual è oggi la verifica dell'economia: `run.py` sul modello 0.1 o `run_modello_10.py`?
+17. **Metodo.** Un test che dimostra un difetto nasce rosso. Per i rilievi alti dedotti (QI-R20, QI-R90) si preferisce un blocco unico con test
+    e correzione, o il test in QI-2 e la correzione in QI-3 con il test tenuto fuori dal giro nel frattempo?
+18. **QI-R80.** Portare `client-web` e le carriere nella CI è lavoro di QI-2 o di ST-1?
 
-Le altre domande (profilo `bozza`, regole 1.13, nome dell'«identità viva», test storici del banco, registrazione per email, Spring Boot 2.7,
-client di debug, `Mappa` Java) saranno scritte e numerate col piano di QI-2 e QI-3: i rimandi «→ domanda n» nei rilievi sono provvisori.
+## Non verificato
 
-## Cosa resta (sessione interrotta dal limite d'uso delle 5 ore)
-
-Non letti: `client-web` (C0–C5 e carriere), gli strumenti di verifica di `client-web`, il codice di `client-debug`, `scripts/`, `tools/`
-(carriere fuori dal motore, economia, stampa, catalogo del set), `deploy/`, il resto dei documenti contro il codice, `prototipi/`, `client-c0/`.
-Non scritti: tabella di copertura completa, piano di QI-2 e QI-3, domande definitive. Non riletti da me: QI-R42…R55 e QI-R60…R72.
+- **Nulla è stato eseguito.** Ogni rilievo «dedotto» è una lettura del codice: l'effetto va provato dal blocco che lo tratta. In particolare
+  QI-R20, QI-R90, QI-R91, QI-R92, QI-R41.
+- **Citazioni.** Rilette da me su HEAD: i rilievi alti, QI-R40, QI-R41, QI-R80…R82, QI-R170 e un campione degli altri (per QI-R42…R72 una
+  ventina di punti: reggono). Le restanti vengono dai lettori e vanno rilette aprendo ciascun blocco.
+- **Non letto:** i corpi della maggior parte dei test (server e client), `tools/carriere/src/gioco/mappa.ts`, HTML e CSS di `client-debug`,
+  `deploy/prove/prova.py` oltre la testa, `tools/economia` oltre la struttura, le fixture JSON. L'economia e il deploy sono censiti solo in
+  parte per scelta del prompt.
+- **Conteggi** («19 file», «una decina», «23 volte») sono ricerche testuali, non misure esatte.
