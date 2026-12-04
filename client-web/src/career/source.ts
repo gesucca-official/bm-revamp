@@ -1,6 +1,6 @@
 import type {Cast} from '../../../tools/carriere/src/formato.ts';
 import {vista, type Evento, type Stato, type Vista} from '../../../tools/carriere/src/gioco/motore.ts';
-import {isRecord, sceneCast, type BuiltPackage, type CareerPackage} from './packages.ts';
+import {isRecord, sceneCast, type BuiltPackage, type CareerPackage} from './package-reader.ts';
 
 /**
  * CA-0f F4 (DC31, DC32): the career source is the server (docs/api.md, «Carriere»). The client sends actions with the revision it last

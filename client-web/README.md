@@ -77,8 +77,10 @@ Le partite e gli account restano in `server/data/bm.sqlite` fra un avvio e l'alt
 
 `./client-web/run.ps1 -Task Serve -Careers` compila e serve la variante con la scheda **Carriera** nell'hub. Da CA-0f F4 la fonte è
 il server: la «prova» (`#/carriera/prova`, visibile col profilo `local` o `test`) chiede l'accesso, i progressi sono salvati sul server e
-«Gioca» apre una partita vera, il cui esito lo legge il server. «Nuovo giro» a fine giro e «Ricomincia la carriera» sulla bacheca
-ripartono dall'inizio e conservano l'account (finali, achievement, rami esplorati).
+«Gioca» apre una partita vera, il cui esito lo legge il server. A fine partita il tavolo mostra un solo «Continua», che riporta alla
+scena, accanto a «Ultimo turno» e, da eliminati, «Resta a guardare»; fuori dalle carriere restano «Nuova partita» e «Torna all'hub»
+(CA-0f F6, DC35). «Nuovo giro» a fine giro e «Ricomincia la carriera» sulla bacheca ripartono dall'inizio e conservano l'account
+(finali, achievement, rami esplorati).
 
 Sulla pagina di una carriera senza sessione (un indirizzo aperto direttamente, o dopo un ricaricamento) compare l'accesso ordinario
 con la riga «Accedi per giocare la carriera.» dentro la scheda; dopo l'accesso la carriera si apre. Dall'hub si entra senza nuovo

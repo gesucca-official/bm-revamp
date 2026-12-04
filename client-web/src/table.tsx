@@ -13,6 +13,7 @@ import {InputMode,aimOrder,roundLabel,shouldFocusConfirm,shouldFocusHand} from '
 import {regular} from './model.ts';
 import {Cost,DamagePills,EffectText,Gains,Mark,MeasuredFrame,PressButton,RarityMark,RichText,resourceNames,shortText,targetNames} from './ui.tsx';
 import {outcome,forfeitLabel,forfeitOwn,secondsLeft,reconnecting,outcomeWait} from './lifecycle.ts';
+import {careerMatch} from './career/match.ts';
 import {resolve,roundNote,roundReport,briefLine,type ResolutionFacts} from './resolution.ts';
 
 type Modal='inspect'|'menu'|'report'|'tools'|'leave'|'logout'|'discardWarning'|'searchChoice';
@@ -142,7 +143,10 @@ export function Table({session,model}:{session:Session;model:Model}){
   {confirmAt&&<div className={`confirmation${place?.onDiscard?' on-discard':''}`} data-testid="confirmation" style={confirmAt}>
    <div><PressButton data-testid="confirm" disabled={!model.ready||!!error||!session.connected} aria-label="Conferma calata" onClick={()=>{warned.current=false;if(model.discardWarning)open('discardWarning');else if(model.searchOptions.length===2)open('searchChoice');else session.submit();}}><Mark kind="check"/><span className="action-label">Conferma</span></PressButton><PressButton aria-label="Annulla calata" disabled={model.phase!=='choose'} onClick={()=>model.cancel()}><Mark kind="cross"/><span className="action-label">Annulla</span></PressButton></div></div>}
   {panel&&<section className="outcome" aria-label="Esito"><h2>{end.title}</h2><p>{end.reason}</p>{end.lines.map(line=><p key={line} className="why">{line}</p>)}{jumpNote&&<p className="why" data-testid="round-note">{jumpNote}</p>}
-   <div>{dead&&<PressButton data-testid="watch" onClick={()=>setWatching(true)}>Resta a guardare</PressButton>}<PressButton data-testid="again" onClick={()=>session.leave('again')}>Nuova partita</PressButton><PressButton onClick={()=>session.leave('hub')}>Torna all’hub</PressButton><PressButton onClick={()=>open('report')}>Ultimo turno</PressButton></div></section>}
+   {/* CA-0f F6 (DC35 (2)): a career match ends with one «Continua», back to the scene; «Resta a guardare» and «Ultimo turno» stay. With the switch off the condition is false at build time and only the common panel is emitted. */}
+   {__BM_CAREERS__&&careerMatch(session)
+    ?<div>{dead&&<PressButton data-testid="watch" onClick={()=>setWatching(true)}>Resta a guardare</PressButton>}<PressButton data-testid="continue" onClick={()=>session.leave('hub')}>Continua</PressButton><PressButton onClick={()=>open('report')}>Ultimo turno</PressButton></div>
+    :<div>{dead&&<PressButton data-testid="watch" onClick={()=>setWatching(true)}>Resta a guardare</PressButton>}<PressButton data-testid="again" onClick={()=>session.leave('again')}>Nuova partita</PressButton><PressButton onClick={()=>session.leave('hub')}>Torna all’hub</PressButton><PressButton onClick={()=>open('report')}>Ultimo turno</PressButton></div>}</section>}
   {!ready&&!error&&<div className="loading">Preparo il tavolo…</div>}
   {error&&<div className="error" role="alert">{error}</div>}
   <div className="portrait"><strong>Il tavolo va in orizzontale.</strong><p>Ruota lo schermo per distinguere le carte e raggiungere i bersagli.</p><p>La selezione è interrotta; il tempo continua.</p></div>
