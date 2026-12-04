@@ -969,5 +969,5 @@ nessuna verifica eseguita, come chiedeva il prompt ([D24](../../product-roadmap.
 [D25](../../product-roadmap.md#decisioni-del-proprietario), 4 dicembre 2026:
 - **QI-R41:** segnato come lavoro da fare del Set Base, nessun blocco ora.
 - **QI-3a (sicurezza del filo, QI-R20, QI-R21, QI-R22):** anticipato, con i test di QI-2c, prima dell'esposizione di DE.
-- **Domanda 1 (QI-R40):** resta aperta.
+- **Domanda 1 (QI-R40):** «(a) Rifiuta anche l'apertura», registrata come [DC39](../../ca-plan.md#decisioni): da attuare nel prossimo blocco sul server delle carriere, regolamento prima.
 - **Domande 3–18:** aspettano l'apertura di QI-2 e QI-3.
