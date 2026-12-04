@@ -305,3 +305,9 @@ in D a caso, non ha giudicato niente), e G7 su un telefono vero.
      README, una riga in più. La riga di `VerifyCareers` nella tabella delle aree (ora vuole il jar) la scrive la regia all'accettazione.
   2. Il doppione del pacchetto (13 KB) si toglie in F6: sì.
 - **Parere della regia:** F4 è accettabile.
+
+## Decisione del proprietario sull'attuazione
+
+Il 4 dicembre 2026: «Accetto, andiamo avanti» ([DC34](../../ca-plan.md#decisioni)). **F4 accettata.** Prima di chiudere, questo esecutore toglie
+`career-browser.mjs` e `career-board-captures.mjs` con la riga del README del client, e adatta `career-touch-probe.mjs` alla fonte del server,
+perché la tabella delle aree la usa per la sonda del tocco. Il doppione del pacchetto si toglie in F6.
