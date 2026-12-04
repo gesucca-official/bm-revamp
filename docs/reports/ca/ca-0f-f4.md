@@ -142,6 +142,12 @@ la scena; `conflitto` riapre senza chiedere; gli ospiti vedono il modulo di acce
 5. **G7 di CA-0g dopo F4?** *Raccomando sì:* la prova del proprietario su un telefono vero si fa una volta sola, sulla fonte del server
    (`Physical` con l'interruttore acceso e il server `local`), invece di provare oggi Vinci e Perdi, che F4 toglie.
 
+## Decisione del proprietario
+
+Il 4 dicembre 2026, dopo la revisione della regia: «Yes, as recommended» ([DC32](../../ca-plan.md#decisioni)). Domande 1–5 come raccomandato,
+con le due precisazioni della regia (sotto, «Revisione della regia»): codice delle carriere in `session.ts` dietro `__BM_CAREERS__`;
+lo strumento del finale è una prova in più, non una condizione.
+
 ## Stato del lavoro
 
 - 4 dicembre 2026: DC31 registrata (`825df1aa`); letture fatte; proposta scritta. Verifiche «Sempre» per soli documenti:
