@@ -1,6 +1,6 @@
 # Botte Micidiali — Formato delle carriere
 
-Versione **0.3 — 4 dicembre 2026**. Documento normativo del formato in cui si scrive una carriera single-player: la storia in markdown
+Versione **1.0 — 4 dicembre 2026**. Documento normativo del formato in cui si scrive una carriera single-player: la storia in markdown
 di regia, il cast che condivide con le altre carriere e ciò che il controllo garantisce su entrambi.
 
 Il documento è subordinato al [regolamento](../game-rules.md) e ai documenti di set (R00). Il regolamento governa partite, mosse e
@@ -293,6 +293,16 @@ raggiunto solo perdendo che non è segreto (salvo una scena finale); una tasca c
   risolti; il markdown non la dichiara.
 
 ## Revisioni
+
+- **1.0 — 4 dicembre 2026, CA-0f F6:** nessun costrutto, significato, garanzia del controllo o parte del cast cambia: il formato è
+  quello della 0.3. Passa alla 1.0 come prevede F13, perché il gioco legge le carriere: il server dalla fase F1 di CA-0f, la scena e
+  la bacheca del client da CA-0g, con la fonte del server da F4. Nei pacchetti rigenerati cambiano solo i due campi `formato`, del
+  pacchetto e della carriera; le impronte di storia, cast e modificatori e le versioni delle carriere restano (F13: cambiano con la
+  storia, il cast o i modificatori usati, non col formato). Cambia l'impronta del file, quindi un giro salvato con un pacchetto 0.3 si
+  riprende come dopo una versione salita (DC12, domanda 7): il nodo in corso riparte dal suo inizio, con segni, nodi e fatti
+  dell'account. Piano CA-0, [DC12](../ca-plan.md#decisioni) e §9 della [proposta di
+  CA-0f](../reports/ca/ca-0f.md#9-tabella-delle-aree-contributing-e-versioni). Motivazione: il formato non è più una prova dello
+  strumento ma ciò che il server e il client leggono. Nessuna storia cambia.
 
 - **0.3 — 4 dicembre 2026, CA-0f F5:** F5: `[Carta: comune|non comune|rara]` dopo una partita, la rarità della carta del nodo; F2: un nodo
   ha al più una partita. F7: il passo `[Tappa: id]` con l'elenco chiuso delle tappe (`pvp` viene dallo sblocco `pvp`). F12: errori nuovi

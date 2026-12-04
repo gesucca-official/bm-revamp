@@ -53,8 +53,8 @@ class CareerFactsTest {
     private static final Path PROVA = Path.of("..", "tools", "carriere", "pacchetti", "prova.json");
 
     /** Node «a»: a chain of Mara and Spazienzio against Piera, card «non comune»; a defeat leads to «b», which leads back to «a». */
-    private static final String CATENA = "{'pacchetto':2,'formato':'0.3','id':'catena','versione':1,'impronte':{},'modificatori':{},'carriera':"
-            + "{'formato':'0.3','id':'catena','titolo':'Catena','fonte':'-','inizio':'a','obbligatori':[],'achievement':[],'nodi':["
+    private static final String CATENA = "{'pacchetto':2,'formato':'1.0','id':'catena','versione':1,'impronte':{},'modificatori':{},'carriera':"
+            + "{'formato':'1.0','id':'catena','titolo':'Catena','fonte':'-','inizio':'a','obbligatori':[],'achievement':[],'nodi':["
             + "{'id':'a','etichetta':'A','titolo':'A','riga':1,'uscita':{'verso':{'fine':'completata'}},'passi':["
             + " {'tipo':'catena','id':'partita-a','riga':2,'avversario':{'personaggio':'piera'},'sconfitta':{'nodo':'b'},'carta':'non-comune',"
             + "  'giocatori':[{'personaggio':'mara'},{'personaggio':'spazienzio'}]}]},"

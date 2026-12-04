@@ -3,7 +3,7 @@
 // Tutti i nomi sono in italiano come i documenti delle carriere; gli identificativi sono minuscoli con trattini.
 
 /** La versione del formato (docs/carriere/formato.md): la scrive ogni carriera convertita e ogni pacchetto. */
-export const FORMATO = '0.3';
+export const FORMATO = '1.0';
 
 /** Formato 0.3 (F5): la rarità della carta che un nodo offre alla prima vittoria valida, come si scrive in `[Carta: …]` ridotta a id. */
 export const CARTE = ['comune', 'non-comune', 'rara'] as const;

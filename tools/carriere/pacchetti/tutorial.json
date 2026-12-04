@@ -1,6 +1,6 @@
 {
  "pacchetto": 2,
- "formato": "0.3",
+ "formato": "1.0",
  "id": "tutorial",
  "versione": 1,
  "impronte": {
@@ -10,7 +10,7 @@
  },
  "modificatori": {},
  "carriera": {
-  "formato": "0.3",
+  "formato": "1.0",
   "id": "tutorial",
   "titolo": "Tutorial",
   "fonte": "docs/design/carriere/tutorial-dialoghi.md",

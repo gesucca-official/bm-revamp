@@ -38,7 +38,7 @@ class CareerPackageReaderTest {
             byte[] file = Files.readAllBytes(SORGENTE.resolve(p.id + ".json"));
             assertEquals(CareerPackageReader.sha256(file), p.impronta, p.id + ": impronta del file");
             assertEquals(2, p.forma);
-            assertEquals("0.3", p.formato); // CA-0f F5: formato 0.3 (DC28)
+            assertEquals("1.0", p.formato); // CA-0f F6: formato 1.0 (F13)
             assertEquals(JSON.readTree(file).get("versione").asInt(), p.versione);
             assertEquals(p.id, p.carriera.id);
         }
@@ -66,7 +66,7 @@ class CareerPackageReaderTest {
         Map<String, byte[]> files = new LinkedHashMap<>();
         files.put("a-rotto.json", "{\"pacchetto\": 2,".getBytes(StandardCharsets.UTF_8));
         files.put("b-forma.json", cambiato(p -> p.put("pacchetto", 3)));
-        files.put("c-formato.json", cambiato(p -> p.put("formato", "0.3")));
+        files.put("c-formato.json", cambiato(p -> p.put("formato", "0.3"))); // CA-0f F6: the format before 1.0 is not read
         files.put("d-passo.json", cambiato(p -> primoPasso(p).put("tipo", "danza")));
         files.put("e-nodo.json", cambiato(p -> ((ObjectNode) p.get("carriera")).put("inizio", "nodo-z")));
         files.put("f-buono.json", bytes(prova()));

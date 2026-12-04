@@ -30,7 +30,7 @@ test('formato 0.3: [Carta: …] dà la rarità della partita, [Tappa: …] è un
   const d = carriera.nodi.find(n => n.id === 'nodo-d')!;
   assert.deepEqual(d.passi.filter(p => p.tipo === 'sblocco' || p.tipo === 'tappa').map(p => p.tipo), ['sblocco', 'tappa']);
   assert.ok(d.passi.some(p => p.tipo === 'tappa' && p.tappa === 'superboss'));
-  assert.equal(carriera.formato, '0.3');
+  assert.equal(carriera.formato, '1.0');  // CA-0f F6: formato 1.0 (F13)
   assert.deepEqual(valida(JSON.parse(JSON.stringify(carriera)), cast), []);
 });
 

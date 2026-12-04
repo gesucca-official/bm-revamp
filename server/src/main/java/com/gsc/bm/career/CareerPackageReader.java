@@ -31,7 +31,7 @@ import java.util.function.BiFunction;
 public final class CareerPackageReader {
 
     public static final int FORMA = 2;
-    public static final String FORMATO = "0.3";
+    public static final String FORMATO = "1.0";
 
     private static final ObjectMapper JSON = new ObjectMapper();
     private static final Set<String> MOSTRATI = Set.of("battuta", "narrazione", "messaggio");
