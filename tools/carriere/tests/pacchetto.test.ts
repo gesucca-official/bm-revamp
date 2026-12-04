@@ -20,7 +20,7 @@ const committato = (md = mdProva, c: Cast = cast, versione = 1) => ({prova: seri
 test('il pacchetto ha la sua intestazione e il testo è deterministico (LF, a capo finale)', () => {
   const p = pacchettoDi(mdProva);
   assert.deepEqual(Object.keys(p), ['pacchetto', 'formato', 'id', 'versione', 'impronte', 'modificatori', 'carriera']);
-  assert.equal(p.formato, '0.2'); assert.equal(p.carriera.formato, '0.2'); assert.equal(p.pacchetto, 2); assert.equal(p.id, 'prova'); assert.equal(p.versione, 1);
+  assert.equal(p.formato, '0.3'); assert.equal(p.carriera.formato, '0.3');  // CA-0f F5: formato 0.3 (DC28) assert.equal(p.pacchetto, 2); assert.equal(p.id, 'prova'); assert.equal(p.versione, 1);
   assert.match(p.impronte.storia, /^[0-9a-f]{64}$/);
   const t = serializza(p);
   assert.equal(t, serializza(pacchettoDi(mdProva)));

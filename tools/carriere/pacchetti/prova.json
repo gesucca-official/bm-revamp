@@ -1,6 +1,6 @@
 {
  "pacchetto": 2,
- "formato": "0.2",
+ "formato": "0.3",
  "id": "prova",
  "versione": 1,
  "impronte": {
@@ -10,7 +10,7 @@
  },
  "modificatori": {},
  "carriera": {
-  "formato": "0.2",
+  "formato": "0.3",
   "id": "prova",
   "titolo": "Dov'è Grappino?",
   "fonte": "prototipi/carriere/storie/prova.md",

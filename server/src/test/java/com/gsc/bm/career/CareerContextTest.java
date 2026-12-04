@@ -170,6 +170,8 @@ class CareerContextTest {
             revision = play(server, alice, moves, half, moves.size(), revision);
             state = alice.open("prova").get("stato");
             assertEquals("grappino-e-tornato", state.get("giro").get("finale").asText());
+            // F5: the trial career gives no reward, so no fact, not even its unlock (DC28 (2)).
+            assertEquals(List.of(), server.context.getBean(CareerFactRepository.class).all("careerAlice"));
             // The run is of the account that is connected, whatever the body says.
             Player bob = server.player("careerBob");
             assertEquals(1, bob.open("prova").get("revision").asInt());

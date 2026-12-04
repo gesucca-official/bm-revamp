@@ -105,9 +105,20 @@ public abstract class Passo {
         }
     }
 
+    /** Format 0.3 (F7): a milestone of the account; the engine announces it every time it passes, the server keeps it once. */
+    public static final class Tappa extends Passo {
+        public final String tappa;
+
+        public Tappa(String tappa) {
+            super("tappa");
+            this.tappa = tappa;
+        }
+    }
+
     /**
      * A match. {@code avversari} is a list of references or, with {@code altriFra} set, everybody at the table but the player.
-     * {@code sconfitta}: null, the player retries; set, the defeat opens a branch.
+     * {@code sconfitta}: null, the player retries; set, the defeat opens a branch. {@code carta} (format 0.3): the rarity of the card of the
+     * node ({@code comune}, {@code non-comune}, {@code rara}), null if the node offers none.
      */
     public static final class Partita extends Passo {
         public final String id, modo;
@@ -116,9 +127,10 @@ public abstract class Passo {
         public final List<String> altriFra, modificatori;
         public final List<Testo> ritento;
         public final Destinazione sconfitta;
+        public final String carta;
 
         public Partita(String id, String modo, Rif giocatore, List<Rif> avversari, List<String> altriFra, List<String> modificatori,
-                       List<Testo> ritento, Destinazione sconfitta) {
+                       List<Testo> ritento, Destinazione sconfitta, String carta) {
             super("partita");
             this.id = id;
             this.modo = modo;
@@ -128,6 +140,7 @@ public abstract class Passo {
             this.modificatori = modificatori == null ? null : List.copyOf(modificatori);
             this.ritento = ritento == null ? null : List.copyOf(ritento);
             this.sconfitta = sconfitta;
+            this.carta = carta;
         }
     }
 
@@ -143,21 +156,24 @@ public abstract class Passo {
         }
     }
 
-    /** A chain match: every player in the chain duels the same opponent; the first defeat ends it. */
+    /** A chain match: every player in the chain duels the same opponent; the first defeat ends it. {@code carta}: as for a match. */
     public static final class Catena extends Passo {
         public final String id;
         public final Rif avversario;
         public final List<GiocatoreCatena> giocatori;
         public final List<String> modificatori;
         public final Destinazione sconfitta;
+        public final String carta;
 
-        public Catena(String id, Rif avversario, List<GiocatoreCatena> giocatori, List<String> modificatori, Destinazione sconfitta) {
+        public Catena(String id, Rif avversario, List<GiocatoreCatena> giocatori, List<String> modificatori, Destinazione sconfitta,
+                      String carta) {
             super("catena");
             this.id = id;
             this.avversario = avversario;
             this.giocatori = List.copyOf(giocatori);
             this.modificatori = modificatori == null ? null : List.copyOf(modificatori);
             this.sconfitta = sconfitta;
+            this.carta = carta;
         }
     }
 

@@ -1,6 +1,6 @@
 // CA-0a: controllo di validità dei dati di una carriera, scritto a mano (decisione T1 della regia; il JSON Schema arriva in CA-0).
 // Controlla forma e riferimenti del JSON, anche se non viene dal convertitore: ogni errore dice il percorso del campo.
-import {FORMATO, type Carriera, type Cast} from './formato.ts';
+import {CARTE, FORMATO, TAPPE, type Carriera, type Cast} from './formato.ts';
 import {slug} from './nomi.ts';
 
 type Oggetto = Record<string, unknown>;
@@ -135,9 +135,11 @@ export function valida(dati: unknown, cast: Cast): string[] {
       case 'suono': campi(v, dove, [...comuni, 'suono'], []); testo(v.suono, `${dove}.suono`, ID); return;
       case 'segno': campi(v, dove, [...comuni, 'segno', 'valore'], ['se']); testo(v.segno, `${dove}.segno`, ID); testo(v.valore, `${dove}.valore`, ID); if ('se' in v) condizione(v.se, `${dove}.se`); return;
       case 'sblocco': campi(v, dove, [...comuni, 'sblocco'], ['se']); testo(v.sblocco, `${dove}.sblocco`, ID); if ('se' in v) condizione(v.se, `${dove}.se`); return;
+      case 'tappa': campi(v, dove, [...comuni, 'tappa'], []); uno(v.tappa, `${dove}.tappa`, TAPPE.filter(t => t !== 'pvp')); return;
       case 'achievement': campi(v, dove, [...comuni, 'achievement'], []); testo(v.achievement, `${dove}.achievement`); if (!achievementIds.has(v.achievement as string)) err(`${dove}.achievement`, `achievement sconosciuto: ${v.achievement}`); return;
       case 'partita': {
-        campi(v, dove, [...comuni, 'id', 'modo', 'giocatore', 'avversari'], ['modificatori', 'ritento', 'sconfitta']);
+        campi(v, dove, [...comuni, 'id', 'modo', 'giocatore', 'avversari'], ['modificatori', 'ritento', 'sconfitta', 'carta']);
+        if ('carta' in v) uno(v.carta, `${dove}.carta`, [...CARTE]);
         testo(v.id, `${dove}.id`, ID); uno(v.modo, `${dove}.modo`, ['duello', 'ffa']);
         rif(v.giocatore, `${dove}.giocatore`);
         if (Array.isArray(v.avversari)) {
@@ -157,7 +159,8 @@ export function valida(dati: unknown, cast: Cast): string[] {
       }
       case 'catena': {
         // Mockup della principale 0.3.7: la partita a catena. La sconfitta c'è sempre (senza ritento la prima sconfitta la chiude).
-        campi(v, dove, [...comuni, 'id', 'avversario', 'giocatori', 'sconfitta'], ['modificatori']);
+        campi(v, dove, [...comuni, 'id', 'avversario', 'giocatori', 'sconfitta'], ['modificatori', 'carta']);
+        if ('carta' in v) uno(v.carta, `${dove}.carta`, [...CARTE]);
         testo(v.id, `${dove}.id`, ID);
         rif(v.avversario, `${dove}.avversario`);
         if (lista(v.giocatori, `${dove}.giocatori`)) {

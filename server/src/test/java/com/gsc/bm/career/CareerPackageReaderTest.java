@@ -38,7 +38,7 @@ class CareerPackageReaderTest {
             byte[] file = Files.readAllBytes(SORGENTE.resolve(p.id + ".json"));
             assertEquals(CareerPackageReader.sha256(file), p.impronta, p.id + ": impronta del file");
             assertEquals(2, p.forma);
-            assertEquals("0.2", p.formato);
+            assertEquals("0.3", p.formato); // CA-0f F5: formato 0.3 (DC28)
             assertEquals(JSON.readTree(file).get("versione").asInt(), p.versione);
             assertEquals(p.id, p.carriera.id);
         }
@@ -79,7 +79,10 @@ class CareerPackageReaderTest {
     @Test
     void theReaderSaysWhereThePackageIsWrong() throws Exception {
         assertMessaggio("$.pacchetto: forma 3 sconosciuta", cambiato(p -> p.put("pacchetto", 3)));
-        assertMessaggio("$.formato: formato 0.3 sconosciuto", cambiato(p -> p.put("formato", "0.3")));
+        assertMessaggio("$.formato: formato 0.4 sconosciuto", cambiato(p -> p.put("formato", "0.4")));
+        // F5: rarity and milestone outside their lists.
+        assertMessaggio("$.carriera.nodi[1].passi[5].carta: carta sconosciuta: epica", cambiato(p -> ((ObjectNode) p.get("carriera").get("nodi").get(1).get("passi").get(5)).put("carta", "epica")));
+        assertMessaggio("passi[0].tappa: tappa sconosciuta: pvp", cambiato(p -> ((ArrayNode) p.get("carriera").get("nodi").get(0).get("passi")).insert(0, json("{'tipo':'tappa','tappa':'pvp','riga':1}"))));
         assertMessaggio("$.carriera.formato: formato 0.1 sconosciuto", cambiato(p -> ((ObjectNode) p.get("carriera")).put("formato", "0.1")));
         assertMessaggio("$.carriera.id: «altra» diverso", cambiato(p -> ((ObjectNode) p.get("carriera")).put("id", "altra")));
         assertMessaggio("$.carriera.nodi[0].passi[0].tipo: passo sconosciuto: danza", cambiato(p -> primoPasso(p).put("tipo", "danza")));

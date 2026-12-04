@@ -41,14 +41,16 @@ public class CareerService {
     private final CareerProgressRepository progress;
     private final CareerMatchRepository matches;
     private final CareerCast cast;
+    private final CareerFacts facts;
     private final boolean provaVisible;
 
     public CareerService(CareerPackages packages, CareerProgressRepository progress, CareerMatchRepository matches, CareerCast cast,
-                         @Value("${app.careers.prova-visible:false}") boolean provaVisible) {
+                         CareerFacts facts, @Value("${app.careers.prova-visible:false}") boolean provaVisible) {
         this.packages = packages;
         this.progress = progress;
         this.matches = matches;
         this.cast = cast;
+        this.facts = facts;
         this.provaVisible = provaVisible;
     }
 
@@ -95,7 +97,7 @@ public class CareerService {
         CareerProgressRecord r = saved.orElseThrow(() -> new IllegalStateException("career " + id + " not saved"));
         if (current(p, r)) return state(username, p, r.getRevision(), new Motore.Risultato(stato(r), List.of()));
         Ripresa ripresa = Ripresa.di(p.carriera, stato(r));
-        CareerState now = write(username, p, r.getRevision(), new Motore.Risultato(ripresa.stato, ripresa.eventi));
+        CareerState now = write(username, p, r.getRevision(), stato(r), new Motore.Risultato(ripresa.stato, ripresa.eventi), null);
         LOG.info("Career {} of {} carried from version {} ({}) to {} ({}): {}", id, username, r.getVersion(), r.getFingerprint(),
                 p.versione, p.impronta, ripresa.come);
         return now;
@@ -106,31 +108,40 @@ public class CareerService {
         // F3: while a match is in progress only its outcome moves the run (a doubled «gioca» included).
         if (matches.open(username, id).isPresent())
             throw new CareerException(CareerException.Codice.IN_PARTITA, "c'è una partita in corso: la carriera riprende alla sua fine");
-        return move(username, id, revision, (c, s) -> applica(c, s, azione));
+        // F5: the achievement the client declares is a fact of its own kind (interfaccia), never rewarded.
+        String interfaccia = azione != null && "achievement".equals(azione.path("tipo").asText()) ? azione.path("id").asText(null) : null;
+        return move(username, id, revision, (c, s) -> applica(c, s, azione), interfaccia);
     }
 
     /** The outcome of the match on screen, as the server saw it; never from the client. */
     public CareerState esito(String username, String id, int revision, boolean vinta) {
-        return move(username, id, revision, (c, s) -> vinta ? Motore.vinci(c, s) : Motore.perdi(c, s));
+        return move(username, id, revision, (c, s) -> vinta ? Motore.vinci(c, s) : Motore.perdi(c, s), null);
     }
 
-    private CareerState move(String username, String id, int revision, BiFunction<Carriera, Stato, Motore.Risultato> mossa) {
+    private CareerState move(String username, String id, int revision, BiFunction<Carriera, Stato, Motore.Risultato> mossa,
+                             String interfaccia) {
         Pacchetto p = offered(id);
         CareerProgressRecord r = progress.find(username, id)
                 .orElseThrow(() -> new CareerException(CareerException.Codice.NON_APERTA, "apri prima la carriera"));
         // A run of another version is carried over by open alone: whoever acts has not seen it.
         if (r.getRevision() != revision || !current(p, r)) throw conflict();
         Motore.Risultato fatto;
+        Stato prima = stato(r);
         try {
-            fatto = mossa.apply(p.carriera, stato(r));
+            fatto = mossa.apply(p.carriera, prima);
         } catch (Motore.MossaRifiutata e) {
             throw new CareerException(CareerException.Codice.RIFIUTATA, e.getMessage());
         }
-        return write(username, p, revision, fatto);
+        return write(username, p, revision, prima, fatto, interfaccia);
     }
 
-    private CareerState write(String username, Pacchetto p, int from, Motore.Risultato fatto) {
-        if (!progress.replace(record(username, p, from + 1, fatto.stato))) throw conflict();
+    /** F5: the run and the facts of its events in one transaction; a conflict writes neither. */
+    private CareerState write(String username, Pacchetto p, int from, Stato prima, Motore.Risultato fatto, String interfaccia) {
+        matches.inTransaction(() -> {
+            if (!progress.replace(record(username, p, from + 1, fatto.stato))) throw conflict();
+            facts.dopoAzione(username, p, prima, fatto, interfaccia);
+            return null;
+        });
         return state(username, p, from + 1, fatto);
     }
 

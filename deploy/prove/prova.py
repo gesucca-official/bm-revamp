@@ -59,7 +59,7 @@ case "$1" in
   compose)
     n="${@: -1}"
     if [[ $* == *" up "* ]]; then
-      if [ "$n" = server ] && [ -f "$S/migra-$BM_COMMIT" ]; then "@SQLITE@" "@DB@" "INSERT INTO BM_SCHEMA_VERSION(version,checksum,applied_at) VALUES (7,'x','x');" || true; fi
+      if [ "$n" = server ] && [ -f "$S/migra-$BM_COMMIT" ]; then "@SQLITE@" "@DB@" "INSERT INTO BM_SCHEMA_VERSION(version,checksum,applied_at) VALUES (8,'x','x');" || true; fi
       if [ -f "$S/rotto-$n-$BM_COMMIT" ]; then echo unhealthy; else echo healthy; fi >"$S/c-bm-$n"
       echo "$BM_COMMIT" >"$S/versione-$n"
     fi ;;
@@ -128,7 +128,7 @@ class Banco:
         for nome in 'ABC':
             (o / 'server/src/main/x').write_text(nome)
             if nome == 'C':
-                (o / 'server/src/main/resources/db/application/V007__prova.sql').write_text('x')
+                (o / 'server/src/main/resources/db/application/V008__prova.sql').write_text('x')
             self.git('add', '-A')
             self.git('commit', '-q', '-m', nome)
             c[nome] = self.git('rev-parse', 'HEAD')
@@ -368,7 +368,7 @@ def server_nuovo_rotto_dopo_la_migrazione(b):
     b.segna(f'rotto-server-{b.commit["C"]}')
     b.segna(f'migra-{b.commit["C"]}')
     rifiuta(b, 'tornato alla versione precedente', 'rilascia.sh', b.commit['C'])
-    vero(b, b.schema() == 6 and b.versione('server') == b.commit['A'] and len(list((b.base / 'accantonati').iterdir())) == 1, 'dati di prima della migrazione')
+    vero(b, b.schema() == 7 and b.versione('server') == b.commit['A'] and len(list((b.base / 'accantonati').iterdir())) == 1, 'dati di prima della migrazione')
 
 
 @caso
@@ -377,10 +377,10 @@ def caddy_nuovo_rotto_dopo_la_migrazione(b):
     b.segna(f'rotto-web-{b.commit["C"]}')
     b.segna(f'migra-{b.commit["C"]}')
     rifiuta(b, 'non ripristino da solo', 'rilascia.sh', b.commit['C'])
-    vero(b, b.schema() == 7 and b.stato('server') == b.stato('web') == 'fermo' and b.attuale() == b.commit['A'], 'istanza ferma, dati intatti')
+    vero(b, b.schema() == 8 and b.stato('server') == b.stato('web') == 'fermo' and b.attuale() == b.commit['A'], 'istanza ferma, dati intatti')
     comando = re.search(r'ripristina\.sh (--sui-dati-vivi --immagini \S+) (\S+)', b.uscita)
     riesce(b, 'ripristina.sh', *comando[1].split(), comando[2])
-    vero(b, b.schema() == 6 and b.versione('web') == b.commit['A'] and b.stato('web') == 'healthy', 'il comando suggerito rimette A')
+    vero(b, b.schema() == 7 and b.versione('web') == b.commit['A'] and b.stato('web') == 'healthy', 'il comando suggerito rimette A')
 
 
 @caso
@@ -396,7 +396,7 @@ def ritorno_con_migrazione(b):
     b.segna(f'migra-{b.commit["C"]}')
     riesce(b, 'rilascia.sh', b.commit['C'])
     b.segna(f'migra-{b.commit["C"]}', False)
-    vero(b, b.schema() == 7, 'migrato')
+    vero(b, b.schema() == 8, 'migrato')
     prima = (b.base / 'rilasci' / b.commit['C'] / 'backup-prima').read_text()
     riesce(b, 'rilascia.sh', b.commit['C'])
     vero(b, (b.base / 'rilasci' / b.commit['C'] / 'backup-prima').read_text() == prima, 'rilanciare lo stesso commit ha perso il backup di prima')
@@ -406,10 +406,10 @@ def ritorno_con_migrazione(b):
     vero(b, b.attuale() == b.commit['C'], 'nulla è cambiato')
     b.segna(f'rotto-server-{b.commit["A"]}')
     rifiuta(b, 'in servizio resta', 'torna.sh', '--ripristina-backup')
-    vero(b, b.schema() == 7 and b.attuale() == b.versione('server') == b.commit['C'], 'ritorno fallito: rimessi versione e dati')
+    vero(b, b.schema() == 8 and b.attuale() == b.versione('server') == b.commit['C'], 'ritorno fallito: rimessi versione e dati')
     b.segna(f'rotto-server-{b.commit["A"]}', False)
     riesce(b, 'torna.sh', '--ripristina-backup')
-    vero(b, b.schema() == 6 and b.attuale() == b.commit['A'] and len(b.backup('ritorno')) >= 1, 'ritorno con i dati di prima')
+    vero(b, b.schema() == 7 and b.attuale() == b.commit['A'] and len(b.backup('ritorno')) >= 1, 'ritorno con i dati di prima')
 
 
 @caso
@@ -452,7 +452,7 @@ def ripristino(b):
     b.db.write_bytes(b'rotto' * 2000)
     rifiuta(b, 'non riesco a leggere il registro', 'ripristina.sh', '--sui-dati-vivi', unix(f))
     riesce(b, 'ripristina.sh', '--sui-dati-vivi', '--force', unix(f))
-    vero(b, 'li accantono come sono' in b.uscita and b.schema() == 6, 'dati rotti sostituiti')
+    vero(b, 'li accantono come sono' in b.uscita and b.schema() == 7, 'dati rotti sostituiti')
     vero(b, any((d / 'bm.sqlite').read_bytes().startswith(b'rotto') for d in (b.base / 'accantonati').iterdir()), 'dati rotti conservati')
     # Server che non parte dopo il cambio dei dati: si rimettono quelli di prima.
     b.partita(chiusa=True)

@@ -2,7 +2,7 @@
 // Serve a mostrare che il formato proposto regge su docs/design/carriere/tutorial-dialoghi.md; in Fase B si completa,
 // con il controllo di validità dello schema e il controllo del grafo per esplorazione degli stati.
 // Sintassi del markdown: docs/design/carriere/prototipo-fase-a.md, «Come si scrive nel markdown».
-import {FORMATO, usciteDi, type Achievement, type Battuta, type Carriera, type Catena, type Cast, type Condizione, type Destinazione, type Esito, type Nodo, type Opzione, type Partita,
+import {CARTE, FORMATO, TAPPE, TAPPE_DI_CARRIERA, usciteDi, type Achievement, type Battuta, type Carriera, type Catena, type Cast, type Condizione, type Destinazione, type Esito, type Nodo, type Opzione, type Partita,
   type Passo, type Problema, type Rif, type Scelta} from './formato.ts';
 import {slug} from './nomi.ts';
 
@@ -303,6 +303,24 @@ export function converti(md: string, cast: Cast, fonte: string): Risultato {
         case 'sblocca': for (const s of arg.split(',')) aggiungi({tipo: 'sblocco', sblocco: slug(s), riga}); return;
         case 'achievement': achievementCitati.push({nome: arg, riga}); return aggiungi({tipo: 'achievement', achievement: slug(arg), riga});
         case 'suono': return aggiungi({tipo: 'suono', suono: slug(arg), riga});
+        case 'tappa': {
+          // Formato 0.3 (F7): elenco chiuso; pvp viene dallo sblocco pvp; tutorial e primo-finale solo nella loro carriera.
+          const t = slug(arg);
+          if (!(TAPPE as readonly string[]).includes(t)) return errore(riga, `tappa sconosciuta: «${arg}» (tappe: ${TAPPE.filter(x => x !== 'pvp').join(', ')})`);
+          if (t === 'pvp') return errore(riga, '[Tappa: pvp] non si scrive: la tappa pvp viene dallo sblocco pvp');
+          if (TAPPE_DI_CARRIERA[t] && TAPPE_DI_CARRIERA[t] !== id) return errore(riga, `la tappa ${t} vale solo nella carriera ${TAPPE_DI_CARRIERA[t]}`);
+          return aggiungi({tipo: 'tappa', tappa: t, riga});
+        }
+        case 'carta': {
+          // Formato 0.3 (F5): la rarità della carta del nodo, dopo la partita, una volta.
+          if (!ultimaPartita) return errore(riga, '[Carta: …] senza una partita prima');
+          const c = slug(arg);
+          if (!(CARTE as readonly string[]).includes(c)) return errore(riga, `carta sconosciuta: «${arg}» (comune, non comune o rara)`);
+          const p = ultimaPartita as Partita | Catena;
+          if (p.carta) return errore(riga, 'due [Carta: …] sulla stessa partita');
+          p.carta = c as Partita['carta'];
+          return;
+        }
         case 'modificatori':
           if (!ultimaPartita) return errore(riga, '[Modificatori: …] senza una partita prima');
           (ultimaPartita as Partita).modificatori = arg.split(',').map(s => slug(s)); return;
@@ -465,6 +483,11 @@ export function converti(md: string, cast: Cast, fonte: string): Risultato {
     if (con && n.passi.slice(i + 1).some(q => q.tipo !== 'regia')) errore(p.riga, 'passi dopo una scelta che chiude il nodo');
     if (con) n.uscita = {scelta: true};
   });
+  // Formato 0.3 (F2): un nodo ha al più una partita, perché la prima vittoria si conta per nodo.
+  for (const n of nodi) {
+    const partite = n.passi.filter(p => p.tipo === 'partita' || p.tipo === 'catena');
+    if (partite.length > 1) errore(partite[1].riga, `il nodo «${n.etichetta}» ha due partite: la prima vittoria si conta per nodo`);
+  }
   for (const {c, riga} of condizioniDaRisolvere) risolviNodi(c, perNome, riga, errore);
   for (const a of achievementCitati) if (!achievement.some(x => x.id === slug(a.nome))) errore(a.riga, `achievement non definito: «${a.nome}»`);
 

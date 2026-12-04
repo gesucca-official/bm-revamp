@@ -33,7 +33,7 @@ class CareerEngineTest {
      * then two conditional exits: «Con onore» if one of the board achievement or the mark «rivincita» holds («uno»).
      * The achievement «tenace» comes by itself when the match of «a» was both lost and won.
      */
-    private static final String CARRIERA = "{'formato':'0.2','id':'finta','titolo':'Finta','fonte':'-','inizio':'a','obbligatori':[],"
+    private static final String CARRIERA = "{'formato':'0.3','id':'finta','titolo':'Finta','fonte':'-','inizio':'a','obbligatori':[],"
             + "'nodi':["
             + "{'id':'a','etichetta':'A','titolo':'A','riga':1,'uscita':{'verso':{'nodo':'c'}},'passi':["
             + " {'tipo':'scelta','modo':'muta','riga':2,'opzioni':[{'etichetta':'con B','sblocchi':['starter-b']},{'etichetta':'da soli'}]},"
@@ -53,7 +53,7 @@ class CareerEngineTest {
     private static final Carriera C = carriera();
 
     private static Carriera carriera() {
-        JsonNode p = json("{'pacchetto':2,'formato':'0.2','id':'finta','versione':1,'impronte':{},'modificatori':{},'carriera':" + CARRIERA + "}");
+        JsonNode p = json("{'pacchetto':2,'formato':'0.3','id':'finta','versione':1,'impronte':{},'modificatori':{},'carriera':" + CARRIERA + "}");
         try {
             return CareerPackageReader.leggi(CareerTestSupport.bytes(p)).carriera;
         } catch (CareerPackageReader.PacchettoNonValido e) {
@@ -238,7 +238,7 @@ class CareerEngineTest {
     private static com.gsc.bm.career.model.Condizione json2cond(String quando) {
         String carriera = CARRIERA.replace("'achievement':[{'id':'tenace'", "'achievement':[{'id':'prova','titolo':'P','descrizione':'-','indizi':[],'quando':"
                 + quando + "},{'id':'tenace'");
-        JsonNode p = json("{'pacchetto':2,'formato':'0.2','id':'finta','versione':1,'modificatori':{},'carriera':" + carriera + "}");
+        JsonNode p = json("{'pacchetto':2,'formato':'0.3','id':'finta','versione':1,'modificatori':{},'carriera':" + carriera + "}");
         try {
             return CareerPackageReader.leggi(CareerTestSupport.bytes(p)).carriera.achievement.get(0).quando;
         } catch (CareerPackageReader.PacchettoNonValido e) {

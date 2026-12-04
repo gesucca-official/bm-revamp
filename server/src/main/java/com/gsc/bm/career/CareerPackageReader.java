@@ -31,10 +31,14 @@ import java.util.function.BiFunction;
 public final class CareerPackageReader {
 
     public static final int FORMA = 2;
-    public static final String FORMATO = "0.2";
+    public static final String FORMATO = "0.3";
 
     private static final ObjectMapper JSON = new ObjectMapper();
     private static final Set<String> MOSTRATI = Set.of("battuta", "narrazione", "messaggio");
+    /** Format 0.3 (F5): the rarity of the card of a node. */
+    public static final Set<String> CARTE = Set.of("comune", "non-comune", "rara");
+    /** Format 0.3 (F7): the milestones a story writes; {@code pvp} comes from the unlock {@code pvp} and is not written. */
+    public static final Set<String> TAPPE_SCRITTE = Set.of("tutorial", "primo-finale", "superboss", "cento-per-cento");
 
     /** A package that cannot be offered: the message says where and why. */
     public static final class PacchettoNonValido extends Exception {
@@ -148,6 +152,11 @@ public final class CareerPackageReader {
             case "segno": return new Passo.Segno(testo(n, "segno", p, true), testo(n, "valore", p, true), condizione(n.get("se"), p + ".se"));
             case "sblocco": return new Passo.Sblocco(testo(n, "sblocco", p, true), condizione(n.get("se"), p + ".se"));
             case "achievement": return new Passo.Achievement(testo(n, "achievement", p, true));
+            case "tappa": {
+                String tappa = testo(n, "tappa", p, true);
+                if (!TAPPE_SCRITTE.contains(tappa)) throw new Errore(p + ".tappa", "tappa sconosciuta: " + tappa);
+                return new Passo.Tappa(tappa);
+            }
             case "partita": return partita(n, p);
             case "catena": return catena(n, p);
             case "scelta": return scelta(n, p);
@@ -173,7 +182,13 @@ public final class CareerPackageReader {
         else throw new Errore(p + ".avversari", "attesi un elenco o {altriFra}");
         return new Passo.Partita(testo(n, "id", p, true), modo, rif(n.get("giocatore"), p + ".giocatore"), avversari, altriFra,
                 lista(n, "modificatori", p, false, CareerPackageReader::stringa), lista(n, "ritento", p, false, CareerPackageReader::battuta),
-                n.has("sconfitta") ? destinazione(n.get("sconfitta"), p + ".sconfitta") : null);
+                n.has("sconfitta") ? destinazione(n.get("sconfitta"), p + ".sconfitta") : null, carta(n, p));
+    }
+
+    private static String carta(JsonNode n, String p) {
+        String carta = testo(n, "carta", p, false);
+        if (carta != null && !CARTE.contains(carta)) throw new Errore(p + ".carta", "carta sconosciuta: " + carta);
+        return carta;
     }
 
     private static Passo.Testo battuta(JsonNode n, String p) {
@@ -189,7 +204,7 @@ public final class CareerPackageReader {
                     g.has("prima") ? battuta(g.get("prima"), q + ".prima") : null);
         });
         return new Passo.Catena(testo(n, "id", p, true), rif(n.get("avversario"), p + ".avversario"), giocatori,
-                lista(n, "modificatori", p, false, CareerPackageReader::stringa), destinazione(n.get("sconfitta"), p + ".sconfitta"));
+                lista(n, "modificatori", p, false, CareerPackageReader::stringa), destinazione(n.get("sconfitta"), p + ".sconfitta"), carta(n, p));
     }
 
     private static Passo.Scelta scelta(JsonNode n, String p) {

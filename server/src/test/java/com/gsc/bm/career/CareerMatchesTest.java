@@ -93,6 +93,7 @@ class CareerMatchesTest {
         final PlayerFactoryServiceImpl players;
         final CareerMatchRepository rows = new CareerMatchRepository(jdbc);
         final CareerService careers;
+        final CareerFacts facts;
         final CareerMatches matches;
 
         Server() {
@@ -110,8 +111,9 @@ class CareerMatchesTest {
                     new StaticListableBeanFactory().getBeanProvider(BozzaDraft.class));
             CareerPackages packages = new CareerPackages();
             CareerProgressRepository progress = new CareerProgressRepository(jdbc, mapper);
-            careers = new CareerService(packages, progress, rows, CareerTestSupport.cast(), true);
-            matches = new CareerMatches(careers, packages, progress, rows, games, sessions, archive, events, mapper);
+            facts = new CareerFacts(new CareerFactRepository(jdbc), rows, CareerTestSupport.cast(), mapper);
+            careers = new CareerService(packages, progress, rows, CareerTestSupport.cast(), facts, true);
+            matches = new CareerMatches(careers, facts, packages, progress, rows, games, sessions, archive, events, mapper);
             matches.start();
         }
 

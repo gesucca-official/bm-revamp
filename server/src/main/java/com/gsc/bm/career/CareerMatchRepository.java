@@ -114,6 +114,12 @@ public class CareerMatchRepository {
         return n == null ? 0 : n;
     }
 
+    /** F5: the last {@code n} matches won at this match of the run, the latest first. */
+    public List<Row> lastWon(String username, String career, int run, String node, int step, int n) {
+        return jdbc.query("SELECT * FROM CAR002_MATCHES WHERE C_USERNAME=? AND C_CAREER=? AND N_RUN=? AND C_NODE=? AND N_STEP=? " +
+                "AND T_OUTCOME=? ORDER BY rowid DESC LIMIT ?", ROW, username, career, run, node, step, CareerOutcome.VITTORIA, n);
+    }
+
     /** Writes an open row; refused by the database if the account already has an open match in this career. */
     public void insert(Row r) {
         jdbc.update("INSERT INTO CAR002_MATCHES(C_GAME_ID,C_USERNAME,C_CAREER,N_VERSION,N_RUN,C_NODE,N_STEP,N_ATTEMPT,C_ALLY,T_DECK,J_OPPONENTS," +

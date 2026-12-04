@@ -1,6 +1,6 @@
 # Botte Micidiali — Formato delle carriere
 
-Versione **0.2 — 26 novembre 2026**. Documento normativo del formato in cui si scrive una carriera single-player: la storia in markdown
+Versione **0.3 — 4 dicembre 2026**. Documento normativo del formato in cui si scrive una carriera single-player: la storia in markdown
 di regia, il cast che condivide con le altre carriere e ciò che il controllo garantisce su entrambi.
 
 Il documento è subordinato al [regolamento](../game-rules.md) e ai documenti di set (R00). Il regolamento governa partite, mosse e
@@ -30,7 +30,8 @@ Una carriera è un file markdown. Si legge per **blocchi**: un paragrafo (righe 
 
 ## F2 — Nodi
 
-Un nodo è una tappa della bacheca: una sequenza di passi senza rami, che finisce con un'uscita (F9). L'etichetta è come lo chiama
+Un nodo è un punto della bacheca: una sequenza di passi senza rami, che finisce con un'uscita (F9). Ha al più una partita (F5), semplice
+o a catena: la prima vittoria si conta per nodo. L'etichetta è come lo chiama
 l'autore, il titolo è come appare sulla bacheca.
 
 > `## I1 — Il cartello`
@@ -116,6 +117,10 @@ Dopo la vittoria i passi del nodo continuano. Dopo una sconfitta si ritenta, sal
   > `**Ritento.** **Mara** (agitata): Di nuovo. Più veloce, o il suo kebab si fredda. · **Spazienzio** (fumante): ANCORA VOI? ANNICHILIAMOVI.`
 - **Sconfitta che apre un ramo:** `[Sconfitta: → Nodo]` dopo la partita. Perdendo si va lì da soli, senza ritento.
   > `[Sconfitta: → I1s]`
+- **Carta del nodo:** `[Carta: comune]`, `[Carta: non comune]` o `[Carta: rara]` dopo la partita, una volta. È la rarità della carta che il
+  nodo offre alla prima vittoria valida nell'account (DC12); che cosa si offre e come lo dice l'economia. Senza `[Carta: …]` il nodo
+  non offre carte. Una partita a catena la scrive dopo la sua riga e vale per tutta la catena.
+  > `[Carta: non comune]`
 - **Modificatori di incontro:** `[Modificatori: …]` dopo la partita, i nomi separati da virgole. Ogni nome è un modificatore del
   catalogo dei modificatori (F11); che cosa fa in partita lo dice il regolamento (R08a), e vale solo per quella partita. Una partita a
   catena li scrive allo stesso modo e valgono per ogni duello della catena.
@@ -162,7 +167,7 @@ portano lì, quelle senza proseguono fino alle uscite del nodo.
 > `- con Sergio, che crede di saper fare di meglio [Se finale Il Serraglio resta] → S2`
 > `- con Spazienzio, che è contento di aver vinto [Se finale Il Serraglio resta]`
 
-## F7 — Segni e sblocchi
+## F7 — Segni, sblocchi e tappe
 
 - **Segno:** `[Segno: nome = valore]`, o `[Segno: nome]` per il valore «si». Un segno vale per il giro; l'ultimo assegnato prevale.
   Un segno che una partita legge come personaggio vale l'identificativo di un personaggio.
@@ -170,6 +175,12 @@ portano lì, quelle senza proseguono fino alle uscite del nodo.
   all'account. Lo sblocco di un personaggio si chiama `starter-<personaggio>` (F5, la catena).
 - **Con condizione:** `[Se …]` davanti a segni e sblocchi sulla stessa riga; vale per tutti quelli che seguono, e per nessun altro comando.
   > `[Se segno frase] [Segno: ii3 = beppe] [Sblocca: starter-beppe]`
+
+- **Tappa:** `[Tappa: id]`, un passo, senza condizione. Le tappe sono i traguardi dell'account che il modello dell'economia premia una volta:
+  `tutorial` (solo nella carriera `tutorial`), `primo-finale` (solo nella carriera `principale`), `superboss` e `cento-per-cento` (dove lo
+  dirà la storia). La tappa `pvp` non si scrive: viene dallo sblocco `pvp`. Una tappa vale una volta per account: la storia può scriverla in
+  più nodi (per esempio prima di ogni fine completata della principale), e la si prende la prima volta che la si attraversa.
+  > `[Tappa: primo-finale]`
 
 **Obbligatori.** Gli sblocchi elencati in `[Carriera: …]` devono essere presi su ogni percorso che arriva a una fine completata. È la
 promessa di una carriera: per esempio che il tutorial dia sempre i due starter e la carriera principale.
@@ -264,7 +275,8 @@ un personaggio di una catena assente su qualche percorso; un achievement senza p
 (F5, F11): un nome che non è nel catalogo; un avversario nominato da un modificatore che non siede al tavolo come avversario su qualche
 percorso; Bersagli in un duello (anche a catena); due modificatori della stessa partita sullo stesso punto per lo stesso posto
 (modificatori.md, M2); una riga del catalogo con una primitiva che non è di R08a, parametri mancanti, in più o fuori dai limiti, o un
-personaggio che non è nel cast.
+personaggio che non è nel cast. Per carte e tappe (F5, F7): una rarità sconosciuta; due `[Carta: …]` sulla stessa partita; un nodo con due
+partite; un id di tappa fuori dall'elenco, `[Tappa: pvp]`, `tutorial` fuori dalla carriera `tutorial` e `primo-finale` fuori dalla `principale`.
 
 **Avvisi:** ripieghi del cast; note dell'autore non riconosciute; espressioni scritte per figure in ombra; segnaposto sconosciuti; opzioni
 senza «con <personaggio>» o senza messaggio; una battuta con condizione che non si vede mai; un indizio che non può mai comparire; un nodo
@@ -281,6 +293,13 @@ raggiunto solo perdendo che non è segreto (salvo una scena finale); una tasca c
   risolti; il markdown non la dichiara.
 
 ## Revisioni
+
+- **0.3 — 4 dicembre 2026, CA-0f F5:** F5: `[Carta: comune|non comune|rara]` dopo una partita, la rarità della carta del nodo; F2: un nodo
+  ha al più una partita. F7: il passo `[Tappa: id]` con l'elenco chiuso delle tappe (`pvp` viene dallo sblocco `pvp`). F12: errori nuovi
+  per rarità, tappe e nodi con due partite; nessun avviso nuovo. Decisioni DC12 (domanda 8), DC27 e DC28 del
+  [piano CA-0](../ca-plan.md#decisioni). Motivazione: il server registra una volta per account la prima vittoria valida di un nodo, con la
+  sua rarità, e le tappe, che l'economia premia (EC-1); sono contenuto, come gli sblocchi. Nessuna storia cambia: rarità e tappe entrano
+  nelle storie in un blocco di contenuti (DC28 (1)).
 
 - **0.2 — 26 novembre 2026, CA-0e:** i modificatori di incontro non sono più un posto riservato. F5: ogni nome di `[Modificatori: …]`
   è un modificatore del catalogo, il significato lo dà il regolamento 2.3 (R08a). F11 diventa «Il cast e il catalogo»: il catalogo

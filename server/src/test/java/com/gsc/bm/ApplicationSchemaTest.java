@@ -23,7 +23,7 @@ class ApplicationSchemaTest {
         reopened.update("UPDATE BM_SCHEMA_VERSION SET checksum='modified' WHERE version=1");
         assertThrows(IllegalStateException.class, () -> ApplicationDatabase.open(file));
         assertEquals("modified", reopened.queryForObject("SELECT checksum FROM BM_SCHEMA_VERSION WHERE version=1", String.class));
-        assertEquals(6, reopened.queryForObject("SELECT COUNT(*) FROM BM_SCHEMA_VERSION", Integer.class)); // CA-0f F3: V006 (V005 in F2, DC17 (3))
+        assertEquals(7, reopened.queryForObject("SELECT COUNT(*) FROM BM_SCHEMA_VERSION", Integer.class)); // CA-0f F5: V007, DC28 (3) (V006 in F3, V005 in F2, DC17 (3))
         reopened.update("UPDATE BM_SCHEMA_VERSION SET version=99, checksum=? WHERE version=1", originalChecksum);
         assertThrows(IllegalStateException.class, () -> ApplicationDatabase.open(file));
         assertEquals(99, reopened.queryForObject("SELECT MAX(version) FROM BM_SCHEMA_VERSION", Integer.class));

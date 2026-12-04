@@ -59,11 +59,14 @@ class CareerServiceTest {
     private CareerProgressRepository repository() { return new CareerProgressRepository(jdbc, JSON); }
 
     private CareerService service(CareerPackages packages, boolean prova) {
-        return new CareerService(packages, repository(), matches(), CareerTestSupport.cast(), prova);
+        return new CareerService(packages, repository(), matches(), CareerTestSupport.cast(), facts(), prova);
     }
 
     /** F3: the matches of the careers on the same file; none is played here. */
     private CareerMatchRepository matches() { return new CareerMatchRepository(jdbc); }
+
+    /** F5: the facts of the careers on the same file. */
+    private CareerFacts facts() { return new CareerFacts(new CareerFactRepository(jdbc), matches(), CareerTestSupport.cast(), JSON); }
 
     private CareerService service() { return service(new CareerPackages(), true); }
 
@@ -112,6 +115,7 @@ class CareerServiceTest {
                 context.registerBean(CareerProgressRepository.class, this::repository);
                 context.registerBean(CareerMatchRepository.class, this::matches);
                 context.registerBean(CareerCast.class, CareerTestSupport::cast);
+                context.registerBean(CareerFacts.class, this::facts);
                 context.register(CareerPackages.class, CareerService.class);
                 context.refresh();
                 assertEquals(on, context.getBean(CareerService.class).list().stream().anyMatch(v -> v.id.equals("prova")));

@@ -274,6 +274,9 @@ public final class Motore {
             if (x.se == null || valuta(x.se, s)) sblocca(s, x.sblocco, eventi);
         } else if (p instanceof Passo.Achievement) {
             ottieni(s, ((Passo.Achievement) p).achievement, eventi);
+        } else if (p instanceof Passo.Tappa) {
+            // Format 0.3: announced at every passage, also when skipping; the account keeps it once (CAR003, F5).
+            eventi.add(Evento.tappa(((Passo.Tappa) p).tappa));
         }
     }
 

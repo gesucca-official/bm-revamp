@@ -21,7 +21,8 @@ import java.util.List;
 public final class ApplicationDatabase {
     private static final List<String> MIGRATIONS = List.of("db/application/V001__initial.sql", "db/application/V002__match_events.sql",
             "db/application/V003__match_registry.sql", "db/application/V004__set_base_1_0_decks.sql",
-            "db/application/V005__careers.sql", "db/application/V006__career_match_outcome.sql");
+            "db/application/V005__careers.sql", "db/application/V006__career_match_outcome.sql",
+            "db/application/V007__career_facts.sql");
     /** SB-28 (D182 (3)): the migration that deletes the saved decks with cards that left the set; its count is logged. */
     static final int SET_BASE_DECKS = 4;
     private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger(ApplicationDatabase.class);
@@ -106,6 +107,9 @@ public final class ApplicationDatabase {
             }
             if (installed >= 5 && !(tables.contains("CAR001_PROGRESS") && tables.contains("CAR002_MATCHES"))) {
                 throw new IllegalStateException("Missing career tables");
+            }
+            if (installed >= 7 && !tables.contains("CAR003_FACTS")) {
+                throw new IllegalStateException("Missing career facts table");
             }
         }
         return installed;

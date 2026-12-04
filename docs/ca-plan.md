@@ -14,7 +14,7 @@ verifiche si scelgono dalla [tabella delle aree](aree-protette.md).
 >   Il [prototipo](design/carriere/prototipo.md) (CA-0a) resta il posto dove provare le storie; il formato è il
 >   [formato delle carriere 0.2](carriere/formato.md) (CA-0b, CA-0e). Le carriere nel client stanno dietro un interruttore di build
 >   spento, che si toglie con CA-1; la «prova» non entra mai nella build degli amici ([DC12](#decisioni)).
-> - **In attesa:** attuazione di F5, proposta decisa ([DC28](#decisioni), [rapporto](reports/ca/ca-0f-f5.md); avvio [DC27](#decisioni)). G6 accettata ([DC23](#decisioni)), F3 accettata ([DC26](#decisioni)). Resta il blocco breve per R27 e R28
+> - **In attesa:** revisione dell'attuazione di F5 ([rapporto](reports/ca/ca-0f-f5.md#attuazione); proposta decisa con [DC28](#decisioni), avvio [DC27](#decisioni)). G6 accettata ([DC23](#decisioni)), F3 accettata ([DC26](#decisioni)). Resta il blocco breve per R27 e R28
 >   ([DC19](#decisioni)); la diagnosi di R36 è del Set Base ([DC25](#decisioni)). Push solo su comando.
 > - **Prossimo:** CA-0g: proposta decisa ([DC9](#decisioni), [DC11](#decisioni)), G0, G1 e G2 accettate ([DC10](#decisioni),
 >   [DC13](#decisioni), [DC15](#decisioni)), G3 accettata ([DC18](#decisioni)); G4 accettata ([DC21](#decisioni)); G5 accettata ([DC22](#decisioni)); G6 accettata il 4 dicembre 2026 ([DC23](#decisioni), [rapporto](reports/ca/ca-0g-g6.md)); prossima G7, la chiusura, con la prova del proprietario su un telefono vero. CA-0f: proposta decisa ([DC12](#decisioni)), F0 e F1 accettate
@@ -60,7 +60,7 @@ contro computer, progressi e achievement salvati lato server. Il tutorial vero �
 | [CA-0c](#ca-0c--strumento-delle-carriere) | Strumento: convertitore, validazione, controllo del grafo | dopo CA-0b | diretto | **Chiuso** il 21 novembre 2026 ([rapporto](reports/ca/ca-0c.md)) |
 | [CA-0d](#ca-0d--pacchetto-delle-carriere) | Pacchetto JSON con versione e impronte, controllato come `check-rules.py` controlla le carte | dopo CA-0c | diretto | **Chiuso** il 21 novembre 2026 ([rapporto](reports/ca/ca-0d.md)) |
 | [CA-0e](#ca-0e--modificatori-di-incontro) | Modificatori di incontro nel regolamento, con la precedenza di R00 | dopo SB-28 | con proposta | Proposta decisa ([DC5](#decisioni)); **Chiuso** il 26 novembre 2026 ([rapporto](reports/ca/ca-0e.md), [DC8](#decisioni)) |
-| [CA-0f](#ca-0f--motore-delle-carriere-lato-server) | Motore lato server: progressi, segni, achievement, ricompense protette dal farming | dopo SB-30 ed EC-0 | con proposta, poi a fasi | Proposta decisa il 1 dicembre 2026 ([rapporto](reports/ca/ca-0f.md), [DC12](#decisioni)); F0 accettata ([rapporto](reports/ca/ca-0f-f0.md), [DC14](#decisioni)); F1 accettata ([rapporto](reports/ca/ca-0f-f1.md), [DC16](#decisioni)); F2 accettata ([rapporto](reports/ca/ca-0f-f2.md), [DC19](#decisioni)); F3 accettata ([rapporto](reports/ca/ca-0f-f3.md), [DC26](#decisioni)); F5 avviata ([DC27](#decisioni)), proposta pronta ([rapporto](reports/ca/ca-0f-f5.md)), in attesa della decisione |
+| [CA-0f](#ca-0f--motore-delle-carriere-lato-server) | Motore lato server: progressi, segni, achievement, ricompense protette dal farming | dopo SB-30 ed EC-0 | con proposta, poi a fasi | Proposta decisa il 1 dicembre 2026 ([rapporto](reports/ca/ca-0f.md), [DC12](#decisioni)); F0 accettata ([rapporto](reports/ca/ca-0f-f0.md), [DC14](#decisioni)); F1 accettata ([rapporto](reports/ca/ca-0f-f1.md), [DC16](#decisioni)); F2 accettata ([rapporto](reports/ca/ca-0f-f2.md), [DC19](#decisioni)); F3 accettata ([rapporto](reports/ca/ca-0f-f3.md), [DC26](#decisioni)); F5 avviata ([DC27](#decisioni)), proposta decisa ([DC28](#decisioni)), attuata ([rapporto](reports/ca/ca-0f-f5.md#attuazione)), in attesa della revisione |
 | [CA-0g](#ca-0g--client-delle-carriere) | Scena di dialogo e bacheca nella shell React, banco della fluidità nel client | dopo C5 | con proposta, poi a fasi | Proposta decisa il 30 novembre 2026 ([rapporto](reports/ca/ca-0g.md), [DC9](#decisioni)); G0 accettata ([rapporto](reports/ca/ca-0g-g0.md), [DC10](#decisioni)); G1 accettata ([rapporto](reports/ca/ca-0g-g1.md), [DC13](#decisioni)); G2 accettata ([rapporto](reports/ca/ca-0g-g2.md), [DC15](#decisioni)); G3 accettata ([rapporto](reports/ca/ca-0g-g3.md), [DC18](#decisioni)); G4 accettata ([rapporto](reports/ca/ca-0g-g4.md), [DC20](#decisioni), [DC21](#decisioni)); G5 accettata ([rapporto](reports/ca/ca-0g-g5.md), [DC22](#decisioni)); G6 accettata ([rapporto](reports/ca/ca-0g-g6.md), [DC23](#decisioni)); prossima G7 |
 
 ### CA-0b — Formato delle carriere 0.1
@@ -170,8 +170,10 @@ partite vere create e lette dal server, V006, regolamento 2.5 e Set Base 1.0.6. 
 manifest, jar e client eseguiti; `CareerContextTest` (F3, mai eseguita prima) corretta alla riga 282 con la risposta del proprietario
 alla domanda 4 e verde. Nel secondo contesto completo un rosso nuovo e intermittente del Maestro (`LiveNoHiddenInformationTest`),
 fuori dal percorso di F3: con la domanda 7 va nel registro e a un blocco breve del Set Base, e F3 si chiude. **F3 accettata** il 4 dicembre 2026 ([DC26](#decisioni)). **F5** avviata il 4 dicembre 2026 con i vincoli di EC-1 ([DC27](#decisioni)): proposta
-pronta ([rapporto](reports/ca/ca-0f-f5.md)), con `CAR003_FACTS` in V007, sei tipi di fatto, calendario di Roma e formato 0.3; STOP in attesa della
-decisione sulle domande 1–5.
+decisa il 4 dicembre 2026 ([DC28](#decisioni)), con `CAR003_FACTS` in V007, sei tipi di fatto, calendario di Roma e formato 0.3.
+**Attuata** lo stesso giorno ([rapporto](reports/ca/ca-0f-f5.md#attuazione)): fatti scritti una volta per account e chiave nelle transazioni
+del giro, nessuno dalla «prova»; mutazioni 10 su 10; verifiche verdi salvo il rosso noto R36 nel contesto completo; sul portatile `vite build` non esce
+(anche sulla base), le 490 prove del client verdi file per file. In attesa della revisione e della domanda 1.
 
 ## Decisioni
 

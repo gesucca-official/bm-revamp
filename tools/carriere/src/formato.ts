@@ -3,7 +3,18 @@
 // Tutti i nomi sono in italiano come i documenti delle carriere; gli identificativi sono minuscoli con trattini.
 
 /** La versione del formato (docs/carriere/formato.md): la scrive ogni carriera convertita e ogni pacchetto. */
-export const FORMATO = '0.2';
+export const FORMATO = '0.3';
+
+/** Formato 0.3 (F5): la rarità della carta che un nodo offre alla prima vittoria valida, come si scrive in `[Carta: …]` ridotta a id. */
+export const CARTE = ['comune', 'non-comune', 'rara'] as const;
+export type CartaNodo = typeof CARTE[number];
+
+/**
+ * Formato 0.3 (F7): le tappe dell'account, elenco chiuso. `pvp` viene dallo sblocco `pvp` e non si scrive; `tutorial` e `primo-finale`
+ * valgono solo nella carriera indicata (DC27 (4)).
+ */
+export const TAPPE = ['tutorial', 'pvp', 'primo-finale', 'superboss', 'cento-per-cento'] as const;
+export const TAPPE_DI_CARRIERA: Record<string, string> = {'tutorial': 'tutorial', 'primo-finale': 'principale'};
 
 /** Una carriera convertita: un grafo di nodi (le tappe della mappa) con achievement e sblocchi obbligatori. */
 export type Carriera = {
@@ -63,6 +74,7 @@ export type Passo =
   | {tipo: 'segno'; segno: string; valore: string; se?: Condizione; riga: number}
   | {tipo: 'sblocco'; sblocco: string; se?: Condizione; riga: number}
   | {tipo: 'achievement'; achievement: string; riga: number}
+  | {tipo: 'tappa'; tappa: string; riga: number}                     // formato 0.3: una tappa dell'account (F7)
   | Partita
   | Catena
   | Scelta;
@@ -90,6 +102,7 @@ export type Partita = {
   modificatori?: string[];     // modificatori di incontro dichiarati: id del catalogo (docs/carriere/modificatori.md, F5 e F11)
   ritento?: Battuta[];         // battute prima di ritentare, sempre saltabili
   sconfitta?: Destinazione;    // assente: si ritenta; presente: la sconfitta apre un ramo
+  carta?: CartaNodo;           // formato 0.3: la rarità della carta del nodo (F5)
   riga: number;
 };
 
@@ -109,6 +122,7 @@ export type Catena = {
   giocatori: {personaggio: string; sblocco?: string; prima?: Battuta}[];
   modificatori?: string[];
   sconfitta: Destinazione;     // la prima sconfitta finisce la catena
+  carta?: CartaNodo;           // formato 0.3: la rarità della carta del nodo, per tutta la catena (F5)
   riga: number;
 };
 

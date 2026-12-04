@@ -1,6 +1,6 @@
 {
  "pacchetto": 2,
- "formato": "0.2",
+ "formato": "0.3",
  "id": "principale",
  "versione": 2,
  "impronte": {
@@ -99,7 +99,7 @@
   }
  },
  "carriera": {
-  "formato": "0.2",
+  "formato": "0.3",
   "id": "principale",
   "titolo": "Il Serraglio chiude",
   "fonte": "docs/design/carriere/principale-dialoghi.md",

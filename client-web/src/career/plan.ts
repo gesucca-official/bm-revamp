@@ -145,7 +145,7 @@ export function inheritsScene(career: Carriera, nodeId: string): boolean {
   if (!node) throw new Error(`Nodo sconosciuto: ${nodeId}`);
   for (const step of node.passi) {
     if (step.tipo === 'sfondo') return false;
-    if (!['regia', 'segno', 'sblocco', 'achievement', 'suono'].includes(step.tipo)) return true;
+    if (!['regia', 'segno', 'sblocco', 'achievement', 'tappa', 'suono'].includes(step.tipo)) return true;
   }
   return false;
 }

@@ -59,6 +59,7 @@ public class CareerMatches {
     static final String MAZZO_SALVATO = "salvato:";
 
     private final CareerService careers;
+    private final CareerFacts facts;
     private final CareerPackages packages;
     private final CareerProgressRepository progress;
     private final CareerMatchRepository matches;
@@ -74,10 +75,11 @@ public class CareerMatches {
     });
     private SimpMessagingTemplate transport;
 
-    public CareerMatches(CareerService careers, CareerPackages packages, CareerProgressRepository progress, CareerMatchRepository matches,
-                         GameFactoryService games, GameSessionService sessions, MatchArchiveService archive, MatchEventRepository events,
-                         ObjectMapper mapper) {
+    public CareerMatches(CareerService careers, CareerFacts facts, CareerPackages packages, CareerProgressRepository progress,
+                         CareerMatchRepository matches, GameFactoryService games, GameSessionService sessions, MatchArchiveService archive,
+                         MatchEventRepository events, ObjectMapper mapper) {
         this.careers = careers;
+        this.facts = facts;
         this.packages = packages;
         this.progress = progress;
         this.matches = matches;
@@ -285,6 +287,8 @@ public class CareerMatches {
         }
         if (!progress.replace(CareerService.record(row.username, p, r.getRevision() + 1, fatto.stato)))
             throw new IllegalStateException("career run changed while settling " + row.gameId);
+        // F5: the facts of the match, in the same transaction as the outcome and the run; the row is read again, closed.
+        facts.dopoPartita(matches.find(row.gameId).orElseThrow(), p, s, fatto);
         return careers.state(row.username, p, r.getRevision() + 1, fatto);
     }
 

@@ -1,8 +1,8 @@
-# CA-0f, F5 — Fatti e diritti: proposta
+# CA-0f, F5 — Fatti e diritti
 
-Proposta del 4 dicembre 2026 per la fase F5 di [CA-0f](ca-0f.md#1-fasi) (passo con proposta). **Esito: proposta pronta, STOP in attesa
-della decisione.** Avvio confermato dal proprietario con i vincoli del §9 di [EC-1](../ec/ec-1.md#9-che-cosa-serve-da-f3-e-f5): [DC27](../../ca-plan.md#decisioni).
-Solo documenti; nessun codice, migrazione, formato o storia cambiato. Codice letto a `512ca9ae`.
+Proposta del 4 dicembre 2026 per la fase F5 di [CA-0f](ca-0f.md#1-fasi) (passo con proposta). **Esito: proposta decisa ([DC28](../../ca-plan.md#decisioni)),
+attuazione fatta il 4 dicembre 2026, in attesa della revisione; una domanda sulla macchina** (sotto, [«Attuazione»](#attuazione)). Avvio confermato dal proprietario con i vincoli del §9 di [EC-1](../ec/ec-1.md#9-che-cosa-serve-da-f3-e-f5): [DC27](../../ca-plan.md#decisioni).
+La proposta: solo documenti, codice letto a `512ca9ae`.
 
 **In breve.** Una tabella `CAR003_FACTS` (V007) append-only, unica per account e chiave. Sei tipi di fatto. I fatti nascono dove già si muove
 il giro: nella transazione che chiude la partita (`CareerMatches.settle`) e in quella, nuova, che salva un'azione (`CareerService.write`).
@@ -138,3 +138,145 @@ Il 4 dicembre 2026, dopo la revisione della regia: «mi sembra tutto buono. Sono
 
 - 4 dicembre 2026: DC27 registrata (`512ca9ae`), letture del prompt e codice di `career/**`, V005–V006, strumento, client e prototipo.
   Proposta scritta. **STOP:** attende la decisione del proprietario.
+- 4 dicembre 2026: DC28 letta (`5c351b62`); parte l'attuazione col perimetro del §6 e le tre aggiunte della domanda 3.
+- 4 dicembre 2026: attuazione scritta (V007, `RomeCalendar`, `CareerFacts`, formato 0.3 in strumento, motore TS e Java, pacchetti); prove
+  delle carriere e del calendario verdi, strumento 67/67 (poi 71 con `fatti.test.ts`), numeri del controllo uguali alla base. Si passa alle mutazioni.
+- 4 dicembre 2026: mutazioni 10 su 10 uccise; `prova.py` 17 su 20, poi 20 su 20 con la riga 62 (versione inserita dal server finto);
+  verifiche esclusive una alla volta: `Test`, contesto completo e manifest, jar, client. Il client non finisce (`vite build` resta aperto),
+  anche sulla base: prove file per file, poi rapporto e piano.
+
+## Attuazione
+
+**Esito: fatta il 4 dicembre 2026, in attesa della revisione; aperta la domanda 1 (sotto).** `CAR003_FACTS` (V007) scrive una volta per account
+e chiave i sei tipi di fatto del §2, nella transazione che chiude la partita (`CareerMatches.settle`) e in quella, nuova, che salva
+un'azione (`CareerService.write`). Il calendario di Roma è in `com.gsc.bm.calendar`. Il formato 0.3 aggiunge `[Carta: …]` e `[Tappa: …]`
+a strumento, motore TS e Java; le storie e i numeri del controllo non cambiano. Nessun comando né `docs/api.md` per i fatti
+([DC28](../../ca-plan.md#decisioni) (5)); la «prova» non scrive fatti (DC28 (2)). Mutazioni 10 su 10 uccise. Verifiche verdi salvo il rosso
+noto R36 nel contesto completo e un difetto di questa macchina: `vite build` non esce dopo aver finito, anche sulla base (sotto, «Rossi»).
+
+### Cosa cambia
+
+| File | Contenuto |
+|---|---|
+| `db/application/V007__career_facts.sql`, `conf/db/ApplicationDatabase` | `CAR003_FACTS` come nel §1: unica per (`C_USERNAME`, `C_KEY`), chiave che comincia col tipo (`CHECK`), giorno e settimana di Roma, `J_DATA`; trigger che rifiutano modifica e cancellazione; indice per account, tipo e giorno. Un database alla 7 senza la tabella è rifiutato all'avvio |
+| `calendar/RomeCalendar` (package nuovo) | `day` e `week` (il lunedì) di Europe/Rome per un istante; funzione pura, senza dipendenze da `career` |
+| `career/CareerFactRepository` | `insert … ON CONFLICT (C_USERNAME, C_KEY) DO NOTHING` (falso se la chiave c'era già), `all` in ordine di scrittura; i tipi come enum |
+| `career/CareerFacts` | dopo una partita: prima vittoria valida del nodo → `vittoria:<carriera>:<nodo>` con rarità (se c'è la `[Carta]`), set e partite; ogni altra vittoria valida → `ripetizione:<gameId>`; la catena conta solo a passaggio finito e se le ultime N vittorie del passo sono tutte valide, col `gameId` e l'istante dell'ultimo duello (DC27 (1)). Dopo una partita o un'azione: `sblocco:`, `tappa:` (anche `tappa:pvp` dallo sblocco `pvp`, DC27 (3)), `achievement:<carriera>:<id>`, `interfaccia:<id>`, senza validità (DC27 (2)). Niente per le carriere senza premi |
+| `career/CareerMatchRepository` | `lastWon`: le ultime N vittorie di un passo di un giro, dalla più recente |
+| `career/CareerService`, `CareerMatches` | l'azione salvata e i suoi fatti in una transazione (`inTransaction`); i fatti della partita dentro la transazione di `settle`, dopo il giro |
+| `career/CareerPackageReader`, `model/Passo`, `engine/Evento`, `engine/Motore` | formato 0.3: `carta` su partita e catena, passo `tappa`, evento `tappa` a ogni passaggio (come i segni: la volta che conta la decide la chiave) |
+| `docs/carriere/formato.md` 0.3 | F2 (un nodo ha al più una partita), F5 `[Carta]`, F7 «Segni, sblocchi e tappe», F12 errori nuovi, revisione 0.3 |
+| `tools/carriere/src/{formato,converti,valida}.ts`, `gioco/motore.ts`, `pacchetti/*.json` | lo stesso nello strumento; i tre pacchetti rigenerati col formato 0.3, versioni delle carriere invariate (1, 1, 2) |
+| `client-web/src/career/plan.ts` | `tappa` fra i passi che non si mostrano (DC28 (3)) |
+| `deploy/prove/prova.py` | migrazione simulata `V008__prova.sql`, versione inserita dal server finto 8, schema atteso 7/8 (DC28 (3)) |
+
+### Attesi cambiati
+
+- **Conteggio delle migrazioni, da 6 a 7** ([DC28](../../ca-plan.md#decisioni) (3)): `ApplicationSchemaTest`, `MatchArchiveTest`,
+  `MatchArchiveRecoveryTest`, `SetBaseDecksMigrationTest` (due volte), `CareerMigrationTest`; `AccountToolTest` con massima 7 e versioni
+  inserite 7 («modified») e 8 («future»); in `prova.py` la versione che il server finto inserisce (riga 62, da 7 a 8) e lo schema atteso
+  da 6/7 a 7/8. La riga 62 l'ho trovata dopo il primo giro di `prova.py` (17 su 20, rossi i tre casi con la migrazione simulata): è la
+  stessa riga che F3 aveva portato da 6 a 7.
+- **Formato da 0.2 a 0.3:** `pacchetto.test.ts`, `CareerPackageReaderTest` (la prova del formato sbagliato usa ora 0.4), le tre
+  carriere scritte a mano in `CareerEngineTest`. È la versione che la modifica alza (§5).
+- **Costruttori** di `CareerService` e `CareerMatches` nelle prove (`CareerServiceTest`, `CareerMatchesTest`): un argomento in più, `CareerFacts`.
+- **`CareerContextTest`:** una riga in più, dopo il finale della «prova» nessun fatto per l'account (DC28 (2)). Nessun atteso tolto.
+
+### Prove
+
+| Classe | Prove | Che cosa |
+|---|---|---|
+| `RomeCalendarTest` | 4 | mezzanotte d'inverno e d'estate; i due cambi d'ora del 2026 (29 marzo, 25 ottobre); la settimana comincia il lunedì, anche di domenica sera; la partita è del giorno in cui finisce |
+| `CareerFactsTest` | 10 | SQLite vero, `settle` vero su eventi di partita sintetici. Prima vittoria valida, poi ripetizioni, niente per le non valide, sconfitte e ritiri, con giorno e settimana (domenica 23:59:59 di Roma e lunedì 00:00); nodo senza `[Carta]`; sblocchi e tappe una volta per account fra carriere, senza validità, `tappa:pvp`; catena: un duello non valido toglie il passaggio, il passaggio rifatto tutto valido conta; giro nuovo, ritento e «prova» senza fatti; achievement dell'interfaccia; ogni tipo scritto una volta per chiave (conteggi per tipo); tabella append-only, prefisso della chiave, chiave esterna, tabella mancante; un fatto che non si scrive lascia giro ed esito come prima, e un'azione il cui fatto fallisce non salva nulla |
+| `fatti.test.ts` (strumento) | 4 | `[Carta]` e `[Tappa]` letti e validati; errori del F12; `valida` rifiuta carta `epica` e `tappa: pvp`; il motore TS emette `tappa` a ogni passaggio e `sblocco` una volta |
+| `CareerPackageReaderTest` | +2 casi | carta sconosciuta, `tappa: pvp` scritta nel pacchetto |
+| `CareerContextTest` | +1 riga | nessun fatto dalla «prova», via STOMP |
+
+**Mutazioni** (ciascuna da sola, `-Dtest=CareerFactsTest,RomeCalendarTest`, file rimessi dalle copie e controllati con `git diff`; log in
+`%TEMP%\ca0f-f5-M*.log`, riassunto in `%TEMP%\ca0f-f5-mutazioni.json`):
+
+| Mutazione | Uccisa da |
+|---|---|
+| M1 chiave unica tolta (`UNIQUE` e `ON CONFLICT`) | `everyKindIsWrittenOncePerKey` (ogni tipo due volte), più le prove di vittoria, catena e sblocchi |
+| M2 validità ignorata | vittoria, catena, sblocchi (un `vittoria:` in più) |
+| M3 catena: basta un duello valido | `aChainCountsOnlyIfEveryDuelOfItsPassageIsValid` |
+| M4 catena: tutte le vittorie del passo, non le ultime N | la stessa (il passaggio rifatto non conta più) |
+| M5 catena: un duello intermedio chiude il nodo | la stessa |
+| M6 ripetizione anche alla prima vittoria | cinque prove |
+| M7 calendario in UTC | le quattro di `RomeCalendarTest` e la prova di giorno e settimana dei fatti |
+| M8 settimana dalla domenica | `theWeekStartsOnMondayInRome` e la prova dei fatti |
+| M9 inizio della partita invece della fine | catena (istante dell'ultimo duello) e giorno dei fatti |
+| M10 «prova» non esclusa | `aRestartAndTheTrialCareerGiveNoFact` |
+
+### Verifiche
+
+| Verifica | Esito |
+|---|---|
+| `-Dtest=Career*Test,RomeCalendarTest` | verde |
+| `./tools/carriere/run.ps1 -Task Test`, `-Task Check` | verdi: 71 prove; le otto righe di riepilogo del controllo identiche a quelle della base `5c351b62`, avvisi compresi (principale 49); pacchetti 3 nel manifest, 0 errori |
+| `./prototipi/carriere/run.ps1 -Task Test`, `-Task Check` | verdi: 107 prove; 0 errori |
+| mutazioni | **10 su 10 uccise**, sorgenti rimesse |
+| `python deploy/prove/prova.py` (lanciatore per git 2.24 di F3) | **20 su 20** dopo la riga 62 (sopra); log `%TEMP%\ca0f-f5-prova.log`. `bash -n` non serve: nessuno script di `deploy/` cambiato |
+| `./scripts/build.ps1 -Task Test -Offline` | verde: server 1654, 0 falliti, 23 saltati (14 nuove); client di debug 62; log `%TEMP%\ca0f-f5-test.log` |
+| `-Task TestServerContext -Offline` (esclusiva) | 1876, **1 fallito, R36** (sotto), 23 saltati; `CareerContextTest` 3 su 3, `QuickDuelCliTest` 11 su 11 (R27 non comparso); log `%TEMP%\ca0f-f5-context.log` |
+| `python scripts/verify-match-manifests.py` (esclusiva) | `allChecks` PASS: 12 partite del ciclo di vita, 12 al riavvio, 7 ordinarie |
+| `-Task Server -Offline` (esclusiva) | jar rifatto; contiene `V007__career_facts.sql`, `RomeCalendar`, `CareerFacts` e il cast |
+| `client-web`: `Test`, `Build` | **490 prove verdi, ma i due comandi non finiscono** (sotto, «Rossi»): `Test` resta aperto dopo `career-bundle.test.ts` e `signup-bundle.test.ts`; ogni file da solo: 42 escono verdi (487 prove), quei due passano le loro prove (1 e 2) e restano aperti. `Build`: `tsc --noEmit` verde, `vite build` scrive tutta `dist` in 441 ms, poi il processo resta aperto. Log `%TEMP%\ca0f-f5-client-*.log`, `ca0f-f5-cf-*.log` |
+| `git diff --check`, `check-links.py`, `check-rules.py` | puliti e verdi: 556 file, 0 link rotti; «Regolamento 2.5 e Set Base 1.0.6 allineati» |
+
+### Rossi
+
+- **R36** (`LiveNoHiddenInformationTest.maestroOnTheLivePathWithItsMemoryAcrossCopies`), nel contesto completo: «la memoria resta la stessa,
+  punto 0 ==> array lengths differ, expected: <1007> but was: <1019>», riga 250, stessa firma del registro (lunghezze diverse da F3).
+  F5 non tocca il Maestro né le fabbriche; nella suite `Test` è verde. La diagnosi è del blocco breve del Set Base ([DC25](../../ca-plan.md#decisioni)).
+- **Nuovo, della macchina e non di F5: `vite build` non esce.** Nel client le 490 prove passano, ma `Test` e `Build` non finiscono: il
+  processo che esegue `vite build` resta aperto, senza consumare CPU, dopo aver scritto la build. Succede nei due file che costruiscono da sé
+  (`career-bundle.test.ts`, `signup-bundle.test.ts`) e in `npm run build`. Riprodotto **sulla base `5c351b62`** (copia con `git archive` e gli
+  stessi `node_modules`, `career-bundle.test.ts` resta aperto allo stesso modo) e con `plan.ts` rimesso com'era; la build predefinita ha
+  l'interruttore delle carriere spento e non legge nessun file di F5. `node_modules` invariato dal 23 novembre; il client di F3, poche ore prima,
+  finiva. Non ho cercato la causa (fuori dal perimetro). Ogni esecuzione interrotta col limite di tempo lasciava aperti i processi figli dei
+  file di prova: alla fine non ne resta nessuno.
+- R27 non comparso; R28 non in gioco (nessuna `VerifyLifecycle` fra le verifiche di F5).
+
+### Non verificato
+
+- La build dell'immagine Docker: nessun file del deploy cambiato salvo `prova.py`; V007 entra nel jar come le altre migrazioni.
+- **Nessuna traccia di conformità con `[Tappa]` o `[Carta]`:** il §6 ne prevedeva una; l'ho sostituita con le prove dirette dei due motori
+  su una copia della «prova» con carte e tappe (`fatti.test.ts` per il TS, la carriera `fatti` di `CareerFactsTest` per Java). Le tracce
+  esistenti non cambiano perché nessuna storia usa le due righe (DC28 (1)).
+- Il prototipo con un evento `tappa`: ignora gli eventi sconosciuti per costruzione, ma nessuna prova del prototipo lo esercita.
+- Due richieste davvero concorrenti sullo stesso account: le prove ripetono la richiesta dopo, non insieme; la protezione è la chiave unica
+  dentro la transazione IMMEDIATE di `inTransaction` (M1 mostra che senza chiave i doppi passano).
+
+### Scelte prese
+
+- **`C_NODE` anche per sblocchi, tappe e achievement:** il nodo in cui il giro era quando l'evento è nato; `C_GAME_ID` se è nato da una partita.
+  Per EC-1 non serve, per capire un fatto sì.
+- **Istante:** per i fatti di una partita la fine della partita (`T_ENDED_AT`), anche per sblocchi e tappe che ne seguono; per un'azione l'ora
+  della scrittura.
+- **`J_DATA`:** `vittoria:` con `rarita` (codice del set: `COMMON`, `UNCOMMON`, `RARE`), `set` (`base`, costante finché il set è uno) e
+  `partite` (i `gameId` in ordine, uno o i duelli della catena); `ripetizione:` con `partite`; `sblocco:starter-*` con lo `starter` dal cast.
+- **Catena:** «le ultime N vittorie del passo nel giro», con N = duelli del passaggio; un passaggio rifatto dopo una sconfitta conta solo coi
+  suoi duelli (M4).
+- **`interfaccia:`** per account, con la carriera in cui è stato dichiarato in `C_CAREER`.
+- **Il convertitore rifiuta un nodo con due partite** (F2 del formato): nessuna storia ne ha, il controllo resta a 0 errori.
+- **Nessun recupero** da `J_ACCOUNT` (§7): le basi con progressi sono solo di sviluppo.
+- La Ripartenza «In vigore» di `docs/ca-plan.md` cita ancora il formato 0.2: fuori dalla riga che posso toccare, la lascio alla regia.
+- Nessun contrasto con la nota della regia alla domanda 4: F5 non tocca l'interruttore di build.
+
+### Righe proposte per la tabella delle aree
+
+- **Partita viva**, nella riga di `career/**` (F3) o in una riga nuova: «`server/src/main/java/com/gsc/bm/calendar/**`, `CAR003_FACTS`
+  (`V007`, `CareerFacts`, `CareerFactRepository`) → `RomeCalendarTest` e `CareerFactsTest` (dentro `Test`); una chiave cambiata è una
+  migrazione nuova e una decisione, perché EC-1 la legge». Non scritta: la tabella è fuori dal perimetro.
+
+### Cosa giudica il proprietario
+
+- Se i fatti dicono ciò che EC-1 si aspetta (§9 di [EC-1](../ec/ec-1.md#9-che-cosa-serve-da-f3-e-f5)), in particolare `J_DATA` di `vittoria:`.
+- La sostituzione della traccia con le prove dirette dei due motori.
+
+### Domande
+
+1. **`vite build` che non esce su questa macchina:** va nel registro dei rossi, scritto dalla regia, con una diagnosi a parte (prima di
+   tutto: si ripete dopo un riavvio del portatile?), e F5 si giudica con le 490 prove verdi file per file? **Raccomando:** sì. Non dipende da
+   F5 (si ripete sulla base) e le verifiche del client di F5 hanno dato tutto ciò che possono dare.

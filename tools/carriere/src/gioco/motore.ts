@@ -38,6 +38,7 @@ export type Stato = {giro: Giro; account: Account};
 
 export type Evento = {tipo: 'scossa'} | {tipo: 'sfarfallio'; variante?: string} | {tipo: 'suono'; suono: string}
   | {tipo: 'esce'; sprite: string; posa?: string} | {tipo: 'sblocco'; sblocco: string} | {tipo: 'achievement'; achievement: string}
+  | {tipo: 'tappa'; tappa: string}  // formato 0.3: a ogni passaggio, anche saltando; l'account la registra una volta (server)
   | {tipo: 'ramo'};  // una sconfitta ha aperto un'altra strada
 
 export type Finale = {id: string; titolo: string; esito: Esito};
@@ -195,6 +196,7 @@ function applica(s: Stato, p: Passo, eventi: Evento[], silenzioso: boolean) {
     case 'segno': if (!p.se || valuta(p.se, s)) g.segni[p.segno] = p.valore; break;
     case 'sblocco': if (!p.se || valuta(p.se, s)) sblocca(s, p.sblocco, eventi); break;
     case 'achievement': ottieni(s, p.achievement, eventi); break;
+    case 'tappa': eventi.push({tipo: 'tappa', tappa: p.tappa}); break;
     default: break;
   }
 }
