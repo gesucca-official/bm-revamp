@@ -130,6 +130,10 @@ per account. Ciò che sta in `J_ACCOUNT` prima di V007 (solo basi di sviluppo) n
 5. **API.** I fatti restano solo nel server in F5, senza comandi né `docs/api.md`? **Raccomando:** sì. Il giocatore li vedrà come movimenti di
    EC-1 (EC-1c); il giro mostra già sblocchi e achievement.
 
+## Decisione del proprietario
+
+Il 4 dicembre 2026, dopo la revisione della regia: «mi sembra tutto buono. Sono d'accordo con te» ([DC28](../../ca-plan.md#decisioni)). Domande 1–5 come raccomandato; alla 4 la nota della regia: CA-1 non toglie l'interruttore finché ogni nodo con partita di una carriera che dà premi non ha la sua `[Carta]`.
+
 ## Stato del lavoro
 
 - 4 dicembre 2026: DC27 registrata (`512ca9ae`), letture del prompt e codice di `career/**`, V005–V006, strumento, client e prototipo.
