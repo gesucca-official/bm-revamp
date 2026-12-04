@@ -14,6 +14,7 @@ dalla [tabella delle aree](aree-protette.md).
 > - **In attesa:** nulla da CA-0f: F5 accettata il 4 dicembre 2026 ([rapporto](reports/ca/ca-0f-f5.md), [DC30](ca-plan.md#decisioni)), EC-1a può partire su indicazione del proprietario; F3 accettata il 4 dicembre 2026 ([DC26](ca-plan.md#decisioni)), SB-33 chiuso (D238).
 >   Push solo su comando del proprietario. Le richieste a F3 e F5 sono nel [§9 del rapporto](reports/ec/ec-1.md#9-che-cosa-serve-da-f3-e-f5); la
 >   regia carriere le porta nel suo piano.
+> - **In attesa (EC-1a):** revisione del [rapporto EC-1a](reports/ec/ec-1a.md), domande 1–3; V008 e il registro sono nel codice, nessun premio.
 > - **Prossimo:** EC-1a, rapporto riletto sul codice di F3, F5 e DE-1b il 4 dicembre 2026 ([sotto](#riletto-dopo-f3-f5-e-de-1b)); parte dopo la consegna
 >   di CA-0f F4, che lavora nello stesso checkout e rifà il jar, su indicazione del proprietario. Poi EC-1b, EC-1c ed EC-2 con EC-1d.
 > - **Decisioni da leggere:** E5, E7, E9–E12; requisiti vigenti e punti aperti nel modello 1.0.
@@ -130,7 +131,7 @@ ripetere la richiesta o riavviare il server non li duplica né li perde; saldi e
 | Blocco | Cosa | Quando | Passo | Stato |
 |---|---|---|---|---|
 | EC-1p | Proposta tecnica sul codice vero: schema, punto di accredito, API, testi del regolamento, perimetri | dopo F2 accettata | con proposta, soli documenti | decisa il 2 dicembre 2026 (E12) · [rapporto](reports/ec/ec-1.md) |
-| EC-1a | Registro, collezione, dotazioni iniziali e degli account esistenti; nessun premio | dopo CA-0f F5 e SB-33 | diretto, dalla proposta decisa | — |
+| EC-1a | Registro, collezione, dotazioni iniziali e degli account esistenti; nessun premio | dopo CA-0f F5 e SB-33 | diretto, dalla proposta decisa | consegnato il 4 dicembre 2026 (E13), da rivedere · [rapporto](reports/ec/ec-1a.md) |
 | EC-1b | Fatti delle partite fuori carriera, accrediti, missioni, tappe, buste da aprire, set completo; regolamento (R06, R06a, R08) | dopo EC-1a | diretto | — |
 | EC-1c | Saldi, collezione, movimenti e scelta della carta del nodo nel client | dopo EC-1b, col turno della regia carriere | con proposta | — |
 | EC-1d | Mazzi con le sole carte possedute: regolamento (R02, R08), mazzi salvati | insieme a EC-2 | con proposta | — |
