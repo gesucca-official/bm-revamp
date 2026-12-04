@@ -14,7 +14,10 @@ verifiche si scelgono dalla [tabella delle aree](aree-protette.md).
 >   Il [prototipo](design/carriere/prototipo.md) (CA-0a) resta il posto dove provare le storie; il formato è il
 >   [formato delle carriere 0.2](carriere/formato.md) (CA-0b, CA-0e). Le carriere nel client stanno dietro un interruttore di build
 >   spento, che si toglie con CA-1; la «prova» non entra mai nella build degli amici ([DC12](#decisioni)).
-> - **In attesa:** decisione sulla proposta di F5 ([rapporto](reports/ca/ca-0f-f5.md), domande 1–5; avvio [DC27](#decisioni)). G6 accettata ([DC23](#decisioni)), F3 accettata ([DC26](#decisioni)). Resta il blocco breve per R27 e R28
+> - **In attesa:** decisione sulla proposta di F5 ([rapporto](reports/ca/ca-0f-f5.md), domande 1–5; avvio [DC27](#decisioni)). Rivista dalla
+>   regia il 4 dicembre 2026, nessun rilievo bloccante: la catena «ultime N vittorie del passo» regge perché nel motore la prima sconfitta chiude
+>   la catena; le cinque tappe sono quelle del [modello](economia/modello.md). Raccomanda sì alle domande 1–5, con una nota alla 4: CA-1 non toglie
+>   l'interruttore finché ogni nodo con partita di una carriera che dà premi non ha la sua `[Carta]`. G6 accettata ([DC23](#decisioni)), F3 accettata ([DC26](#decisioni)). Resta il blocco breve per R27 e R28
 >   ([DC19](#decisioni)); la diagnosi di R36 è del Set Base ([DC25](#decisioni)). Push solo su comando.
 > - **Prossimo:** CA-0g: proposta decisa ([DC9](#decisioni), [DC11](#decisioni)), G0, G1 e G2 accettate ([DC10](#decisioni),
 >   [DC13](#decisioni), [DC15](#decisioni)), G3 accettata ([DC18](#decisioni)); G4 accettata ([DC21](#decisioni)); G5 accettata ([DC22](#decisioni)); G6 accettata il 4 dicembre 2026 ([DC23](#decisioni), [rapporto](reports/ca/ca-0g-g6.md)); prossima G7, la chiusura, con la prova del proprietario su un telefono vero. CA-0f: proposta decisa ([DC12](#decisioni)), F0 e F1 accettate
