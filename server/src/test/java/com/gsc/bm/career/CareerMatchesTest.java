@@ -387,4 +387,21 @@ class CareerMatchesTest {
         s.sessions.leaveGame(gameId(started), ALICE);
         assertEquals("forfait", s.settled(gameId(started)).outcome);
     }
+
+    /** QI-3a (QI-R22): «gioca» takes the player out of the quick queues, as the 1vCom do; otherwise the next full queue fails. */
+    @Test
+    void aCareerMatchTakesThePlayerOutOfTheQuickQueues() throws Exception {
+        Server s = new Server();
+        com.gsc.bm.service.session.QueueServiceImpl queues = new com.gsc.bm.service.session.QueueServiceImpl(mock(ConnectionsService.class));
+        s.matches.queues(queues);
+        com.gsc.bm.service.session.model.QueuedPlayer alice = new com.gsc.bm.service.session.model.QueuedPlayer(ALICE, true);
+        com.gsc.bm.service.session.model.QueuedPlayer bob = new com.gsc.bm.service.session.model.QueuedPlayer("bob", true);
+        queues.joinQueue(alice, com.gsc.bm.service.session.QueueService.GameQueue.Q_FFA);
+        queues.joinQueue(bob, com.gsc.bm.service.session.QueueService.GameQueue.Q_FFA);
+        int revision = toFirstMatch(s);
+        CareerState started = s.play(revision, null);
+        assertEquals(List.of(bob), queues.getUsersInQueue(com.gsc.bm.service.session.QueueService.GameQueue.Q_FFA));
+        s.sessions.leaveGame(gameId(started), ALICE);
+        assertEquals("forfait", s.settled(gameId(started)).outcome);
+    }
 }

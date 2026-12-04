@@ -38,6 +38,11 @@ public class QueueServiceImpl implements QueueService {
         log.info(player.getPlayerId() + " is joining queue: " + queue);
         if (player.isHuman() && QUEUES.values().stream().anyMatch(q -> q.stream()
                 .anyMatch(p -> p.isHuman() && p.getPlayerId().equals(player.getPlayerId())))) { return Optional.empty(); }
+        // QI-3a (QI-R21): a computer waits only beside a human, so a queue never empties into a match of computers alone
+        if (!player.isHuman() && !withHuman(QUEUES.get(queue))) {
+            log.info("No human in the " + queue + " queue: the computer is not queued");
+            return Optional.empty();
+        }
         QUEUES.get(queue).add(player);
         if (player.isHuman())
             connectionsService.userActivityChanged(player.getPlayerId(), "Queued for " + queue);
@@ -54,7 +59,9 @@ public class QueueServiceImpl implements QueueService {
 
     @Override
     public synchronized Optional<List<QueuedPlayer>> flushQueue(GameQueue queue) {
-        if (QUEUES.get(queue).size() >= 2) // minimum for any queue is 2 players, hardwired
+        // minimum for any queue is 2 players, hardwired. QI-3a (QI-R21): never a match of computers alone, because computers
+        // join only beside a human and leave with the last one (cleanQueuesFromCom)
+        if (QUEUES.get(queue).size() >= 2)
         {
             List<QueuedPlayer> playersInGame = new ArrayList<>(QUEUES.get(queue));
             QUEUES.get(queue).clear();
@@ -88,6 +95,10 @@ public class QueueServiceImpl implements QueueService {
     @Override
     public synchronized List<QueuedPlayer> getUsersInQueue(GameQueue queue) {
         return new ArrayList<>(QUEUES.get(queue));
+    }
+
+    private static boolean withHuman(Queue<QueuedPlayer> queue) {
+        return queue.stream().anyMatch(QueuedPlayer::isHuman);
     }
 
     private void cleanQueuesFromCom() {

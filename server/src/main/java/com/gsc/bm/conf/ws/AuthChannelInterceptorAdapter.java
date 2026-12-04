@@ -48,10 +48,23 @@ public class AuthChannelInterceptorAdapter implements org.springframework.messag
         }
     }
 
+    /**
+     * QI-3a (QI-R20): the only commands a client sends. Any other (MESSAGE, ACK, NACK, transactions, STOMP, the server's own
+     * frames) is refused here, before Spring Security and the handlers: a MESSAGE frame has the message type of a SEND and
+     * would otherwise reach the {@code @MessageMapping} without the {@link DestinationPolicy}.
+     */
+    static final java.util.Set<StompCommand> CLIENT_COMMANDS = java.util.Collections.unmodifiableSet(java.util.EnumSet.of(
+            StompCommand.CONNECT, StompCommand.SEND, StompCommand.SUBSCRIBE, StompCommand.UNSUBSCRIBE, StompCommand.DISCONNECT));
+
     @Override
     public Message<?> preSend(@NonNull Message<?> message, @NonNull MessageChannel channel) throws AuthenticationException {
         final StompHeaderAccessor accessor = MessageHeaderAccessor.getAccessor(message, StompHeaderAccessor.class);
         if (accessor == null) { throw new org.springframework.security.access.AccessDeniedException("Invalid frame"); }
+        if (accessor.getCommand() == null
+                ? accessor.getMessageType() != org.springframework.messaging.simp.SimpMessageType.HEARTBEAT
+                : !CLIENT_COMMANDS.contains(accessor.getCommand())) {
+            throw new org.springframework.security.access.AccessDeniedException("Command not accepted");
+        }
         if (StompCommand.CONNECT == accessor.getCommand()) {
             final String username = accessor.getLogin();
             final String password = accessor.getPasscode();

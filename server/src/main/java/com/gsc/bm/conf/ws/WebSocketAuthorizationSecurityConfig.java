@@ -7,11 +7,15 @@ import org.springframework.security.config.annotation.web.socket.AbstractSecurit
 @Configuration
 public class WebSocketAuthorizationSecurityConfig extends AbstractSecurityWebSocketMessageBrokerConfigurer {
 
+    /**
+     * Second line: which frame commands reach this point is decided before, by {@link AuthChannelInterceptorAdapter} (QI-3a,
+     * QI-R20); here {@code /app/**} admits only the message type of a SEND, never a SUBSCRIBE or another type.
+     */
     @Override
     protected void configureInbound(final MessageSecurityMetadataSourceRegistry messages) {
         messages.simpTypeMatchers(org.springframework.messaging.simp.SimpMessageType.DISCONNECT).permitAll()
                 .nullDestMatcher().authenticated()
-                .simpDestMatchers("/app/**").authenticated()
+                .simpMessageDestMatchers("/app/**").authenticated()
                 .simpSubscribeDestMatchers("/user/queue/**", "/topic/**").authenticated()
                 .anyMessage().denyAll();
     }

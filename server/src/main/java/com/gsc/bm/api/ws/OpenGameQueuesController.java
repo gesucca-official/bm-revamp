@@ -45,7 +45,9 @@ public class OpenGameQueuesController {
     @MessageMapping("/game/open/1vCom/join/{username}/{deckId}")
     @SendToUser("/queue/game/open/1vCom/ready")
     public String queueForOpen1vCom(@DestinationVariable String username, @DestinationVariable String deckId,
-                                    @Header(name = ComLevel.HEADER, required = false) String level) {
+                                    @Header(name = ComLevel.HEADER, required = false) String level,
+                                    java.security.Principal principal) {
+        Caller.require(principal, username); // QI-3a (QI-R20): only for oneself
         ComLevel computer = ComLevel.parse(level); // SB-30a: missing level = Facile, before anything is created
         gameSessionService.checkAvailable(username);
         com.gsc.bm.model.game.Game game = gameFactoryService.craftOpen1vComGame(username, deckId, computer);

@@ -22,20 +22,23 @@ public class UserController {
 
     @MessageMapping("/user/{username}/account")
     @SendToUser("/queue/account/data")
-    public UserAccountInfo getUserAccountInfo(@DestinationVariable String username) {
+    public UserAccountInfo getUserAccountInfo(@DestinationVariable String username, java.security.Principal principal) {
+        Caller.require(principal, username); // QI-3a (QI-R20): only one's own account
         return service.loadUserAccountInfo(username);
     }
 
     @MessageMapping("/user/{username}/deck")
     @SendToUser("/queue/account/data")
-    public UserAccountInfo addUserDeck(@DestinationVariable String username, @Payload UserGuiDeck deck) {
+    public UserAccountInfo addUserDeck(@DestinationVariable String username, @Payload UserGuiDeck deck, java.security.Principal principal) {
+        Caller.require(principal, username);
         service.addUserDeck(username, deck);
         return service.loadUserAccountInfo(username);
     }
 
     @MessageMapping("/user/{username}/deck/delete")
     @SendToUser("/queue/account/data")
-    public UserAccountInfo deleteUserDeck(@DestinationVariable String username, @Payload UserGuiDeck deck) {
+    public UserAccountInfo deleteUserDeck(@DestinationVariable String username, @Payload UserGuiDeck deck, java.security.Principal principal) {
+        Caller.require(principal, username);
         service.deleteUserDeck(username, deck);
         return service.loadUserAccountInfo(username);
     }

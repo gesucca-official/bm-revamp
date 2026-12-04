@@ -94,6 +94,12 @@ public class CareerMatches {
     @Autowired(required = false)
     public void transport(SimpMessagingTemplate transport) { this.transport = transport; }
 
+    private com.gsc.bm.service.session.QueueService queues;
+
+    /** QI-3a (QI-R22): the quick queues, left by the player when a career match starts. */
+    @Autowired(required = false)
+    public void queues(com.gsc.bm.service.session.QueueService queues) { this.queues = queues; }
+
     /** After the archive closed the interrupted matches (it is built first): every open row is settled, and the archive tells the next. */
     @PostConstruct
     public void start() {
@@ -221,6 +227,8 @@ public class CareerMatches {
             LOG.warn("Career {} of {}: match {} not started", id, username, game.getGameId(), e);
             throw rifiutata("partita non avviata: " + e.getMessage());
         }
+        // QI-3a (QI-R22): the player leaves the quick queues, as the 1vCom do; otherwise the next full queue fails on a busy player
+        if (queues != null) queues.leaveAllQueues(new com.gsc.bm.service.session.model.QueuedPlayer(username, true));
         LOG.info("Career {} of {}: match {} started, run {} node {} step {} attempt {}, {} with {} against {}", id, username,
                 game.getGameId(), s.giro.numero, s.giro.nodo, s.giro.passo, attempt, game.getType(), deck, decks);
         return careers.state(username, p, revision + 1, new Motore.Risultato(s, List.of()));

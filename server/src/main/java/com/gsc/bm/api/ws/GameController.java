@@ -42,13 +42,17 @@ public class GameController {
 
     @MessageMapping("/game/{gameId}/{playerId}/view")
     @SendToUser("/queue/game/{gameId}/view")
-    public ClientGameView getGameView(@DestinationVariable String gameId, @DestinationVariable String playerId) {
+    public ClientGameView getGameView(@DestinationVariable String gameId, @DestinationVariable String playerId,
+                                      java.security.Principal principal) {
+        Caller.require(principal, playerId); // QI-3a (QI-R20): only one's own view
         return viewExtractorService.extractViewFor(gameSessionService.snapshotGame(gameId), playerId);
     }
 
     @MessageMapping("/game/{gameId}/{playerId}/leave")
     @SendToUser("/queue/game/{gameId}/leave")
-    public boolean leaveGame(@DestinationVariable String gameId, @DestinationVariable String playerId) {
+    public boolean leaveGame(@DestinationVariable String gameId, @DestinationVariable String playerId,
+                             java.security.Principal principal) {
+        Caller.require(principal, playerId); // QI-3a (QI-R20): only oneself leaves
         gameSessionService.leaveGame(gameId, playerId);
         return true;
     }
