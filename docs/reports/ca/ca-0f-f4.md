@@ -148,6 +148,9 @@ Il 4 dicembre 2026, dopo la revisione della regia: «Yes, as recommended» ([DC3
 con le due precisazioni della regia (sotto, «Revisione della regia»): codice delle carriere in `session.ts` dietro `__BM_CAREERS__`;
 lo strumento del finale è una prova in più, non una condizione.
 
+Lo stesso giorno il proprietario ha corretto la domanda 4 ([DC33](../../ca-plan.md#decisioni)): il pulsante resta come «Ricomincia la
+carriera», che manda `nuovoGiro` (anche a metà giro, con conferma) e conserva l'account; sparisce solo l'azzeramento totale locale.
+
 ## Stato del lavoro
 
 - 4 dicembre 2026: DC31 registrata (`825df1aa`); letture fatte; proposta scritta. Verifiche «Sempre» per soli documenti:
