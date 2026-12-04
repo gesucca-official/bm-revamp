@@ -11,7 +11,7 @@ dalla [tabella delle aree](aree-protette.md).
 >   [consegne](economia/consegne.md) e [rapporto finale](reports/ec/ec-0d.md). EC-0 resta solo progetto e simulatore (E3), senza regole attive.
 >   EC-0d rivisto dalla regia il 2 dicembre 2026, senza rilievi bloccanti.
 > - **Deciso:** [piano EC-1](#ec-1--collezione-e-registro) (E11) e [proposta EC-1p](reports/ec/ec-1.md#decisione-del-proprietario) (E12).
-> - **In attesa:** CA-0f F5 ([DC12](ca-plan.md#decisioni)); F3 accettata il 4 dicembre 2026 ([DC26](ca-plan.md#decisioni)), SB-33 chiuso (D238).
+> - **In attesa:** accettazione di CA-0f F5, attuata e rivista dalla regia il 4 dicembre 2026 ([rapporto](reports/ca/ca-0f-f5.md), [DC12](ca-plan.md#decisioni)); F3 accettata il 4 dicembre 2026 ([DC26](ca-plan.md#decisioni)), SB-33 chiuso (D238).
 >   Push solo su comando del proprietario. Le richieste a F3 e F5 sono nel [§9 del rapporto](reports/ec/ec-1.md#9-che-cosa-serve-da-f3-e-f5); la
 >   regia carriere le porta nel suo piano.
 > - **Prossimo:** EC-1a, dopo aver riletto il rapporto sul codice uscito da F3, F5 e DE-1b. Poi EC-1b, EC-1c ed EC-2 con EC-1d.
