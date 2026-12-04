@@ -14,7 +14,7 @@ verifiche si scelgono dalla [tabella delle aree](aree-protette.md).
 >   Il [prototipo](design/carriere/prototipo.md) (CA-0a) resta il posto dove provare le storie; il formato è il
 >   [formato delle carriere 0.3](carriere/formato.md) (CA-0b, CA-0e, F5 di CA-0f). Le carriere nel client stanno dietro un interruttore di build
 >   spento, che si toglie con CA-1; la «prova» non entra mai nella build degli amici ([DC12](#decisioni)).
-> - **In attesa:** revisione e accettazione di F4 di CA-0f, attuata il 4 dicembre 2026 ([rapporto](reports/ca/ca-0f-f4.md#attuazione); proposta [DC32](#decisioni), punto 4 corretto da [DC33](#decisioni)); G7 di CA-0g dopo F4. R37 diagnosticata: non si riproduce più, probabile stallo di Defender ([rapporto](reports/ca/r37-vite-build.md)); la voce resta aperta finché non ricompare o la regia la chiude. G6 accettata ([DC23](#decisioni)), F3 accettata ([DC26](#decisioni)), F5 accettata ([DC30](#decisioni)). Resta il blocco breve per R27 e R28
+> - **In attesa:** accettazione di F4 di CA-0f, attuata e rivista dalla regia il 4 dicembre 2026 ([rapporto](reports/ca/ca-0f-f4.md#revisione-della-regia-sullattuazione); proposta [DC32](#decisioni), punto 4 corretto da [DC33](#decisioni)); G7 di CA-0g dopo F4. R37 diagnosticata: non si riproduce più, probabile stallo di Defender ([rapporto](reports/ca/r37-vite-build.md)); la voce resta aperta finché non ricompare o la regia la chiude. G6 accettata ([DC23](#decisioni)), F3 accettata ([DC26](#decisioni)), F5 accettata ([DC30](#decisioni)). Resta il blocco breve per R27 e R28
 >   ([DC19](#decisioni)); la diagnosi di R36 è del Set Base ([DC25](#decisioni)). Push solo su comando.
 > - **Prossimo:** CA-0g: proposta decisa ([DC9](#decisioni), [DC11](#decisioni)), G0, G1 e G2 accettate ([DC10](#decisioni),
 >   [DC13](#decisioni), [DC15](#decisioni)), G3 accettata ([DC18](#decisioni)); G4 accettata ([DC21](#decisioni)); G5 accettata ([DC22](#decisioni)); G6 accettata il 4 dicembre 2026 ([DC23](#decisioni), [rapporto](reports/ca/ca-0g-g6.md)); prossima G7, la chiusura, con la prova del proprietario su un telefono vero. CA-0f: proposta decisa ([DC12](#decisioni)), F0 e F1 accettate
@@ -182,7 +182,7 @@ parte col server vero; il finale col server vero si prova una volta. Cinque doma
 tavolo, come provare la «prova», «Ricomincia da capo», G7 dopo F4. Decisa lo stesso giorno ([DC32](#decisioni), punto 4 corretto da
 [DC33](#decisioni)). **Attuata** il 4 dicembre 2026 ([rapporto](reports/ca/ca-0f-f4.md#attuazione)): fonte del server con revisione e
 impronta, «Gioca» al tavolo vero e ritorno alla scena, «Ricomincia la carriera» come giro nuovo, codice delle carriere di `session.ts`
-dietro l'interruttore (build spenta identica alla base); verifiche verdi, nessun rosso nuovo. In attesa della revisione della regia.
+dietro l'interruttore (build spenta identica alla base); verifiche verdi, nessun rosso nuovo. Rivista dalla regia; in attesa dell'accettazione.
 
 ## Decisioni
 

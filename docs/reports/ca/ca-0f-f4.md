@@ -286,3 +286,22 @@ in D a caso, non ha giudicato niente), e G7 su un telefono vero.
 1. Va bene lasciare i tre script vecchi alla regia (toglierli o adattarli), insieme al README e alla riga della tabella delle aree?
    *Raccomando di toglierli in un blocco breve:* li sostituiscono `VerifyCareers` e `CareerBench`.
 2. Il doppione del pacchetto nel chunk delle carriere (13 KB) si toglie in F6, toccando `vite.config.ts`? *Raccomando sì.*
+
+## Revisione della regia sull'attuazione
+
+4 dicembre 2026, sui commit `023e77f3` e `499f5db3` (base `4eb50666`), con `scripts/review-block.py`.
+
+- **Perimetro:** 19 file del blocco, tutti dentro il §6 e DC32 (1). `session.ts` cambia fuori dal blocco finale solo per tre membri non
+  più `private`: il codice emesso non cambia, e la build a interruttore spento è identica alla base file per file.
+- **Prove cambiate:** solo quelle che DC32 e DC33 rendono necessarie: niente più «Vinci» e «Perdi», «Gioca», «Ricomincia la carriera»,
+  segni della build. Nessun atteso numerico toccato.
+- **Mutazioni:** 7 su 7 rilevate, comprese le due di DC33 chieste dalla regia.
+- **Verifiche:** tutte quelle della tabella, una alla volta: `Test` 505 su 505, `VerifyCareers` col doppio e col server vero,
+  `CareerBench`, `VerifyPublic` e `VerifyModes` a interruttore spento, `Size` uguale alla base. Lo strumento del finale ha vinto nel nodo D
+  in 9 minuti e mezzo. R37 non si è ripresentata.
+- **Domande dell'esecutore:**
+  1. Togliere i tre script vecchi (`career-browser.mjs`, `career-touch-probe.mjs`, `career-board-captures.mjs`) e aggiornare il README del
+     client: la regia raccomanda di farlo fare a questo esecutore prima della chiusura, perché è dentro `client-web/tests/**`. Con il
+     README, una riga in più. La riga di `VerifyCareers` nella tabella delle aree (ora vuole il jar) la scrive la regia all'accettazione.
+  2. Il doppione del pacchetto (13 KB) si toglie in F6: sì.
+- **Parere della regia:** F4 è accettabile.
