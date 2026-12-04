@@ -1,105 +1,103 @@
 # DE — Scelta di un nuovo host
 
-**Esito: proposta scritta il 4 dicembre 2026 e rivista lo stesso giorno, STOP: si attende il proprietario.** Solo lettura delle pagine dei fornitori e del repository; nessun account,
-prova gratuita o acquisto. Piano: [de-plan.md](../../de-plan.md). Contesto: il 4 dicembre 2026 il proprietario non riesce a creare la VM su Oracle («probabilmente
-cambieremo host»). Pagine lette il **4 dicembre 2026**, salvo dove è scritto altro.
-
-**Correzione della revisione.** La prima stesura raccomandava Azure sulla base di «B2pts v2 = 4 GB», dato non letto e **sbagliato**: la pagina Microsoft della
-[serie Bpsv2](https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/general-purpose/bpsv2-series) dà Standard_B2pts_v2 = 2 vCPU e **1 GiB**, CPU di base 20% a credito.
+**Esito: proposta aggiornata il 4 dicembre 2026 dopo la [misura del server](de-misura.md) ([DP8](../../de-plan.md#decisioni)), STOP: si attende il proprietario.** Solo lettura delle pagine dei
+fornitori e del repository; nessun account, prova gratuita o acquisto. Piano: [de-plan.md](../../de-plan.md). Contesto: il 4 dicembre 2026 il proprietario non riesce a creare la VM su Oracle («probabilmente
+cambieremo host»). Pagine lette il **4 dicembre 2026**, salvo dove è scritto altro. Storia: la prima stesura raccomandava Azure per un «4 GB» sbagliato (B2pts v2 ha 1 GiB, [Bpsv2](https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/general-purpose/bpsv2-series)); la seconda Hetzner sul «4 GB» di DE-1, che la misura ha ridimensionato.
 
 ## In breve
 
-- **Nessun host gratuito soddisfa DE-1, tranne Oracle «Always Free»**, che il proprietario non riesce a ottenere. Le VM gratuite di Azure (tutte e tre da 1 GiB) e di Google
-  (1 GB) non bastano; AWS finisce in sei mesi; le piattaforme di container gratuite perdono i dati o si spengono.
-- **Raccomando un VPS a pagamento: Hetzner CAX11** (ARM, 2 vCPU, 4 GB, 40 GB), da circa **6,5 € al mese più IVA**; alternativa x86 CX23 (circa 6 €); seconda scelta OVHcloud VPS-1.
-  Su Hetzner si paga a ore con tetto mensile e si cancella quando si vuole: nessun periodo gratuito che scade.
-- **Oracle resta l'opzione a costo zero da riprovare** se il proprietario vuole restare a zero ([D3](../../product-roadmap.md#decisioni-del-proprietario)): il README e i test sono già scritti per Oracle.
-- Il disegno di DE-1 regge. Cambiano le azioni del proprietario in DE-1e e alcune righe del [README di deploy](../../../deploy/README.md), non script né container.
+- **Il «4 GB» veniva dalla costruzione sulla VM, non dal server.** Con l'immagine costruita fuori, **2 GB bastano con margine**; contano più **2 vCPU sostenute**. Macchine a crediti e da 1 GB restano fuori.
+- **Un 2 GB credibile non costa meno di un 4 GB:** il più economico che ho trovato (IONOS, 1 vCore) costa circa 6 € al mese con IVA, e Hetzner dà **2 vCPU e 4 GB a 7,3 € con IVA**. Il risparmio sperato dalla misura **non c'è** sui VPS a pagamento; c'è solo su Oracle, se il proprietario riesce a ottenere una VM più piccola.
+- **Costruire fuori dalla VM conviene comunque** (rilasci più veloci, VM piccola, niente Maven e Node sulla macchina di gioco), meglio con **GitHub Actions e GHCR** a costo zero.
+- **Raccomando: Hetzner CX23 (x86, 2 vCPU, 4 GB) con immagine costruita da GitHub Actions**, circa **7,3 € al mese con IVA (circa 88 € l'anno)**; alternativa CAX11 (ARM, 7,9 €). **Oracle resta da riprovare a costo zero**, con una forma più piccola.
 
-## 1. Cosa chiede DE-1 alla macchina
+## 1. Requisiti dalla misura, non dal «almeno 4 GB»
 
-| Requisito | Valore in DE-1 | Conseguenza |
+Da [de-misura.md](de-misura.md) §5 e §7 (portatile Windows, senza Docker, tre partite al massimo: limiti dichiarati lì):
+
+| Risorsa | Misura | Requisito |
 |---|---|---|
-| Memoria | `-Xmx1g`, container del server a 2 GB, Caddy 256 MB; consumo reale **non misurato** (prova 3); la costruzione avviene **sulla VM** (Maven e Node) | **almeno 4 GB** |
-| CPU | 2; il Maestro decide a tempo, nessun tetto | 2 vCPU, meglio senza crediti |
-| Disco | SQLite WAL, 14 backup, due immagini per rilascio, clone da circa 700 MB | persistente, almeno 40 GB |
-| Programmi | Docker, Compose, Buildx, `sqlite3`, systemd, SSH, Ubuntu 24.04 | VM vera, non piattaforma di container |
-| Rete | 80 e 443, WebSocket (STOMP su SockJS) di lunga durata, nome stabile (DuckDNS) | IP fisso |
-| Architettura | immagini verificate per **arm64**; riferimenti multi-architettura; `package-lock.json` ha anche i binari `linux-x64-gnu` | x86-64 va bene, ma è da provare (prova 1) |
+| Memoria | server a riposo circa 400 MB, al massimo 552 MB con `-Xmx1g`; con `-Xms64m -Xmx256m` e GC seriale 256 MB a riposo, 403 MB al massimo | **2 GB: ampio margine** (`-Xmx384m`, `mem_limit` 768 MB). **1 GB: solo con impostazioni piccole e swap, senza margine** |
+| CPU | avvio circa 40 s di CPU; una partita col Maestro circa 2–3% di un core (stima); regge su **2 vCPU**, a fatica su 1; con 0,55 core la mediana delle decisioni supera il tetto di 800 ms | **2 vCPU sostenute**; macchine a crediti (serie B, e2-micro) **escluse** |
+| Uscita | prima visita 2,9 MB gzip; dopo un rilascio circa 0,4 MB | tetti di traffico non un problema (cento primi caricamenti circa 294 MB) |
+| Disco, rete, programmi | come in [DE-1](de-1.md) §2: SQLite WAL, backup, Docker, 80 e 443, WebSocket | invariati |
 
-Oracle: «Out of host capacity» è una mancanza temporanea nella **regione di casa**, che non si cambia ([Always Free](https://docs.oracle.com/iaas/Content/FreeTier/resourceref.htm)).
+**1 GB ha ancora senso?** No sui VPS a pagamento: margine zero e di solito 1 vCPU, per un risparmio di pochi euro. Solo su Oracle, dove è gratis, ha senso provare una forma piccola.
 
-## 2. Confronto
+## 2. Dove si costruisce l'immagine
 
-IVA esclusa. «Scartata» = non soddisfa un requisito.
+Oggi `rilascia.sh` fa `docker build` sulla VM da un commit di `main` ([deploy/README.md](../../../deploy/README.md#rilascio)); è il passo che chiede 4 GB e diversi minuti. Alternative:
 
-| Host | Costo e fine del gratuito | Risorse | Esito |
+| Dove | Cosa serve al proprietario | Costo | Rischi |
 |---|---|---|---|
-| **Hetzner CAX11 / CX23** ([pagina](https://www.hetzner.com/cloud/cost-optimized)) | CAX11 da 6,49 €, CX23 da 5,99 €; a ore con tetto mensile, 20 TB di traffico in UE; prezzi saliti più volte nel 2026. Niente periodo gratuito | 2 vCPU, 4 GB, 40 GB NVMe; VM completa. Norimberga, Falkenstein, Helsinki. Carta o PayPal, a volte controllo del documento (non verificato) | **Raccomandata.** La pagina mostrava «currently unavailable» sui piani: scorta esaurita o testo di modello, non lo so; un'altra fonte parla di pulsante disattivato in settembre-ottobre 2026 |
-| **OVHcloud VPS-1** ([pagina](https://www.ovhcloud.com/en/vps/)) | da 4,54 $ (la pagina mostrava dollari); traffico illimitato, backup delle 24 ore precedenti | 2 vCore, 4 GB, 40 GB NVMe. **Milano** citata da un confronto italiano, **non confermata** | **Seconda scelta** |
-| Netcup VPS 500 ([pagina](https://www.netcup.com/en/server/vps)) | da 8,26 € con **contratto di 12 mesi** | 2 vCore, 4 GB, 64 GB | più cara e legata a un anno |
-| Aruba Cloud ([pagina](https://www.arubacloud.com/vps/)) | da 1,99 € o 6,29 € al mese; promozioni di 3 mesi, poi listino | specifiche **non lette**; data center in Italia | da leggere, se serve l'Italia |
-| Scaleway ([blog](https://www.scaleway.com/en/blog/a-transparent-update-on-scaleway-pricing/)) | DEV1-M circa 14–15 €; rialzi dal 1° giugno 2026 e dal 1° gennaio 2027 | Milano (una zona), istanze lì **non verificate** | cara per ciò che dà |
-| Contabo | prezzo del piano piccolo **non letto** | — | non valutata |
-| **Azure free account** ([FAQ](https://azure.microsoft.com/en-us/free/free-account-faq/), [Bpsv2](https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/general-purpose/bpsv2-series)) | 12 mesi gratis, poi i servizi **continuano e si addebitano** | B1s, B2pts v2, B2ats v2: **1 GiB**, CPU di base 20% a credito | **Scartata**: 1 GiB |
-| **Google e2-micro** ([pagina](https://cloud.google.com/free/docs/free-cloud-features)) | gratis senza scadenza | 1 GB, **solo USA**, 1 GB di traffico in uscita al mese | **Scartata** |
-| **AWS Free plan** ([documentazione](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/free-tier-plans.html)) | 100–200 $ di credito per **sei mesi**, poi **l'account si chiude** (dati cancellati dopo 90 giorni) | — | **Scartata** |
-| **Fly.io** ([prezzi](https://fly.io/docs/about/pricing/)) | nessun gratuito; 2 vCPU condivise e 2 GB: **13,39 $ al mese** più volume | container, non VM | **Scartata**: più cara di un VPS, riscrive `deploy/` |
-| **Railway** ([prezzi](https://railway.com/pricing)) | gratuito: 0,5 GB di RAM; Hobby 5 $ più consumo | stima mia: con 1 GB di RAM il consumo supera il credito | **Scartata** |
-| **Render** ([documentazione](https://render.com/docs/free)) | gratuito: **si spegne dopo 15 minuti**, **disco effimero** | 512 MB | **Scartata** |
-| **Koyeb** ([prezzi](https://www.koyeb.com/pricing)) | gratuito: **senza volumi**, scala a zero (dettagli da pagine del 2025); volumi dal piano Pro, 29 $ | 512 MB | **Scartata** |
-| **Casa (PC o Raspberry Pi) con tunnel** | Raspberry Pi circa 80–120 € una tantum (stima mia). Cloudflare Tunnel: gratis, WebSocket sì ([FAQ, 16 settembre 2026](https://developers.cloudflare.com/cloudflare-one/faq/cloudflare-tunnels-faq/)), ma il nome stabile vuole **un dominio** sulla zona Cloudflare. Tailscale Funnel: nome `*.ts.net`, beta, **banda limitata senza cifra** ([pagina, validata il 20 gennaio 2026](https://tailscale.com/docs/features/tailscale-funnel)) | server Linux sempre acceso | **Ultima riserva**: si spegne con la casa, backup da portare fuori casa, il client da 1,5 MB su banda ignota rischia il tetto di 10 secondi della prova 5 |
+| **GitHub Actions + GHCR** | il commit pushato (già nel metodo); un file di workflow nel repository (lo scrive un blocco DE); sulla VM `docker pull`. **Repository pubblico: nessun segreto sulla VM.** Privato: pacchetto privato e un **token «classic» con `read:packages`** sulla VM ([docs GHCR](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry): solo token classic, non limitabile a un repository) | **zero**: Actions standard gratis e illimitate nei repository pubblici; nei privati attinge ai 12 $ di calcolo mensili del piano Free ([docs](https://docs.github.com/en/billing/concepts/product-billing/github-actions)); GHCR: «storage e banda sono al momento gratis», con preavviso di un mese per cambiarlo ([docs](https://docs.github.com/en/billing/concepts/product-billing/github-packages)) | se GHCR diventasse a quota: il piano Free ha 500 MB e 1 GB di traffico al mese, e le due immagini (stima mia: circa 350 MB) ne riempiono una; il token vive a lungo sulla VM; se GitHub è giù non si rilascia |
+| **PC del proprietario + `docker save` / `docker load` via SSH** | Docker sul PC (oggi **non c'è**); a ogni rilascio un comando che costruisce e carica (stima mia: 150–250 MB compressi in upload da casa) | zero | passi a mano a ogni rilascio; il PC deve essere acceso e con buona linea; nessun segreto nuovo sulla VM; non cambia col repository privato |
+| **Sulla VM** (come oggi) | niente di nuovo | zero | VM da **4 GB**, più lenta, picco di memoria e CPU sulla macchina di gioco |
 
-## 3. Raccomandazione
+**Cosa cambia in DE-1d** (rilascio e ritorno): solo il passo di costruzione. `rilascia.sh` sostituisce `docker build` con `docker pull` (o `load`) e ricolloca l'etichetta `bm-server:<commit>` e `bm-web:<commit>` in locale; il resto
+(backup prima e a server fermo, controllo delle partite, nomi col commit, `pull_policy: never`, ritorno con `torna.sh` sulle immagini già presenti, `--ripristina-backup`) **non cambia**. Si aggiunge un controllo «l'immagine di quel commit esiste ed è del workflow riuscito». Il ritorno a una versione ancora in locale è un riavvio come oggi; più indietro serve di nuovo `pull`.
 
-**Hetzner CAX11.** Perché: 4 GB e 2 vCPU senza crediti letti; ARM64, come le immagini che DE-1d ha già controllato (prova 1 invariata); costo piccolo e prevedibile
-(circa 7,9 € al mese con IVA al 22%, aliquota non letta sulle pagine, quindi circa 95 € l'anno); cancellabile senza penali; nessuna scadenza da gestire. **CX23 (x86) è
-equivalente** e costa 0,50 € in meno: cambia solo che le immagini `amd64` non sono mai state ispezionate (prova 1 attesa `amd64`; rischio basso: indici
-multi-architettura, binari x64 nel lockfile, SQLite nativa nel jar) e che la prima esecuzione su x86 sarebbe la prova stessa. **Se le CAX non si ordinano, CX23; se nessuna, OVHcloud VPS-1.**
+**ARM o x86.** I runner di GitHub hanno **ARM nativo** (`ubuntu-24.04-arm`) sia per i repository pubblici (4 CPU, gratis) sia per i privati (2 CPU, dal credito del piano) ([docs](https://docs.github.com/en/actions/reference/runners/github-hosted-runners)): per un host ARM (CAX11, Oracle A1) nessuna costruzione incrociata. Dal PC Windows, invece, un host ARM chiede `buildx` con QEMU; il jar non dipende dall'architettura, ma gli stadi di costruzione dei due Dockerfile oggi non hanno `FROM --platform=$BUILDPLATFORM`, quindi Maven e Node girerebbero emulati (lentissimi): un ritocco da fare solo se si sceglie quella via con un host ARM. Host x86 e runner x86: nessuna differenza, e le immagini `amd64` non sono mai state ispezionate da DE-1d (la costruzione in Actions è la prima prova; binari `linux-x64-gnu` già nel `package-lock.json`).
 
-**Oracle da riprovare, a costo zero.** Con un tetto di tempo (una settimana): orari diversi, o una forma A1.Flex più piccola (ad esempio 1 OCPU e 4–6 GB). Che le forme più piccole trovino posto più facilmente è un'impressione dei forum, **non verificata**.
-Se Oracle risponde, il README è già pronto. Attenzione: superare il limite A1 spegne le VM e le cancella dopo 30 giorni (documento Oracle sopra).
+## 3. Confronto degli host
 
-## 4. Cosa cambia con Hetzner CAX11
+IVA al 22%, aliquota italiana **non letta sulle pagine** (la prima cifra è quella delle pagine, IVA esclusa salvo dove detto). «Sostenute» = non a crediti; dichiarazione del fornitore non verificata.
 
-**Disegno.** «VM» → server Hetzner Cloud, 2 vCPU Ampere e 4 GB; «IP riservato» → IP del server (fisso finché esiste; per tenerlo se si ricrea serve un «Primary IP» separato, **a pagamento, non letto**);
-Security List di Oracle → **Cloud Firewall** di Hetzner; la regola di ripresa a 7 giorni non c'è (resta il backup fuori dalla VM). Invariati: container, Caddy, DuckDNS, SQLite, backup, rilascio, ritorno, client.
-Nessun file di `deploy/` va riscritto.
+| Host | Risorse | Costo al mese | Traffico, regione, accesso | Esito |
+|---|---|---|---|---|
+| **Hetzner CX23** ([pagina](https://www.hetzner.com/cloud/cost-optimized)) | x86, 2 vCPU, 4 GB, 40 GB NVMe | da 5,99 € → **7,31 € con IVA** | 20 TB; Norimberga, Falkenstein, Helsinki; carta o PayPal; a ore, cancellabile | **Raccomandata.** La pagina mostrava «currently unavailable»: scorta esaurita o testo di modello, non so |
+| Hetzner CAX11 (stessa pagina) | ARM, 2 vCPU, 4 GB, 40 GB | da 6,49 € → 7,92 € | come sopra | alternativa; stesso dubbio di disponibilità |
+| OVHcloud VPS-1 ([pagina](https://www.ovhcloud.com/en/vps/)) | 2 vCore, 4 GB, 40 GB NVMe | da 4,54 $ (pagina in dollari; da convertire al carrello) | traffico illimitato a 500 Mbps; Milano citata da un confronto, **non confermata**; possibile controllo del documento | **seconda scelta** |
+| IONOS VPS S ([pagina](https://www.ionos.it/server/vps)) | **1 vCore**, 2 GB, 60 GB NVMe | 2 € per 3 mesi, poi 5 € → 6,10 € con IVA; attivazione 10 € | rimborso entro 30 giorni; traffico e sede non letti | il 2 GB più economico, ma **1 vCore** e non meno caro di Hetzner |
+| IONOS VPS M | 2 vCore, 4 GB, 120 GB | 4 € per 3 mesi, poi 12 € | come sopra | più cara di Hetzner |
+| Scaleway DEV1-S ([blog](https://www.scaleway.com/en/blog/a-transparent-update-on-scaleway-pricing/)) | specifiche non lette (2 GB, a memoria) | 0,00898 €/h → circa 6,6 € → 8 € con IVA; rialzo dal 1° gennaio 2027 | Milano (una zona), istanze lì **non verificate** | nessun vantaggio |
+| Contabo Cloud VPS 4 ([pagina](https://contabo.com/en/vps/)) | 4 vCPU, 8 GB, 100 GB | 4,40 € per i primi 24 mesi, 5,50 € a listino (lettura della pagina incerta) | Germania; traffico non letto; **CPU condivisa, qualità non verificata** | la più RAM per euro, ma contratto lungo e CPU incerta |
+| Netcup VPS 500 ([pagina](https://www.netcup.com/en/server/vps)), Aruba ([pagina](https://www.arubacloud.com/vps/)) | 2 vCore, 4 GB / specifiche non lette | 8,26 € con 12 mesi di contratto / da 1,99 e 6,29 € | Aruba in Italia | non più convenienti di Hetzner |
+| Oracle Always Free ([docs](https://docs.oracle.com/iaas/Content/FreeTier/resourceref.htm)) | A1.Flex fino a 4 OCPU e 24 GB | **zero** | 10 TB; Italy North | **da riprovare**, vedi §4 |
+| Azure free, Google e2-micro, AWS free, Fly.io, Railway, Render, Koyeb, casa con tunnel | come nelle stesure precedenti (1 GiB o crediti, sei mesi, dischi effimeri, 13 $ al mese, ecc.) | — | — | scartate: la misura non le salva (la RAM non è più il problema, la CPU e la durata sì) |
 
-| Dove | Oggi (Oracle) | Con Hetzner |
+## 4. Raccomandazione
+
+**Un solo host: Hetzner CX23, con l'immagine costruita da GitHub Actions.** Perché: 2 vCPU senza crediti dichiarati, 4 GB che lasciano margine anche col solo server, prezzo piccolo e prevedibile, cancellazione senza penali, nessuna scadenza.
+x86 e non ARM perché con Actions l'architettura è indifferente e CX23 costa 0,50 € in meno; **se la CX23 non si ordina, CAX11** (ARM, immagini costruite col runner ARM). Seconda riserva OVHcloud VPS-1.
+I 4 GB non si sfruttano per la costruzione: restano margine; i valori di DE-1d (`-Xmx1g`, `mem_limit: 2g`) vanno bene o si abbassano (`-Xmx512m`) senza urgenza.
+
+**Costo per il proprietario:** circa 7,3 € al mese con IVA (circa 88 € l'anno). Se si vuole restare a zero **non** c'è alternativa a pagamento più economica dei 6 € e un ritocco: l'unica via è Oracle.
+
+**Oracle, a costo zero e in parallelo.** Provare per una settimana una forma A1.Flex **più piccola**, che con la misura basta: 1 OCPU e 2–6 GB per cominciare (1 vCPU sostenuta regge per pochi amici, con l'avvertenza della misura), o 2 OCPU e 2–4 GB. Che le forme piccole trovino posto più facilmente è un'impressione dei forum, **non verificata**; Oracle dice che «Out of host capacity» è temporaneo e legato alla regione di casa. Non conviene la forma AMD Micro (1 GB, un ottavo di OCPU). Se Oracle risponde, il README è già pronto; attenzione: superare il limite A1 spegne le VM e le cancella dopo 30 giorni (docs Oracle).
+
+## 5. Cosa cambia con Hetzner CX23 e la costruzione in GitHub
+
+**Disegno.** «VM Oracle» → server Hetzner Cloud; «IP riservato» → IP del server (fisso finché esiste; **Primary IP** separato per tenerlo se si ricrea: a pagamento, non letto); Security List → **Cloud Firewall**; regola di ripresa a 7 giorni: non c'è. **Costruzione:** workflow di GitHub (stadio di costruzione già in `deploy/`) e `docker pull` sulla VM.
+
+| Dove | Oggi (Oracle, costruzione sulla VM) | Con Hetzner e GitHub |
 |---|---|---|
-| README, passo 2 | console Oracle, A1.Flex 2 OCPU 6 GB | console Hetzner: progetto, server CAX11, Ubuntu 24.04, chiave SSH, località UE |
-| Utente e `.env` | `ubuntu@`, `BM_GRUPPO_BACKUP=ubuntu` | l'immagine dà `root`: si crea `ubuntu` con sudo e la stessa chiave al primo avvio (cloud-config nella console, da scrivere nel blocco di documenti) e si chiude `root` via SSH. Così **non cambia nessun comando** |
-| «Firewall della VM» | regole `iptables` di Oracle che ammettono solo la 22 | l'immagine Ubuntu di Hetzner non le ha (da verificare): contano `BM_BIND=127.0.0.1` e il Cloud Firewall, che Docker non scavalca |
-| Passi 2 e 8 | Security List: solo 22, poi 80 e 443 | Cloud Firewall: 22 dal proprio indirizzo, poi 80 e 443 da ovunque |
-| «Se Oracle riprende la VM» | VM fermata o persa | «VM persa o spostata»: stessa procedura di ripristino |
-| Memoria | 6 GB | 4 GB, nessuno swap di serie: file da 2 GB prima del primo rilascio (`installa.sh` o a mano) |
-| Backup di Hetzner | — | opzionali a pagamento: non servono, c'è `backup.sh` più la copia sul PC |
+| README, passo 2 | console Oracle, A1.Flex 2 OCPU 6 GB | console Hetzner: server CX23, Ubuntu 24.04, chiave SSH, località UE |
+| Utente | `ubuntu@`, `BM_GRUPPO_BACKUP=ubuntu` | l'immagine dà `root`: `ubuntu` con sudo e la stessa chiave si crea con **cloud-config** nella console (testo da scrivere nel blocco di documenti); si chiude `root`. Nessun comando cambia |
+| «Firewall della VM» | regole `iptables` di Oracle (22) | l'immagine Ubuntu di Hetzner non le ha (da verificare): `BM_BIND=127.0.0.1` e il Cloud Firewall, che Docker non scavalca |
+| Passi 2 e 8 | Security List: 22, poi 80 e 443 | Cloud Firewall: 22 dal proprio indirizzo, poi 80 e 443 |
+| Rilascio (§ «Rilascio») | `docker build` da `git archive` | `docker pull ghcr.io/<proprietario>/bm-…:<commit>` e ricollocazione dell'etichetta; resto uguale |
+| Segreti sulla VM | chiave di sola lettura per git | invariata; con repository privato in più il token `read:packages` |
+| Memoria | 6 GB, swap non prevista | 4 GB: niente costruzione sulla VM, swap da 1–2 GB facoltativa |
+| `-Xmx` e `mem_limit` | fissi (`1g`, `2g`) | invariati su 4 GB; **parametri** solo se si scende a 2 GB (blocco DE, [de-misura.md](de-misura.md) §7) |
 
-**Azioni del proprietario in DE-1e:** (1) aprire l'account Hetzner (carta o PayPal, possibile controllo del documento); (2) creare il progetto e il server con chiave SSH e cloud-config; (3) configurare il Cloud Firewall;
-(4) il resto come ora (DuckDNS, rilascio, account degli amici). **Prove 1–13 di [deploy/README.md](../../../deploy/README.md#prove-di-de-1e):** invariate; nella 1 l'architettura resta `arm64` (`amd64` con CX23);
-nella 5 l'elenco delle porte controlla **anche il Cloud Firewall**; nella 13 il Maestro si misura anche sulla CPU condivisa (Hetzner: nessun sistema a crediti letto).
-**Documenti da aggiornare** nel blocco DE successivo: riga di decisione per [DP1](../../de-plan.md#decisioni), de-1.md §2 e §6, README, correzione di `git init -b` in `prova.py` ([DC26](../../ca-plan.md#decisioni) (6)).
+**Azioni del proprietario in DE-1e:** (1) aprire l'account Hetzner (carta o PayPal, possibile controllo del documento); (2) creare il server con chiave SSH e cloud-config, e il Cloud Firewall; (3) pushare `main` e verificare il workflow; (4) DuckDNS e il resto come ora.
+**Prove 1–13 di [deploy/README.md](../../../deploy/README.md#prove-di-de-1e):** la 1 attende `amd64` (con CAX11 `arm64`); la 3 ripete la misura con `docker stats` e il carico di de-misura; la 5 controlla anche il Cloud Firewall; nella 10 il rilascio usa l'immagine di Actions.
+**Documenti da aggiornare** nel blocco DE successivo: riga di decisione per [DP1](../../de-plan.md#decisioni), de-1.md §2 e §6, README, `git init -b` in `prova.py` ([DC26](../../ca-plan.md#decisioni) (6)), il workflow e il passo `pull` in `rilascia.sh`.
 
-## 5. Domande
+## 6. Scelte per il proprietario
 
-1. **Accetti circa 6,5 € al mese più IVA (circa 95 € l'anno con IVA)** per un VPS Hetzner? D3 dice «zero se possibile», e con 4 GB l'unica via a zero è Oracle. **Raccomando sì.**
-2. **Riprovi Oracle per una settimana, in parallelo?** Il README è già pronto per Oracle; se funziona risparmi il costo. **Raccomando sì, con il tetto di una settimana**, senza aspettarla per decidere il resto.
-3. **ARM (CAX11, circa 6,5 €) o x86 (CX23, circa 6 €)?** **Raccomando CAX11**, per le immagini già controllate.
-4. **Un blocco DE di soli documenti prima di DE-1e** (README, de-1.md, decisione, `prova.py`, swap)? **Raccomando sì**, per l'host che scegli.
+1. **Host e spesa.** (a) **Hetzner CX23, circa 7,3 € al mese con IVA** (circa 88 € l'anno); (b) CAX11 ARM, 7,9 €; (c) restare a zero e provare solo Oracle. **Raccomando (a).**
+2. **Oracle in parallelo?** (a) sì, per una settimana, con una forma più piccola (1 OCPU e 2–6 GB), e se risponde si rinuncia al VPS; (b) no. **Raccomando (a)**: non costa niente e il README è già pronto, ma non aspettare Oracle per preparare il resto.
+3. **Dove si costruisce l'immagine.** (a) **GitHub Actions e GHCR**, gratis; (b) sul PC con `docker save`, serve Docker; (c) sulla VM come oggi (4 GB). **Raccomando (a).**
+4. **Quando il repository diventa privato** ([DP2](../../de-plan.md#decisioni) (3)). (a) **dopo le prove di DE-1e e prima degli inviti**: fino ad allora immagini pubbliche, poi pacchetto privato e un token `read:packages` sulla VM, passo documentato dal blocco DE; (b) già prima del primo rilascio, token da subito. **Raccomando (a)**, e si vede lo stesso se GHCR diventa a quota.
 
 ## Non verificato
 
-- Se i piani CAX/CX di Hetzner siano davvero esauriti; prezzo di un Primary IP; se serva il controllo del documento; se l'immagine Ubuntu abbia già regole `iptables`.
-- Prezzi in euro e presenza di Milano per OVHcloud; prezzo e specifiche di Contabo e Aruba; istanze di Scaleway a Milano; aliquota IVA.
-- Termini di servizio dei fornitori su giochi e processi sempre accesi: **non letti per intero**; nei testi letti non ho trovato divieti.
-- Il consumo reale del server (prova 3) e il tempo di costruzione su 2 vCPU e 4 GB: «4 GB» è una stima dal disegno.
-- Tailscale Funnel e WebSocket (non citati dalla pagina); pagine Koyeb in parte del 2025; forme A1 più piccole di Oracle.
-
-## Revisione della regia e decisione
-
-4 dicembre 2026. La prima stesura (`43cb279b`) raccomandava Azure gratuito con un dato non letto: B2pts v2 ha 1 GiB, non 4
-([pagina Bpsv2](https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/general-purpose/bpsv2-series)). Il rapporto è stato
-corretto in `c3e19206`. Il proprietario ha poi proposto di costruire l'immagine fuori dalla VM, per poter usare host più economici;
-la regia ha raccomandato di misurare prima il server. Decisione ([DP8](../../de-plan.md#decisioni)): misura dopo CA-0f F4, poi
-questa proposta si aggiorna e le domande 1–4 tornano al proprietario.
+- Se i piani CX/CAX di Hetzner siano davvero esauriti; prezzo di un Primary IP; se serva il controllo del documento; se l'immagine Ubuntu abbia già regole `iptables`.
+- Prezzi in euro e presenza di Milano per OVHcloud; traffico e sede di IONOS e Contabo; specifiche di Scaleway e Aruba; l'aliquota IVA; se «CPU sostenuta» valga davvero per CX23 e CAX11.
+- Il peso delle immagini (stima 350 MB per le due) e il tempo di costruzione in Actions: non misurati, Docker non c'è sulla macchina della regia.
+- Se GHCR resterà gratuito (la pagina dice «al momento», con preavviso di un mese); la durata di un rilascio con `pull` su una linea reale.
+- I termini di servizio dei fornitori su giochi e processi sempre accesi **non sono stati letti per intero**; nei testi letti non ho trovato divieti.
+- Forme A1 piccole di Oracle e capacità per Italy North; forum, non fonti.
+- Tutti i limiti della misura ([de-misura.md](de-misura.md) «Non verificato»): niente Docker, tre partite al massimo, un core del portatile più veloce di un vCPU economico.
