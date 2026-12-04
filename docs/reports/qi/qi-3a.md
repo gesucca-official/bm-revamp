@@ -155,3 +155,24 @@ i comandi della riga «partita viva»: nessuna verifica nuova. Propongo solo di 
 
 1. La regia aggiorna stato e Ripartenza del filone QI (fuori dal mio perimetro)?
 2. Va bene che il rifiuto di `ffa/join/com`/`ffa/start` da chi non è in coda sia silenzioso (scelta 3) invece di un errore privato?
+
+## Revisione della regia
+
+Letta il 5 dicembre 2026 sui commit `54226cdb` e `2def7412`. Esito: nessun rilievo bloccante.
+
+- **Perimetro:** il diff tocca solo `S/conf/ws`, `S/api/ws`, `QueueServiceImpl`, la chiamata in `CareerMatches`, i test e `docs/api.md`.
+  Nessuna destinazione pubblica, nessun client, nessun atteso esistente cambiati.
+- **Elenco ammesso:** controllato nel codice. `preSend` lascia passare solo CONNECT, SEND, SUBSCRIBE, UNSUBSCRIBE, DISCONNECT e i
+  heartbeat; il controllo `Caller.require` confronta il `Principal` con il giocatore della destinazione.
+- **QI-R20 era vero e grave:** un giocatore poteva leggere la mano dell'avversario con un frame `MESSAGE`. Senza questo blocco DE avrebbe
+  esposto il difetto. Le prove rosso-poi-verde e le 8 mutazioni su 8 uccise rendono credibile la chiusura.
+- **R17:** il giro in parallelo è stato attribuito con la regola del README del client (rilancio in serie a macchina ferma, tutto verde).
+  L'attribuzione è accettata.
+- **Osservazione non bloccante:** `CareerMatches.queues(...)` è `@Autowired(required = false)`. In produzione il bean `QueueService`
+  esiste sempre, quindi la chiamata avviene; se un giorno mancasse, l'uscita dalle code smetterebbe in silenzio. Da rendere
+  obbligatoria quando EC-1b o CA-1a toccano il costruttore.
+- **Domande dell'esecutore, decise dalla regia:**
+  1. Stato e Ripartenza li aggiorna la regia (fatto).
+  2. Il rifiuto silenzioso di `ffa/join/com` e `ffa/start` da chi non è in coda va bene: un client legittimo ci arriva solo in una corsa,
+     e un errore lì sarebbe fuorviante.
+- **Proposta per la tabella delle aree:** accolta. La regia ha nominato i tre test nella riga «servizi» della partita viva.

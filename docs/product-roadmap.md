@@ -304,7 +304,7 @@ dettaglio si scrive all'avvio. Questa previsione non avvia lavori né verifiche 
 di C5, del Set Base e di CA-0, sulle aree chiuse; economia (EC-1) e deploy (DE) vi entrano come censimento parziale, da riprendere alla
 loro chiusura. QI-2 e QI-3, che cambiano codice e test, restano dove li mette D23. Il rapporto di QI-1 propone il piano di dettaglio.
 QI-1 è consegnata e accettata lo stesso giorno: [rapporto](reports/qi/qi-1.md) con 102 rilievi, piano proposto di QI-2 e QI-3 e
-domande al proprietario. **QI-3a** (sicurezza del filo, con i test di QI-2c) è anticipato prima dell'esposizione di DE ([D25](#decisioni-del-proprietario)).
+domande al proprietario. **QI-3a** (sicurezza del filo, con i test di QI-2c) è anticipato prima dell'esposizione di DE ([D25](#decisioni-del-proprietario)); consegnato il 5 dicembre 2026 ([rapporto](reports/qi/qi-3a.md)).
 
 **Obiettivo:** ridurre il debito accumulato fra i filoni e rendere attendibile la rete di verifiche. La ricognizione copre server,
 client, bot, simulazioni, script e relativa documentazione; gli interventi procedono in blocchi piccoli, con priorità e perimetro
