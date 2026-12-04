@@ -161,3 +161,20 @@ server) è il criterio di chiusura di CA-0; la prepara la regia.
 - **Diagnosi:** fatta. Doppione confermato; il giro salvato regge un'impronta cambiata (`CareerService.open` → `Ripresa`).
 - **Modifica e verifiche:** fatte e committate (`e17b0532`, `2f172055`, documenti). In attesa: revisione della regia, domande 1–3, poi
   la prova del proprietario sul telefono.
+
+## Revisione della regia
+
+4 dicembre 2026. Letti il rapporto e il diff `da000269..2901154f` (24 file, nessuno fuori dal perimetro). Il pannello di carriera di
+`table.tsx` sta dietro `__BM_CAREERS__` e la `dist` spenta è identica alla base file per file; `careerMatch` ripete la condizione di
+`leave` di `session.ts`. Il jar usato per la prova porta i pacchetti 1.0 (`BOOT-INF/classes/careers/prova.json`, `"formato": "1.0"`).
+I due rossi del contesto completo sono il meccanismo di R36 sotto carico, fuori dal percorso di F6. Domande: (1) sì, la seconda firma
+entra nella voce R36; (2) sì, `career-ending.mjs` clicca «Continua» e una prova del repository guarda il pannello: lo fa questo
+esecutore, a parte; (3) la Ripartenza dice formato 1.0.
+
+Prova del proprietario preparata dalla regia: server `local` del portatile col jar di F6 e build `Physical` a interruttore acceso
+(`BM_CAREERS=1`), Safari su iPhone sul Wi-Fi di casa; chiusi entrambi dopo la prova, nessun java o node rimasto.
+
+## Decisione del proprietario
+
+4 dicembre 2026, dopo la prova sul telefono: «Tutto ok, CA-0 si può chiudere». **F6 accettata; criterio di chiusura di CA-0
+soddisfatto: CA-0f e CA-0 chiuse.** È **DC38** del [piano](../../ca-plan.md#decisioni).
