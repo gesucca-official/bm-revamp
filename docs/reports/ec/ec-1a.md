@@ -147,3 +147,24 @@ Nulla da vedere o giocare: il registro non ha ancora interfaccia. Le domande sot
    non dà premi; spegnere l'economia in `bozza` impedirebbe di provarla col set in lavorazione.
 3. **Base e ultima risorsa nella collezione.** Ogni starter dà anche la base del personaggio e l'ultima risorsa `com.last.Struggle`, che non stanno
    nelle buste. **Raccomando:** tenerle come copie, come dice il modello; il «set completo» di EC-1b (E11.5) dovrà decidere se le conta.
+
+## Revisione della regia
+
+4 dicembre 2026, sui commit `209a7b67`, `a03336a2` e `8a3eadc0`. **Da accettare**, con le domande 1–3 come raccomandato.
+
+- **Perimetro.** Dentro il prompt: `economy/**` nuovo, V008, `ApplicationDatabase`, i soli attesi autorizzati da E13 (`CareerFactsTest`
+  non contava le migrazioni ed è rimasto com'era), `prova.py`, la riga della tabella delle aree. Nessuna strada di creazione degli account,
+  nessuna vista e nessun mazzo toccati. `EconomyAccountToolTest` sta nel package dello strumento per leggerne le parti di package: è una
+  prova nuova, non un atteso cambiato.
+- **Schema.** È quello della bozza di EC-1p, più il rifiuto del `REPLACE`, che la bozza non copriva: in SQLite un `REPLACE` cancella senza
+  far scattare i trigger di cancellazione, quindi il trigger d'inserimento per tabella chiude un buco vero. Il prezzo (domanda 1) è che anche
+  `ON CONFLICT DO NOTHING` diventa un errore; il controllo prima dell'inserimento è sicuro perché il database applicativo apre le
+  transazioni `IMMEDIATE` (`ApplicationDatabase`), e la prova con sei chiamate concorrenti da due servizi lo conferma.
+- **Dotazione.** Una chiave per account e starter, scritta all'avvio dopo gli account di sviluppo e prima di ogni lettura: account vecchi e
+  nuovi sono lo stesso caso, come voleva E11 (4). La composizione viene dal set vivo ed è riconciliata nella prova con una lettura
+  indipendente del file; base e ultima risorsa come copie seguono il modello 1.0 §1 (domanda 3).
+- **Verifiche.** `Test` verde, contesto rosso solo su R36 con la firma della voce, manifest PASS, 8 mutazioni su 8 sulle quattro aree
+  chieste. `prova.py` passa solo col lanciatore per git 2.24: è il limite di `git init -b` già assegnato a un blocco DE
+  ([DC26](../../ca-plan.md#decisioni) (6)), non un rosso nuovo.
+- **Da sistemare nel piano:** la riga «Prossimo» della Ripartenza parla ancora di EC-1a come di un blocco da avviare; la aggiorna la regia
+  con la decisione.
