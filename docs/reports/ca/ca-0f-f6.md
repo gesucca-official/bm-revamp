@@ -151,9 +151,13 @@ server) è il criterio di chiusura di CA-0; la prepara la regia.
 
 ## Revisione del blocco
 
-(in fondo, dopo i commit)
+`PYTHONIOENCODING=utf-8 python scripts/review-block.py da000269..HEAD --scope …` col perimetro del prompt, sui commit `e17b0532`
+(formato 1.0), `2f172055` (client) e quello dei documenti: 24 file, **0 fuori dal perimetro**. Fra le prove l'unico atteso cambiato
+è il formato, «0.3» → «1.0» (F13, decisione del §9 della proposta e DC12); nessuna soglia degli strumenti; evidenze 101 KB in 2 file.
+`vite.config.ts` non è nel diff (scelta 1). Nessun push.
 
 ## Stato del lavoro
 
 - **Diagnosi:** fatta. Doppione confermato; il giro salvato regge un'impronta cambiata (`CareerService.open` → `Ripresa`).
-- **Modifica e verifiche:** fatte, come sopra. Commit in corso.
+- **Modifica e verifiche:** fatte e committate (`e17b0532`, `2f172055`, documenti). In attesa: revisione della regia, domande 1–3, poi
+  la prova del proprietario sul telefono.
