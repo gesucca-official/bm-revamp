@@ -13,10 +13,11 @@ della roadmap del prodotto. **Solo piano:** non introduce regole attive (R00 del
 >   Il 4 dicembre 2026 il proprietario non riesce a creare la VM su Oracle: «probabilmente cambieremo host», non ancora deciso. CA-0f F3 ha
 >   aggiornato `deploy/server.Dockerfile` (il cast nel jar) e `prova.py` (migrazione simulata 6 → 7); `git init -b` in `prova.py` si corregge in
 >   un blocco DE quando l'host è scelto ([DC26](ca-plan.md#decisioni) (6)).
-   Proposta del nuovo host pronta (4 dicembre 2026): [de-host.md](reports/de/de-host.md), domande 1–4 al proprietario.
+>   Proposta del nuovo host pronta (4 dicembre 2026): [de-host.md](reports/de/de-host.md), corretta dopo la revisione della regia (Azure gratuito ha 1 GiB).
+>   Le domande 1–4 aspettano la **misura del server** ([DP8](#decisioni)): un blocco breve dopo CA-0f F4, poi la proposta si aggiorna con la costruzione fuori dalla VM.
 > - **Prossimo:** DE-1e, con le [prove sulla VM](../deploy/README.md#prove-di-de-1e); nella prova 4 anche percorsi anomali su `/ws`.
 >   I due commit di DE-1a si pushano insieme; le altre macchine fanno poi una build Maven online ([rapporto](reports/de/de-1a.md#per-le-altre-macchine)).
-> - **Decisioni da leggere:** DP1–DP7.
+> - **Decisioni da leggere:** DP1–DP8.
 
 ## Obiettivo e chiusura
 
@@ -62,3 +63,4 @@ loro. DE-1e viene per ultimo e apre le porte al pubblico solo dopo le prove attr
 | DP5 | 2 dicembre 2026 | DE-1a accettata dopo la revisione della regia ([rapporto](reports/de/de-1a.md#decisione-del-proprietario)): Spring Boot 2.7.18, OAuth tolta, `"message":""` conservato. ARM64 e `-Xmx1g` si provano in DE-1e. Nessun push | Proprietario: «Sì, accetto DE-1a», alla domanda «Accetti DE-1a?» |
 | DP6 | 2 dicembre 2026 | DE-1b accettata dopo la revisione della regia ([rapporto](reports/de/de-1b.md#decisione-del-proprietario)). Domanda 1: il freno resta spento fuori da `online`. Provata anche la «prova» nascosta in `online` (DC19, punto 2) | Proprietario: «Sì, accetto DE-1b», alla domanda «Accetti DE-1b, col freno spento in `local`?» |
 | DP7 | 2 dicembre 2026 | DE-1c e DE-1d accettate dopo la revisione della regia ([DE-1c](reports/de/de-1c.md#decisione-del-proprietario), [DE-1d](reports/de/de-1d.md#decisione-del-proprietario)). DE-1c: apostrofo tipografico; la riga sulle immagini resta in fondo alla home, vicino ai diritti. DE-1d: riga «Istanza privata» nella [tabella delle aree](aree-protette.md#istanza-privata) | Proprietario: «Sì, accetto entrambe», alla domanda «Accetti DE-1c e DE-1d, con le due risposte raccomandate?» |
+| DP8 | 4 dicembre 2026 | Prima di scegliere l'host si **misura il server** sul portatile: memoria e CPU del jar col profilo `online`, con qualche partita e il Maestro (la prova 3 di DE-1, mai fatta). La costruzione dell'immagine fuori dalla VM, sul PC o su GitHub, che [DE-1](reports/de/de-1.md) dava già come scelta ribaltabile, si valuta con la misura: se il server sta in poca memoria, si aprono VM da 1–2 GB più economiche o gratuite. La misura è un blocco breve dopo CA-0f F4, che occupa Java e la porta del server; poi la [proposta dell'host](reports/de/de-host.md) si aggiorna e il proprietario sceglie host e spesa | Proprietario: «possiamo anche buildare in un altro modo senza tutto l'overhead che ha pianificato il filone DE, se questo ci fa andare bene soluzioni più economiche» e, alla proposta della regia di misurare prima, «Yes, measure first» |

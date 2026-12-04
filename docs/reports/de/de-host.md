@@ -95,3 +95,11 @@ nella 5 l'elenco delle porte controlla **anche il Cloud Firewall**; nella 13 il 
 - Termini di servizio dei fornitori su giochi e processi sempre accesi: **non letti per intero**; nei testi letti non ho trovato divieti.
 - Il consumo reale del server (prova 3) e il tempo di costruzione su 2 vCPU e 4 GB: «4 GB» è una stima dal disegno.
 - Tailscale Funnel e WebSocket (non citati dalla pagina); pagine Koyeb in parte del 2025; forme A1 più piccole di Oracle.
+
+## Revisione della regia e decisione
+
+4 dicembre 2026. La prima stesura (`43cb279b`) raccomandava Azure gratuito con un dato non letto: B2pts v2 ha 1 GiB, non 4
+([pagina Bpsv2](https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/general-purpose/bpsv2-series)). Il rapporto è stato
+corretto in `c3e19206`. Il proprietario ha poi proposto di costruire l'immagine fuori dalla VM, per poter usare host più economici;
+la regia ha raccomandato di misurare prima il server. Decisione ([DP8](../../de-plan.md#decisioni)): misura dopo CA-0f F4, poi
+questa proposta si aggiorna e le domande 1–4 tornano al proprietario.
