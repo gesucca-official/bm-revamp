@@ -64,7 +64,7 @@ class CareerMigrationTest {
 
         JdbcTemplate migrated = new JdbcTemplate(ApplicationDatabase.open(file));
         assertEquals(before, rows(migrated));
-        assertEquals(7, migrated.queryForObject("SELECT COUNT(*) FROM BM_SCHEMA_VERSION", Integer.class)); // F5: V007 (V006 in F3, V005 in F2, DC17 (3))
+        assertEquals(8, migrated.queryForObject("SELECT COUNT(*) FROM BM_SCHEMA_VERSION", Integer.class)); // EC-1a: V008, E13 (V007 in CA-0f F5, DC28 (3); V006 in F3, V005 in F2, DC17 (3))
         for (String table : List.of("CAR001_PROGRESS", "CAR002_MATCHES"))
             assertEquals(0, migrated.queryForObject("SELECT COUNT(*) FROM " + table, Integer.class), table);
         assertEquals("ok", migrated.queryForObject("PRAGMA integrity_check", String.class));

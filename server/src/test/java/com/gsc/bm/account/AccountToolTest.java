@@ -133,14 +133,14 @@ class AccountToolTest {
         Path file = database();
         JdbcTemplate jdbc = jdbc(file);
         int expected = jdbc.queryForObject("SELECT MAX(version) FROM BM_SCHEMA_VERSION", Integer.class);
-        // CA-0f F5: V007, DC28 (3) (V006 in F3, DC24 (1))
-        assertEquals(7, expected);
+        // EC-1a: V008, E13 (V007 in CA-0f F5, DC28 (3); V006 in F3, DC24 (1))
+        assertEquals(8, expected);
         jdbc.update("DELETE FROM BM_SCHEMA_VERSION WHERE version=?", expected);
         assertEquals(1, run(file, "crea", "amico"));
         assertEquals(expected - 1, jdbc.queryForObject("SELECT MAX(version) FROM BM_SCHEMA_VERSION", Integer.class), "not migrated");
-        jdbc.update("INSERT INTO BM_SCHEMA_VERSION VALUES (7,'modified','now')");
+        jdbc.update("INSERT INTO BM_SCHEMA_VERSION VALUES (8,'modified','now')");
         assertEquals(1, run(file, "crea", "amico"));
-        jdbc.update("INSERT INTO BM_SCHEMA_VERSION VALUES (8,'future','now')");
+        jdbc.update("INSERT INTO BM_SCHEMA_VERSION VALUES (9,'future','now')");
         assertEquals(1, run(file, "crea", "amico"));
         assertEquals("", out);
         assertEquals(0L, jdbc.queryForObject("SELECT COUNT(*) FROM USR001_CREDENTIALS", Long.class));

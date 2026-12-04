@@ -52,7 +52,7 @@ class MatchArchiveTest {
         var migrated = jdbc(copy);
         assertArrayEquals(before, Files.readAllBytes(original));
         // SB-28 (D182 (3)): V004 deletes only the saved decks with cards that left the set; this one has none and stays.
-        assertEquals(7, migrated.queryForObject("SELECT COUNT(*) FROM BM_SCHEMA_VERSION", Integer.class)); // CA-0f F5: V007, DC28 (3) (V006 in F3, V005 in F2, DC17 (3))
+        assertEquals(8, migrated.queryForObject("SELECT COUNT(*) FROM BM_SCHEMA_VERSION", Integer.class)); // EC-1a: V008, E13 (V007 in CA-0f F5, DC28 (3); V006 in F3, V005 in F2, DC17 (3))
         assertEquals(checksum, migrated.queryForObject("SELECT checksum FROM BM_SCHEMA_VERSION WHERE version=1", String.class));
         for (String table : List.of("USR001_CREDENTIALS", "USR002_DECKS", "LOG001_GAMES", "LOG002_WEB_CLIENT")) {
             assertEquals(legacy.queryForList("SELECT * FROM " + table), migrated.queryForList("SELECT * FROM " + table));
