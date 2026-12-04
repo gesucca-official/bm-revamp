@@ -229,3 +229,18 @@ Gli script e i dati grezzi non stanno nel repository: sono nella cartella delle 
 `orchestrate.py`, `batch.py`, `sample.ps1`, `start-server.ps1`, `analyze.py`, i campioni al secondo `*-samples.csv`, i log del GC, `all.json` con i riepiloghi). Schema: `start-server.ps1` avvia il jar con
 `-Xlog:gc*` e il profilo `online`; `sample.ps1` campiona; `driver.cjs` gioca con la `Client` di `scripts/bm-cli.cjs`; `orchestrate.py` mette in fila le fasi; `batch.py` ha le configurazioni (`m1g`,
 `m512`, `m384`, `m256`, `m192`, `m128`, `m96`, `t1`, `c2`, `c1`, `c1h2`, `c1h`, `nmt`, `m512b`). Il database di partenza è la copia del profilo `local` con gli account di sviluppo.
+
+## Revisione della regia
+
+4 dicembre 2026, sul commit `7371cec9`. **Misura accolta come base della scelta dell'host**; la scelta resta del proprietario ([DP8](../../de-plan.md#decisioni)).
+
+- **Metodo.** Gli scostamenti dal profilo `online` sono dichiarati e non toccano la memoria; il jar è quello di `468ef6c3`, cioè il server di oggi (F4 ha cambiato solo script del client). I numeri
+  di memoria tornano fra le tabelle: 400 MB a riposo e 552 MB al massimo con `-Xmx1g`, 256 e 403 MB con la variante piccola; l'insieme vivo di 49–66 MiB spiega perché 128 MB di heap bastano.
+- **Lettura.** Il «4 GB» di DE-1 veniva dalla costruzione, non dal server. Con l'immagine costruita fuori dalla VM, **2 GB bastano con margine** e **1 GB regge solo senza margine**; più della RAM conta avere
+  **2 vCPU sostenute**: le macchine «a crediti» da 1 GB restano scartate. Il Maestro con poca CPU gioca peggio, non più piano, finché l'umano pensa.
+- **Limiti che pesano sulla scelta**, tutti dichiarati: niente Docker (manca il totale del contenitore e il peso dell'immagine), Windows e x86 invece di Linux e ARM, un core del portatile più veloce di un
+  vCPU economico, tre partite insieme al massimo, costruzione non misurata. Si chiudono nella prova 3 di DE-1e, sulla macchina vera, con `docker stats`.
+- **Per il blocco DE dopo la scelta dell'host**, insieme a `git init -b` in `prova.py` ([DC26](../../ca-plan.md#decisioni) (6)): `-Xmx` nell'`ENTRYPOINT` di `deploy/server.Dockerfile` e `mem_limit` in
+  `deploy/compose.yml` diventano parametri, con i valori del §7 per la RAM scelta; se la costruzione esce dalla VM, il passaggio dell'immagine (registro o `docker save`) entra nel rilascio e nel ritorno.
+- **Dati grezzi fuori dal repository**, nella cartella delle note della sessione sotto `AppData/Local/Claude-Data/…`: possono sparire. Il driver di carico serve alla prova 3 di DE-1e; se servirà, lo
+  porta nel repository quel blocco, non questo.

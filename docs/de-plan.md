@@ -14,7 +14,8 @@ della roadmap del prodotto. **Solo piano:** non introduce regole attive (R00 del
 >   aggiornato `deploy/server.Dockerfile` (il cast nel jar) e `prova.py` (migrazione simulata 6 → 7); `git init -b` in `prova.py` si corregge in
 >   un blocco DE quando l'host è scelto ([DC26](ca-plan.md#decisioni) (6)).
 >   Proposta del nuovo host pronta (4 dicembre 2026): [de-host.md](reports/de/de-host.md), corretta dopo la revisione della regia (Azure gratuito ha 1 GiB).
->   **Misura del server fatta il 4 dicembre 2026** ([de-misura.md](reports/de/de-misura.md), [DP8](#decisioni)): da rivedere dalla regia; poi la proposta dell'host si aggiorna con la costruzione fuori dalla VM e le domande 1–4 tornano al proprietario.
+>   **Misura del server fatta il 4 dicembre 2026** ([de-misura.md](reports/de/de-misura.md), [DP8](#decisioni)) e rivista dalla regia: senza costruzione sulla VM bastano 2 GB, 1 GB senza margine,
+  servono 2 vCPU sostenute. La proposta dell'host si aggiorna con questi numeri e con la costruzione fuori dalla VM; poi le domande tornano al proprietario.
 > - **Prossimo:** DE-1e, con le [prove sulla VM](../deploy/README.md#prove-di-de-1e); nella prova 4 anche percorsi anomali su `/ws`.
 >   I due commit di DE-1a si pushano insieme; le altre macchine fanno poi una build Maven online ([rapporto](reports/de/de-1a.md#per-le-altre-macchine)).
 > - **Decisioni da leggere:** DP1–DP8.
