@@ -1,6 +1,6 @@
 # CA-0f, F3 — Partite vere
 
-**Esito: fatto; fermo allo STOP 3 per un rosso nuovo e intermittente del Maestro, che F3 non tocca (domanda 7).** «Gioca» crea sul server una partita vera (`career1vCom` o
+**Esito: fatto e chiuso il 4 dicembre 2026, in attesa della revisione; aperte le domande 5 e 6.** «Gioca» crea sul server una partita vera (`career1vCom` o
 `careerFfa`) con l'alleato che il motore risolve, il suo starter o un mazzo salvato conforme a R02, e i computer col proprio starter a
 Normale. Il server legge l'esito alla fine della partita, scrive una volta esito, turni del giocatore e validità in `CAR002_MATCHES` (V006) e
 muove il giro nella stessa transazione; un riavvio non dà esito né conta il tentativo. Regolamento **2.5**, Set Base **1.0.6**.
@@ -8,10 +8,11 @@ muove il giro nella stessa transazione; un riavvio non dà esito né conta il te
 nell'immagine Docker e `prova.py` segue la V006 (20 su 20); manifest PASS; jar con cast e V006; client verde salvo `VerifyLifecycle` 1366×768, rosso noto R28.
 `CareerContextTest`, scritta in F3 e mai eseguita prima, si fermava alla riga 282 (`richiesta` dove `docs/api.md` dà `in-partita`):
 corretta con la risposta del proprietario alla domanda 4, ora è verde per intero (partita giocata fino alla sconfitta, 16 turni, valida;
-riavvio a metà chiuso come `riavvio`, tentativo 1). **Fermo perché** nel secondo contesto completo è caduta
+riavvio a metà chiuso come `riavvio`, tentativo 1). Nel secondo contesto completo è caduta
 `LiveNoHiddenInformationTest.maestroOnTheLivePathWithItsMemoryAcrossCopies` (anti-barare del Maestro, SB-30b V2), verde nella suite `Test`,
 nel primo contesto e in 5 esecuzioni da sola sullo stesso codice di prodotto. La variazione viene dal tempo; se ci sia una posizione in cui
-la memoria del Maestro diverge davvero fra le due copie resta da capire («Rossi»).
+la memoria del Maestro diverge davvero fra le due copie resta da capire («Rossi»). Il proprietario ha deciso (domanda 7) che la voce va
+nel registro, scritta dalla regia, F3 si chiude e la diagnosi va a un blocco breve del Set Base.
 
 ## Stato del lavoro
 
@@ -115,7 +116,7 @@ fuori dal repository (`%TEMP%\claude\s\690776694254\scratchpad\prova-git224.py`)
   dipende dal caso; sulla base `cd5ec81` prova e codice sono gli stessi (la ripresa non tocca `career/**`). Correzione proposta
   (domanda 4): atteso `in-partita`. Non l'ho provata nemmeno a parte: la modifica temporanea del file, fuori dal perimetro, è stata
   rifiutata dal controllo dei permessi, giustamente. Dopo la risposta del proprietario, atteso `in-partita`: verde per intero.
-- **`LiveNoHiddenInformationTest.maestroOnTheLivePathWithItsMemoryAcrossCopies`, nuovo e intermittente: aperto, STOP 3.** Nel secondo
+- **`LiveNoHiddenInformationTest.maestroOnTheLivePathWithItsMemoryAcrossCopies`, nuovo e intermittente: al registro e al Set Base (domanda 7).** Nel secondo
   contesto completo la memoria del Maestro, al punto 0, ha lunghezze diverse nelle due copie (1097 e 1129 byte). Verde nella suite `Test`
   e nel primo contesto della ripresa, verde 5 volte su 5 da sola; fra il primo e il secondo contesto è cambiata solo la riga 282 di
   `CareerContextTest`. Diagnosi: la prova ricava le posizioni da partite giocate attraverso `GameSessionServiceImpl`, che dà al Maestro il
@@ -125,7 +126,7 @@ fuori dal repository (`%TEMP%\claude\s\690776694254\scratchpad\prova-git224.py`)
   connessioni e registro finti. Non spiegato: se in qualche posizione la memoria diverga davvero fra copia uguale e copia col nascosto
   cambiato (un difetto dell'anti-barare) o sia un effetto della prova. Non l'ho riprodotto sul commit prima di F3: da sola non cade
   nemmeno sul codice attuale, quindi un giro sulla base senza carico non dimostrerebbe nulla. Area del Set Base (Maestro, SB-30b V2):
-  domanda 7. Fuori dal perimetro: non aggiungo la voce al registro.
+  domanda 7. Fuori dal perimetro: la voce del registro la scrive la regia.
 - Rossi noti: R27 non comparso nel contesto (`QuickDuelCliTest` 11 su 11); R28 comparso in `VerifyLifecycle` 1366×768, stessa firma (verde a 844×390).
 
 ## Non verificato
@@ -218,4 +219,9 @@ ripresa).
 
 Sempre il 4 dicembre 2026, nella sessione dell'esecutore, il proprietario ha risposto alla domanda 4 come raccomandato: «Yes, as
 recommended». `CareerContextTest` entra nel perimetro per la sola riga 282 (atteso `in-partita`) e si rifanno `TestServerContext` e i
-manifest. Le domande 5 e 6 restano aperte; la 7 nasce dopo.
+manifest. Le domande 5 e 6 restano aperte.
+
+Sempre il 4 dicembre 2026, nella sessione dell'esecutore, il proprietario ha risposto alla domanda 7 come raccomandato: «Yes, as
+recommended». Il rosso intermittente di `LiveNoHiddenInformationTest` va nel registro dei rossi noti (voce scritta dalla regia), F3 si
+chiude e la diagnosi (riprodurlo sotto carico, salvare la posizione, capire se la memoria del Maestro diverge davvero) va a un blocco breve
+del Set Base.
