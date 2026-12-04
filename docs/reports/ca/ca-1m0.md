@@ -193,3 +193,29 @@ Mutazioni: nessuna. È una misura, non logica di prodotto.
 4. **FFA con Mara.** Col posto di Mara l'umano vince l'1,5% anche giocando come il Normale; Piera vince il 71–75%. Il piano esclude
    «bot diversi». Qual è la leva: il Facile nella FFA (27–31%), il mazzo corto anche lì, o un avviso al Set Base sull'equilibrio a
    tre?
+
+## Revisione della regia
+
+Letta il 5 dicembre 2026 sul commit `1d39fb81`. **Consegna accettata come misura; lo STOP è giusto.**
+
+- **Perimetro:** una classe di misura spenta nel giro ordinario, il rapporto e i dati; nessun file di `server/src/main`. Nessun processo
+  java o node lasciato acceso.
+- **Metodo:** semi dichiarati, 2.000 partite per configurazione, intervalli dichiarati. I limiti sono detti chiaramente: l'ingenuo
+  casuale è un pavimento, il primo posto ha un piccolo vantaggio, la primitiva `Mazzo` non esiste ancora.
+- **Correzione al piano:** la last resort di Spazienzio è la generica «Addosso!!!». Le «due last resort dei personaggi» di DC40 sono
+  una sola, l'«Ultimo Giro» di Piera.
+- **Lettura della regia:** il mazzo corto funziona come chiusura della partita 2, non come carta di metà partita. Il tutorial col Normale
+  è troppo duro per chi comincia, e la FFA col posto di Mara è persa in partenza.
+
+**Raccomandazioni della regia sulle quattro domande**, da portare al proprietario:
+
+1. **Last resort:** accettare «entra verso il turno 7 e chiude», con N = 8 e la lista morbida. Una chiusura con la last resort è buffa e
+   si ricorda.
+2. **Pareggi:** non accettarli al 15–20%, perché valgono come sconfitta e nel tutorial sono frustranti. CA-1m rifà un giro breve di
+   misure sulle liste (pochi secondi di calcolo), con l'obiettivo di pareggi sotto il 10%: per esempio togliendo la reciproca chiusura
+   delle due last resort.
+3. **Facile:** nel tutorial i computer sono Facili in tutte e tre le partite, e il Normale resta per le altre carriere. È una revisione
+   di R01 2.5, da fare in CA-1m insieme alla primitiva `Mazzo`. Il contrasto fra i personaggi lo portano gli indizi e le scene; un
+   tutorial deve potersi vincere.
+4. **FFA con Mara:** con i computer Facili l'umano vince il 27–31% anche giocando a caso. Lo squilibrio di Mara nella FFA a tre (1,5%
+   anche giocata dal Normale) va segnalato al Set Base come lavoro da fare, come QI-R41, senza blocco ora.
