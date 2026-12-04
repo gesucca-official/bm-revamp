@@ -16,7 +16,8 @@ import {
 export type LetterPhase = 'wait' | 'tremble' | 'fall' | 'down' | 'drag' | 'refall' | 'back' | 'done';
 type Home = {x: number; y: number; c: string; tone: Letter['tone']; rotation: number; fs: number; row: number; index: number};
 
-function StillArt({board, d, seed, showLegend, hidden, extraTones}: {board: BoardComposition; d: BoardLayout; seed: string; showLegend: boolean;
+// CA-0g G7 (DC36 (3)): the felt is drawn again only when what it shows changes, not when a card opens or closes.
+const StillArt = React.memo(function StillArt({board, d, seed, showLegend, hidden, extraTones}: {board: BoardComposition; d: BoardLayout; seed: string; showLegend: boolean;
   hidden: {id: string; row: number; index: number} | null; extraTones: PinTone[]}) {
   const {w, h, fx, fy, fw, fh, p, fs} = d;
   const pinTones = [...new Set([...board.points.map(point => point.pin.tone), ...extraTones].filter(tone => tone !== 'here'))];
@@ -56,7 +57,7 @@ function StillArt({board, d, seed, showLegend, hidden, extraTones}: {board: Boar
       </g>;
     })}
   </svg>;
-}
+});
 
 export type LiveBoardProps = {
   board: BoardComposition; d: BoardLayout; seed: string; memoryKey: string; run: number; seen: number; here: string | null;
@@ -307,17 +308,21 @@ export function LiveBoard({board, d, seed, memoryKey, run, seen, here, reduced, 
     else setPhase(reduced ? 'down' : 'refall');
   };
 
-  const hidden = letter && home && phase !== 'wait' && phase !== 'done' ? {id: letter.id, row: home.row, index: home.index} : null;
+  const hiding = !!(letter && home && phase !== 'wait' && phase !== 'done');
+  const hidden = useMemo(() => hiding && letter && home ? {id: letter.id, row: home.row, index: home.index} : null,
+    [hiding, letter?.id, home?.row, home?.index]);
   const moving = home && letter && phase !== 'wait' && phase !== 'done';
   const inTravel = !travelDone && !!start.from && !!here;
   const newString = inTravel ? board.links.find(f => f.from === start.from && f.to === here) : undefined;
   const herePoint = here ? board.points.find(n => n.id === here) : undefined;
   const oldPin = inTravel && here ? pinFor(here, false) : null;
+  const oldTone = oldPin?.tone;
+  const extraTones = useMemo(() => oldTone ? [oldTone] : [], [oldTone]);
   const legend = showLegend ? d.legend : null;
   const grab = Math.max(22, (home?.fs ?? fs) * 0.7);
 
   return <>
-    <StillArt board={board} d={d} seed={seed} showLegend={showLegend} hidden={hidden} extraTones={oldPin ? [oldPin.tone] : []}/>
+    <StillArt board={board} d={d} seed={seed} showLegend={showLegend} hidden={hidden} extraTones={extraTones}/>
     <svg ref={layer} className="career-board-live" viewBox={`0 0 ${d.w} ${d.h}`} aria-hidden="true" focusable="false" data-letter={letter ? phase : 'none'}>
       {/* A touch on the felt shakes the strings a little. */}
       <rect x={fx} y={fy} width={fw} height={fh} fill="transparent" pointerEvents="all" onPointerDown={() => { knock.current = clock.current; }}/>

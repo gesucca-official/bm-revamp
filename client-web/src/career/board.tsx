@@ -90,7 +90,9 @@ export function CareerBoard({snapshot, memoryKey, busy, error, exitHref, progres
   // DC22 (1): the prototype's primary action leads to the first reachable node; a node opens its card, which has «Entra».
   const next = board.points.find(point => point.kind === 'nodo' && point.state === 'disponibile');
   const bottom = vertical ? (next ? 48 : 10) : 48;
-  const d = w > 0 && h > 0 ? layoutBoard(board, w, h, vertical ? 55 : 0, bottom) : null;
+  // CA-0g G7 (DC36 (3)): one layout per size and state. A new one at every render (a card opened or closed) restarted the frame loop of the
+  // living board and redrew the felt, the lag felt on a phone between the tap and the card.
+  const d = useMemo(() => w > 0 && h > 0 ? layoutBoard(board, w, h, vertical ? 55 : 0, bottom) : null, [board, w, h, vertical, bottom]);
   const enabled = board.points.map(() => !busy);
   const hasActive = board.points.some(point => point.id === active);
   const tab = tabStop(board.points.map(point => hasActive ? point.id === active : point.arrow), enabled);
