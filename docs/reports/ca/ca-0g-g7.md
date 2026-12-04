@@ -1,7 +1,13 @@
 # CA-0g, fase G7 — Chiusura
 
-**In corso (4 dicembre 2026): diagnosi e correzioni fatte, verifiche esclusive in attesa del via della regia.** Nessuna build, Playwright,
-`java` o `node` server lanciati finora: un altro esecutore (R27–R28) ha il turno esclusivo sulla macchina.
+**G7 fatta il 4 dicembre 2026, verifiche esclusive verdi; STOP per la riprova del proprietario sul telefono.** Il turno esclusivo l'ha dato
+la regia dopo la chiusura di R27–R28 (`68c3c029`, nessun `java` o `node` in corso).
+
+- Build a interruttore spento **identica alla base** su 30 file; `Test` 505/505 con e senza carriere; `check-rules.py` verde.
+- Sonda nuova dell'accesso: **G7 19/19 a 390×844 e a 844×390**; la base 10/18 e 11/18, con la [cattura del telefono](ca-0g-g7/telefono-accesso-carriera.png)
+  riprodotta; ognuna delle due correzioni ha la sua mutazione rossa.
+- Sonda del tocco nel nodo D 0/8 e 0/3; `VerifyCareers` verde (sei giri col doppio, server vero 13/13); `Size` uguale alla base.
+- Tutto in Edge col tocco: WebKit per Playwright non è installato (domanda 1).
 
 - **Nuovo accesso all'apertura della carriera ([DC35](../../ca-plan.md#decisioni) (1)):** spiegato. Non lo chiede il client: Safari ha
   **ricaricato la pagina** mentre era sulla carriera, e una pagina nuova non ha la sessione (la password non si conserva, come nel resto del
@@ -10,7 +16,8 @@
   (un contenitore flessibile in riga), così la scheda si stringeva e scivolava a destra e la riga finiva scura sul legno. Ora la scheda è
   quella dell'accesso ordinario e la riga sta dentro, dopo il motto.
 - **Trovato strada facendo:** sulla pagina della carriera, durante `connecting` la scheda veniva smontata e rimontata, quindi un accesso
-  rifiutato svuotava i campi (nell'accesso ordinario restano). Corretto insieme.
+  rifiutato svuotava i campi (nell'accesso ordinario restano). Ora la scheda è al primo posto del fondo, quindi resta montata, e la pagina
+  resta quella della carriera, con la riga, anche durante «Mi siedo…».
 
 Base: `main` locale a `56a4e4ca` (`origin/main` a `30e27618`, più i due commit della regia con DC35).
 
@@ -55,7 +62,7 @@ usa se c'è, altrimenti Edge con il tocco (domanda 1).
 
 ### (2) La pagina d'accesso in verticale
 
-Stato: causa trovata nel codice, correzione fatta; catture prima e dopo nel turno esclusivo.
+Stato: causa trovata nel codice e riprodotta sulla base dalla sonda; correzione fatta; catture prima e dopo in «Verifiche fatte».
 
 `main.tsx` disegnava `<div class="backdrop"><p class="small">Accedi per giocare la carriera.</p><Login/></div>`. `.backdrop` è un
 contenitore flessibile in riga e centrato: a 390 px la riga prende una colonna a sinistra, la scheda (`min(420px, 92vw)`) si restringe e va
@@ -64,7 +71,7 @@ a destra, e il testo grigio piccolo resta sul legno scuro. È esattamente la [ca
 ## Cosa cambia
 
 - `client-web/src/main.tsx`, solo nel ramo dietro `__BM_CAREERS__`: la pagina d'accesso della carriera è il fondo dell'accesso ordinario con
-  la stessa scheda `Login`, senza nulla accanto; vale anche in `connecting`, così la scheda resta montata e conserva i campi. La riga arriva
+  la stessa scheda `Login`, senza nulla accanto; vale anche in `connecting`, così durante «Mi siedo…» la riga resta. La scheda, al primo posto del fondo, resta montata e conserva i campi. La riga arriva
   da un modulo caricato in modo pigro, come `screens.tsx`: con l'interruttore spento l'espressione vale `null` e sparisce dalla build.
 - `client-web/src/career/login-note.tsx` (nuovo): mette la riga dentro la scheda con un portale. `Login` non cambia, così la build spenta
   resta identica. Finché il modulo non arriva, la pagina è l'accesso ordinario.
@@ -79,36 +86,43 @@ Nessun atteso, soglia o limite cambiato. I pulsanti di fine partita di carriera 
 server dentro Playwright. Usa WebKit se c'è, altrimenti Edge. Gira a 390×844 e 844×390, col tocco e densità 3. Controlla:
 
 1. la scheda della carriera è larga e centrata come l'accesso ordinario, non ha nulla accanto e contiene la riga dopo il motto;
-2. un accesso rifiutato sulla pagina della carriera conserva il nome scritto;
+2. un accesso rifiutato sulla pagina della carriera conserva il nome scritto, e durante «Mi siedo…» la riga resta nella scheda;
 3. dall'hub, «Carriera» → «Dov'è Grappino?» apre la carriera sullo stesso documento (una sola navigazione, nessun modulo d'accesso dopo
    l'hub); dopo il passaggio in secondo piano e il ritorno, la carriera risponde ancora;
 4. una caduta del collegamento sulla carriera mostra «Linea caduta» come sull'hub, e «Rientra» torna alla carriera senza scrivere nulla;
 5. un ricaricamento della carriera (quello di Safari) chiede l'accesso sulla scheda della carriera, poi la carriera si apre.
 
-Senza la prima correzione falliscono i controlli del punto 1, senza la seconda quello del punto 2: si provano nel turno esclusivo con due
-mutazioni (sotto).
+Le due mutazioni del turno esclusivo (sotto) mostrano che ogni correzione ha un controllo che fallisce senza di essa.
 
 ## Verifiche fatte
 
-Stato: solo verifiche leggere, in attesa del via.
+Stato: tutte fatte una alla volta il 4 dicembre 2026, ogni processo avviato fermato alla fine. Evidenze complete in `%TEMP%m-g7-evidenze`
+e `%TEMP%m-career-login`; nel repository solo le due catture affiancate.
 
 | Verifica | Esito |
 |---|---|
-| `node --check client-web/tests/career-login-probe.mjs` | verde |
-| `git diff --check` | pulito |
+| `git diff --check`, `check-links.py` | puliti, 0 link rotti |
+| `python scripts/check-rules.py` | verde |
+| `./client-web/run.ps1 -Task Test` | verde, 505/505; anche con `BM_CAREERS=1` sulla build accesa, 505/505 |
+| Build a interruttore spento, base contro G7 | **identica**: percorsi, byte e SHA-256 uguali su 30 file su 30 (`dist-base-off.sha`, `dist-g7-off.sha`). La base è `main.tsx` di `56a4e4ca` rimesso per la sola build e poi ripristinato |
+| Build accesa | verde; rispetto alla base tre pezzi in più: `login-note` (0,55 kB), `jsx-runtime` (8,2 kB, staccato da `index`, che cala di 7,9 kB) e `rolldown-runtime` (0,7 kB) |
+| Sonda dell'accesso su G7 (`career-login-probe.mjs`) | **verde**: 19/19 a 390×844 e 19/19 a 844×390 (Edge col tocco, densità 3) |
+| Sonda sulla base (`main.tsx` di `56a4e4ca`) | rossa come atteso: 10/18 e 11/18. Riga fuori dalla scheda, scheda larga 245 px invece di 367 e centrata a 257 invece di 195 (390×844), nome svuotato dopo un rifiuto. Le prove 3 e 4 (hub → carriera, caduta) sono **verdi anche sulla base**: il percorso dall'hub non chiedeva l'accesso |
+| Mutazione (a): la riga di nuovo accanto alla scheda | rossa sui controlli della composizione (punti 1 e 5), 11/18 e 12/18 |
+| Mutazione (b): la pagina della carriera senza `connecting` | prima **non rilevata**: con la scheda al primo posto del fondo React la conserva anche nel ramo generico, quindi il nome resta grazie alla correzione (a). Il ramo `connecting` tiene la riga della carriera durante «Mi siedo…»: aggiunto alla sonda questo controllo (validazione ritardata di 1 s), la mutazione è rossa 18/19 in entrambe le viewport |
+| Sonda del tocco nel nodo D (`career-touch-probe.mjs`) | verde: saltato col tocco 0/8, col clic 0/3 |
+| `./scripts/build.ps1 -Task Server -Offline` (jar per `VerifyCareers`) | verde |
+| `./client-web/run.ps1 -Task VerifyCareers` | **verde**: i sei giri col doppio (1366×768, 844×390, 390×844, ognuno anche ridotto: 34 mosse, 427–476 controlli, picco 19,8–24,2 MiB, nessun ripiego; a 390×844 anche il ricaricamento con nuovo accesso) e il server vero, 13 controlli (`verify-careers/career-verify.json`) |
+| `-Task Build` standard alla fine | verde; `dist` di nuovo identica alla base su 30 file (`dist-final-off.sha`), lasciata nel checkout |
+| `-Task Size` (`BM_OUT`) | verde, uguale alla base: JS gzip 405 868 B, totale gzip 2 937 309 B, texture 96,8% del tetto |
 
-## Verifiche esclusive (in attesa del via della regia)
+Catture prima e dopo, la base a sinistra o sopra: [390×844](ca-0g-g7/accesso-carriera-prima-dopo-390x844.jpg),
+[844×390](ca-0g-g7/accesso-carriera-prima-dopo-844x390.jpg).
 
-1. Righe «Sempre» della tabella delle aree; `./client-web/run.ps1 -Task Test`.
-2. Build a interruttore spento: `dist` della base (`main.tsx` di `56a4e4ca`) e di G7, confrontate file per file (percorsi, byte, SHA-256).
-3. `-Task Build -Careers`, `-Task Serve -Careers`, la sonda di G7 (verde) con le catture «dopo»; poi due mutazioni, ognuna con la sua
-   build: (a) la riga di nuovo accanto alla scheda: la sonda deve fallire al punto 1, e dà le catture «prima»; (b) la pagina della carriera
-   di nuovo senza `connecting`: deve fallire al punto 2.
-4. La sonda del tocco nel nodo D (`career-touch-probe.mjs`): 0/8 e 0/3.
-5. `VerifyCareers` (doppio e jar vero; il jar si rifà prima).
-6. Alla fine `-Task Build` standard in `dist`, anteprime ferme, porte libere.
+Il primo lancio di `VerifyCareers` è uscito con 1 subito dopo la build, senza girare: il `*>` di PowerShell trasforma in errore l'avviso di
+vite su stderr. Rilanciato con il reindirizzamento fatto fuori da PowerShell; non è un rosso della verifica.
 
-Rossi noti attesi: R36, R37.
+Rossi: nessuno nuovo. R36 e R37 non si sono presentati (le build sono uscite da sole entro il tempo massimo).
 
 ## Scelte prese
 
