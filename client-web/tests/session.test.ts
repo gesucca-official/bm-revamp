@@ -646,3 +646,11 @@ test('SB-30a: unsupported levels are ignored and valid changes notify the hub on
   session.setLevel('FACILE'); session.setLevel('FACILE');
   assert.equal(session.level, 'FACILE'); assert.equal(updates, 1);
 });
+
+test('CA-0f F4 (DC32 (1)): with the careers switch off the session has none of the careers block', async () => {
+  const {session} = await inHub();
+  assert.equal(typeof (globalThis as {__BM_CAREERS__?: boolean}).__BM_CAREERS__, 'undefined');
+  for (const member of ['careerChannel', 'playCareer', 'careerReturn', 'careerGame']) assert.equal(member in session, false, member);
+  assert.equal(Object.hasOwn(Session.prototype, 'leave'), true);
+  assert.equal(Object.getOwnPropertyNames(Session.prototype).includes('careerChannel'), false);
+});

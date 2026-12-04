@@ -3,6 +3,7 @@ import trialJson from '../../../tools/carriere/pacchetti/prova.json' with {type:
 import {FORMATO, type Carriera, type Cast} from '../../../tools/carriere/src/formato.ts';
 import {PRIMITIVE, type Modificatore} from '../../../tools/carriere/src/modificatori.ts';
 import {comeCarriera} from '../../../tools/carriere/src/valida.ts';
+import {sha256} from './sha256.ts';
 
 type Fields = Record<string, unknown>;
 export const isRecord = (value: unknown): value is Fields =>
@@ -40,6 +41,15 @@ export function readPackage(raw: unknown, cast: Cast, id: string): CareerPackage
   return {...raw, carriera: career} as CareerPackage;
 }
 
+/** CA-0f F4: a package of the build with the SHA-256 of its file, the `impronta` the server compares (docs/api.md, «Carriere»). */
+export type BuiltPackage = {package: CareerPackage; impronta: string};
+
+/** Reads a package from the text of its file, as the server does: the impronta is the SHA-256 of the file's bytes. */
+export function readPackageText(text: string, cast: Cast, id: string): BuiltPackage {
+  return {package: readPackage(JSON.parse(text), cast, id), impronta: sha256(text)};
+}
+
 export const sceneCast = castJson as Cast;
-// DC9 ships only the trial. Add packages here when their careers enter the client.
+// DC9 ships only the trial. Add packages here when their careers enter the client. The build of the scene reads them, with their impronta,
+// from builtin.ts; this list is what the build plugin validates (vite.config.ts).
 export const careerPackages = [readPackage(trialJson, sceneCast, 'prova')];

@@ -41,6 +41,7 @@ function KnownNodeDetails({snapshot, point}: {snapshot: CareerSnapshot; point: B
   return details.length > 0 ? <ul>{[...new Set(details)].map(detail => <li key={detail}>{detail}</li>)}</ul> : null;
 }
 
+// CA-0f F4 (DC33): «Ricomincia la carriera» starts a new run on the server (`nuovoGiro`); the account stays. No local reset any more.
 export function CareerBoard({snapshot, memoryKey, busy, error, exitHref, progress, reward, onEnter, onRestart}: {
   snapshot: CareerSnapshot; memoryKey: string; busy: boolean; error: string; exitHref: string; progress: React.ReactNode;
   reward?: () => void; onEnter: (id: string) => void; onRestart: () => void;
@@ -136,7 +137,7 @@ export function CareerBoard({snapshot, memoryKey, busy, error, exitHref, progres
         <PressButton type="button" aria-haspopup={inlineLegend ? undefined : 'dialog'} aria-expanded={inlineLegend ? legendOpen : undefined}
           aria-controls={inlineLegend ? 'career-board-legend' : undefined}
           onClick={() => inlineLegend ? setLegendOpen(open => !open) : setCard({kind: 'legend'})}>Legenda</PressButton>
-        <PressButton type="button" disabled={busy} onClick={onRestart}>Ricomincia da capo</PressButton>
+        <PressButton type="button" disabled={busy} onClick={onRestart}>Ricomincia la carriera</PressButton>
       </nav>
       {vertical && continueTo && <div className="career-board-action">{continueTo}</div>}
       {inlineLegend && <ul id="career-board-legend" className="career-board-heading" aria-label="Legenda" hidden={!legendOpen}>

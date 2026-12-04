@@ -232,7 +232,9 @@ test('DC22 (2): the controls that replace what is under the finger commit on the
   const screens = readFileSync(new URL('../src/career/screens.tsx', import.meta.url), 'utf8');
   const panels = screens.slice(screens.indexOf('function Encounter'), screens.indexOf('function Progress'));
   assert.doesNotMatch(panels, /<PressButton/);
-  for (const label of ['Vinci', 'Perdi', 'Nuovo giro', 'Ritenta']) assert.match(panels, new RegExp(`<button type="button"[^\n]*>${label}</button>`), label);
+  // CA-0f F4 (DC32): «Gioca» and «Torna al tavolo» replace the simulated «Vinci» and «Perdi».
+  assert.doesNotMatch(panels, />(Vinci|Perdi)</);
+  for (const label of ['Gioca', 'Torna al tavolo', 'Nuovo giro', 'Ritenta']) assert.match(panels, new RegExp(`<button type="button"[^\n]*>${label}</button>`), label);
   assert.match(panels, /view\.opzioni\.map\(\(\{indice, opzione\}\) => <button type="button"/, 'choices');
   const board = readFileSync(new URL('../src/career/board.tsx', import.meta.url), 'utf8');
   assert.match(board, /<button type="button" className="career-board-node"/);

@@ -4,6 +4,7 @@ import {Model} from './model.ts';
 import {serverMessage} from './deck.ts';
 import {refusal} from './refusals.ts';
 import {entryOf} from './annex.ts';
+import type {CareerChannel} from './career/source.ts';
 
 export type Phase = 'login' | 'connecting' | 'hub' | 'queue' | 'game' | 'lost';
 export type Mode = 'quick/1vCom' | 'quick/1v1' | 'quick/ffa' | 'open/1vCom';
@@ -51,8 +52,9 @@ export class Session {
   presence: Presence[] = [];
   readonly trace: Trace[] = [];
   private password = '';
-  private link: Link | null = null;
-  private generation = 0;
+  /** Not private only for the careers block at the end of this file (CA-0f F4). */
+  link: Link | null = null;
+  generation = 0;
   private gameSubs: (() => void)[] = [];
   private queueSubs: (() => void)[] = [];
   private queueToken = 0;
@@ -64,6 +66,14 @@ export class Session {
   private listeners = new Set<() => void>();
   private readonly connector: Connector;
   private readonly timers: Timers;
+  // CA-0f F4 (DC32 (1)): the careers' members, present only with the careers switch on (block at the end of the file); `declare` emits nothing.
+  /** The session's link for the career source, or null without a connection. */
+  declare careerChannel?: () => CareerChannel | null;
+  /** The table of the career match `gameId`, from the career scene. */
+  declare playCareer?: (gameId: string) => void;
+  /** Set by main.tsx: the page is a career's, so a game resumed there is that career's (a reload in the middle of a match). */
+  declare careerReturn?: () => boolean;
+  declare careerGame?: string | null;
   constructor(connector: Connector, timers: Timers = browserTimers) { this.connector = connector; this.timers = timers; }
 
   subscribe(fn: () => void) { this.listeners.add(fn); return () => { this.listeners.delete(fn); }; }
@@ -235,7 +245,8 @@ export class Session {
   private clearQueue() { this.queueSubs.splice(0).forEach(unsub => unsub()); this.ffaQueue = []; this.starting = false; }
   private queueFailed(body: string) { if (this.phase !== 'queue') return; this.queueToken++; this.endQueue(); this.error = body; this.emit(); }
 
-  private async attach(gameId: string, fresh: boolean) {
+  /** Not private only for the careers block at the end of this file (CA-0f F4). */
+  async attach(gameId: string, fresh: boolean) {
     const link = this.link!, generation = this.generation;
     this.gameId = gameId; this.unsubscribeGame();
     if (fresh) { this.model = null; this.phase = 'queue'; }
@@ -351,4 +362,32 @@ export class Session {
 
   /** Diagnostic only, like the debug dropConnection(): closes the socket without notifying the server. */
   dropConnection() { this.link?.drop(); }
+}
+
+// CA-0f F4 (DC32 (1)): the careers, only in the build with the switch on, so the build with the switch off stays the base's. The career
+// source speaks over the session's link (the server accepts one per account); «Gioca» attaches the career match like a quick game ready;
+// leaving a career match never enters a queue, so «Nuova partita» and «Torna all'hub» both go back to the scene (DC32 (2)).
+if (typeof __BM_CAREERS__ !== 'undefined' && __BM_CAREERS__) {
+  const leave = Session.prototype.leave;
+  Object.assign(Session.prototype, {
+    careerChannel(this: Session): CareerChannel | null {
+      const link = this.link, generation = this.generation;
+      if (!link) return null;
+      const live = () => generation === this.generation && this.link === link;
+      return {
+        subscribe: (destination, handler) => link.subscribe(destination, body => { if (live()) handler(body); }),
+        send: (destination, body) => { if (!live()) throw new Error('link closed'); link.send(destination, body); },
+        play: gameId => this.playCareer?.(gameId),
+      };
+    },
+    playCareer(this: Session, gameId: string) {
+      if (!this.link || this.phase !== 'hub' || this.model) return;
+      this.careerGame = gameId; this.error = ''; this.notice = ''; this.receipt = null;
+      void this.attach(gameId, false);
+    },
+    leave(this: Session, then: 'hub' | 'again' = 'hub') {
+      const career = this.gameId !== null && (this.careerGame === this.gameId || this.careerReturn?.() === true);
+      return leave.call(this, career ? 'hub' : then);
+    },
+  } satisfies Partial<Session>);
 }

@@ -1,7 +1,9 @@
 // CA-0g G3, CareerBench: the fluidity bench of the prototype (prototipi/carriere/strumenti/banco.mjs) on the client scene. It records the
 // first scene of the «prova» (Piera with the cuts on whoever listens, then Mara and Spazienzio) at full rate, at 1366x768 and 390x844, with
-// the CPU at 1x and 4x, and counts the defects by itself, with the prototype's definitions and thresholds. As a guest, with no game server,
-// on its own `vite preview` (BM_PORT, default 4322) of a dist built with the careers switch on (run.ps1 does it). Output in BM_OUT (default
+// the CPU at 1x and 4x, and counts the defects by itself, with the prototype's definitions and thresholds. With no game server: since CA-0f
+// F4 (DC32 (3)) each round signs in on the career page and talks to the double of the server (tests/career-server-double.mjs, inside
+// Playwright, so no Java process loads the machine during the measure); a match is «Gioca» and the outcome is pushed by the double. On its
+// own `vite preview` (BM_PORT, default 4322) of a dist built with the careers switch on (run.ps1 does it). Output in BM_OUT (default
 // %TEMP%/bm-career-bench): bench.md, bench.json and the frames of the defects. BM_BENCH=v-4x runs only the rounds whose name contains it.
 // Exclusive: it is a measure and runs alone on the machine.
 //
@@ -31,6 +33,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {ENTRANCE} from '../src/career/motion.ts';
+import {careerServerDouble, routeCareerServer} from '../tests/career-server-double.mjs';
 
 const web = fileURLToPath(new URL('..', import.meta.url));
 const out = process.env.BM_OUT ?? join(tmpdir(), 'bm-career-bench');
@@ -163,11 +166,24 @@ async function play(page, size) {
   return reached;
 }
 
+// CA-0f F4: the double of each page, and the match: «Gioca», then the outcome the double pushes, as the server does at the end of a match.
+const doubles = new WeakMap();
+async function win(page) {
+  await page.getByRole('button', {name: 'Gioca', exact: true}).first().click();
+  await page.getByRole('button', {name: 'Torna al tavolo', exact: true}).waitFor();
+  const {double, server} = doubles.get(page);
+  server.push(double.finish('vittoria'));
+}
+
 async function advanceUntil(page, wanted) {
   for (let attempt = 0; attempt < 50; attempt++) {
     if (await wanted.isVisible()) return;
     if (await page.locator('.career-next.cut').count()) await page.waitForTimeout(750);
-    await page.getByRole('button', {name: 'Avanti', exact: true}).click({timeout: 1500}).catch(() => {});
+    // CA-0f F4: a tap that sent an action waits for the server's answer (here the double's) before the next one.
+    const {server} = doubles.get(page);
+    const before = server.states;
+    const sent = await page.getByRole('button', {name: 'Avanti', exact: true}).click({timeout: 1500}).then(() => true, () => false);
+    for (let wait = 0; sent && wait < 20 && server.states === before; wait++) await page.waitForTimeout(50);
   }
   throw new Error('Il banco non ha raggiunto il passo atteso della prova');
 }
@@ -184,9 +200,8 @@ async function prepareExpression(page) {
   await advanceUntil(page, mara);
   await mara.click();
   await open(1);
-  const win = button('Vinci');
-  await advanceUntil(page, win);
-  await win.click();
+  await advanceUntil(page, button('Gioca'));
+  await win(page);
   await open(3);
   await page.locator('[data-testid=career-portrait][data-src="piera-contenta.webp"]').waitFor();
 }
@@ -209,8 +224,8 @@ async function boardRounds(page, recording) {
   await recording(false);
   await button(trial.nodi[1].titolo).click();
   await button('Entra').click();
-  await advanceUntil(page, button('Vinci'));
-  await button('Vinci').click();
+  await advanceUntil(page, button('Gioca'));
+  await win(page);
   await board.waitFor();
   await recording(true);
   seen.travel = await page.locator('[data-travel]').count() > 0;
@@ -231,9 +246,17 @@ async function record(name, sizeKey, cpu, defect, scenario) {
   await page.addInitScript(sampler, {times, entrance: ENTRANCE, defect});
   const errors = [];
   page.on('pageerror', error => errors.push(String(error)));
-  page.on('request', request => { if (/^\/(rest|ws)\//.test(new URL(request.url()).pathname)) errors.push(`richiesta al server di gioco: ${request.url()}`); });
+  page.on('request', request => {
+    const path = new URL(request.url()).pathname;
+    if (/^\/(rest|ws)\//.test(path) && path !== '/rest/sign-in/validate' && path !== '/ws/info') errors.push(`richiesta al server di gioco: ${request.url()}`);
+  });
+  const double = careerServerDouble();
+  doubles.set(page, {double, server: await routeCareerServer(page, double, {user: 'Prova'})});
   const cdp = await context.newCDPSession(page);
   await page.goto(`${base}/#/carriera/prova`);
+  await page.getByLabel('Nome').fill('Prova');
+  await page.getByLabel('Password').fill('prova');
+  await page.getByRole('button', {name: 'Siediti al tavolo', exact: true}).click();
   await page.locator('.career-board[data-ready=yes]').waitFor();
   await page.addStyleTag({content: '.career-stage{background:#808080!important}.career-bg,.career-sprite,.career-sign{visibility:hidden!important}'});
   if (scenario === 'expression') await prepareExpression(page);

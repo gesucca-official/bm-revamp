@@ -19,6 +19,8 @@ if(__BM_CAREERS__)void import('./career/career.css');
 applySafeInsets(document.documentElement);addEventListener('resize',()=>applySafeInsets(document.documentElement));
 
 const session=new Session(stompConnector);
+// CA-0f F4 (DC32): a game the session holds while the page is a career's is that career's match (also after a reload), so leaving it goes back to the scene.
+if(__BM_CAREERS__)session.careerReturn=()=>careerIdOf(location.hash)!==undefined;
 // Unhandled errors go to the server log (P44): one at a time, 5 s, never the credentials or game data.
 const reporter=errorReporter({secrets:()=>session.secrets()});
 installReporter(reporter);
@@ -75,8 +77,10 @@ function App(){
  </>;
  if(__BM_CAREERS__&&CareerRoute&&(session.phase==='hub'||session.phase==='login')){
   const id=careerIdOf(route);
+  // CA-0f F4: the server serves no guest; the login form stays on the career's page, which opens once signed in.
+  if(id&&session.phase==='login')return <div className="backdrop"><p className="small" role="status">Accedi per giocare la carriera.</p><Login/></div>;
   if(id)return <Suspense fallback={<p role="status">Caricamento della carriera…</p>}>
-   <CareerRoute id={id} user={session.phase==='hub'?session.user:null}/>
+   <CareerRoute id={id} session={session}/>
   </Suspense>;
  }
  const outside=route==='home'?<Home/>:route==='rules'?<Rules/>:__BM_SIGNUP__&&route==='signup'?<SignUp/>:<Login/>;

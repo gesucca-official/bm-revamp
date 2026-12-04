@@ -24,7 +24,13 @@ test('production dist only contains career code, styles and assets with the swit
     assert.equal(sources.some(source => /\/tools\/carriere\/src\/gioco\/motore\.ts$/.test(source)), active);
     assert.equal(names.some(name => /^career-.+\.css$/.test(name)), active);
     const scripts = await Promise.all(names.filter(name => name.endsWith('.js')).map(name => readFile(join(assets, name), 'utf8')));
-    assert.equal(scripts.some(script => script.includes('Modificatori non applicati fino a CA-0f.')), active);
+    assert.equal(scripts.some(script => script.includes('Modificatori non ancora applicati dal gioco.')), active);
+    // CA-0f F4 (DC32): the career source is the server; no local save, no simulated match, no «Ricomincia da capo» in any build.
+    assert.equal(scripts.some(script => script.includes('/app/career/')), active);
+    for (const gone of ['bm:career:', 'Incontro simulato', 'Ricomincia da capo', 'Modificatori non applicati fino a CA-0f.']) {
+      assert.equal(scripts.some(script => script.includes(gone)), false, gone);
+    }
+    assert.equal(sources.some(source => /\/src\/career\/builtin\.ts$/.test(source)), active);
     assert.equal(scripts.some(script => script.includes('prototipi/carriere/storie/prova.md')), active);
     // DC9 (4), DC11 (4)-(5): only the enabled build ships the trial images, board and three original fonts.
     // Recognised by SHA-256 against their inventory.

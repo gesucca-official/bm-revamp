@@ -79,7 +79,7 @@ export function Hub({session}:{session:Session}){
   {session.notice&&<p className="notice" role="status">{session.notice}</p>}
   {session.error&&<p className="problem" role="alert">{session.error}</p>}
   {tab==='collection'?<Collection session={session}/>:tab==='profile'?<Profile session={session}/>:__BM_CAREERS__&&tab==='career'&&CareerHub
-   ?<Suspense fallback={<p role="status">Caricamento delle carriere…</p>}><CareerHub user={session.user}/></Suspense>
+   ?<Suspense fallback={<p role="status">Caricamento delle carriere…</p>}><CareerHub session={session}/></Suspense>
    :<div className="hub-grid">
    <div className={`play${waiting?' waiting':''}`}>
     <div role="radiogroup" aria-label="Modalità" className="modes" onKeyDown={e=>groupKeyDown(e,'radio')}>{modes.map((m,i)=><PressButton key={m.label} role="radio" aria-checked={m.id===choice} tabIndex={i===tabStop(modes.map(x=>x.id===choice),modes.map(()=>!waiting))?0:-1} disabled={waiting} className={`mode${m.id===choice?' on':''}`} onClick={()=>setChoice(m.id)}>{m.label}</PressButton>)}</div>

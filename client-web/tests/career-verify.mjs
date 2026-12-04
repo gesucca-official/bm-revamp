@@ -1,9 +1,13 @@
-// CA-0g G2–G4, VerifyCareers: the «prova» with the real scene in Edge, at 1366x768, 844x390 and 390x844 (BM_MEASURES to change them), as a guest
-// and with no game server. It serves dist (built with -Careers by run.ps1) with its own `vite preview` on BM_PORT (default 4321), plays the
-// second conformity trace of G0 (all eight nodes, both endings) through the visible controls, and checks on the way the scene measures
-// (window of two lines, portrait heights, two on stage), the texture peak per screen (32 MiB, DC11 (4)), that leaving a node releases its
-// images, that Russo One is loaded, no error, no request to the game server. Fallbacks used are listed, not failed. Report and captures go to
-// BM_OUT (default %TEMP%/bm-career-verify). Exclusive: Playwright (one at a time on the machine).
+// CA-0g G2–G4, VerifyCareers: the «prova» with the real scene in Edge, at 1366x768, 844x390 and 390x844 (BM_MEASURES to change them). It
+// serves dist (built with -Careers by run.ps1) with its own `vite preview` on BM_PORT (default 4321), plays the second conformity trace of G0
+// (all eight nodes, both endings) through the visible controls, and checks on the way the scene measures (window of two lines, portrait
+// heights, two on stage), the texture peak per screen (32 MiB, DC11 (4)), that leaving a node releases its images, that Russo One is loaded,
+// no error. Fallbacks used are listed, not failed. Report and captures go to BM_OUT (default %TEMP%/bm-career-verify). Exclusive: Playwright
+// (one at a time on the machine).
+// CA-0f F4 (DC32 (3)): the career source is the server. Every page signs in on the career page and talks to the double of the server
+// (tests/career-server-double.mjs, routed inside Playwright: no game server, no Java); a match is «Gioca», and its outcome, the trace's,
+// comes back from the double as the pushed state. The real server is checked apart, by tests/career-verify-server.mjs, which run.ps1's
+// VerifyCareers runs after this file.
 import {chromium} from '@playwright/test';
 import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
@@ -12,6 +16,8 @@ import {mkdir, readFile, writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {archi, caselle, statiMappa} from '../../tools/carriere/src/gioco/mappa.ts';
+import {careerServerDouble, routeCareerServer} from './career-server-double.mjs';
+import {verifyWithServer} from './career-verify-server.mjs';
 
 const load = async path => JSON.parse(await readFile(new URL(path, import.meta.url), 'utf8'));
 const traces = await load('../../tools/carriere/tracce/prova.json');
@@ -37,8 +43,57 @@ const stillVisible = el => [...el.querySelectorAll('canvas, img')].some(child =>
 
 // G6 (DC22 (1)): a node opens its card, whose «Entra» goes in; «Continua verso» goes to the first reachable node.
 const continueTo = (page, title) => page.getByRole('button', {name: `Continua verso ${title}`, exact: true});
-async function openTrial(page) {
+
+// CA-0f F4: one double of the server per page (a fresh account, as a fresh guest was before), installed when the page is created.
+const doubles = new WeakMap();
+async function withDouble(page) {
+  const double = careerServerDouble();
+  doubles.set(page, {double, server: await routeCareerServer(page, double, {user: 'Prova'})});
+  return page;
+}
+/** The career page: the server serves no guest, so the login form comes first (any password: the double accepts it). */
+async function goCareer(page) {
   await page.goto(`${base}/#/carriera/prova`);
+  const name = page.getByLabel('Nome');
+  await name.or(page.locator('.career-board, .career-stage')).first().waitFor();
+  if (await name.isVisible()) {
+    await name.fill('Prova');
+    await page.getByLabel('Password').fill('prova');
+    await page.getByRole('button', {name: 'Siediti al tavolo', exact: true}).click();
+  }
+  await page.locator('.career-board, .career-stage').first().waitFor({timeout: 20000});
+}
+/** «Gioca», then the outcome the trace wants, decided by the double and pushed as the server does at the end of a real match. */
+async function playMatch(page, outcome) {
+  await page.getByRole('button', {name: 'Gioca', exact: true}).first().click();
+  await page.getByRole('button', {name: 'Torna al tavolo', exact: true}).waitFor();
+  const {double, server} = doubles.get(page);
+  if (!server.push(double.finish(outcome))) throw new Error('nessuna sottoscrizione allo stato della carriera');
+}
+const hubCareers = page => page.getByRole('list', {name: 'Carriere disponibili'});
+/**
+ * One «Avanti». A tap that ends the step sends an action: wait for its answer, or the next tap would land on the new line and skip its
+ * writing (with the local source the answer was synchronous).
+ */
+async function advanceOnce(page) {
+  const {server} = doubles.get(page);
+  const sends = server.sent.length, states = server.states;
+  await page.getByRole('button', {name: 'Avanti', exact: true}).click();
+  for (let i = 0; i < 8 && server.sent.length === sends; i++) await page.waitForTimeout(20);
+  if (server.sent.some((frame, index) => index >= sends && frame.destination.startsWith('/app/career/'))) await answered(page, states);
+}
+/** The answer of the double has reached the page (an action is a round trip now) and React has drawn it. */
+async function answered(page, before, more = 1) {
+  const {server} = doubles.get(page);
+  for (let i = 0; server.states < before + more; i++) {
+    if (i > 200) throw new Error('il doppio del server non ha risposto');
+    await page.waitForTimeout(25);
+  }
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+}
+
+async function openTrial(page) {
+  await goCareer(page);
   await continueTo(page, trial.nodi[0].titolo).click();
   await page.locator('.career-stage[data-ready=yes]').waitFor();
 }
@@ -159,7 +214,7 @@ async function boardOpeningTimes(browser, viewport) {
     try {
       const cdp = await page.context().newCDPSession(page);
       await cdp.send('Emulation.setCPUThrottlingRate', {rate});
-      await page.goto(`${base}/#/carriera/prova`);
+      await goCareer(page);
       await page.locator('.career-board[data-ready=yes]').waitFor();
       // Include the first paint after fonts, decoded rasters and the board are in the DOM.
       result[`${rate}x`] = await page.evaluate(() => new Promise(resolve =>
@@ -184,9 +239,9 @@ async function captureExpression(page, advance, label, result, check) {
   await until(mara);
   await mara.click();
   await gotoNode(1);
-  const win = button('Vinci');
+  const win = button('Gioca');
   await until(win);
-  await win.click();
+  await playMatch(page, 'vittoria');
   await gotoNode(3);
 
   const portrait = page.locator('[data-testid=career-portrait][data-who=piera]');
@@ -260,7 +315,7 @@ async function motionChecks(browser, width, height, result, check) {
   };
   const advance = async () => {
     if (await page.locator('.career-next.cut').count()) await page.waitForTimeout(750);
-    await page.getByRole('button', {name: 'Avanti', exact: true}).click();
+    await advanceOnce(page);
   };
   try {
     await openTrial(page);
@@ -452,7 +507,7 @@ async function measureMouthCadence(browser) {
     await click('con Mara');
     await enter('nodo-b');
     await naturalWriting('partita');
-    await click('Vinci');
+    await playMatch(page, 'vittoria');
     await enter('nodo-d');
     await naturalWriting('partita');
     const windows = await page.evaluate(() => window.__careerMouthWindows);
@@ -507,7 +562,7 @@ for (let i = 0; ; i++) {
 }
 
 const report = {date: new Date().toISOString(), base, measures: {}};
-let browser;
+let browser, plainPage;
 const mouthDeadline = mouthOnly ? setTimeout(async () => {
   console.error('Misura del ritmo interrotta dopo 5 minuti');
   stopPreview();
@@ -517,6 +572,8 @@ const mouthDeadline = mouthOnly ? setTimeout(async () => {
 let failed = false;
 try {
   browser = await chromium.launch({channel: 'msedge', headless: process.env.BM_HEADED !== '1'});
+  plainPage = browser.newPage.bind(browser);
+  browser.newPage = async options => withDouble(await plainPage(options));
   if (mouthOnly) {
     if (mouthMode === 'trace') {
       report.traces = [];
@@ -547,11 +604,15 @@ try {
       else if (message.type() === 'error') errors.push(`${message.text()} (${message.location().url})`);
       if (message.type() === 'warning' && /Ripiego/.test(message.text())) warnings.push(message.text());
     });
-    page.on('request', request => { if (/^\/(rest|ws)\//.test(new URL(request.url()).pathname)) serverRequests.push(request.url()); });
+    // Only the double answers: a /rest or /ws request outside its routes would reach for a game server.
+    page.on('request', request => {
+      const path = new URL(request.url()).pathname;
+      if (/^\/(rest|ws)\//.test(path) && path !== '/rest/sign-in/validate' && path !== '/ws/info') serverRequests.push(request.url());
+    });
     const result = {checks: 0, steps: 0, geometry: [], peak: 0, peakNode: null, peakContexts: 0, screens: {}, released: [], fallbacks: [], captures: []};
     const check = (ok, message) => { result.checks++; assert.ok(ok, `${label}: ${message}`); };
     try {
-      await page.goto(`${base}/#/carriera/prova`);
+      await goCareer(page);
       const stage = page.locator('.career-stage');
       const board = page.locator('.career-board[data-ready=yes]');
       const activation = async locator => {
@@ -682,8 +743,8 @@ try {
       else result.letterDrag = await dragLetterBack(page, touch);
       await page.locator('.career-board-live[data-letter=done]').waitFor({timeout: 5000});
       check(await looseButton.count() === 0, 'the letter is back in its place');
-      check(await page.evaluate(() => Object.keys(localStorage).some(key => key.startsWith('bm:career:')
-        && JSON.parse(localStorage.getItem(key)).account.achievement.includes('al-suo-posto'))), 'al-suo-posto earned by putting the letter back');
+      check(doubles.get(page).double.open('prova').stato.account.achievement.includes('al-suo-posto'),
+        'al-suo-posto earned on the server by putting the letter back');
       let entries = 0, shown = moves[0].stato;
       let lastNode = null;
       let midpoint = false, secondRun = false;
@@ -694,6 +755,7 @@ try {
         if (action.tipo === 'entra' || move.schermata.tipo === 'mappa') {
           await page.evaluate(() => { window.__previousCareerTextures = window.__bmCareerTextures; });
         }
+        const statesBefore = doubles.get(page).server.states;
         switch (action.tipo) {
           case 'nuovoGiro': await click('Nuovo giro'); break;
           case 'entra': {
@@ -726,10 +788,12 @@ try {
             break;
           }
           case 'salta': await click((await view()) === 'ritento' ? 'Salta il ritento' : 'Salta'); break;
-          case 'vinci': await click('Vinci'); break;
-          case 'perdi': await click('Perdi'); break;
+          case 'vinci': await playMatch(page, 'vittoria'); break;
+          case 'perdi': await playMatch(page, 'sconfitta'); break;
           default: throw new Error(`Azione inattesa: ${action.tipo}`);
         }
+        // CA-0f F4: «Gioca» brings two states (the match, then the pushed outcome), every other move one.
+        await answered(page, statesBefore, action.tipo === 'vinci' || action.tipo === 'perdi' ? 2 : 1);
         result.steps++;
         if (move.stato) shown = move.stato;
         const giro = move.stato.giro;
@@ -790,13 +854,17 @@ try {
       check(result.peak > 0 && result.peak <= CEILING, `texture peak ${(result.peak / MiB).toFixed(2)} MiB within 32 MiB`);
       check(result.peakContexts === (reduced ? 0 : 2), `expected live WebGL contexts (${result.peakContexts})`);
       check(errors.length === 0, `no errors: ${errors.join(' | ')}`);
-      check(serverRequests.length === 0, 'no request to the game server');
+      check(serverRequests.length === 0, `only the double answered (${serverRequests.join(', ')})`);
+      const said = doubles.get(page).server.sent.filter(frame => frame.destination.startsWith('/app/career/'));
+      check(said.length > 0 && said.every(frame => !/"tipo":"(vinci|perdi)"/.test(frame.body)), 'the client never says the outcome');
       await activation(page.getByRole('link', {name: 'Esci', exact: true}).first());
-      await page.getByTestId('home').waitFor();
+      await hubCareers(page).waitFor();
       const afterExit = await stats();
       check(afterExit?.total === 0 && afterExit.contexts === 0, 'route exit also releases the images and WebGL objects');
       if (width === 390) {
-        await page.goto(`${base}/#/carriera/prova`);
+        // CA-0f F4: a reload asks for the login again and finds the run on the server.
+        await page.reload();
+        await goCareer(page);
         await page.getByText('Finali 2/2 · Achievement 4/4', {exact: false}).waitFor();
         await click('Nuovo giro');
         await board.waitFor();
@@ -804,12 +872,26 @@ try {
         check(await page.getByRole('dialog', {name: 'Progressi'}).getByText('Finali 2/2 · Achievement 4/4', {exact: false}).isVisible(),
           'board progress is reachable and survives a new run');
         await closeBoardCard();
+        // CA-0f F4 (DC33): «Ricomincia la carriera» is a new run on the server, also in the middle of one; refused, nothing leaves.
+        const {double, server} = doubles.get(page);
+        const run = double.open('prova').stato.giro.numero;
+        const sentBefore = server.sent.length;
+        page.once('dialog', dialog => dialog.dismiss());
+        await click('Ricomincia la carriera');
+        await page.waitForTimeout(300);
+        check(server.sent.length === sentBefore, 'a refused «Ricomincia la carriera» sends nothing');
+        const statesBefore = server.states;
         page.once('dialog', dialog => dialog.accept());
-        await click('Ricomincia da capo');
+        await click('Ricomincia la carriera');
+        await answered(page, statesBefore, 1);
         await board.waitFor();
-        await verifyBoard(page, moves[0].stato, check, 'dopo il riavvio');
+        const restarted = double.open('prova').stato;
+        check(server.sent.at(-1)?.body.includes('"tipo":"nuovoGiro"') && restarted.giro.numero === run + 1 && restarted.giro.nodo === null,
+          `«Ricomincia la carriera» starts run ${restarted.giro.numero} from the beginning`);
+        check(restarted.account.finali.length === 2 && restarted.account.achievement.length === 4, 'the account stays after «Ricomincia la carriera»');
+        await verifyBoard(page, restarted, check, 'dopo «Ricomincia la carriera»');
         await activation(page.getByRole('link', {name: 'Esci', exact: true}).first());
-        await page.getByTestId('home').waitFor();
+        await hubCareers(page).waitFor();
         check((await stats()).total === 0, 'route exit releases the board images');
       }
       if (!reduced) {
@@ -829,6 +911,12 @@ try {
       report.measures[label] = result;
       await page.close();
     }
+  }
+  // CA-0f F4 (DC32 (3)): the real server, once, on plain pages (no double). BM_CAREER_SERVER=0 skips it (only for a run on the scene alone).
+  if (!mouthOnly && process.env.BM_CAREER_SERVER !== '0') {
+    report.server = await verifyWithServer({browser: {newPage: plainPage}, base, out});
+    console.log(`server: ${report.server.ok ? 'ok' : 'ROSSO'}, ${report.server.checks.length} checks${report.server.error ? `, ${report.server.error.split(String.fromCharCode(10))[0]}` : ''}`);
+    if (!report.server.ok) failed = true;
   }
 } finally {
   stopPreview();
