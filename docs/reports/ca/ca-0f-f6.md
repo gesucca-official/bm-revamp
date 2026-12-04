@@ -178,3 +178,25 @@ Prova del proprietario preparata dalla regia: server `local` del portatile col j
 
 4 dicembre 2026, dopo la prova sul telefono: «Tutto ok, CA-0 si può chiudere». **F6 accettata; criterio di chiusura di CA-0
 soddisfatto: CA-0f e CA-0 chiuse.** È **DC38** del [piano](../../ca-plan.md#decisioni).
+
+## Seguito: strumento del finale
+
+4 dicembre 2026, sulla risposta della regia alla domanda 2 (passo diretto). `client-web/tools/career-ending.mjs` a fine partita non
+clicca più «Torna all’hub»: guarda il pannello dell'esito, che in una partita di carriera deve avere solo «Continua» e «Ultimo turno»
+(più «Resta a guardare» da eliminati), ed esce con «Continua» (`data-testid="continue"`) verso la scena. Un pannello diverso ferma la
+corsa con un errore (uscita 1), a differenza della mancata vittoria entro il tetto. **Il controllo sta solo lì:** nessun posto più
+economico arriva alla fine di una partita di carriera. In `career-verify-server.mjs` la partita finisce con l'abbandono, che lascia il
+tavolo senza pannello («Sì, abbandona» chiama subito `leave('hub')`), e il doppio di `career-verify.mjs` non apre un tavolo vero. Il README
+del client non nomina il pulsante dello strumento: non cambia.
+
+| Verifica | Esito |
+|---|---|
+| `node --check client-web/tools/career-ending.mjs` | pulito |
+| `./client-web/run.ps1 -Task VerifyCareers` col jar di F6 | verde: sei viste e server, 13 controlli |
+| Mutazione, mai committata: `table.tsx` col pannello di carriera che rimostra «Torna all’hub», build accesa, lo strumento con tetto di 15 minuti | **rosso** alla prima partita: «pannello di fine partita di carriera: Continua \| Torna all’hub \| Ultimo turno (atteso Continua \| Ultimo turno)», uscita 1; sorgente ripristinato con `git checkout` |
+| `career-ending.mjs` col server vero, build accesa pulita, tetto 45 minuti | verde in 10 minuti: **vittoria nel nodo D** alla partita 18 (B: 3 sconfitte e la vittoria; D: 12 sconfitte, un pareggio, la vittoria); in tutte le 18 il pannello è «Continua \| Ultimo turno» e «Continua» torna alla scena; nessun esito mandato dal client, nessun errore di pagina |
+| build standard rifatta alla fine | `dist` identica alla base file per file |
+| `git diff --check`, `check-links.py` | pulito; 0 link rotti |
+
+Anteprima su 4321 e server avviati e chiusi per PID (il server lo ferma lo strumento); nessun java o node rimasto, nessuna cattura
+tracciata riscritta. Log in `%TEMP%\bm-f6b\`.

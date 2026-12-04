@@ -6,6 +6,8 @@
 // Starts the jar on a temporary database (profile local, seed accounts, port 8080; tests/career-verify-server.mjs) and plays as devAlice
 // through a preview of a dist built with the careers switch on at BM_CLIENT (default http://127.0.0.1:4321). Exclusive: alone on the
 // machine. Output in BM_OUT (default %TEMP%/bm-career-ending): career-ending.json and captures.
+// CA-0f F6 (DC35 (2)): at the end of every match it checks the career outcome panel, «Continua» and «Ultimo turno» only, and leaves with
+// «Continua»; a different panel stops the try with an error (exit 1), unlike not winning within the cap.
 import {chromium} from '@playwright/test';
 import {mkdir, writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
@@ -107,15 +109,25 @@ try {
       const played = await playOut(page, deadline);
       match.turns = played.turns;
       match.winner = played.state?.winner ?? null;
-      // The end of the match: back to the scene (with the careers on, «Torna all’hub» returns to the career, DC32 (2)).
-      // The end panel comes after the last resolution is shown; the scene, mounted again, reopens and reads the outcome.
-      await button('Torna all’hub').waitFor({timeout: 120000});
-      await button('Torna all’hub').click();
+      // The end of the match (CA-0f F6, DC35 (2)): the panel of a career match has one «Continua» beside «Ultimo turno» (and «Resta a
+      // guardare» when out), never «Nuova partita» or «Torna all’hub»; «Continua» goes back to the scene. The panel comes after the last
+      // resolution is shown; the scene, mounted again, reopens and reads the outcome. No other verification reaches this panel: the
+      // forfeit of career-verify-server.mjs leaves the table without it, the double of career-verify.mjs opens no table.
+      const panel = page.getByRole('region', {name: 'Esito'});
+      await panel.getByTestId('continue').waitFor({timeout: 120000});
+      const labels = (await panel.getByRole('button').allInnerTexts()).map(label => label.trim());
+      match.panel = labels;
+      const expected = ['Continua', 'Ultimo turno'];
+      if (labels.filter(label => label !== 'Resta a guardare').join('|') !== expected.join('|'))
+        throw new Error(`pannello di fine partita di carriera: ${labels.join(' | ')} (atteso ${expected.join(' | ')})`);
+      if (report.matches.length === 1) await shot('esito');
+      await panel.getByTestId('continue').click();
       const outcome = await p.waitState(s => s.partita?.gameId === match.gameId && s.partita.inCorso === false, 'esito', 60000);
       Object.assign(match, {esito: outcome.partita.esito, valida: outcome.partita.valida, motivo: outcome.partita.motivo, revision: outcome.revision,
         seconds: Math.round((Date.now() - begun) / 1000)});
       console.log(`partita ${report.matches.length} in ${nodo}: ${match.esito} (${match.turns} turni, ${match.seconds} s)`);
       await page.locator('.career-screen').waitFor({timeout: 30000});
+      match.backToScene = true;
       if (match.esito === 'vittoria' && nodo === 'nodo-d') {
         report.won = true;
         await page.locator('.career-stage[data-ready=yes], .career-board[data-ready=yes]').first().waitFor({timeout: 30000});
