@@ -219,3 +219,13 @@ Letta il 5 dicembre 2026 sul commit `1d39fb81`. **Consegna accettata come misura
    tutorial deve potersi vincere.
 4. **FFA con Mara:** con i computer Facili l'umano vince il 27–31% anche giocando a caso. Lo squilibrio di Mara nella FFA a tre (1,5%
    anche giocata dal Normale) va segnalato al Set Base come lavoro da fare, come QI-R41, senza blocco ora.
+
+## Decisione del proprietario
+
+5 dicembre 2026, [DC41](../../ca-plan.md#decisioni):
+1. **Last resort al turno 7, a chiudere la partita:** accettata.
+2. **Pareggi:** nessun giro di misure. Le partite del tutorial si costruiscono, componendo il mazzo dell'avversario o con un avversario a
+   copione, perché il giocatore non perda né pareggi quasi mai.
+3. **Computer Facili** in tutte e tre le partite del tutorial.
+4. **Equilibrio della FFA:** è un lavoro futuro di tutto il formato, forse con una lista di carte vietate. Nel tutorial anche la FFA si
+   costruisce.
