@@ -1,6 +1,6 @@
 # QI-3a — Sicurezza del filo
 
-**Esito: completato, in attesa della revisione della regia.** I tre difetti di QI-1 (QI-R20, QI-R21, QI-R22) sono provati da test
+**Esito: completato e accettato** ([D26](../../product-roadmap.md#decisioni-del-proprietario)). I tre difetti di QI-1 (QI-R20, QI-R21, QI-R22) sono provati da test
 rossi sul codice di partenza e chiusi; nessuna destinazione pubblica cambiata, nessun client toccato, nessun atteso esistente cambiato.
 **QI-R20 era vero:** un frame `MESSAGE` scritto a mano da un giocatore arrivava al controller e gli restituiva la mano
 dell'avversario (QI-1 lo dava per dedotto). Blocco anticipato da [D25](../../product-roadmap.md#decisioni-del-proprietario), con i
@@ -176,3 +176,7 @@ Letta il 5 dicembre 2026 sui commit `54226cdb` e `2def7412`. Esito: nessun rilie
   2. Il rifiuto silenzioso di `ffa/join/com` e `ffa/start` da chi non è in coda va bene: un client legittimo ci arriva solo in una corsa,
      e un errore lì sarebbe fuorviante.
 - **Proposta per la tabella delle aree:** accolta. La regia ha nominato i tre test nella riga «servizi» della partita viva.
+
+## Decisione del proprietario
+
+5 dicembre 2026, «Accetto» ([D26](../../product-roadmap.md#decisioni-del-proprietario)): QI-3a accettato con la revisione della regia.
