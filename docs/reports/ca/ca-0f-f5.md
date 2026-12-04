@@ -280,3 +280,32 @@ noto R36 nel contesto completo e un difetto di questa macchina: `vite build` non
 1. **`vite build` che non esce su questa macchina:** va nel registro dei rossi, scritto dalla regia, con una diagnosi a parte (prima di
    tutto: si ripete dopo un riavvio del portatile?), e F5 si giudica con le 490 prove verdi file per file? **Raccomando:** sì. Non dipende da
    F5 (si ripete sulla base) e le verifiche del client di F5 hanno dato tutto ciò che possono dare.
+
+## Revisione della regia
+
+4 dicembre 2026, sul commit `ff5bd9f7` (base `5c351b62`), con `scripts/review-block.py`.
+
+- **Perimetro:** 39 file, nessuno fuori dal §6 e dalle tre aggiunte di [DC28](../../ca-plan.md#decisioni) (3). `CareerMigrationTest` non era
+  nell'elenco della domanda 3, ma è una prova di `career/**`, dentro il perimetro di F5.
+- **Attesi cambiati:** solo quelli autorizzati: il conteggio delle migrazioni da 6 a 7 (con `AccountToolTest` 7/8 e `prova.py` a V008), la
+  versione del formato e i costruttori. `CareerContextTest` aggiunge una riga e non ne toglie nessuna.
+- **Codice letto:**
+  - V007: unicità per account e chiave, prefisso del tipo nel `CHECK`, trigger append-only, controllo all'avvio.
+  - I fatti della partita nella transazione di `settle`; quelli di un'azione in una transazione nuova con il giro, dove un conflitto non
+    scrive nulla.
+  - La catena conta le ultime N vittorie del passo, con la semantica del motore: la prima sconfitta chiude il passaggio.
+  - Un nodo senza `[Carta]` scrive `vittoria:` senza rarità (DC28 (4)); nessun fatto dalla «prova» (DC28 (2)); `RomeCalendar` funzione
+    pura con la settimana dal lunedì.
+  - Coerente con la proposta decisa.
+- **Mutazioni** 10 su 10 uccise: coprono unicità, validità, catena, calendario e «prova».
+- **Rossi:** R36 con la firma del registro (lunghezze diverse, già previsto). `vite build` che non esce: riprovato dalla regia sullo stesso
+  albero, resta aperto dopo aver scritto `dist` sia col Node 24.13.0 isolato del progetto sia col Node 26 di sistema. Va nel registro come
+  **R37**, con diagnosi a parte ([DC29](../../ca-plan.md#decisioni), domanda 1, decisa per delega).
+- **Fatto dalla regia:** la Ripartenza «In vigore» del piano passa al formato 0.3.
+- **Lasciato al proprietario:**
+  - La riga proposta per la tabella delle aree (`calendar/**`, `CAR003_FACTS`): la regia la scrive dopo l'accettazione, se il proprietario
+    è d'accordo.
+  - Il giudizio su `J_DATA` di `vittoria:` per EC-1.
+  - Le prove dirette dei due motori, al posto della traccia di conformità.
+- **Non verificato:** quello che il rapporto elenca, cioè l'immagine Docker e due richieste concorrenti.
+- **Parere della regia:** F5 è accettabile.
