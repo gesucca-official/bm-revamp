@@ -121,10 +121,16 @@ async function finish(a,b,id) {
     // and the server's answer says whether it was accepted. After 25 turns without a winner one of them leaves and the other wins.
     const resources=(v,user)=>v.players[user].character.resources;
     const payable=(card,have)=>Object.entries(card.cost||{}).every(([r,n])=>r==='HEALTH'?(have[r]||0)>n:(have[r]||0)>=n);
+    const discardFor=(v,client,card)=>v.players[client.user].cardsInHand.find(x=>x!==card&&!x.basicAction&&!x.characterBound&&!x.lastResort);
     const candidates=(v,client,other)=>v.players[client.user].cardsInHand.filter(x=>!x.item&&payable(x,resources(v,client.user))
       &&(x.canTarget.includes('OPPONENT')||x.canTarget.includes('SELF')))
       .sort((p,q)=>(q.damage&&q.damage!=='—'?1:0)-(p.damage&&p.damage!=='—'?1:0)||(q.canTarget.includes('OPPONENT')?1:0)-(p.canTarget.includes('OPPONENT')?1:0))
-      .map(card=>({gameId:id,playerId:client.user,playedCardName:card.name,targetId:card.canTarget.includes('OPPONENT')?other.user:client.user,choices:null}));
+      .map(card=>({card,choice:card.characterBound?discardFor(v,client,card):undefined}))
+      // A character-bound card asks for DISCARD_ONE (MoveCommandValidator «Discard required»): it is answered with a card of the hand
+      // that is neither basic, bound nor the last resort, as the other CLI tools do; with none to give, the card cannot be played (R27).
+      .filter(x=>!x.card.characterBound||x.choice)
+      .map(({card,choice})=>({gameId:id,playerId:client.user,playedCardName:card.name,targetId:card.canTarget.includes('OPPONENT')?other.user:client.user,
+        choices:choice?{DISCARD_ONE:choice.name}:null}));
     const submit=async(client,other)=>{
       for(const move of candidates(await view(client,id),client,other)) {
         const mark=client.events.length;await client.command({command:'move',move});
