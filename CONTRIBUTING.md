@@ -82,7 +82,7 @@ misure in `docs/reports/ec/ec-0c/`. Per una misura dichiarata con un campione di
 Per il client web le verifiche e le misure ufficiali sono nel [README del client](client-web/README.md#lancio-unico-c4-1-o23)
 e nel [piano C4](docs/client-c4-plan.md#obiettivo-e-regole-comuni): 1366×768 e 844×390 per tutte, e dal 10 novembre 2026
 anche **1920×1080 per `Verify` e `VerifyLayout`** (C4-11). Da C4-1c il giro predefinito la include per queste due sole verifiche.
-Consolidamento e matrice completa di fine C4 (D16):
+Consolidamento e matrice completa di fine C4 (D16 del piano C4):
 
 ```powershell
 ./client-web/run.ps1 -Task VerifyAll -Parallel 4 -Split 'resolution,ffa'
@@ -100,7 +100,7 @@ Un rosso del pool si rilancia da solo a macchina ferma, prima di attribuirlo; pe
 
 `-Only`, `-Measures`, `-Quick`, `-ReuseJar` e `-ReuseClient` dichiarano giri parziali o riusi nel riepilogo; per `-Only` includere sempre
 `test,build,size`. `-Measures 1920x1080 -Only 'test,build,size,verify,layout'` resta disponibile come giro dichiarato, non pubblicabile.
-Per blocco valgono le verifiche mirate D16; la matrice completa si esegue alla fine di C4.
+Per blocco valgono le verifiche mirate di D16 del piano C4; la matrice completa si esegue alla fine di C4.
 Insidie e punti di revisione: [verifiche del client](docs/verifiche-client.md).
 
 Documenti e revisione. Il controllo dei link (relativi e ancore dei `.md` in `docs/`, `CONTRIBUTING.md`, `AGENTS.md`,

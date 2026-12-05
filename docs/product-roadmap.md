@@ -111,7 +111,7 @@ amministrazione e log.
 
 - **Peso e caricamento degli asset:** compressione e caricamento mirato, il punto 2 di [C4-8b](client-c4-plan.md#c4-8b--prestazioni-e-budget)
   («rimandiamolo a quando il client vivrà da qualche parte che non sia il locale»); per un client online il peso torna da valutare (D9
-  rivista). Vale anche per gli asset delle carriere, che oggi pesano 0,5–0,6 MB a ritratto.
+  del piano C4, rivista). Vale anche per gli asset delle carriere, che oggi pesano 0,5–0,6 MB a ritratto.
 - **Dichiarazione sulle immagini generate e relative stringhe** nel client, rimandate in [C4-9](client-c4-plan.md#c4-9--consolidamento-e-giudizio-del-proprietario)
   («Rimanda (b)»).
 
