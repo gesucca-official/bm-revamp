@@ -39,6 +39,7 @@ Un atteso o una soglia non cambiano per tornare al verde (AGENTS): cambiano solo
 |---|---|---|
 | uno qualsiasi di questi file | `python scripts/check-rules.py` | verde: regolamento, set, allegato, catalogo e copie coincidono |
 | uno qualsiasi di questi file | le verifiche della [partita viva](#partita-viva), riga «servizi» (le partite sono marcate con le impronte di questi file) | come in quella riga |
+| `docs/game-rules.md` o un documento di set (`docs/sets/*.md`) | `./client-web/run.ps1 -Task Test` (`tests/public.test.ts` legge regolamento e set e ne confronta le sezioni; E16) | verde |
 
 **Obblighi:** passo sempre «con proposta»; versione e motivazione nel documento **prima** di test, codice, catalogo e copie, nella
 stessa modifica (AGENTS); dopo il pull le altre macchine rifanno il jar.

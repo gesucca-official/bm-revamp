@@ -9,7 +9,7 @@ dalla [tabella delle aree](aree-protette.md).
 >
 > - **In vigore:** EC-0 **chiuso** il 1 dicembre 2026 ([modello 1.0](economia/modello.md), strada a di [E10](#decisioni), [consegne](economia/consegne.md), [rapporto](reports/ec/ec-0d.md); rivisto dalla regia il 2 dicembre senza rilievi bloccanti): solo progetto e simulatore (E3), nessuna regola attiva. [Piano EC-1](#ec-1--collezione-e-registro) ([E11](#decisioni)) e [proposta EC-1p](reports/ec/ec-1.md#decisione-del-proprietario) ([E12](#decisioni)) decisi.
 > - **Accettati:** EC-1a il 4 dicembre 2026 ([E14](#decisioni), [rapporto](reports/ec/ec-1a.md)): V008, registro append-only e collezione, Spazienzio e Mara una volta a ogni account. EC-1b il 5 dicembre 2026 ([E15](#decisioni), [rapporto](reports/ec/ec-1b.md)): V009 accende i premi, regolamento 2.6 col Set Base 1.0.7; nessuna vista.
-> - **In attesa:** la consegna di EC-1b2 ([E16](#decisioni)): il rosso di `client-web` lasciato da EC-1b e la riga nuova nella tabella delle aree. Push solo su comando.
+> - **In attesa:** revisione di EC-1b2 ([E16](#decisioni), [rapporto](reports/ec/ec-1b2.md)): `client-web` `Test` verde con R06a nell'indice atteso e riga nuova nella tabella delle aree. Push solo su comando.
 > - **Prossimo:** EC-1c (saldi, collezione, movimenti e scelta della carta del nodo nel client, con proposta), col turno della regia carriere: prima CA-1m, che tocca anche `economy/**` per [DC43](ca-plan.md#decisioni) (6) e per la funzione unica dei turni (E15 (3)). Poi EC-1d con EC-2.
 > - **Decisioni da leggere:** E5, E7, E9–E16; requisiti vigenti e punti aperti nel modello 1.0.
 
@@ -127,7 +127,7 @@ ripetere la richiesta o riavviare il server non li duplica né li perde; saldi e
 | EC-1p | Proposta tecnica sul codice vero: schema, punto di accredito, API, testi del regolamento, perimetri | dopo F2 accettata | con proposta, soli documenti | decisa il 2 dicembre 2026 (E12) · [rapporto](reports/ec/ec-1.md) |
 | EC-1a | Registro, collezione, dotazioni iniziali e degli account esistenti; nessun premio | dopo CA-0f F5 e SB-33 | diretto, dalla proposta decisa | **accettato** il 4 dicembre 2026 (E14) · [rapporto](reports/ec/ec-1a.md) |
 | EC-1b | Fatti delle partite fuori carriera, accrediti, missioni, tappe, buste da aprire, set completo; regolamento (R06, R06a, R08) | dopo EC-1a | diretto | **accettato** il 5 dicembre 2026 (E15) · [rapporto](reports/ec/ec-1b.md) |
-| EC-1b2 | Rosso di `client-web` lasciato da EC-1b (`tests/public.test.ts`: R06a nell'indice atteso del regolamento) e riga della tabella delle aree che fa girare `client-web` `Test` quando cambiano regolamento o documenti di set ([E16](#decisioni)) | subito | diretto | — |
+| EC-1b2 | Rosso di `client-web` lasciato da EC-1b (`tests/public.test.ts`: R06a nell'indice atteso del regolamento) e riga della tabella delle aree che fa girare `client-web` `Test` quando cambiano regolamento o documenti di set ([E16](#decisioni)) | subito | diretto | consegnato il 5 dicembre 2026, in attesa di revisione · [rapporto](reports/ec/ec-1b2.md) |
 | EC-1c | Saldi, collezione, movimenti e scelta della carta del nodo nel client | dopo EC-1b, col turno della regia carriere | con proposta | — |
 | EC-1d | Mazzi con le sole carte possedute: regolamento (R02, R08), mazzi salvati | insieme a EC-2 | con proposta | — |
 
