@@ -1,6 +1,6 @@
 # CA-1m — Mazzo corto: attuazione
 
-**Esito: fermo su STOP 4 (budget della misura finito), con la partita 2 dentro le soglie e la partita 1 e la FFA sotto.** Passo
+**Esito: fermo su STOP 4 (budget della misura finito), con la partita 2 dentro le soglie e la partita 1 e la FFA sotto; accettato per quanto consegnato il 5 dicembre 2026 ([decisione](#decisione-del-proprietario), DC44).** Passo
 diretto, 5 dicembre 2026, sulla proposta decisa con [DC43](../../ca-plan.md#decisioni) ([proposta](ca-1m.md)), avviato dalla regia col via
 del proprietario («Sì, avviala»). Regolamento **2.7** e Set Base **1.0.8**; il server applica `Mazzo` (i soli posti che nomina, dal
 pacchetto ai mazzi dei giocatori), il tutorial ha i computer Facili e rifiuta il mazzo salvato, una carriera non giocabile non si apre
@@ -177,3 +177,26 @@ GARGANTUESCO «da leggere» nella partita 1 è accettabile.
 1. FFA: `Bersagli` anticipata per i computer del tutorial, o copione?
 2. Partita 1: tetto dei pareggi dell'ingenuo, copione, o mazzo corto anche per Mara?
 3. Le liste della partita 2 entrano nel pacchetto del tutorial con CA-1b così come sono nel catalogo?
+
+## Revisione della regia
+
+5 dicembre 2026, sui commit da `d2b9799a` a `2594e856`. **Da accettare per quanto consegnato**; lo STOP 4 è legittimo (budget fissato
+prima, 112.000 partite su 144.000, misura ferma senza allentare soglie).
+
+- **Perimetro.** Nessun file fuori dal prompt e dall'allargamento alle quattro fabbriche autorizzato dal proprietario; nessun file di
+  `model/**` né del caricatore del set: l'identità viva non serve. La condizione dell'allargamento è provata da `CareerMazzoFactoryTest`
+  (con uno spy: quick, open, PvP e carriere senza `Mazzo` non chiamano gli overload nuovi).
+- **Attesi.** Solo versioni 2.7 e 1.0.8; in `CareerFactsTest` l'elenco dei pacchetti della fixture cresce perché la prova nuova aggiunge
+  un pacchetto `tutorial` di prova: nessun atteso allentato.
+- **Economia.** La riga valida del tutorial non scrive l'operazione `partita` (niente scala, missioni, settimanale), i fatti restano:
+  è DC43 (6). La funzione unica dei turni è provata neutra su 400.000 casi prima di togliere la copia.
+- **Misura.** Le liste si scelgono sugli stessi semi su cui si misurano: la stima è un po' ottimista, il rapporto lo dice; la partita 2 ha
+  margini ampi. Da tenere presente in CA-1m2 per il tetto della partita 1.
+- **Lasciato:** `docs/api.md` non descrive ancora i rifiuti nuovi (DC39, mazzo salvato nel tutorial); entra con CA-1a, che tocca le stesse
+  risposte. L'indice è aggiornato dalla regia con questa decisione.
+
+## Decisione del proprietario
+
+5 dicembre 2026, alla regia: «va bene come raccomandi» ([DC44](../../ca-plan.md#decisioni)). **CA-1m accettata** per quanto consegnato,
+domande 1–3 come raccomandato: `Bersagli` anticipata per i soli computer del tutorial nella FFA; partita 1 con la lista V5 e il tetto dei
+pareggi dell'ingenuo al 12% per la sola partita 1; liste della partita 2 nel pacchetto con CA-1b. Il seguito è CA-1m2. Nessun push.
