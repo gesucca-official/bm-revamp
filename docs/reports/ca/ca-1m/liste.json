@@ -1,0 +1,31 @@
+{
+  "blocco": "CA-1m, proposta (5 dicembre 2026)",
+  "nota": "Liste proposte, da misurare in attuazione con l'applicazione vera di Mazzo; carte regolari dello starter (azioni e oggetti), copie entro quelle dello starter. Fonte delle carte: server/src/main/resources/sets/base.json (set 1.7).",
+  "partite": {
+    "partita-1": {
+      "modificatore": {"nome": "Il kebab prima di tutto", "chi": ["spazienzio"]},
+      "liste": {
+        "starter-spazienzio": {"N": 10, "carte": {"bruiser.SuperImpact": 1, "bruiser.SeagullFly": 1, "bruiser.Glare": 2, "base.bruiser.TiFaccioSpazio": 1, "base.com.TartarugaSulMarciapiede": 2, "base.com.DentiStretti": 1, "com.items.CocktailOnTheGround": 2}}
+      }
+    },
+    "partita-2": {
+      "modificatore": {"nome": "Grappino s'è mangiato mezzo mazzo", "chi": ["giocatore", "piera"]},
+      "liste": {
+        "starter-spazienzio": {"N": 8, "carte": {"bruiser.SuperImpact": 2, "bruiser.SeagullFly": 2, "base.com.MattoneDelCantiere": 1, "bruiser.YouStop": 1, "bruiser.Glare": 1, "base.com.DentiStretti": 1}},
+        "starter-pino": {"N": 8, "carte": {"base.pino.GoingBerserk": 1, "base.pino.IlBanconeRegge": 2, "base.com.Spintone": 2, "base.com.FasciaturaColFazzolettaccio": 1, "base.pino.OffroIo": 1, "base.com.DueDitaInGola": 1}}
+      },
+      "varianti": {
+        "spazienzio-B": {"starter": "starter-spazienzio", "N": 8, "carte": {"bruiser.SuperImpact": 2, "bruiser.SeagullFly": 2, "bruiser.YouStop": 2, "bruiser.Glare": 1, "base.com.DentiStretti": 1}},
+        "piera-11": {"starter": "starter-pino", "N": 11, "carte": {"base.pino.GoingBerserk": 1, "base.pino.IlBanconeRegge": 2, "base.pino.OffroIo": 2, "base.com.Spintone": 2, "base.com.FasciaturaColFazzolettaccio": 1, "base.pino.PrimaIlBrindisi": 1, "base.com.DueDitaInGola": 1, "com.items.RottenBeer": 1}}
+      }
+    },
+    "partita-3": {
+      "modificatore": {"nome": "Sono tutti cotti", "chi": ["computer"]},
+      "liste": {
+        "starter-pino": {"N": 12, "carte": {"base.pino.GoingBerserk": 1, "base.pino.IlBanconeRegge": 2, "base.pino.OffroIo": 2, "base.com.Spintone": 2, "base.com.FasciaturaColFazzolettaccio": 1, "base.pino.PrimaIlBrindisi": 1, "base.com.DueDitaInGola": 1, "com.items.RottenBeer": 1, "com.Grab": 1}},
+        "starter-spazienzio": {"N": 12, "carte": {"bruiser.SuperImpact": 1, "bruiser.SeagullFly": 1, "bruiser.Glare": 2, "base.bruiser.TiFaccioSpazio": 1, "base.com.TartarugaSulMarciapiede": 2, "base.com.DentiStretti": 1, "com.items.CocktailOnTheGround": 2, "bruiser.ExtremelyViolentBlow": 1, "bruiser.MadeOfStone": 1}},
+        "starter-mara": {"N": 12, "carte": {"base.mara.SorpassoInCurva": 2, "base.mara.TraDueParaurti": 2, "base.mara.Slalom": 2, "base.mara.TiStringoLaCurva": 1, "base.mara.Sgommata": 1, "base.com.Spintone": 1, "base.com.TartarugaSulMarciapiede": 1, "base.items.EspressoDelDistributore": 2}}
+      }
+    }
+  }
+}
