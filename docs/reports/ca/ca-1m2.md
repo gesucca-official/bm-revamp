@@ -357,3 +357,17 @@ Come chiudere la FFA del tutorial (proposta sopra); se il colpo annunciato di DC
 3. Partite 1 e 2: restano V5 e le liste del catalogo (raccomandato), o il colpo annunciato con i tetti al 13% e al 7%?
 4. `docs/carriere/formato.md` (F12) si allinea all'eccezione di `Bersagli` in CA-1b, col formato 1.1?
 5. Dopo DC46: il rosso di `client-web` `Test` su `R06a` (sopra), già presente da EC-1b, va a un blocco breve o in `rossi-noti`?
+
+## Revisione della regia
+
+5 dicembre 2026, sui commit `63057f48` e `19fe8a32`. **Da accettare.** `Bersagli` entra da una `BotPolicy` decorata lato carriera e dagli
+overload di carriera delle fabbriche, nel perimetro; `model/**` non cambia, quindi l'identità viva non serve. Le soglie del banco cambiano
+solo con le decisioni che le autorizzano (DC44 (2) per il 12%, DC46 (3) per il 13%); la V5S, vicina al tetto, è stata confermata su semi
+nuovi e non è entrata. Le due misure di DC45 sono un esito negativo utile, non un lavoro perso: dicono che la mira dei computer da sola non
+chiude la FFA. Il rosso di `client-web` è di EC-1b e nasce da un buco della [tabella delle aree](../../aree-protette.md) (il regolamento
+non chiamava `client-web` `Test`, che legge `docs/game-rules.md`): lo chiude EC-1b2. Rapporto lungo il doppio dell'indicazione, ma ordinato.
+
+## Decisione del proprietario
+
+5 dicembre 2026, alla regia: «Sì, entrambi» ([DC47](../../ca-plan.md#decisioni)). **CA-1m2 accettato**; il rosso di `client-web` passa a
+EC-1b2 ([E16](../../ec-plan.md#decisioni)), con la riga nuova nella tabella delle aree. Nessun push.
