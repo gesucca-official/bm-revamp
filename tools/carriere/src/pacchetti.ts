@@ -4,13 +4,14 @@ import {converti} from './converti.ts';
 import {valida} from './valida.ts';
 import {costruisciPacchetto, controllaVersione, nodiTolti, serializza, type Pacchetto} from './pacchetto.ts';
 import type {Cast} from './formato.ts';
-import {controllaModificatori, leggiCatalogo} from './modificatori.ts';
+import {controllaModificatori, leggiCatalogo, type MazziSet} from './modificatori.ts';
 import type {Manifest} from './serbatoio.ts';
 
 export type Fonti = {
   manifest: Manifest;
   cast: Cast;
   catalogo: string;                                      // il markdown del catalogo dei modificatori (CA-0e)
+  mazzi?: MazziSet;                                      // le carte regolari dei mazzi del set, per le liste di Mazzo (CA-1m)
   storia: (percorso: string) => string;                  // il markdown di una storia
   pacchetto: (id: string) => string | undefined;         // il testo del pacchetto committato, se c'è
   pacchetti: () => string[];                             // gli id dei pacchetti committati
@@ -22,7 +23,7 @@ export function esaminaPacchetti(f: Fonti, controllaScritti = true): Esito {
   const errori: string[] = [];
   const avvisi: string[] = [];
   const scritture: Record<string, string> = {};
-  const {catalogo, errori: erroriCatalogo} = leggiCatalogo(f.catalogo, f.cast);
+  const {catalogo, errori: erroriCatalogo} = leggiCatalogo(f.catalogo, f.cast, f.mazzi);
   if (erroriCatalogo.length) return {errori: erroriCatalogo.map(e => `catalogo dei modificatori non valido, nessun pacchetto: ${e}`), avvisi, scritture};
   for (const [id, m] of Object.entries(f.manifest)) {
     if (!Number.isInteger(m.versione) || m.versione < 1) { errori.push(`${id}: versione del manifest non valida (${m.versione}), serve un intero da 1`); continue; }
@@ -30,7 +31,7 @@ export function esaminaPacchetti(f: Fonti, controllaScritti = true): Esito {
     const {carriera, problemi} = converti(md, f.cast, m.storia);
     const rotti = problemi.filter(p => p.livello === 'errore').map(p => `riga ${p.riga}: ${p.messaggio}`)
       .concat(problemi.some(p => p.livello === 'errore') ? [] : valida(JSON.parse(JSON.stringify(carriera)), f.cast));
-    if (!rotti.length) rotti.push(...controllaModificatori(carriera, catalogo));
+    if (!rotti.length) rotti.push(...controllaModificatori(carriera, catalogo, f.cast));
     if (rotti.length) { errori.push(`${id}: conversione con errori (${rotti.length}), nessun pacchetto: ${rotti[0]}`); continue; }
     if (carriera.id !== id) { errori.push(`${id}: la storia ${m.storia} dà la carriera «${carriera.id}», il manifest la chiama «${id}»`); continue; }
     const nuovo = costruisciPacchetto(md, carriera, f.cast, m.versione, catalogo);

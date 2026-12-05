@@ -2,7 +2,7 @@
 // nuovi del formato 0.2 (F12) e i modificatori nei pacchetti (F13). Tutto in memoria, salvo il catalogo e le storie vere.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {carriera, cast, catalogo, mdCatalogo, mdPrincipale, mdProva} from './aiuto.ts';
+import {mazzi, carriera, cast, catalogo, mdCatalogo, mdPrincipale, mdProva} from './aiuto.ts';
 import {converti} from '../src/converti.ts';
 import {controllaGrafo} from '../src/grafo.ts';
 import {controllaModificatori, leggiCatalogo, modificatoriUsati, PRIMITIVE, type Catalogo} from '../src/modificatori.ts';
@@ -26,13 +26,22 @@ const conModificatori = (partita: 1 | 3, nomi: string) => {
 const statici = (md: string, cat: Catalogo) => controllaModificatori(carriera(md), cat);
 const delGrafo = (md: string, cat: Catalogo) => controllaGrafo(carriera(md), undefined, cat).errori;
 
-test('il catalogo vero ha i sei modificatori della principale, con le primitive di R08a e senza errori', () => {
-  const r = leggiCatalogo(mdCatalogo, cast);
+test('il catalogo vero ha i sei modificatori della principale e i tre Mazzo del tutorial, con le primitive di R08a e senza errori', () => {
+  const r = leggiCatalogo(mdCatalogo, cast, mazzi);
   assert.deepEqual(r.errori, []);
-  assert.equal(r.catalogo.versione, '0.1');
+  assert.equal(r.catalogo.versione, '0.2');
   assert.deepEqual(Object.keys(r.catalogo.voci), ['ce-l-hanno-tutti-con-te', 'il-cane-difende-le-sue-cose', 'la-cantina-e-buia',
-    'ha-letto-i-tuoi-messaggi', 'ha-comprato-il-mazzo', 'societa-apri-e-chiudi']);
-  assert.deepEqual(PRIMITIVE, ['Vista', 'Pesca', 'Recupero', 'Bersagli', 'Protezione'], 'cinque primitive, senza Mazzo (DC5 (5))');
+    'ha-letto-i-tuoi-messaggi', 'ha-comprato-il-mazzo', 'societa-apri-e-chiudi', 'il-kebab-prima-di-tutto',
+    'grappino-s-e-mangiato-mezzo-mazzo', 'sono-tutti-cotti']);
+  assert.deepEqual(PRIMITIVE, ['Vista', 'Pesca', 'Recupero', 'Bersagli', 'Protezione', 'Mazzo'], 'sei primitive, con Mazzo (R08a 2.7, DC40)');
+  // CA-1m: ogni Mazzo porta le sue liste risolte per starter, come il server le legge nel pacchetto.
+  const m = r.catalogo.voci;
+  assert.deepEqual(Object.keys(m['il-kebab-prima-di-tutto'].liste ?? {}), ['starter-spazienzio']);
+  assert.deepEqual(Object.keys(m['grappino-s-e-mangiato-mezzo-mazzo'].liste ?? {}), ['starter-spazienzio', 'starter-pino']);
+  assert.deepEqual(Object.keys(m['sono-tutti-cotti'].liste ?? {}).sort(), ['starter-mara', 'starter-pino', 'starter-spazienzio']);
+  assert.equal(m['ce-l-hanno-tutti-con-te'].liste, undefined, 'solo Mazzo ha le liste');
+  // Il catalogo vero senza i mazzi del set non si controlla.
+  assert.match(leggiCatalogo(mdCatalogo, cast).errori.join('\n'), /le liste di Mazzo si controllano solo coi mazzi del set/);
   const v = r.catalogo.voci;
   assert.deepEqual([v['societa-apri-e-chiudi'].primitiva, v['societa-apri-e-chiudi'].parametri], ['Recupero', {chi: ['sergio'], ogni: ['3']}], 'DC5 (3)');
   assert.deepEqual([v['la-cantina-e-buia'].primitiva, v['il-cane-difende-le-sue-cose'].primitiva], ['Vista', 'Protezione'], 'S1, lettura (a) (DC5 (2))');
@@ -48,7 +57,8 @@ test('la principale risolve ogni [Modificatori: …] nel catalogo e passa i cont
 test('righe del catalogo non valide: primitiva, parametri mancanti, in più, fuori dai limiti, posti sconosciuti, id', () => {
   assert.deepEqual(leggi(PESCA, riga('pesca-tripla', 'Pesca tripla', 'Pesca', 'chi: giocatore; volte: 3'),
     riga('ogni-due', 'Ogni due', 'Recupero', 'chi: computer; ogni: 2'), riga('ogni-cinque', 'Ogni cinque', 'Recupero', 'chi: sergio; ogni: 5')).errori, [], 'i limiti sono compresi');
-  assert.match(errCatalogo(riga('mazzo-corto', 'Mazzo corto', 'Mazzo', 'chi: sergio; carte: 12')), /primitiva sconosciuta «Mazzo»/);
+  assert.match(errCatalogo(riga('mano-corta', 'Mano corta', 'Mano', 'chi: sergio; carte: 4')), /primitiva sconosciuta «Mano»/);
+  assert.match(errCatalogo(riga('mazzo-corto', 'Mazzo corto', 'Mazzo', 'chi: sergio; carte: 12')), /carte/, 'Mazzo vuole chi e liste (2.7)');
   assert.match(errCatalogo(riga('pesca', 'Pesca', 'Pesca', 'chi: sergio; volte: 4')), /volte fuori dai limiti \(da 2 a 3\)/);
   assert.match(errCatalogo(riga('pesca', 'Pesca', 'Pesca', 'chi: sergio; volte: 1')), /volte fuori dai limiti/);
   assert.match(errCatalogo(riga('ogni', 'Ogni', 'Recupero', 'chi: sergio; ogni: 6')), /ogni fuori dai limiti \(da 2 a 5\)/);
@@ -148,15 +158,60 @@ test('un pacchetto della forma 1, senza impronta dei modificatori: si rigenera, 
     return {prova: JSON.stringify(v, null, 1) + '\n'};
   };
   const fonti = (storia: string, committati: Record<string, string>): Fonti =>
-    ({manifest: {prova: {storia: 'prova.md', versione: 1}}, cast, catalogo: mdCatalogo, storia: () => storia,
+    ({manifest: {prova: {storia: 'prova.md', versione: 1}}, cast, catalogo: mdCatalogo, mazzi, storia: () => storia,
       pacchetto: id => committati[id], pacchetti: () => Object.keys(committati)});
   const pacchetto = (storia: string, cat = catalogo) => costruisciPacchetto(storia, converti(storia, cast, 'prova.md').carriera, cast, 1, cat);
   assert.deepEqual(esaminaPacchetti(fonti(mdProva, vecchio(pacchetto(mdProva)))).errori, ['prova: il pacchetto non è quello che si genera oggi, eseguire -Task Package']);
   // La stessa storia con un modificatore (il catalogo vero, con Spazienzio al posto di Sergio): il pacchetto vecchio non lo risolveva.
   const con = conModificatori(1, 'ha comprato il mazzo');
   const mdSpazienzio = mdCatalogo.replace('`chi: sergio; volte: 2`', '`chi: spazienzio; volte: 2`');
-  const cat = leggiCatalogo(mdSpazienzio, cast);
+  const cat = leggiCatalogo(mdSpazienzio, cast, mazzi);
   assert.deepEqual(cat.errori, []);
   const f = {...fonti(con, vecchio(pacchetto(con, cat.catalogo))), catalogo: mdSpazienzio};
   assert.deepEqual(esaminaPacchetti(f).errori, ['prova: cambiato i modificatori che usa senza alzare la versione (1): alzarla in carriere.json (F13)']);
+});
+
+// CA-1m (regolamento 2.7, catalogo 0.2, DC43 (5)): la primitiva Mazzo e le liste di M4.
+const conListe = (righe: string[], liste: string[]) =>
+  `${mdCatalogoDi(...righe)}\n| Lista | Starter | N | Carte |\n|---|---|---|---|\n${liste.join('\n')}\n\n## Fine\n`;
+const lista = (id: string, starter: string, n: number | string, carte: string) => `| \`${id}\` | \`${starter}\` | ${n} | \`${carte}\` |`;
+const SPAZ8 = 'bruiser.SuperImpact: 2, bruiser.SeagullFly: 2, base.com.MattoneDelCantiere: 1, bruiser.YouStop: 1, bruiser.Glare: 1, base.com.DentiStretti: 1';
+const MARA8 = 'base.mara.SorpassoInCurva: 2, base.mara.TraDueParaurti: 2, base.mara.Slalom: 2, base.mara.Sgommata: 1, base.com.Spintone: 1';
+
+test('Mazzo: le liste di M4 contro le carte regolari degli starter, N e limiti, liste nominate e una per avversario nominato', () => {
+  const ok = leggiCatalogo(conListe([riga('corto', 'Corto', 'Mazzo', 'chi: spazienzio; liste: s8')], [lista('s8', 'starter-spazienzio', 8, SPAZ8)]), cast, mazzi);
+  assert.deepEqual(ok.errori, []);
+  assert.deepEqual(ok.catalogo.voci.corto.liste, {'starter-spazienzio': {'bruiser.SuperImpact': 2, 'bruiser.SeagullFly': 2,
+    'base.com.MattoneDelCantiere': 1, 'bruiser.YouStop': 1, 'bruiser.Glare': 1, 'base.com.DentiStretti': 1}});
+  const err = (righe: string[], liste: string[]) => leggiCatalogo(conListe(righe, liste), cast, mazzi).errori.join('\n');
+  const CORTO = riga('corto', 'Corto', 'Mazzo', 'chi: spazienzio; liste: s8');
+  assert.match(err([CORTO], [lista('s8', 'starter-spazienzio', 9, SPAZ8)]), /N dice 9, le copie sono 8/);
+  assert.match(err([CORTO], [lista('s8', 'starter-spazienzio', 5, 'bruiser.SuperImpact: 2, bruiser.Glare: 2, bruiser.YouStop: 1')]), /5 carte, fuori dai limiti \(da 6 a 19\)/);
+  assert.match(err([CORTO], [lista('s8', 'starter-spazienzio', 8, SPAZ8.replace('bruiser.Glare: 1', 'base.mara.Slalom: 1'))]), /base\.mara\.Slalom non è una carta regolare di starter-spazienzio/);
+  assert.match(err([CORTO], [lista('s8', 'starter-spazienzio', 8, SPAZ8.replace('base.com.DentiStretti: 1', 'base.com.MattoneDelCantiere: 2').replace('base.com.MattoneDelCantiere: 1, ', ''))]),
+    /base\.com\.MattoneDelCantiere ha 2 copie, starter-spazienzio ne ha 1/);
+  assert.match(err([CORTO], [lista('s8', 'starter-sergio', 8, SPAZ8)]), /lo starter starter-sergio non è fra i mazzi del set/);
+  assert.match(err([riga('corto', 'Corto', 'Mazzo', 'chi: spazienzio; liste: s9')], [lista('s8', 'starter-spazienzio', 8, SPAZ8)]), /lista sconosciuta s9/);
+  assert.match(err([riga('corto', 'Corto', 'Mazzo', 'chi: spazienzio; liste: s8, t8')], [lista('s8', 'starter-spazienzio', 8, SPAZ8), lista('t8', 'starter-spazienzio', 8, SPAZ8)]),
+    /due liste per starter-spazienzio/);
+  assert.match(err([riga('corto', 'Corto', 'Mazzo', 'chi: piera; liste: s8')], [lista('s8', 'starter-spazienzio', 8, SPAZ8)]), /manca la lista per starter-pino \(piera\)/);
+  assert.match(err([riga('corto', 'Corto', 'Mazzo', 'chi: spazienzio')], [lista('s8', 'starter-spazienzio', 8, SPAZ8)]), /manca il parametro liste/);
+  assert.match(leggiCatalogo(conListe([CORTO], [lista('s8', 'starter-spazienzio', 8, SPAZ8)]), cast).errori.join('\n'), /si controllano solo coi mazzi del set/);
+});
+
+test('Mazzo: nella carriera, una lista per ogni starter che può sedere nei posti chi, su ogni percorso (F12)', () => {
+  // Partita 3 della prova: Piera (giocatore) contro {alleato}, che può essere Mara o Spazienzio; «computer» li comprende entrambi.
+  const md = conModificatori(3, 'corto');
+  const soloSpazienzio = leggiCatalogo(conListe([riga('corto', 'Corto', 'Mazzo', 'chi: computer; liste: s8')], [lista('s8', 'starter-spazienzio', 8, SPAZ8)]), cast, mazzi);
+  assert.deepEqual(soloSpazienzio.errori, []);
+  assert.match(controllaModificatori(carriera(md), soloSpazienzio.catalogo, cast).join('\n'), /corto è Mazzo e manca la lista per starter-mara/);
+  const entrambi = leggiCatalogo(conListe([riga('corto', 'Corto', 'Mazzo', 'chi: computer; liste: s8, m8')],
+    [lista('s8', 'starter-spazienzio', 8, SPAZ8), lista('m8', 'starter-mara', 8, MARA8)]), cast, mazzi);
+  assert.deepEqual(entrambi.errori, []);
+  assert.deepEqual(controllaModificatori(carriera(md), entrambi.catalogo, cast), []);
+  // Il giocatore della partita 3 è Piera: «giocatore» chiede la lista del suo starter.
+  const giocatore = leggiCatalogo(conListe([riga('corto', 'Corto', 'Mazzo', 'chi: giocatore; liste: s8')], [lista('s8', 'starter-spazienzio', 8, SPAZ8)]), cast, mazzi);
+  assert.match(controllaModificatori(carriera(md), giocatore.catalogo, cast).join('\n'), /manca la lista per starter-pino/);
+  // Due Mazzo sullo stesso posto derogano allo stesso punto (R08a (6)); senza il cast la lista non si controlla.
+  assert.deepEqual(controllaModificatori(carriera(md), soloSpazienzio.catalogo), []);
 });

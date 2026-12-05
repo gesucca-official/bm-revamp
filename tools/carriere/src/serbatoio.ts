@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import {converti} from './converti.ts';
 import {valida} from './valida.ts';
 import {controllaGrafo, type Esito3} from './grafo.ts';
-import {controllaModificatori, leggiCatalogo, type Catalogo} from './modificatori.ts';
+import {controllaModificatori, leggiCatalogo, type Catalogo, type MazziSet} from './modificatori.ts';
 import type {Carriera, Cast, Problema} from './formato.ts';
 
 export const radice = new URL('../../../', import.meta.url);
@@ -22,12 +22,14 @@ export const FILE_CAST = 'tools/carriere/cast.json';
 export const leggiCast = (): Cast => JSON.parse(fs.readFileSync(new URL(FILE_CAST, radice), 'utf8')) as Cast;
 // CA-0f, F0: il set vivo, di sola lettura: i suoi mazzi sono gli starter a cui il cast si lega.
 export const FILE_SET = 'server/src/main/resources/sets/base.json';
-export type MazzoSet = {id: string; name: string};
+export type MazzoSet = {id: string; name: string; cards: Record<string, number>};
 export const leggiMazziSet = (): MazzoSet[] => (JSON.parse(fs.readFileSync(new URL(FILE_SET, radice), 'utf8')) as {decks: MazzoSet[]}).decks;
+/** CA-1m: le carte regolari di ogni mazzo del set, per le liste di Mazzo (R08a 2.7). */
+export const carteDeiMazzi = (): MazziSet => Object.fromEntries(leggiMazziSet().map(m => [m.id, m.cards]));
 // CA-0e: il catalogo dei modificatori di incontro (formato 0.2, F11), normativo e condiviso fra le carriere.
 export const FILE_CATALOGO = 'docs/carriere/modificatori.md';
 export const testoCatalogo = (): string => fs.readFileSync(new URL(FILE_CATALOGO, radice), 'utf8');
-export const leggiCatalogoDisco = (cast: Cast): {catalogo: Catalogo; errori: string[]} => leggiCatalogo(testoCatalogo(), cast);
+export const leggiCatalogoDisco = (cast: Cast): {catalogo: Catalogo; errori: string[]} => leggiCatalogo(testoCatalogo(), cast, carteDeiMazzi());
 
 /** Con il catalogo (CA-0e) la validità comprende i controlli dei modificatori che non dipendono dal percorso (F12). */
 export function convertiCarriera(v: Voce, cast: Cast, catalogo?: Catalogo): {carriera: Carriera; problemi: Problema[]; validita: string[]} {
@@ -35,7 +37,7 @@ export function convertiCarriera(v: Voce, cast: Cast, catalogo?: Catalogo): {car
   const {carriera, problemi} = converti(md, cast, v.fonte);
   // Il controllo di validità guarda il JSON come lo leggerà il lettore: dopo un giro di serializzazione.
   const validita = problemi.some(p => p.livello === 'errore') ? [] : valida(JSON.parse(JSON.stringify(carriera)), cast);
-  if (catalogo && !validita.length && !problemi.some(p => p.livello === 'errore')) validita.push(...controllaModificatori(carriera, catalogo));
+  if (catalogo && !validita.length && !problemi.some(p => p.livello === 'errore')) validita.push(...controllaModificatori(carriera, catalogo, cast));
   return {carriera, problemi, validita};
 }
 

@@ -1,18 +1,31 @@
 // CA-0e: il catalogo dei modificatori di incontro (docs/carriere/modificatori.md, formato 0.2, F11 e F12) e i suoi controlli. Funzioni
 // pure: il file lo legge serbatoio.ts. La tabella di M3 è la fonte unica; i limiti dei parametri sono quelli di M2.
+// CA-1m (regolamento 2.7, catalogo 0.2, DC43 (5)): la sesta primitiva, Mazzo, con le liste di M4 controllate contro i mazzi del set.
 import {slug} from './nomi.ts';
 import type {Carriera, Cast, Catena, Partita, Rif} from './formato.ts';
 
-/** Le cinque primitive del regolamento 2.3 (R08a (4)); Mazzo non c'è (DC5 (5)). */
-export const PRIMITIVE = ['Vista', 'Pesca', 'Recupero', 'Bersagli', 'Protezione'] as const;
+/** Le sei primitive del regolamento 2.7 (R08a (4)): Mazzo dal 2.7 (DC40, supera DC5 (5)). */
+export const PRIMITIVE = ['Vista', 'Pesca', 'Recupero', 'Bersagli', 'Protezione', 'Mazzo'] as const;
 export type Primitiva = typeof PRIMITIVE[number];
 export const GIOCATORE = 'giocatore';
 export const COMPUTER = 'computer';
 
-export type Modificatore = {id: string; nome: string; testo: string; primitiva: Primitiva; parametri: Record<string, string[]>};
-export type Catalogo = {versione: string; voci: Record<string, Modificatore>};
+/**
+ * Un modificatore risolto. Per Mazzo `liste` porta le liste di M4 che il parametro `liste` nomina, per starter: carta → copie. È la forma
+ * che il server legge nel pacchetto (CareerDecks).
+ */
+export type Modificatore = {id: string; nome: string; testo: string; primitiva: Primitiva; parametri: Record<string, string[]>;
+  liste?: Record<string, Record<string, number>>};
+/** Una lista di M4: lo starter, N e le carte (carta → copie), nell'ordine del catalogo. */
+export type Lista = {id: string; starter: string; n: number; carte: Record<string, number>};
+export type Catalogo = {versione: string; voci: Record<string, Modificatore>; liste?: Record<string, Lista>};
+/** Le carte regolari di ogni mazzo del set (sets/base.json, `decks[].cards`): starter → carta → copie. */
+export type MazziSet = Record<string, Record<string, number>>;
 
-type Regola = {posti: 'uno' | 'molti'} | {valori: string[]} | {da: number; a: number};
+/** Catalogo 0.2, M2: i limiti di N, le carte di una lista di Mazzo. */
+export const N_MAZZO = {da: 6, a: 19};
+
+type Regola = {posti: 'uno' | 'molti'} | {valori: string[]} | {da: number; a: number} | {liste: true};
 /** I parametri di ogni primitiva e i loro limiti (modificatori.md, M2). */
 export const SCHEMA: Record<Primitiva, Record<string, Regola>> = {
   Vista: {chi: {posti: 'uno'}, di: {posti: 'uno'}, cosa: {valori: ['mano', 'tavolo']}},
@@ -20,18 +33,59 @@ export const SCHEMA: Record<Primitiva, Record<string, Regola>> = {
   Recupero: {chi: {posti: 'uno'}, ogni: {da: 2, a: 5}},
   Bersagli: {chi: {posti: 'molti'}, verso: {posti: 'molti'}},
   Protezione: {chi: {posti: 'uno'}},
+  Mazzo: {chi: {posti: 'molti'}, liste: {liste: true}},
 };
 
 export const INTESTAZIONE = '| Id | Nome | Testo | Primitiva | Parametri |';
+export const INTESTAZIONE_LISTE = '| Lista | Starter | N | Carte |';
 const senzaCodice = (s: string) => s.trim().replace(/^`(.*)`$/, '$1').trim();
 
-/** Legge il catalogo dal markdown e lo controlla contro il cast. Gli errori dicono la riga del catalogo. */
-export function leggiCatalogo(md: string, cast: Cast): {catalogo: Catalogo; errori: string[]} {
+/**
+ * Le liste di M4 (CA-1m): id, starter, N e carte `carta: copie` separate da `,`. Con `mazzi`, ogni lista contro le carte regolari del suo
+ * starter (R08a 2.7: carte dello starter, copie al più quelle dello starter); N è la somma delle copie, nei limiti di M2.
+ */
+function leggiListe(righe: string[], mazzi: MazziSet | undefined, errori: string[]): Record<string, Lista> {
+  const liste: Record<string, Lista> = {};
+  const inizio = righe.findIndex(r => r.trim() === INTESTAZIONE_LISTE);
+  if (inizio < 0) return liste;
+  if (!mazzi) { errori.push('catalogo: le liste di Mazzo si controllano solo coi mazzi del set'); return liste; }
+  for (let i = inizio + 2; i < righe.length && righe[i].trim().startsWith('|'); i++) {
+    const celle = righe[i].trim().replace(/^\||\|$/g, '').split('|').map(c => senzaCodice(c));
+    const dove = `catalogo, riga ${i + 1}`;
+    if (celle.length !== 4) { errori.push(`${dove}: servono 4 colonne, ce ne sono ${celle.length}`); continue; }
+    const [id, starter, nTesto, carteTesto] = celle;
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id)) errori.push(`${dove}: l'id della lista «${id}» non è un nome ridotto`);
+    if (id in liste) errori.push(`${dove}: lista doppia ${id}`);
+    const carte: Record<string, number> = {};
+    for (const pezzo of carteTesto.split(',').map(s => s.trim()).filter(Boolean)) {
+      const m = /^([A-Za-z0-9_.]+):\s*([0-9]+)$/.exec(pezzo);
+      if (!m) { errori.push(`${dove} (${id}): carta illeggibile «${pezzo}»`); continue; }
+      if (m[1] in carte) errori.push(`${dove} (${id}): carta doppia ${m[1]}`);
+      carte[m[1]] = Number(m[2]);
+    }
+    const n = Object.values(carte).reduce((s, x) => s + x, 0);
+    if (String(n) !== nTesto) errori.push(`${dove} (${id}): N dice ${nTesto}, le copie sono ${n}`);
+    if (n < N_MAZZO.da || n > N_MAZZO.a) errori.push(`${dove} (${id}): ${n} carte, fuori dai limiti (da ${N_MAZZO.da} a ${N_MAZZO.a})`);
+    const mazzo = mazzi[starter];
+    if (!mazzo) errori.push(`${dove} (${id}): lo starter ${starter} non è fra i mazzi del set`);
+    else for (const [carta, copie] of Object.entries(carte)) {
+      if (copie < 1) errori.push(`${dove} (${id}): ${carta} con ${copie} copie`);
+      else if (!(carta in mazzo)) errori.push(`${dove} (${id}): ${carta} non è una carta regolare di ${starter}`);
+      else if (copie > mazzo[carta]) errori.push(`${dove} (${id}): ${carta} ha ${copie} copie, ${starter} ne ha ${mazzo[carta]}`);
+    }
+    liste[id] = {id, starter, n, carte};
+  }
+  return liste;
+}
+
+/** Legge il catalogo dal markdown e lo controlla contro il cast (e, per le liste di Mazzo, contro i mazzi del set). Gli errori dicono la riga. */
+export function leggiCatalogo(md: string, cast: Cast, mazzi?: MazziSet): {catalogo: Catalogo; errori: string[]} {
   const errori: string[] = [];
   const righe = md.replace(/^﻿/, '').split(/\r?\n/);
   const versione = /^Versione \*\*([0-9.]+) —/m.exec(righe.join('\n'))?.[1] ?? '';
   if (!versione) errori.push('catalogo: manca la riga «Versione **x.y — …**»');
   const voci: Record<string, Modificatore> = {};
+  const righeMazzo: {id: string; dove: string}[] = [];
   const inizio = righe.findIndex(r => r.trim() === INTESTAZIONE);
   if (inizio < 0) return {catalogo: {versione, voci}, errori: [...errori, `catalogo: manca la tabella «${INTESTAZIONE}»`]};
   for (let i = inizio + 2; i < righe.length && righe[i].trim().startsWith('|'); i++) {
@@ -53,9 +107,28 @@ export function leggiCatalogo(md: string, cast: Cast): {catalogo: Catalogo; erro
     const p = primitiva as Primitiva;
     errori.push(...controllaParametri(p, parametri, cast).map(e => `${dove} (${id}): ${e}`));
     voci[id] = {id, nome, testo, primitiva: p, parametri};
+    if (p === 'Mazzo') righeMazzo.push({id, dove});
   }
   if (!Object.keys(voci).length) errori.push('catalogo: nessun modificatore nella tabella');
-  return {catalogo: {versione, voci}, errori};
+  const liste = leggiListe(righe, mazzi, errori);
+  for (const {id, dove} of righeMazzo) {
+    const v = voci[id];
+    const risolte: Record<string, Record<string, number>> = {};
+    for (const l of v.parametri.liste ?? []) {
+      const lista = liste[l];
+      if (!lista) { errori.push(`${dove} (${id}): lista sconosciuta ${l} (non è in M4)`); continue; }
+      if (lista.starter in risolte) errori.push(`${dove} (${id}): due liste per ${lista.starter}`);
+      risolte[lista.starter] = lista.carte;
+    }
+    // R08a 2.7: un avversario nominato da chi ha la lista del suo starter (giocatore e computer dipendono dalla carriera: F12).
+    for (const s of v.parametri.chi ?? []) {
+      if (s === GIOCATORE || s === COMPUTER) continue;
+      const starter = cast.personaggi[s]?.starter;
+      if (starter && !(starter in risolte)) errori.push(`${dove} (${id}): manca la lista per ${starter} (${s})`);
+    }
+    v.liste = risolte;
+  }
+  return {catalogo: {versione, voci, ...(Object.keys(liste).length ? {liste} : {})}, errori};
 }
 
 /** I parametri di una riga contro M2: presenti tutti e solo quelli della primitiva, posti noti, numeri nei limiti. */
@@ -69,6 +142,8 @@ export function controllaParametri(p: Primitiva, parametri: Record<string, strin
     if ('posti' in regola) {
       if (regola.posti === 'uno' && v.length !== 1) errori.push(`${k} vuole un posto solo`);
       for (const s of v) if (s !== GIOCATORE && s !== COMPUTER && !(s in cast.personaggi && !cast.personaggi[s].ombra)) errori.push(`${k}: posto sconosciuto ${s}`);
+    } else if ('liste' in regola) {
+      // Gli id delle liste di M4: si risolvono dopo, con la sezione delle liste.
     } else if ('valori' in regola) {
       if (v.length !== 1 || !regola.valori.includes(v[0])) errori.push(`${k} vale ${regola.valori.join(' o ')}, non ${v.join(', ')}`);
     } else {
@@ -108,9 +183,38 @@ const partite = (c: Carriera): {nodo: string; p: ConModificatori}[] =>
   c.nodi.flatMap(n => n.passi.filter((p): p is ConModificatori => (p.tipo === 'partita' || p.tipo === 'catena') && !!p.modificatori?.length)
     .map(p => ({nodo: n.id, p})));
 
-/** I controlli che non dipendono dal percorso (F12): nome sconosciuto, Bersagli in un duello, due modificatori sullo stesso punto. */
-export function controllaModificatori(c: Carriera, cat: Catalogo): string[] {
+/** I valori che ogni segno della carriera può prendere (come chiGioca di starter.ts). */
+function valoriDeiSegni(c: Carriera): Map<string, Set<string>> {
+  const valori = new Map<string, Set<string>>();
+  const segna = (segno: string, v: string) => (valori.get(segno) ?? valori.set(segno, new Set()).get(segno)!).add(v);
+  for (const n of c.nodi) for (const p of n.passi) {
+    if (p.tipo === 'segno') segna(p.segno, p.valore);
+    if (p.tipo === 'scelta') for (const o of p.opzioni) for (const [s, v] of Object.entries(o.segni ?? {})) segna(s, v);
+  }
+  return valori;
+}
+
+/**
+ * CA-1m (R08a 2.7): gli starter che possono sedere nei posti `chi` di un Mazzo in questa partita, su ogni percorso: il giocatore (ogni
+ * personaggio che può prenderne le parti), ogni computer (`computer`: ogni avversario possibile), un avversario per nome.
+ */
+function startersDiMazzo(p: ConModificatori, m: Modificatore, valori: Map<string, Set<string>>, cast: Cast): string[] {
+  const nomi = (r: Rif): string[] => 'personaggio' in r ? [r.personaggio]
+    : [...('sceltaFra' in r ? r.sceltaFra : []), ...(r.segno ? valori.get(r.segno) ?? [] : [])];
+  const giocatori = p.tipo === 'catena' ? p.giocatori.map(g => g.personaggio) : nomi(p.giocatore);
+  const avversari = p.tipo === 'catena' ? nomi(p.avversario) : Array.isArray(p.avversari) ? p.avversari.flatMap(nomi) : p.avversari.altriFra;
+  const chi = m.parametri.chi ?? [];
+  const seduti = [...(chi.includes(GIOCATORE) ? giocatori : []), ...avversari.filter(a => chi.includes(COMPUTER) || chi.includes(a))];
+  return [...new Set(seduti.map(s => cast.personaggi[s]?.starter).filter((s): s is string => !!s))].sort();
+}
+
+/**
+ * I controlli che non dipendono dal percorso (F12): nome sconosciuto, Bersagli in un duello, due modificatori sullo stesso punto; con il
+ * cast, per Mazzo, una lista per ogni starter che può sedere nei posti `chi` (R08a 2.7).
+ */
+export function controllaModificatori(c: Carriera, cat: Catalogo, cast?: Cast): string[] {
   const errori: string[] = [];
+  const valori = valoriDeiSegni(c);
   for (const {nodo, p} of partite(c)) {
     const dove = `partita al nodo ${nodo}`;
     const noti: Modificatore[] = [];
@@ -119,6 +223,10 @@ export function controllaModificatori(c: Carriera, cat: Catalogo): string[] {
       if (!m) { errori.push(`${dove}: modificatore sconosciuto ${id} (non è nel catalogo dei modificatori)`); continue; }
       if (m.primitiva === 'Bersagli' && (p.tipo === 'catena' || p.modo === 'duello')) errori.push(`${dove}: ${id} è Bersagli, che vale solo in tutti contro tutti, e la partita è un duello`);
       for (const prima of noti) if (stessoPunto(prima, m)) errori.push(`${dove}: ${prima.id} e ${id} derogano allo stesso punto (${m.primitiva}) per lo stesso posto`);
+      if (m.primitiva === 'Mazzo' && cast) {
+        const mancano = startersDiMazzo(p, m, valori, cast).filter(s => !(s in (m.liste ?? {})));
+        if (mancano.length) errori.push(`${dove}: ${id} è Mazzo e manca la lista per ${mancano.join(', ')} (R08a: una per ogni starter che può sedere nel posto)`);
+      }
       noti.push(m);
     }
   }

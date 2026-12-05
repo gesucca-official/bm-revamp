@@ -1,13 +1,14 @@
 # Botte Micidiali — Catalogo dei modificatori di incontro
 
-Versione **0.1 — 26 novembre 2026**. Documento normativo dei modificatori di incontro concreti che le carriere nominano: per ciascuno il
+Versione **0.2 — 5 dicembre 2026**. Documento normativo dei modificatori di incontro concreti che le carriere nominano: per ciascuno il
 nome, il testo che si mostra a chi gioca, la primitiva e i parametri.
 
 Il catalogo è subordinato al [regolamento](../game-rules.md) come un documento di set (R00): il regolamento definisce il sistema dei
-modificatori e le sue cinque primitive (R08a), il catalogo le applica e non ne crea di nuove. Una riga del catalogo che contraddice R08a
+modificatori e le sue sei primitive (R08a), il catalogo le applica e non ne crea di nuove. Una riga del catalogo che contraddice R08a
 non vale. È condiviso fra le carriere (decisione DC5 (4) del [piano CA-0](../ca-plan.md#decisioni)): una storia nomina un modificatore con
 `[Modificatori: …]` (formato delle carriere, [F5](formato.md#f5--partite)) e lo strumento lo risolve qui ([F11](formato.md#f11--il-cast-e-il-catalogo)).
-La tabella di [M3](#m3--modificatori) è la fonte unica che lo strumento legge.
+La tabella di [M3](#m3--modificatori) è la fonte unica che lo strumento legge, con le liste di [M4](#m4--liste-di-mazzo) per la primitiva
+Mazzo.
 
 ## M1 — Come si legge
 
@@ -18,7 +19,7 @@ Una riga della tabella di M3 per modificatore, con cinque colonne:
   strumento lo riduce e cerca l'id.
 - **Nome:** il nome che si mostra a chi gioca (R08a (2)).
 - **Testo:** la frase che si mostra a chi gioca prima della partita e al tavolo (R08a (2)). Dice che cosa cambia, senza nominare regole.
-- **Primitiva:** una delle cinque di R08a: Vista, Pesca, Recupero, Bersagli, Protezione.
+- **Primitiva:** una delle sei di R08a: Vista, Pesca, Recupero, Bersagli, Protezione, Mazzo.
 - **Parametri:** in `codice`, `nome: valore` separati da `;`; un valore con più posti li separa con `,`.
 
 Un **posto** è `giocatore` (chi gioca la carriera), `computer` (tutti i computer della partita) oppure l'identificativo di un
@@ -33,16 +34,24 @@ avversario nel cast (`tools/carriere/cast.json`), per esempio `sergio`.
 | Recupero | `chi`: un posto; `ogni`: K, ogni quanti turni | K da 2 a 5 |
 | Bersagli | `chi`: uno o più computer (avversari per nome, o `computer`); `verso`: uno o più posti fra cui scelgono | solo in tutti contro tutti; `chi` non è mai `giocatore` |
 | Protezione | `chi`: il posto i cui oggetti sono protetti | un posto |
+| Mazzo | `chi`: uno o più posti; `liste`: gli id delle liste di M4, una per ogni starter che può sedere in `chi` | N da 6 a 19, carte regolari dello starter con al più le sue copie (R08a, 2.7) |
 
 Ogni avversario nominato deve sedere al tavolo come avversario della partita su ogni percorso che ci arriva; `giocatore` e `computer`
 ci sono sempre. Il **punto** a cui un modificatore deroga, per R08a (6), è la sua primitiva per il posto `chi` (per Vista, per la coppia
 `chi` e `di`); `computer` comprende ogni avversario. Due modificatori della stessa partita sullo stesso punto rendono la carriera non
-valida.
+valida. Per Mazzo, su ogni percorso, ogni starter che può sedere in `chi` (il personaggio che prende le parti del giocatore, ogni
+avversario possibile con `computer`, l'avversario nominato) ha la sua lista; se ne manca una la carriera non è valida (R08a).
 
 ## M3 — Modificatori
 
 I sei della campagna principale (`docs/design/carriere/principale-dialoghi.md`), letture decise in DC5: S1 con la lettura (a), Recupero
 ogni 3 turni con l'ultima carta regolare scartata.
+
+I tre del tutorial (CA-1m, [DC40](../ca-plan.md#decisioni), [DC41](../ca-plan.md#decisioni), [DC43](../ca-plan.md#decisioni)), con nomi
+e testi provvisori come quelli di CA-0e: il mazzo dell'avversario indebolito nelle tre partite, e quello del giocatore corto nella
+partita 2 per la last resort. Le liste della partita 2 sono quelle misurate da CA-1m, che passano le soglie di DC43 (1); quelle delle
+partite 1 e 3 restano le liste della proposta, sotto soglia e in attesa di decisione (STOP 4, [rapporto](../reports/ca/ca-1m-attuazione.md)). Il pacchetto del
+tutorial le nominerà con CA-1b.
 
 | Id | Nome | Testo | Primitiva | Parametri |
 |---|---|---|---|---|
@@ -52,6 +61,24 @@ ogni 3 turni con l'ultima carta regolare scartata.
 | `ha-letto-i-tuoi-messaggi` | Ha letto i tuoi messaggi | Sergio vede le carte che hai in mano. | Vista | `chi: sergio; di: giocatore; cosa: mano` |
 | `ha-comprato-il-mazzo` | Ha comprato il mazzo | Dopo ogni mossa Sergio pesca fino a due carte invece di una. | Pesca | `chi: sergio; volte: 2` |
 | `societa-apri-e-chiudi` | Società apri e chiudi | Ogni 3 turni l'ultima carta che Sergio ha scartato gli torna in mano, e la vedi. | Recupero | `chi: sergio; ogni: 3` |
+| `il-kebab-prima-di-tutto` | Il kebab prima di tutto | Spazienzio ha la testa al kebab: gioca con un mazzo corto, senza le sue carte migliori. | Mazzo | `chi: spazienzio; liste: kebab-spazienzio` |
+| `grappino-s-e-mangiato-mezzo-mazzo` | Grappino s'è mangiato mezzo mazzo | Grappino ha masticato le carte: tu e Piera giocate con mezzo mazzo, e l'ultima risorsa arriva presto. | Mazzo | `chi: giocatore, piera; liste: grappino-spazienzio, grappino-piera` |
+| `sono-tutti-cotti` | Sono tutti cotti | A fine serata gli altri due sono cotti: giocano con un mazzo corto. | Mazzo | `chi: computer; liste: cotti-piera, cotti-spazienzio, cotti-mara` |
+
+## M4 — Liste di Mazzo
+
+Una riga per lista: l'id (nome ridotto), lo starter del set (`server/src/main/resources/sets/base.json`), N e le carte, in `codice`, come
+`carta: copie` separate da `,`. Le carte sono carte regolari (azioni e oggetti, R02) dello starter, ciascuna al più con le copie che lo
+starter ne ha; N è la somma delle copie. Basic, bound e last resort restano quelle dello starter e non si elencano.
+
+| Lista | Starter | N | Carte |
+|---|---|---|---|
+| `kebab-spazienzio` | `starter-spazienzio` | 10 | `bruiser.SuperImpact: 1, bruiser.SeagullFly: 1, bruiser.Glare: 2, base.bruiser.TiFaccioSpazio: 1, base.com.TartarugaSulMarciapiede: 2, base.com.DentiStretti: 1, com.items.CocktailOnTheGround: 2` |
+| `grappino-spazienzio` | `starter-spazienzio` | 8 | `bruiser.SuperImpact: 2, bruiser.SeagullFly: 2, bruiser.YouStop: 2, bruiser.Glare: 1, base.com.DentiStretti: 1` |
+| `grappino-piera` | `starter-pino` | 12 | `base.pino.IlBanconeRegge: 2, base.pino.OffroIo: 2, base.com.FasciaturaColFazzolettaccio: 1, base.pino.PrimaIlBrindisi: 1, base.com.DueDitaInGola: 1, com.Grab: 1, base.com.Spintone: 2, com.items.RottenBeer: 2` |
+| `cotti-piera` | `starter-pino` | 12 | `base.pino.GoingBerserk: 1, base.pino.IlBanconeRegge: 2, base.pino.OffroIo: 2, base.com.Spintone: 2, base.com.FasciaturaColFazzolettaccio: 1, base.pino.PrimaIlBrindisi: 1, base.com.DueDitaInGola: 1, com.items.RottenBeer: 1, com.Grab: 1` |
+| `cotti-spazienzio` | `starter-spazienzio` | 12 | `bruiser.SuperImpact: 1, bruiser.SeagullFly: 1, bruiser.Glare: 2, base.bruiser.TiFaccioSpazio: 1, base.com.TartarugaSulMarciapiede: 2, base.com.DentiStretti: 1, com.items.CocktailOnTheGround: 2, bruiser.ExtremelyViolentBlow: 1, bruiser.MadeOfStone: 1` |
+| `cotti-mara` | `starter-mara` | 12 | `base.mara.SorpassoInCurva: 2, base.mara.TraDueParaurti: 2, base.mara.Slalom: 2, base.mara.TiStringoLaCurva: 1, base.mara.Sgommata: 1, base.com.Spintone: 1, base.com.TartarugaSulMarciapiede: 1, base.items.EspressoDelDistributore: 2` |
 
 ## Versioni
 
@@ -61,6 +88,14 @@ modificatori nei pacchetti delle carriere che lo usano, e la loro versione si al
 nuova non entra qui: chiede una revisione del regolamento.
 
 ## Revisioni
+
+- **0.2 — 5 dicembre 2026, CA-1m:** col regolamento 2.7, la sesta primitiva Mazzo (R08a): M1 e M2 dicono sei primitive, M2 i parametri
+  di Mazzo (`chi`, `liste`) e i limiti di N (da 6 a 19), una lista per ogni starter che può sedere in `chi`; M4, nuova, le liste; in M3
+  i tre modificatori del tutorial, «il kebab prima di tutto», «grappino s'è mangiato mezzo mazzo» e «sono tutti cotti», con nomi e testi
+  provvisori; le liste della partita 2 misurate da CA-1m, quelle delle partite 1 e 3 della proposta, sotto soglia (STOP 4). Decisioni del proprietario DC40, DC41 e DC43 (5) del [piano delle carriere](../ca-plan.md#decisioni)
+  (righe Mazzo e loro controllo nello strumento in CA-1m). Motivazione: le partite del tutorial si costruiscono col mazzo dell'avversario
+  composto, e la partita 2 insegna la last resort col mazzo corto. Nessun pacchetto cambia: nessuna carriera usa ancora questi
+  modificatori (il tutorial con CA-1b).
 
 - **0.1 — 26 novembre 2026, CA-0e:** prima versione, col regolamento 2.3 (R08a). I sei modificatori della campagna principale:
   «ce l'hanno tutti con te» (III3b), «il cane difende le sue cose» e «la cantina è buia» (S1, lettura (a)), «ha letto i tuoi

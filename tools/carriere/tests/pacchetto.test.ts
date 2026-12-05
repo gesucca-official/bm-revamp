@@ -1,7 +1,7 @@
 // CA-0d: pacchetti, impronte e controllo delle versioni (src/pacchetto.ts, src/pacchetti.ts), tutto in memoria.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {cast, catalogo, mdCatalogo, mdProva} from './aiuto.ts';
+import {mazzi, cast, catalogo, mdCatalogo, mdProva} from './aiuto.ts';
 import {converti} from '../src/converti.ts';
 import {costruisciPacchetto, impronte, serializza} from '../src/pacchetto.ts';
 import {esaminaPacchetti, type Fonti} from '../src/pacchetti.ts';
@@ -12,7 +12,7 @@ const pacchettoDi = (md: string, c: Cast = cast, versione = 1) => costruisciPacc
 
 /** Fonti in memoria: una carriera «prova» e i pacchetti committati (all'inizio quelli che si generano oggi). */
 function fonti(md = mdProva, c: Cast = cast, versione = 1, committati: Record<string, string> = {}): Fonti {
-  return {manifest: {prova: {storia: 'prova.md', versione}}, cast: c, catalogo: mdCatalogo, storia: () => md,
+  return {manifest: {prova: {storia: 'prova.md', versione}}, cast: c, catalogo: mdCatalogo, mazzi, storia: () => md,
     pacchetto: id => committati[id], pacchetti: () => Object.keys(committati)};
 }
 const committato = (md = mdProva, c: Cast = cast, versione = 1) => ({prova: serializza(pacchettoDi(md, c, versione))});
