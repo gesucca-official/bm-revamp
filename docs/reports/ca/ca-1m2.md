@@ -1,5 +1,9 @@
 # CA-1m2 — FFA e partite 1 e 2 del tutorial
 
+> **Chiusa secondo [DC46](../../ca-plan.md#decisioni)** ([sotto](#chiusura-secondo-dc46)): la V5S non regge la conferma, resta la V5;
+> FFA del tutorial come eccezione dichiarata, con `Bersagli` fra i computer e liste ffa-a nel catalogo 0.4. Il resto del rapporto è lo
+> STOP 4 che DC46 ha deciso.
+
 **Esito: fermo su STOP 4 per la FFA e per il colpo annunciato di DC45 (1); partita 1 con la V5 dentro le soglie e nel catalogo.** Passo
 diretto, 5 dicembre 2026, avviato dalla regia col via del proprietario («Sì, avvialo»), su [DC44](../../ca-plan.md#decisioni), corretto
 in corsa da [DC45](../../ca-plan.md#decisioni). Il server applica `Bersagli` per i soli computer del tutorial, solo in tutti contro tutti,
@@ -16,6 +20,37 @@ non cambia. Due giri di misura, 42 configurazioni, 84.000 partite su 96.000:
 Nessuna lista cambia per DC45; il catalogo 0.3 dice in M2 la regola nuova per gli avversari nominati da `Bersagli`, e lo strumento la
 controlla.
 Verifiche verdi tranne un rosso noto: `TestServerContext` con la sola R36 («noto, voce R36»), `CareerContextTest` verde.
+
+## Chiusura secondo DC46
+
+Il proprietario ha deciso le domande dello STOP 4 ([DC46](../../ca-plan.md#decisioni), «Come raccomandi»).
+
+- **Conferma della V5S** (DC46 (3)): stesso banco, semi 2001–4000, 2 configurazioni (4.000 partite; blocco 88.000 su 96.000). Il tetto
+  dei pareggi dell'ingenuo nella partita 1 è al 13%; nel banco il tetto passa da 0,12 a 0,13 (solo il test).
+
+  | Partita 1, V5S, semi 2001–4000 | Vittorie (limite basso) | Pareggi (limite alto) | Mediana turni | Esito |
+  |---|---|---|---|---|
+  | G | 0,9935 (0,989) | 0,0045 (0,0085) | 10 | passa |
+  | I | 0,730 (0,710) | 0,117 (0,132) | 14 | pareggi sopra il 13% |
+
+  I pareggi dell'ingenuo restano all'11,7%, ma il limite alto è 13,2%, sopra il 13%: **resta la V5**, che passa su entrambi i gruppi di
+  semi. Vittorie e vittorie con almeno 3 turni della V5S tengono.
+- **FFA** (DC46 (1), (2)): nel catalogo **0.4** entra `se-le-danno-fra-loro` (Bersagli, `chi: computer; verso: computer`, nome e testo
+  provvisori), e le liste `cotti-piera`, `cotti-spazienzio` e `cotti-mara` diventano le liste ffa-a (N 16 ciascuna). M3 la dice
+  eccezione dichiarata, coi numeri del giro DC44 (guidato 0,900 da Mara e 0,717 da Spazienzio, ingenuo 0,797 e 0,658). La prova dello
+  strumento conta il modificatore nuovo e controlla la sua forma.
+- **Partita 2** invariata; **`formato.md`** non toccato (CA-1b). Nessun codice del server cambia.
+- **Verifiche:**
+  - strumento: `Check` uscita 0 (catalogo 0.4, 10 modificatori, 0 errori; 3 pacchetti, 0 errori), `Test` 74 su 74;
+  - prototipo: `Check` 0 errori, `Test` 107 su 107;
+  - `client-web`: `Build` uscita 0 (`tsc` e `vite build`), `Test` 504 su 505.
+  - `check-links` 0 link rotti, `check-rules` verde, `git diff --check` pulito.
+
+  Il client importa lo strumento (`career/package-reader.ts`), quindi la tabella delle aree protette chiede anche `client-web` e il
+  prototipo. Li avevo saltati per la modifica dello strumento di DC45 e li ho fatti qui.
+- **Rosso già presente, non di CA-1m2:** `client-web` `Test`, `tests/public.test.ts:20` («rules: every heading…»). L'indice atteso delle
+  sezioni del regolamento non ha `R06a`, entrata col regolamento 2.6 di EC-1b. La prova non cambia da C5-2, e CA-1m2 non tocca né il
+  regolamento né `client-web/`. Non è in [rossi-noti](../rossi-noti.md): è un seguito per la regia (domanda 5).
 
 ## Tappe
 
@@ -321,3 +356,4 @@ Come chiudere la FFA del tutorial (proposta sopra); se il colpo annunciato di DC
 2. La riga `Bersagli` della FFA entra nel catalogo ora (con `chi: computer; verso: computer`, la migliore misurata) o con la decisione 1?
 3. Partite 1 e 2: restano V5 e le liste del catalogo (raccomandato), o il colpo annunciato con i tetti al 13% e al 7%?
 4. `docs/carriere/formato.md` (F12) si allinea all'eccezione di `Bersagli` in CA-1b, col formato 1.1?
+5. Dopo DC46: il rosso di `client-web` `Test` su `R06a` (sopra), già presente da EC-1b, va a un blocco breve o in `rossi-noti`?

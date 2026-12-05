@@ -26,13 +26,13 @@ const conModificatori = (partita: 1 | 3, nomi: string) => {
 const statici = (md: string, cat: Catalogo) => controllaModificatori(carriera(md), cat);
 const delGrafo = (md: string, cat: Catalogo) => controllaGrafo(carriera(md), undefined, cat).errori;
 
-test('il catalogo vero ha i sei modificatori della principale e i tre Mazzo del tutorial, con le primitive di R08a e senza errori', () => {
+test('il catalogo vero ha i sei modificatori della principale e i quattro del tutorial, con le primitive di R08a e senza errori', () => {
   const r = leggiCatalogo(mdCatalogo, cast, mazzi);
   assert.deepEqual(r.errori, []);
-  assert.equal(r.catalogo.versione, '0.3');  // CA-1m2: lista V5 della partita 1 (DC44 (2))
+  assert.equal(r.catalogo.versione, '0.4');  // CA-1m2: Bersagli e liste ffa-a della FFA del tutorial (DC46)
   assert.deepEqual(Object.keys(r.catalogo.voci), ['ce-l-hanno-tutti-con-te', 'il-cane-difende-le-sue-cose', 'la-cantina-e-buia',
     'ha-letto-i-tuoi-messaggi', 'ha-comprato-il-mazzo', 'societa-apri-e-chiudi', 'il-kebab-prima-di-tutto',
-    'grappino-s-e-mangiato-mezzo-mazzo', 'sono-tutti-cotti']);
+    'grappino-s-e-mangiato-mezzo-mazzo', 'sono-tutti-cotti', 'se-le-danno-fra-loro']);
   assert.deepEqual(PRIMITIVE, ['Vista', 'Pesca', 'Recupero', 'Bersagli', 'Protezione', 'Mazzo'], 'sei primitive, con Mazzo (R08a 2.7, DC40)');
   // CA-1m: ogni Mazzo porta le sue liste risolte per starter, come il server le legge nel pacchetto.
   const m = r.catalogo.voci;
@@ -40,6 +40,7 @@ test('il catalogo vero ha i sei modificatori della principale e i tre Mazzo del 
   assert.deepEqual(Object.keys(m['grappino-s-e-mangiato-mezzo-mazzo'].liste ?? {}), ['starter-spazienzio', 'starter-pino']);
   assert.deepEqual(Object.keys(m['sono-tutti-cotti'].liste ?? {}).sort(), ['starter-mara', 'starter-pino', 'starter-spazienzio']);
   assert.equal(m['ce-l-hanno-tutti-con-te'].liste, undefined, 'solo Mazzo ha le liste');
+  assert.deepEqual([m['se-le-danno-fra-loro'].primitiva, m['se-le-danno-fra-loro'].parametri], ['Bersagli', {chi: ['computer'], verso: ['computer']}], 'DC46 (1)');
   // Il catalogo vero senza i mazzi del set non si controlla.
   assert.match(leggiCatalogo(mdCatalogo, cast).errori.join('\n'), /le liste di Mazzo si controllano solo coi mazzi del set/);
   const v = r.catalogo.voci;

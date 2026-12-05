@@ -33,7 +33,7 @@ import java.util.concurrent.Future;
  * <p>
  * CA-1m2 (DC44): a set may carry {@code "bersagli": {"chi": "['computer']", "verso": "['computer']"}}, or a list of such pairs (DC45 (2):
  * {@code verso} per computer): in the FFA the computers then play with the {@code Bersagli} wrappers the server gives them
- * ({@code TutorialSeats.bersagli}); in match 1 the naive draw cap is 12% (DC44 (2)).
+ * ({@code TutorialSeats.bersagli}); in match 1 the naive draw cap is 13% (DC44 (2), raised by DC46 (3)).
  */
 class TutorialMazzoMeasureTest {
 
@@ -104,8 +104,8 @@ class TutorialMazzoMeasureTest {
             j.check("draws.hi", hi(s.get("drawsOrLimit")), "<=", 0.02);
         } else {
             j.check("humanWins.lo", lo(s.get("humanWins")), ">=", ffa ? 0.60 : 0.70);
-            // CA-1m2 (DC44 (2)): in match 1 alone the draw cap of the naive player rises to 12%.
-            j.check("draws.hi", hi(s.get("drawsOrLimit")), "<=", match.equals("1") ? 0.12 : 0.05);
+            // CA-1m2 (DC44 (2), DC46 (3)): in match 1 alone the draw cap of the naive player rises to 13%.
+            j.check("draws.hi", hi(s.get("drawsOrLimit")), "<=", match.equals("1") ? 0.13 : 0.05);
         }
         j.check("winsWithThreeTurns.lo", lo(s.get("winsWithThreeTurns")), ">=", 0.99);
         double median = (Double) ((Map<String, Object>) s.get("turns")).get("median");

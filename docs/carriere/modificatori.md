@@ -1,6 +1,6 @@
 # Botte Micidiali — Catalogo dei modificatori di incontro
 
-Versione **0.3 — 5 dicembre 2026**. Documento normativo dei modificatori di incontro concreti che le carriere nominano: per ciascuno il
+Versione **0.4 — 5 dicembre 2026**. Documento normativo dei modificatori di incontro concreti che le carriere nominano: per ciascuno il
 nome, il testo che si mostra a chi gioca, la primitiva e i parametri.
 
 Il catalogo è subordinato al [regolamento](../game-rules.md) come un documento di set (R00): il regolamento definisce il sistema dei
@@ -48,14 +48,16 @@ avversario possibile con `computer`, l'avversario nominato) ha la sua lista; se 
 I sei della campagna principale (`docs/design/carriere/principale-dialoghi.md`), letture decise in DC5: S1 con la lettura (a), Recupero
 ogni 3 turni con l'ultima carta regolare scartata.
 
-I tre del tutorial (CA-1m, [DC40](../ca-plan.md#decisioni), [DC41](../ca-plan.md#decisioni), [DC43](../ca-plan.md#decisioni)), con nomi
-e testi provvisori come quelli di CA-0e: il mazzo dell'avversario indebolito nelle tre partite, e quello del giocatore corto nella
-partita 2 per la last resort. Le liste della partita 2 sono quelle misurate da CA-1m, che passano le soglie di DC43 (1); quella della
-partita 1 è la V5 misurata da CA-1m e confermata da CA-1m2, dentro le soglie col tetto dei pareggi dell'ingenuo al 12% ([DC44](../ca-plan.md#decisioni) (2),
-[rapporto](../reports/ca/ca-1m2.md)); quelle della partita 3 restano le liste della proposta, sotto soglia anche con `Bersagli` sui
-computer (STOP 4 di CA-1m2). Il colpo annunciato per avversario di [DC45](../ca-plan.md#decisioni) (1) non entra: misurato da CA-1m2,
-porta sopra il tetto i pareggi dell'ingenuo in entrambe le partite, e così la V5 senza gli Annuncia a vuoto. Il pacchetto del tutorial
-le nominerà con CA-1b.
+I quattro del tutorial (CA-1m, [DC40](../ca-plan.md#decisioni), [DC41](../ca-plan.md#decisioni), [DC43](../ca-plan.md#decisioni);
+CA-1m2, [DC46](../ca-plan.md#decisioni)), con nomi e testi provvisori come quelli di CA-0e: il mazzo dell'avversario indebolito nelle tre
+partite, quello del giocatore corto nella partita 2 per la last resort, e nella FFA i due computer che si colpiscono fra loro. Le liste
+della partita 2 sono quelle misurate da CA-1m, che passano le soglie di DC43 (1); quella della partita 1 è la V5 misurata da CA-1m e
+confermata da CA-1m2, dentro le soglie col tetto dei pareggi dell'ingenuo al 12% ([DC44](../ca-plan.md#decisioni) (2),
+[rapporto](../reports/ca/ca-1m2.md)). Il colpo annunciato per avversario di [DC45](../ca-plan.md#decisioni) (1) non entra: con
+SPEDIAMOTI DUNQUE IN O-AHIO la partita 1 supera anche il tetto del 13% di DC46 (3) sui semi di conferma, e nella partita 2 Alla Goccia
+porta i pareggi dell'ingenuo sopra il 5%. La FFA (partita 3) è un'**eccezione dichiarata** (DC45 (5), DC46 (1)): liste ffa-a e
+`Bersagli` fra i computer, accettate coi numeri misurati da CA-1m2 (guidato 0,900 da Mara e 0,717 da Spazienzio, ingenuo 0,797 e
+0,658), sotto le soglie di DC43 (1), che qui non si applicano. Il pacchetto del tutorial le nominerà con CA-1b.
 
 | Id | Nome | Testo | Primitiva | Parametri |
 |---|---|---|---|---|
@@ -68,6 +70,7 @@ le nominerà con CA-1b.
 | `il-kebab-prima-di-tutto` | Il kebab prima di tutto | Spazienzio ha la testa al kebab: gioca con un mazzo corto, senza le sue carte migliori. | Mazzo | `chi: spazienzio; liste: kebab-spazienzio` |
 | `grappino-s-e-mangiato-mezzo-mazzo` | Grappino s'è mangiato mezzo mazzo | Grappino ha masticato le carte: tu e Piera giocate con mezzo mazzo, e l'ultima risorsa arriva presto. | Mazzo | `chi: giocatore, piera; liste: grappino-spazienzio, grappino-piera` |
 | `sono-tutti-cotti` | Sono tutti cotti | A fine serata gli altri due sono cotti: giocano con un mazzo corto. | Mazzo | `chi: computer; liste: cotti-piera, cotti-spazienzio, cotti-mara` |
+| `se-le-danno-fra-loro` | Se le danno fra loro | Gli altri due ce l'hanno fra loro: si colpiscono a vicenda, quando la carta lo permette. | Bersagli | `chi: computer; verso: computer` |
 
 ## M4 — Liste di Mazzo
 
@@ -80,9 +83,9 @@ starter ne ha; N è la somma delle copie. Basic, bound e last resort restano que
 | `kebab-spazienzio` | `starter-spazienzio` | 12 | `bruiser.Glare: 2, base.bruiser.TiFaccioSpazio: 1, bruiser.YouStop: 2, base.com.TartarugaSulMarciapiede: 2, base.com.DentiStretti: 1, bruiser.MadeOfStone: 2, com.items.CocktailOnTheGround: 2` |
 | `grappino-spazienzio` | `starter-spazienzio` | 8 | `bruiser.SuperImpact: 2, bruiser.SeagullFly: 2, bruiser.YouStop: 2, bruiser.Glare: 1, base.com.DentiStretti: 1` |
 | `grappino-piera` | `starter-pino` | 12 | `base.pino.IlBanconeRegge: 2, base.pino.OffroIo: 2, base.com.FasciaturaColFazzolettaccio: 1, base.pino.PrimaIlBrindisi: 1, base.com.DueDitaInGola: 1, com.Grab: 1, base.com.Spintone: 2, com.items.RottenBeer: 2` |
-| `cotti-piera` | `starter-pino` | 12 | `base.pino.GoingBerserk: 1, base.pino.IlBanconeRegge: 2, base.pino.OffroIo: 2, base.com.Spintone: 2, base.com.FasciaturaColFazzolettaccio: 1, base.pino.PrimaIlBrindisi: 1, base.com.DueDitaInGola: 1, com.items.RottenBeer: 1, com.Grab: 1` |
-| `cotti-spazienzio` | `starter-spazienzio` | 12 | `bruiser.SuperImpact: 1, bruiser.SeagullFly: 1, bruiser.Glare: 2, base.bruiser.TiFaccioSpazio: 1, base.com.TartarugaSulMarciapiede: 2, base.com.DentiStretti: 1, com.items.CocktailOnTheGround: 2, bruiser.ExtremelyViolentBlow: 1, bruiser.MadeOfStone: 1` |
-| `cotti-mara` | `starter-mara` | 12 | `base.mara.SorpassoInCurva: 2, base.mara.TraDueParaurti: 2, base.mara.Slalom: 2, base.mara.TiStringoLaCurva: 1, base.mara.Sgommata: 1, base.com.Spintone: 1, base.com.TartarugaSulMarciapiede: 1, base.items.EspressoDelDistributore: 2` |
+| `cotti-piera` | `starter-pino` | 16 | `base.pino.IlBanconeRegge: 2, base.pino.OffroIo: 2, base.com.FasciaturaColFazzolettaccio: 1, base.pino.PrimaIlBrindisi: 1, base.com.DueDitaInGola: 1, com.Grab: 1, base.com.Spintone: 2, base.pino.GoingBerserk: 2, base.pino.RuttoADistanzaSociale: 1, com.items.RottenBeer: 2, base.items.AmaroNelBicchiereDiPlastica: 1` |
+| `cotti-spazienzio` | `starter-spazienzio` | 16 | `bruiser.SuperImpact: 1, bruiser.SeagullFly: 2, bruiser.Glare: 2, base.bruiser.TiFaccioSpazio: 1, bruiser.YouStop: 2, base.com.TartarugaSulMarciapiede: 2, base.com.DentiStretti: 1, bruiser.MadeOfStone: 2, com.items.CocktailOnTheGround: 2, base.items.PosacenereDiVetro: 1` |
+| `cotti-mara` | `starter-mara` | 16 | `base.mara.SorpassoInCurva: 2, base.mara.TraDueParaurti: 2, base.mara.Slalom: 2, base.com.TartarugaSulMarciapiede: 1, base.items.EspressoDelDistributore: 2, base.items.PaninoDelKebab: 2, base.items.GiubbottoDiFintaPelle: 1, base.mara.TiStringoLaCurva: 1, base.items.GhiaccioNelTovagliolo: 1, base.com.Spintone: 1, base.com.SputoDaPosacenere: 1` |
 
 ## Versioni
 
@@ -92,6 +95,16 @@ modificatori nei pacchetti delle carriere che lo usano, e la loro versione si al
 nuova non entra qui: chiede una revisione del regolamento.
 
 ## Revisioni
+
+- **0.4 — 5 dicembre 2026, CA-1m2:** in M3 la riga `se-le-danno-fra-loro` (Bersagli, `chi: computer; verso: computer`, nome e testo
+  provvisori) per la FFA del tutorial; in M4 le liste `cotti-piera`, `cotti-spazienzio` e `cotti-mara` diventano le liste ffa-a di CA-1m
+  (N 16 ciascuna); M3 dice che la FFA è un'eccezione dichiarata e che il colpo annunciato non entra. Decisione del proprietario DC46 del
+  [piano delle carriere](../ca-plan.md#decisioni) («Come raccomandi»): FFA coi computer che si colpiscono fra loro, liste ffa-a,
+  eccezione accettata coi numeri misurati, senza soglie su misura; partita 1 con SPEDIAMOTI DUNQUE IN O-AHIO solo se sui semi 2001–4000
+  i pareggi dell'ingenuo restano entro il 13%. Motivazione: due giri di misura non hanno portato la FFA alle soglie di DC43 (1), e la
+  configurazione migliore è questa; la prova del proprietario sul telefono (CA-1d) dirà se basta. La V5S sui semi 2001–4000 ha i
+  pareggi dell'ingenuo all'11,7% con limite alto 13,2%: resta la V5. Nessun pacchetto cambia: il tutorial nominerà questi modificatori
+  con CA-1b.
 
 - **0.3 — 5 dicembre 2026, CA-1m2:** in M4 la lista `kebab-spazienzio` della partita 1 del tutorial diventa la V5 di CA-1m (N 12, senza
   carte di danno: esce anche il GARGANTUESCO), confermata da CA-1m2 su semi nuovi; M3 lo dice. Decisione del proprietario DC44 (2) del
