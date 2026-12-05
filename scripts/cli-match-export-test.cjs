@@ -41,9 +41,9 @@ async function main() {
       ['INITIAL', 'MOVE_ACCEPTED', 'ROUND_READY', 'ENGINE_REPORT', 'ROUND_COMMITTED', 'COMMAND_COMMITTED', 'OUTCOME']);
     const initial = JSON.parse(all[0].json).data;
     assert.strictEqual(initial.state.mode, 'quick1vCom'); assert.strictEqual(initial.state.players.length, 2);
-    assert.strictEqual(initial.versions.rulesVersion, '2.6'); // EC-1b (E12): regulation 2.6 (2.5 in CA-0f F3, 2.4 in SB-30b V1, 2.3 in CA-0e, 2.2 in SB-30a, D203)
+    assert.strictEqual(initial.versions.rulesVersion, '2.7'); // CA-1m (DC43): regulation 2.7 (2.6 in EC-1b, 2.5 in CA-0f F3, 2.4 in SB-30b V1, 2.3 in CA-0e, 2.2 in SB-30a, D203)
     assert.deepStrictEqual(Object.keys(initial.versions.sets), ['base']);
-    assert.strictEqual(initial.versions.sets.base.version,'1.0.7'); // EC-1b (E12): Set Base 1.0.7 (1.0.6 in CA-0f F3, 1.0.5 in SB-30b V1, 1.0.4 in CA-0e, 1.0.3 in SB-34, D213)
+    assert.strictEqual(initial.versions.sets.base.version,'1.0.8'); // CA-1m (DC43): Set Base 1.0.8 (1.0.7 in EC-1b, 1.0.6 in CA-0f F3, 1.0.5 in SB-30b V1, 1.0.4 in CA-0e, 1.0.3 in SB-34, D213)
     assert(/^[a-f0-9]{64}$/.test(initial.versions.sets.base.sha256));
     assert.strictEqual(initial.state.players[0].initialDeckDrawOrder.length, 20);
     assert.strictEqual(JSON.parse(all[2].json).data.pendingMoves.length, 2);

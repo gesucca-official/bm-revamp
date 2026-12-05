@@ -142,12 +142,12 @@ class MatchArchiveTest {
         assertThrows(AccessDeniedException.class, () -> reread.export(game.getGameId(), "stranger"));
         assertThrows(AccessDeniedException.class, () -> reread.export("missing", "a"));
         var initialTree = mapper.readTree(initial).path("data");
-        assertEquals("2.6", initialTree.path("versions").path("rulesVersion").asText()); // EC-1b (E12): regulation 2.6 (2.5 in CA-0f F3, DC12; 2.4 in SB-30b V1, D232; 2.3 in CA-0e, 2.2 in SB-30a, D203)
+        assertEquals("2.7", initialTree.path("versions").path("rulesVersion").asText()); // CA-1m (DC43): regulation 2.7 (2.6 in EC-1b, E12; 2.5 in CA-0f F3, DC12; 2.4 in SB-30b V1, D232; 2.3 in CA-0e, 2.2 in SB-30a, D203)
         // Regulation 1.13 (SB-2): the archive also records the version and hash of every set document.
         var sets = initialTree.path("versions").path("sets");
         var ids = new java.util.ArrayList<String>(); sets.fieldNames().forEachRemaining(ids::add);
         assertEquals(List.of("base"), ids);
-        assertEquals("1.0.7", sets.path("base").path("version").asText()); // EC-1b (E12): Set Base 1.0.7 (1.0.6 in CA-0f F3, 1.0.5 in SB-30b V1, 1.0.4 in CA-0e, 1.0.3 in SB-34, D213)
+        assertEquals("1.0.8", sets.path("base").path("version").asText()); // CA-1m (DC43): Set Base 1.0.8 (1.0.7 in EC-1b, 1.0.6 in CA-0f F3, 1.0.5 in SB-30b V1, 1.0.4 in CA-0e, 1.0.3 in SB-34, D213)
         assertTrue(sets.path("base").path("sha256").asText().matches("[0-9a-f]{64}"));
         for (String hash : List.of("codeSha256","rulesSha256","catalogSha256","rulesCatalogSha256")) {
             assertTrue(initialTree.path("versions").path(hash).asText().matches("[0-9a-f]{64}"));
