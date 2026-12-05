@@ -9,7 +9,7 @@ modifica a registri, piani, regole, documenti di set, codice o altri documenti.
 - **Fatto:** registri D (roadmap del prodotto), DC (carriere), E (economia), DP (deploy), registri del client (C5, C4, C3, roadmap
   del client); primo confronto dei documenti del punto 4 (indice, roadmap, Ripartenze, metodo, aree, `api.md`, normativi per le
   parti toccate dalle decisioni).
-- **In corso:** registro del Set Base: D161–D241 fatto; D1–D80 e D81–D160 in lettura.
+- **In corso:** registro del Set Base: D81–D241 fatto; D1–D80 in lettura.
 - **Resta:** decisioni in vigore del Set Base, piano di bonifica completo, domande definitive.
 
 ## In breve
@@ -127,6 +127,39 @@ Il registro ha la colonna «Stato» e la sua regola (`set-base-decisioni.md:5`):
 («rivede», «sostituisce») o è incompatibile in modo evidente. Gli stati sono curati fino a D161 circa; dopo, l'unico stato diverso da
 «in vigore» è D178. Righe come `set-base-decisioni.md:RIGA`; «p.» è il punto numerato della riga.
 
+### D81–D160
+
+Superate in modo esplicito ma con Stato «in vigore» (certe):
+
+| Riga superata | Riga che la supera | Le due posizioni | Stato proposto |
+|---|---|---|---|
+| D103 p.4 `:115` | D104 `:116` | prova umana «sull'altra macchina»; D104: «su questa macchina invece che sull'altra (rivede D103 (4))» | «in parte superata da D104 (punto 4)» |
+| D115 p.2 `:127` | D118 p.6 `:130` | il passo del client viene dopo; D118: «il passo del client di D115 (2) si chiude» | «in parte superata da D118 (punto 6)» |
+| D114 `:126`, D116 `:128` | D118 p.1 `:130`, poi D121 | Lo rivendo bound NC, +7 (D116: +5); D118: «**Lo rivendo** diventa la basic di Sergio» | «in parte superata da D118 (punto 1) e D121» |
+| D112 p.2 `:124` | D114 p.1 `:126` | Frecciatina al volo resta fino a SB-21; D114: Lo rivendo «al posto di Frecciatina al volo, che esce dalla bozza» | «in parte superata da D114 (punto 1)» |
+| D106 p.1 `:118` | D110 p.1 `:122` | Oh, guarda là annuncia «Conto salato o Malelingue», resta Fare il vago +5 A; D110: Lo sanno tutti «al posto di Fare il vago» | aggiungere «e da D110 (punto 1)» allo Stato già presente (D107) |
+| D107 p.1 `:119` | D110 p.1 `:122` | mazzo di prova di Sergio; D110: «Spintone ×1 al posto di Scatto Repentino (deviazione da D107)» | «in parte superata da D110 (punto 1)» |
+| D134 p.3 `:146` | D145 p.1 `:157` | la ricerca «si rifà intera in SB-20»; D145: «si fanno nel primo giro di SB-21» | «in parte superata da D145 (punto 1)» |
+| D60 `:72`, D79 p.3 `:91` | D129 p.1 `:141`, D130, D152 p.1 `:164` | 120 carte, 45 C / 55 NC / 20 R; D129: «il tetto di 120 carte si può superare di poco»; D152: «il set passa a **124** carte (44 C / 59 NC / 21 R)» (poi 42/56/19 più 7 P, D166) | «in parte superata da D129 (punto 1) e D152 (punto 1): 124 carte»; lo Stato di D34 (`:46`) va completato allo stesso modo |
+| D155 p.1 `:167` | D156 `:168`, D157 p.1 `:169` | Giro secco 10 + 2 × L, Estasi 30 HIT; D156: «Giro secco a 10 + L, Estasi… 40 HIT» | «in parte superata da D156 (punti 1–3) e D157 (punto 1)» |
+
+Superate per incompatibilità evidente (dedotte), di priorità più bassa perché la fonte dei numeri oggi è il file del set:
+D82 p.4 e D97 p.4 (Bancone, poi D158 p.2); D89 (ordine dei lavori, D92 p.1 e D95 p.1); D116 e D118 (ricavato di Lo rivendo, D121; la deroga
+di D118 p.4 resa inutile da D159 p.2); D124 p.1 (Duccio salute 115, D127 p.2); D125 p.1 (costi di Duccio, D127 p.2); D129 p.4, D131 p.3,
+D132 p.3 (correzioni rinviate da SB-20 al primo giro di SB-21, D136 p.3 e D145 p.2); D139 p.4 (valori tenuti, tolti da D161 p.3);
+D142 p.3 (tempi, D144); D148 p.2 e D149 p.2 (Estasi 10 + 2 × L, passata a PIN-AR2 da D152 p.2); D152 (valori cambiati da D156 p.1–2);
+D157 p.1 e p.3 (D158 p.3–4, D162 p.1); D158 p.4 e D159 p.4 (D159 p.3, D161 p.3); D159 p.1b e D160 p.2, p.4 (D161 p.1–2); D79 p.1
+(definizione unica senza altre parole chiave: D78 p.2 e D97 p.1–2 ne aggiungono). Elenco completo con le posizioni in
+[qi-d/set-base-d81-d160.md](qi-d/set-base-d81-d160.md).
+
+Stati presenti ma da precisare (certi, formali): la convenzione «punto n» è mista. Lo Stato di D92 dice «D95 (punto 1)», che è il punto 3
+di D92; quello di D94 dice «D95 (punto 1)», che è il punto 2 di D94; quello di D90 dice «D139 (punto 1)», che in D139 è il punto 3. La
+testata del registro dovrebbe dire che «punto n» è quello della riga superata. D33 (`:45`) può segnare l'«eccezione voluta a D33 (4)» di
+D152 p.1; D95 p.2 (soglia «fino a SB-18») è esaurita per scadenza.
+
+Duplicati e contraddizioni: nessuno. Le ripetizioni (D90 p.5 e D92 p.2; D122 p.1 e D123 p.1; il giudizio del proprietario giocando in
+D155, D157, D162) sono richiami di bozze successive.
+
 ### D161–D241
 
 | Riga superata | Riga che la supera | Le due posizioni | Confidenza | Stato proposto |
@@ -145,7 +178,7 @@ Il registro ha la colonna «Stato» e la sua regola (`set-base-decisioni.md:5`):
 | D1 `:13` | D165 `:177` | «25 con 3 da valutare in seguito (SB-23)»; D165 chiude la valutazione (formato definitivo, Q7) | certa | «in vigore; valutazione chiusa da D165» |
 
 Duplicati: nessuno. Le ripetizioni sono richiami espliciti (D240 p.6 e D241 p.4, prova su un telefono vero; D190, D203, D207 sul
-livello Facile predefinito; D229 p.3 e D232 p.5 sul Maestro). Anomalia: D199 e D200 hanno entrambe un punto «(27)», da lasciare.
+livello Facile predefinito; D229 p.3 e D232 p.5 sul Maestro). Anomalia: D199 e D200 hanno entrambe un punto «(27)», da lasciare. Elenco completo in [qi-d/set-base-d161-d241.md](qi-d/set-base-d161-d241.md).
 
 Contraddizioni: nessuna certa. D169 p.2 (`:181`, «arrotondato per difetto» non si scrive più sulle carte) e D199 p.27 (`:211`, testo
 dello stato del gettone che dice «arrotondando per difetto») riguardano ambiti diversi (carte e stati del generatore): non è una
