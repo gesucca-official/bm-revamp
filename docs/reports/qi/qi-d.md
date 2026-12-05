@@ -369,3 +369,21 @@ In ordine di importanza.
 5. **Nomi degli starter.** D39 dà allo starter di Spazienzio il nome «Pazienza finita»; la scheda del set
    li chiama col nome del personaggio e nessuna riga li rinomina. Vale la scheda (e D39 si segna superata), o i nomi di D39 sono da
    riprendere?
+
+## Revisione della regia
+
+Letta il 5 dicembre 2026 sui commit `cf65525e`…`82fbead7`. **Consegna accettata.** Il perimetro è rispettato (solo il rapporto e
+`qi-d/`). Ho ricontrollato a campione DC5/DC40, DC32/DC33, E1/E8, D25 (3)/DC39 e `set-base-plan.md:909-919`: reggono. La distinzione fra
+correzioni e contrasti è fatta bene: nessuna contraddizione certa fra decisioni in vigore.
+
+**Via del proprietario alla pulizia:** «Quando ha fatto lancia direttamente anche la pulizia vera, così chiudiamo»
+([D27](../../product-roadmap.md#decisioni-del-proprietario)). Nella delega, la regia decide così:
+
+- **Domanda 4:** la pulizia segna da sola gli stati **certi**. I **dedotti** si segnano «dedotta, da confermare» solo dove il rapporto
+  porta la prova (per esempio D25 (3) con DC39); gli altri restano nel rapporto per il proprietario.
+- **Blocchi B2–B5 in un solo blocco di pulizia** (QI-Dp), nell'ordine del rapporto: Set Base, registri D, DC, E, DP con le pagine «in
+  vigore», poi i documenti comuni. Si aggiunge la regola «scrivere sempre il registro» (QI-D-T2) nel metodo, coperta dal via.
+- **B6 in parte:** la pulizia segna come storici i documenti tecnici di ottobre (QI-R162) e corregge l'indice e il README di radice
+  (QI-R81). QI-R35, R72 e R93 chiedono un confronto col codice e restano a QI-3e.
+- **Le domande 1, 2, 3 e 5** non si toccano: restano al proprietario. Sulla domanda 1 la regia raccomanda che il tutorial paghi solo col
+  fatto unico «tutorial chiuso» e non produca fatti di prima vittoria; va deciso prima di CA-1m.
