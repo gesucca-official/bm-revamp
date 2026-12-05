@@ -17,6 +17,9 @@ uccise (M5 dopo una prova aggiunta); `check-rules` verde; `prova.py` 20 su 20 co
 - **Modifica.** Regolamento 2.6 e Set Base 1.0.7 con generati, copie, PDF e attese di versione; revisione del modello; V009, `economy/`,
   `CardsGuiRecord.rarity`, attesi +1 autorizzati, `prova.py`, prove `Economy*Test`.
 - **Allargamento (5 dicembre 2026).** Il proprietario, tramite la regia: «Digli pure di si allora». Aggiunta la sola riga di V009.
+- **Base delle verifiche.** Alle 12:41, durante la suite `Test`, un'altra sessione ha committato `132e69cf` (CA-1m, soli documenti:
+  `docs/ca-plan.md`, `docs/reports/ca/ca-1m.md` e `ca-1m/liste.json`); le verifiche valgono quindi per `132e69cf` più EC-1b, e quel commit
+  non tocca codice né prove.
 - **Verifica.** Prove mirate (32 su 32), mutazioni, poi `Test`, `TestServerContext` con i manifest, contesto dell'economia, `prova.py`,
   una verifica esclusiva alla volta; jar rifatto in coda.
 
