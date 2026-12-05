@@ -1,3 +1,7 @@
+> **Documento storico.** Descrive lo stato di ottobre 2026 (base I22 e primi passi del client animato) e non è più aggiornato:
+> client, regolamento, schema e sicurezza sono cambiati dopo. Lo stato corrente e i documenti in vigore sono nell'[indice della
+> documentazione](README.md). Riquadro della pulizia QI-Dp, 5 dicembre 2026 (QI-R162 di [QI-1](reports/qi/qi-1.md)).
+
 > **Stato documentale:** lo stato corrente del progetto (base I22 approvata,
 > client animato con C0 chiusa e C1 non iniziata) è nell'[indice della
 > documentazione](README.md#stato-corrente). Le indicazioni datate di incrementi
