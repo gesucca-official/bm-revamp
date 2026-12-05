@@ -1,20 +1,30 @@
 # QI-D — Censimento delle decisioni
 
 Ricognizione in sola lettura, 5 dicembre 2026. Esecutore: Opus (sessione avviata dalla regia), con tre sottoagenti in sola lettura
-per il registro del Set Base; ogni citazione riportata qui è stata riletta sul file. Unico file scritto: questo rapporto. Nessuna
-modifica a registri, piani, regole, documenti di set, codice o altri documenti.
+per il registro del Set Base; le citazioni riportate qui sono state rilette sul file, gli elenchi completi dei sottoagenti stanno in
+[qi-d/](qi-d/) come evidenza. File scritti: questo rapporto e quella cartella. Nessuna modifica a registri, piani, regole, documenti di
+set, codice o altri documenti.
 
 ## Stato del lavoro
 
-- **Fatto:** registri D (roadmap del prodotto), DC (carriere), E (economia), DP (deploy), registri del client (C5, C4, C3, roadmap
-  del client); primo confronto dei documenti del punto 4 (indice, roadmap, Ripartenze, metodo, aree, `api.md`, normativi per le
-  parti toccate dalle decisioni).
-- **In corso:** registro del Set Base: D81–D241 fatto; D1–D80 in lettura.
-- **Resta:** decisioni in vigore del Set Base, piano di bonifica completo, domande definitive.
+- **Fatto:** tutti i registri (D della roadmap, DC, E, DP, client, Set Base D1–D241), i documenti del punto 4 per le parti toccate dalle
+  decisioni, la bozza delle pagine «in vigore», il piano di bonifica e le domande.
+- **Non fatto:** confronto riga per riga di `game-rules.md` e `sets/base.md` con tutto il registro del Set Base (si è guardato solo dove
+  una decisione nomina la regola); `client-c3-plan.md` letto solo nelle intestazioni (tappa chiusa).
+- **In attesa:** revisione della regia, domande 1–5.
 
 ## In breve
 
-Da completare a fine lavoro.
+- **Nessuna contraddizione certa fra decisioni in vigore.** Quasi tutto è «superata ma non segnata»: correzioni dette da una riga
+  successiva (certe) o deducibili dai numeri cambiati (dedotte). Due punti aperti chiedono il proprietario (domande 1 e 2).
+- **Registri D, DC, E, DP:** nessuno ha la colonna «Stato» che il metodo prescrive (QI-D-T1); una ventina di righe da segnare, quasi tutte
+  certe (fra le altre D13, D23–D24, DC5, DC9, DC17, DC32, DC40, E1). D25 (3) dice ancora aperta la domanda che DC39 ha deciso.
+- **Set Base:** stati curati fino a D161; dopo, 12 righe superate senza Stato; in tutto il registro circa 50 righe da segnare (una venticinquina
+  certe), più la convenzione «punto n» da fissare. L'elenco «in vigore» di `set-base-plan.md` è fermo a D150 e cita D36, superata.
+- **Documenti:** 11 contrasti nuovi oltre a quelli di QI-1; il più visibile è la roadmap che descrive il tutorial con «computer Normali
+  senza copione», contro DC41.
+- **Prefisso «D»** in cinque registri: nel testo va sempre detto quale (QI-D-T2).
+- **Da decidere subito (domanda 1):** il tutorial a Facile rende non valide le sue partite per il modello 1.0; serve prima di CA-1m.
 
 ## Copertura
 
@@ -71,7 +81,7 @@ non è rivisto, AGENTS.md), ma vanno elencate perché chi legge il regolamento n
 | D23, D24 (2) | D23 (1) e D24 (2) «QI-2 e QI-3 restano dopo la chiusura dei filoni»; D25 (2) anticipa QI-3a «rispetto a D23» | 1 | certa | Stato di D23 e D24: «in parte superata da D25 (2) (QI-3a anticipato)» |
 | D25 (3) | `:404` «La domanda 1 (QI-R40, lettura di R01 2.5) resta aperta»; DC39 (`ca-plan.md:146`) la decide: «(a) Rifiuta anche l'apertura», come registra anche `reports/qi/qi-1.md:972` | 1, fra registri | dedotta (nessuna riga lo dice; il rapporto QI-1 lo prova) | Stato di D25: «punto 3 superato da DC39» |
 | D1 | `:380` la roadmap parte dopo C5; D22 (`:401`) è un'eccezione esplicita; C5 è chiusa | esaurita | certa | Stato: «esaurita (C5 chiusa il 30 novembre 2026); eccezione D22» |
-| D3 | `:382` «Costo zero se possibile»; DP8 (`de-plan.md`) «il proprietario sceglie host e spesa», e il proprietario: «soluzioni più economiche» | possibile 3 | dedotta | **Domanda 3** |
+| D3 | `:382` «Costo zero se possibile»; DP8 (`de-plan.md`) «il proprietario sceglie host e spesa», e il proprietario: «soluzioni più economiche» | possibile 3 | dedotta | **Domanda 2** |
 
 Nessun duplicato interno. D2, D4–D7, D11, D12, D15–D19, D21, D22, D26 in vigore senza rilievi.
 
@@ -88,7 +98,7 @@ Nessun duplicato interno. D2, D4–D7, D11, D12, D15–D19, D21, D22, D26 in vig
 | DC12 | stesso punto: «modificatori in un blocco a sé dopo CA-0»; DC40 anticipa la sola `Mazzo` in CA-1m, il resto «prima di CA-2» (`ca-plan.md:81,13`) | 1 (parziale) | certa | Stato: «modificatori: `Mazzo` anticipata da DC40» |
 | DC1 | confini di CA-0 (niente `client-web`, `server`, regolamento prima di SB-28, SB-30, EC-0, C5); eccezioni DC7, DC9, DC12; CA-0 chiusa (DC38) | esaurita | certa | Stato: «esaurita con CA-0 (DC38)» |
 | DC4 | storie senza valore normativo «fino all'avvio di CA-1 e CA-2»; CA-1 è avviata (DC40) ma il piano dice che la scaletta resta nel serbatoio senza valore normativo (`ca-plan.md:21`), come `carriere/formato.md:10` | precisazione | dedotta | Stato: «per CA-1 vale il piano (DC40): normativo il pacchetto, non la scaletta» |
-| DC41 (3) e DC27 (1) | DC41: tutorial a Facile; DC27 (1): prima vittoria solo se ogni duello è valido; `economia/modello.md:122` e `api.md:201`: valida solo a «Normale o superiore» | possibile 3 | dedotta | **Domanda 2** |
+| DC41 (3) e DC27 (1) | DC41: tutorial a Facile; DC27 (1): prima vittoria solo se ogni duello è valido; `economia/modello.md:122` e `api.md:201`: valida solo a «Normale o superiore» | possibile 3 | dedotta | **Domanda 1** |
 
 Decisioni di altri filoni registrate nel registro DC (ammesso dal metodo, una volta sola): DC25 (2) e DC38 (1) (diagnosi di R36 al Set
 Base), DC41 (4) (equilibrio della FFA a tre, lavoro futuro del Set Base), DC11 (5) (regola dei font OFL per tutto il client). Non sono
@@ -117,7 +127,7 @@ nessun duplicato. E2, E3, E6, E7, E12, E13 in vigore o esaurite senza rilievi.
 |---|---|---|---|---|
 | DP1 (1) | «Host: account Oracle Cloud… livello sempre gratuito»; DP8 «Prima di scegliere l'host si misura… poi… il proprietario sceglie host e spesa»; Ripartenza: «Host non scelto… "probabilmente cambieremo host"» (`de-plan.md:9`) | 1 | dedotta (DP8 non dice di superare DP1; la frase del proprietario è solo nella Ripartenza, non in un registro) | Stato di DP1: «punto 1 sospeso da DP8: host da scegliere»; registrare la frase del proprietario se la regia la ritrova |
 | DP2 (2) | regione Italy North: dipende da DP1 (1) | 1 | dedotta | come DP1 |
-| DP1 (2), DP3 (2) | deroga al limite di due filoni attivi «della roadmap» (`product-roadmap.md:44`) per DE-1 | — | certa | vedi QI-D-C4 e **Domanda 4** |
+| DP1 (2), DP3 (2) | deroga al limite di due filoni attivi «della roadmap» (`product-roadmap.md:44`) per DE-1 | — | certa | vedi QI-D-C4 e **Domanda 3** |
 
 DP4–DP7: accettazioni, esaurite.
 
@@ -126,6 +136,28 @@ DP4–DP7: accettazioni, esaurite.
 Il registro ha la colonna «Stato» e la sua regola (`set-base-decisioni.md:5`): superata solo se una decisione successiva lo dice
 («rivede», «sostituisce») o è incompatibile in modo evidente. Gli stati sono curati fino a D161 circa; dopo, l'unico stato diverso da
 «in vigore» è D178. Righe come `set-base-decisioni.md:RIGA`; «p.» è il punto numerato della riga.
+
+### D1–D80
+
+| Riga superata | Riga che la supera | Le due posizioni | Confidenza | Stato proposto |
+|---|---|---|---|---|
+| D59 `:71`, D65 `:77` | D69 `:81`, D72 `:84` | durata minima di due turni; legame alla precisa copia. D69: «**Rivede** D58…, D59 (nessun minimo per il gettone legato) e D65 (legame al nome e non alla copia…)»; D72: «il gettone anonimo di due turni non c'è più» | certa | da «in parte superata da D69 (punto a)» a «superata da D69 e D72» |
+| D69 `:81` | D71 K1 `:83` | punto d (carta trovata scoperta finché c'è il gettone); D71 K1: scoperta solo finché quella copia è in mano | dedotta | aggiungere K1 allo Stato («D71 (M1, G5, K1)») |
+| D66 `:78` | D69 p.c | il gettone segue la propria copia per due turni; D69: con più gettoni ne cade uno, il più vecchio; il cumulo moltiplicativo resta | dedotta | «in parte superata da D69 (punto c)» |
+| D60 `:72`, D61 `:73`, D79 p.3 `:91` | D129, D152, D166 | 120 carte, 45/55/20 (vedi D81–D160) | certa | come sopra; D61: nota sulla cifra |
+| D34 `:46` | catena D60/D79 → D129/D152/D166 | lo Stato rimanda a D60 e D79, a loro volta superate | certa | completare la catena |
+| D16 `:28`, D51 `:63` | D161 p.2 `:173` | patte al massimo 10% in ogni incontro; D161: patte al più 6% in totale e 12% negli specchi, coppie fra 35 e 65% | dedotta (D161 cita D149, non D16 né D51) | aggiungere «e D161 (punto 2)» |
+| D61 `:73` | D95 p.1 `:107`, D97 p.2 `:109` | un caricamento cerca «un solo binding esatto»; D97: «Annuncia X o Y», a due nomi, sceglie il giocatore (D63 è già segnata per la stessa ragione) | dedotta | «in parte superata da D97 (punto 2)» |
+| D35 p.2–3 `:47`, D38 p.3–5 `:50` | D41 `:53`, D159, D158 | bound +8 A di Mara, tetto 3/4, Mara a 95; D41: «MAR-BO2 da +8 a +6 A», D159 toglie il tetto | dedotta | «in parte superata» con i punti |
+| D73 `:85`, D50 p.2 `:62` | D183 p.3 `:195` | «Ultimo colpo»; D183: «non entra nel regolamento 2.0, perché nessuna carta del Set Base 1.0 lo usa» | certa | D73: «fuori dal regolamento 2.0 (D183 (3)); resta regola del playground» |
+| D29 `:41` | D199 p.23 `:211` | last resort proprie per «Pino, Tossico e Sant'Incasso»; la scheda del set dà a Duccio la generica e «prevale sullo slot» | dedotta | «in parte superata da D199 (punto 23)» |
+| D39 `:51` | scheda del set `sets/base.md:19-25` | lo starter di Spazienzio «si chiama **«Pazienza finita»**»; il set chiama gli starter col nome del personaggio; nessuna riga li rinomina | dedotta | «da verificare» (Stato previsto dal registro) |
+| D22 `:34`, D25 `:37` | D30 `:42` | lavoro sulle carte «a client web completato»; D30 lo anticipa («Precisa D22») | dedotta | «esaurita» (la clausola è spenta) |
+| D33 p.4 `:45` | D152 p.1 `:164` | costi in L di 5 o meno; D152: «un'eccezione voluta a D33 (4)» | certa | nota «eccezione: D152 (1)» |
+| D52 p.1 `:64` | D118 p.4, D161 p.1 | «nessuna parata pura»; Fare il vago di Sergio è una parata senza guadagno, dichiarata deroga | dedotta | nota «deroga: Fare il vago (D118 (4), D161 (1))» |
+
+Duplicati e contraddizioni: nessuno fra righe in vigore. D22 e D25 ripetono la stessa clausola; D1 è riconfermata da D81, D94, D165.
+Già corretti: D8, D10, D36, D52, D54, D58, D63, D68, D70. Elenco completo in [qi-d/set-base-d1-d80.md](qi-d/set-base-d1-d80.md).
 
 ### D81–D160
 
@@ -205,7 +237,7 @@ Riusati da QI-1 senza rifarli: **QI-R35** (`api.md`, `data-model.md` contro il c
 | QI-D-C1 | `product-roadmap.md:267` | CA-1: «computer Normali senza copione» | DC41 (2), (3): Facili, partite costruite, avversario a copione dove la lista non basta | certa | riscrivere la frase citando DC41 (il piano CA la elenca già fra le cose «da allineare», `ca-plan.md:101`) |
 | QI-D-C2 | `product-roadmap.md:174-175` | «buste e forse jolly (D9)»; «Jolly sì, fonti da decidere (D8)» | E11 (2), E10 (1), modello 1.0 §2 | certa | allineare alle E, come chiede E11 (2) |
 | QI-D-C3 | `product-roadmap.md:291` | CA-5: «Da decidere in EC-0: che cosa si ottiene col personaggio…» | domanda aperta 8 della stessa pagina (`:417`): deciso, mazzo di prova completo (E7, E9, E10) | certa | sostituire con il rimando al modello 1.0 §3 |
-| QI-D-C4 | `product-roadmap.md:44` | «Al massimo due filoni attivi insieme» | DP1 (2), DP3 (2) derogano per DE-1; l'indice ne mostra quattro aperti (CA, EC, DE, QI) | dedotta | **Domanda 4** |
+| QI-D-C4 | `product-roadmap.md:44` | «Al massimo due filoni attivi insieme» | DP1 (2), DP3 (2) derogano per DE-1; l'indice ne mostra quattro aperti (CA, EC, DE, QI) | dedotta | **Domanda 3** |
 | QI-D-C5 | `product-roadmap.md:409-410,416`; `:118` | domanda aperta 1 (buste prima di SB-24) ancora aperta; domanda 7 e strada principale «Oracle Cloud» | SB-24 fatto, modello 1.0 §3; DP8 (host da scegliere) | dedotta | chiudere la domanda 1 con i rimandi; domanda 7: «host da scegliere (DP8)» |
 | QI-D-C6 | `docs/README.md:34`; `client-roadmap.md:779-785` | C3: «la prova umana del ritmo resta nella sessione finale C5»; «Decisioni ancora aperte» elenca suoni e volume (deciso, D2 di C4) e l'organizzazione della prova umana | D1 di C5 (prova umana C tolta, alle partite con gli amici); D2 di C4 | certa | aggiornare le due righe; rinominare la sezione o segnare le voci decise |
 | QI-D-C7 | `product-roadmap.md:3`, `:256` | versione 9 «del 4 dicembre» senza D26; CA-0 descritta come in corso («client avviato… in fasi G0–G7») | DC38 (CA-0 chiusa), D26 | certa | aggiungere chiusura di CA-0 e versione 10 |
@@ -214,14 +246,126 @@ Riusati da QI-1 senza rifarli: **QI-R35** (`api.md`, `data-model.md` contro il c
 | QI-D-C10 | `ca-plan.md:8,11` | Ripartenza «aggiornata il 4 dicembre» ma con contenuti del 5; «modificatori… non applicati… fino al blocco dei modificatori, dopo CA-0 (DC12)» | DC40: `Mazzo` applicata in CA-1m | certa | data e frase dei modificatori |
 | QI-D-C11 | `docs/README.md:59` | `open-questions.md` presentato come «Decisioni del proprietario»; è lo storico Q/R della base (I22) | registri per filone (metodo) | certa | etichetta «Decisioni della base (storiche)» |
 
+## Decisioni in vigore, per filone (bozza)
+
+Bozza delle pagine «in vigore» che la bonifica aggiungerebbe: una riga per punto, con l'id. Le decisioni esaurite (accettazioni di fasi,
+turni, budget spesi) non compaiono.
+
+### Prodotto (roadmap, D)
+
+- Pubblico: il proprietario e amici su invito; apertura al pubblico più avanti, su sua decisione (D2).
+- Costo zero se possibile, anche con un indirizzo provvisorio (D3; vedi domanda 2).
+- Classifica solo per il duello; la FFA per divertimento e molto usata nella carriera (D4).
+- PvP sbloccato a circa un terzo della campagna principale, non per forza con gli starter avanzati (D5).
+- Carriera avvincente, giocabile senza PvP, 100% con grind o valuta forte (D6); più storie e carriere nel tempo (D7, D17).
+- Jolly sì, con le regole del modello 1.0 (D8, E5, E10); soldi veri fuori dall'implementazione, cosmetici molto più avanti (D9).
+- Due valute, tappi e denti (D10, E2); la valuta forte compra buste, non jolly né starter avanzati (D9, E11 (2)).
+- Superboss finale che può barare; varianti narrative nella FFA (D11). FFA in verticale con gli avversari che scorrono (D12).
+- Storia comica come filo, carriere: tutorial, principale, due secondarie di Sergio e Duccio, sbloccate trovandoli nelle buste (D13, D17).
+- Il giocatore è sé stesso e non parla; un frequentatore del bar prende le sue parti col suo mazzo (D14; nel tutorial solo lo starter, DC40).
+- Stile visual novel, dialoghi sempre saltabili (D15); mappa a rami, ricompense piene alla prima vittoria, ridotte dopo (D16, DC33).
+- Starter avanzato come ricompensa la prima volta che il personaggio prende le parti del giocatore (D18); achievement come guida (D19).
+- Buste personaggio per Sergio e Duccio con le regole del modello 1.0 §3 (D20, E7, E9, E10); battute neutre sul genere (D21).
+- Lavoro anticipato sulle carriere ammesso se non tocca i piani in corso (D22).
+- QI dopo la chiusura dei filoni (D23); QI-1 e QI-3a anticipati e chiusi (D24, D25, D26); QI-R41 da fare nel Set Base (D25 (1)).
+
+### Carriere (DC)
+
+- Formato delle carriere normativo (1.0); storie e dialoghi nel serbatoio senza valore normativo, scaletta del tutorial compresa (DC4, DC40).
+- Strumento in TypeScript, prototipo come suo utilizzatore (DC2, DC3).
+- Modificatori: catalogo condiviso `docs/carriere/modificatori.md`, limiti dei parametri nel catalogo (DC5 (4), DC8 (2)); cinque
+  primitive più `Mazzo` (DC40, da attuare in CA-1m); applicati solo dal blocco dei modificatori, `Mazzo` in CA-1m, il resto prima di CA-2.
+- Motore in Java, server come autorità; partite di carriera a Normale fisso, tranne il tutorial a Facile (DC12, DC41 (3)).
+- Economia della carriera: 10 tappi a ripetizione vinta entro 950 di vittorie al giorno, pareggio come sconfitta, giorno di Roma (DC12).
+- Ripetere una carriera: «Ricomincia la carriera» fa un giro nuovo, l'account resta; niente azzeramento totale (DC33).
+- Fatti: prima vittoria solo con duelli validi, tappe e sblocchi una volta per account, nessun fatto dalla «prova» (DC27, DC28 (2)).
+- La «prova» non entra mai nella build degli amici; interruttore di build tolto con CA-1 (DC12).
+- Asset delle carriere caricati per carriera, tetto di 32 MiB di texture decodificate per schermata (DC11 (4)).
+- Font distribuiti ammessi se OFL e non modificati, regola del client (DC11 (5)).
+- Carriera non giocabile: il server rifiuta anche apertura e avanzamento, regolamento prima (DC39).
+- CA-1: tutorial come cancello, tre stati per account, premio una volta, indizi detti dall'alleato su eventi, last resort nella partita 2
+  col mazzo corto (DC40); partite costruite perché il giocatore non perda né pareggi quasi mai, Facile in tutte e tre (DC41).
+- Equilibrio della FFA a tre: lavoro futuro del Set Base, forse con una lista di carte vietate (DC41 (4)).
+- Tocco lento della bacheca in Safari: si riprende con l'app per iOS (DC37).
+
+### Economia (E)
+
+- Obiettivo free to play: un giocatore nuovo completa il costruito scelto del set in corso entro 14 giorni (80% del profilo normale); chi
+  rientra per un set nuovo entro 4 settimane senza spendere (E8, E10 (2)).
+- Regole che valgono per ogni set prima dei numeri tarati sul Set Base (E8 (3)).
+- Strada a: jolly unico ogni 10 buste, dalle tappe, mai personaggi né P; mercato nero di Sergio con le regole di E5; premi e prezzi del
+  modello 1.0 (E4, E5, E10 (1)).
+- Busta da 3 comuni, 2 non comuni, 1 rara; personaggi nello slot alto solo se non posseduti, per set (E7, E9 (2)).
+- Cifre tonde (E7 (8)); una busta al giorno al profilo normale (E7 (3)).
+- Limite dei mazzi alle carte possedute: pronto in EC-1, acceso con EC-2 quando gli avanzati si ottengono dalla carriera (E11 (1)).
+- Premi per ora solo a quick e open contro computer e carriera (E11 (3)); account esistenti con la dotazione dei nuovi (E11 (4)).
+- Set completo: una copia di ogni carta, personaggi compresi, token escluso; base e ultima risorsa da decidere in EC-1b (E11 (5), E14 (3)).
+- Missione giornaliera: una partita valida chiude la più vecchia; importi nel modello, non nel regolamento (E12).
+- Registro append-only, nessuna riscrittura; dotazione anche nel profilo `bozza` (E14).
+
+### Deploy (DP)
+
+- DE-1: istanza privata, Spring Boot 2.7.18 (DP3, DP5); freno degli accessi solo in `online` (DP6).
+- Host: da scegliere dopo la misura del server; proposta in `reports/de/de-host.md` (DP8; DP1 (1) sospeso, domanda 2).
+- Repository pubblico per ora, da rendere privato; la VM usa una chiave di sola lettura (DP2 (3)).
+- Testo sulle immagini generate provvisorio, da rivedere con l'app (DP2 (5), DP7).
+- Deroga al limite di due filoni attivi per DE-1 (DP1 (2), DP3 (2)).
+
+### Client (C4, C5)
+
+- Misure garantite 1366×768 e 844×390; 750×292 non deve peggiorare (D6 di C4).
+- Font di sistema Impact e Arial per il tavolo (D4 di C4); font OFL ammessi (DC11 (5)).
+- Tetto di 32 MiB di texture decodificate; limiti rigidi di C2 (D9 di C4, rivista).
+- WCAG 2.2 AA come obiettivo, lettore di schermo dichiarato non provato (D12 di C4); audio con 4–6 suoni (D2 di C4).
+- Evidenze: circa 3 MB per fase (D13 di C4, rivista, e metodo).
+- Prova umana del client e O19 con le prime partite degli amici dopo DE-1 (D1 di C5); `client-debug` resta finché un blocco non decide (D4 di C5).
+
+### Set Base (D)
+
+Bozza completa per tema, dalle tre parti del registro: [qi-d/in-vigore-set-base.md](qi-d/in-vigore-set-base.md). In sintesi, i punti che
+più spesso si citano sbagliati:
+- Formato 20 carte e 2 copie (D1, D94, D165); 124 carte, 42 C / 56 NC / 19 R / 7 P (D152, D166), non più 120 (D60, D79).
+- Bound: il criterio è «+10 punti al massimo contro bound nulle» (D159), non il tetto di D33/D36.
+- Criteri di arrivo: coppie di starter fra 35 e 65%, durata media al più 10 turni, specchi al più 15, patte al più 6% e 12% negli specchi
+  (D161), non più il 10% di D51.
+- Numeri «belli» (multipli di 5 da 10 in su; sotto 10 solo 2, 4, 5, 6, 8) e nessun valore tenuto per eccezione (D161 (3)).
+- Fonte unica il file del set; id congelati; testi generati dai dati (D175, D177, D213, D216, D217).
+- Quick: si sceglie la categoria, lo starter esce a caso al suo interno (D188, D190, D195).
+- Quattro livelli del computer, Facile predefinito nelle richieste senza livello, Normale iniziale nel client (D85, D203, D207, D233).
+- Set chiuso sulla build `5ba723c` (D238); prova su un telefono vero prima degli amici (D240 (6), D241 (4)); Q12 con gli amici (D238 (2)).
+
+## Piano di bonifica proposto
+
+Solo documenti; nessuna riga di registro cancellata. Ogni blocco è diretto, Sonnet o Terra a sforzo medio basta (lavoro meccanico su
+documenti); verifiche: `git diff --check`, `python scripts/check-links.py` (SEM della tabella delle aree).
+
+| Blocco | Cosa | Tocca | Regia che lo condivide |
+|---|---|---|---|
+| B1 | Domande 1–5 al proprietario | nessun file | regia QI |
+| B2 | Colonna «Stato» nei registri D, DC, E, DP, valorizzata coi rilievi certi; i dedotti solo dopo la domanda 4 | `product-roadmap.md`, `ca-plan.md`, `ec-plan.md`, `de-plan.md` (sole tabelle delle decisioni) | carriere, economia, deploy: un commit per registro, in un momento concordato |
+| B3 | Stati del Set Base: i certi di questo rapporto; testata con la convenzione «punto n» | `set-base-decisioni.md` | nessuna (Set Base chiuso), avviso alla regia QI |
+| B4 | Pagine «in vigore»: una sezione corta in testa a ciascun registro (o `docs/<sigla>-in-vigore.md` per il Set Base), da questa bozza; sostituisce l'elenco superato di `set-base-plan.md:909-919` | registri, `set-base-plan.md` | come B2 |
+| B5 | Documenti in contrasto: QI-D-C1…C11 | `product-roadmap.md`, `docs/README.md`, `client-roadmap.md`, Ripartenze di CA e Set Base | indice e roadmap li toccano tutte le regie: un solo commit breve, a macchina ferma, dopo `git pull` |
+| B6 | Il resto dei documenti già in QI-3e (QI-R35, R72, R81, R93, R162) | come QI-3e | si fonde con QI-3e se il proprietario lo preferisce |
+
+Ordine: B1, poi B3 (nessun conflitto), B2 e B4 insieme per registro, B5 per ultimo perché tocca i documenti comuni. Con B5 l'indice
+cita «D1–D26» con il registro e la regola «scrivere sempre il registro» (QI-D-T2) entra nel metodo (`orchestrazione-lavoro.md`, sezione
+«Decisioni e deviazioni»), che è un documento di tutte le regie: serve il via del proprietario.
+
 ## Domande
 
-Bozza, da completare dopo il Set Base. In ordine di importanza.
+In ordine di importanza.
 
-2. **Tutorial a Facile e validità delle partite.** DC41 (3) mette i computer del tutorial a Facile; il modello 1.0
+1. **Tutorial a Facile e validità delle partite.** DC41 (3) mette i computer del tutorial a Facile; il modello 1.0
    (`economia/modello.md:122`) e il contratto (`api.md:201`) dicono che contro computer una partita è valida solo a Normale o superiore,
    e DC27 (1) vuole ogni duello valido per la prima vittoria. Le vittorie del tutorial devono produrre i fatti di prima vittoria (e la
    carta del nodo, se il tutorial ne ha), oppure il tutorial paga solo col fatto unico «tutorial chiuso» (`ca-plan.md:49`)? Va deciso
    prima di CA-1m e CA-1a.
-3. **D3, costo zero.** Dopo DP8 («il proprietario sceglie host e spesa») il costo zero di D3 vale ancora come vincolo, o è superato?
-4. **Limite di due filoni attivi** (`product-roadmap.md:44`). Vale ancora, con deroghe caso per caso come DP3 (2), o si toglie?
+2. **D3, costo zero.** Dopo DP8 («il proprietario sceglie host e spesa») il costo zero di D3 vale ancora come vincolo? E l'host Oracle
+   di DP1 (1) è da considerare superato («probabilmente cambieremo host», detto nella sessione della regia DE e oggi solo in Ripartenza)?
+3. **Limite di due filoni attivi** (`product-roadmap.md:44`). Vale ancora, con deroghe caso per caso come DP3 (2), o si toglie?
+4. **Chi segna «superata».** Il metodo lo chiede a chi registra la decisione nuova. Per la bonifica: la regia può segnare da sola gli
+   stati **certi** di questo rapporto (la riga successiva dice che corregge) e portare al proprietario solo i **dedotti**, o vuole vederli tutti?
+5. **Nomi degli starter.** D39 dà allo starter di Spazienzio il nome «Pazienza finita»; la scheda del set
+   li chiama col nome del personaggio e nessuna riga li rinomina. Vale la scheda (e D39 si segna superata), o i nomi di D39 sono da
+   riprendere?
