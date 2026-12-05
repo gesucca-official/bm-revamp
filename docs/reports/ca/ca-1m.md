@@ -154,3 +154,11 @@ I nomi provvisori dei tre modificatori e le soglie della misura.
    server passano a CA-1a? **Raccomando:** in CA-1m, così regola e codice non si separano.
 5. **Catalogo e strumento.** Le righe `Mazzo` del catalogo e il suo controllo nello strumento si fanno in CA-1m, o in CA-1b insieme al
    pacchetto? **Raccomando:** in CA-1m, così le liste misurate entrano subito nella fonte unica.
+
+## Decisione del proprietario
+
+5 dicembre 2026, alla regia: «Sì, come raccomandi» ([DC43](../../ca-plan.md#decisioni)). Prevale sul resto del rapporto. Domande 1–5 come
+raccomandato. **Domanda 6, aggiunta dalla regia in revisione:** come scritto al §1 e nelle scelte prese, una vittoria valida del tutorial
+conterebbe anche per scala, missione e ripetizioni, e il tutorial rigiocato contro Facili e mazzi indeboliti diventerebbe la via più
+facile ai tappi di ogni giorno. Deciso: le vittorie del tutorial danno **solo** i fatti di prima vittoria del nodo; il testo di R06a 2.7
+e la liquidazione si scrivono così in attuazione. La scelta presa «DC42 alla lettera» è superata per la scala e le missioni.
