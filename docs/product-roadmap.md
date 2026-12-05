@@ -371,40 +371,78 @@ Solo su decisione del proprietario ([D2](#decisioni-del-proprietario)). Comprend
 - **Rarità e congelamento del set.** Le rarità del Set Base decidono quanto è difficile ottenere una carta. Cambiarle dopo SB-24 costerebbe
   molto di più: vedi la [domanda aperta](#domande-aperte) sulle linee guida delle buste.
 
+## Decisioni in vigore
+
+Una riga per punto, dal registro qui sotto e dagli altri registri che lo precisano (E del [piano economia](ec-plan.md#decisioni), DC del
+[piano carriere](ca-plan.md#decisioni), DP del [piano deploy](de-plan.md#decisioni)); «D» qui è il registro della roadmap. Il registro
+prevale. Non compaiono le decisioni esaurite.
+
+- Pubblico: il proprietario e amici su invito; apertura al pubblico più avanti, su sua decisione (D2).
+- Costo e host da rivedere con la scelta dell'host: il costo zero e l'host Oracle non sono più vincoli fissi (D3, D28 (1), DP8).
+- Classifica solo per il duello; la FFA per divertimento e molto usata nella carriera (D4).
+- PvP sbloccato a circa un terzo della campagna principale, non per forza con gli starter avanzati (D5).
+- Carriera avvincente, giocabile senza PvP, 100% con grind o valuta forte (D6); più storie e carriere nel tempo (D7).
+- Jolly sì, con le regole del modello 1.0: unico ogni 10 buste e dalle tappe, mai personaggi (D8, E5, E10).
+- Soldi veri fuori dall'implementazione; la valuta forte compra buste, non jolly né starter avanzati; cosmetici molto più avanti (D9,
+  E11 (2)).
+- Due valute, tappi e denti (D10, E2).
+- Superboss finale che può barare; varianti narrative nella FFA (D11). FFA in verticale con gli avversari che scorrono (D12).
+- Storia comica come filo; carriere: tutorial, principale del Set Base, due secondarie di Sergio e Duccio sbloccate trovandoli nelle
+  buste (D13, D17).
+- Il giocatore è sé stesso e non parla; un frequentatore del bar prende le sue parti col suo mazzo (D14); nel tutorial l'alleato gioca
+  solo il suo starter (DC40).
+- Stile visual novel, dialoghi sempre saltabili (D15); mappa a rami, ricompense piene alla prima vittoria, ridotte dopo (D16, DC33).
+- Starter avanzato come ricompensa la prima volta che il personaggio prende le parti del giocatore (D18); achievement come guida (D19).
+- Buste personaggio per Sergio e Duccio con le regole del modello 1.0, §3 (D20, E7, E9, E10); battute neutre sul genere (D21).
+- Lavoro anticipato sulle carriere ammesso se non tocca i piani in corso (D22).
+- QI dopo la chiusura dei filoni (D23, D26 (3)); QI-1 e QI-3a anticipati e chiusi (D24, D25 (2), D26); QI-R41 lavoro da fare del Set
+  Base (D25 (1)); la domanda su R01 2.5 è decisa da DC39.
+- Censimento e pulizia delle decisioni (QI-D, QI-Dp); nessuna riga di registro si cancella, ogni registro ha in testa le decisioni in
+  vigore (D27).
+- Nessun limite al numero di filoni attivi: la regia tiene aggiornati «Filoni attivi» dell'[indice](README.md#filoni-attivi) e la
+  «Ripartenza» di ogni piano (D28 (2)).
+- Nomi degli starter: se ci sono, quello di Spazienzio è «Pazienza finita» (D39 del Set Base); se debbano esserci resta un lavoro del
+  Set Base (D28 (3)).
+
 ## Decisioni del proprietario
 
-Del 10 novembre 2026, nella conversazione che ha prodotto questa roadmap, salvo dove indicato.
+Del 10 novembre 2026, nella conversazione che ha prodotto questa roadmap, salvo dove indicato. Colonna «Stato» aggiunta dalla pulizia
+[QI-Dp](reports/qi/qi-dp.md) del 5 dicembre 2026, con i rilievi del [censimento QI-D](reports/qi/qi-d.md#roadmap-del-prodotto-d1d26):
+«in vigore», «superata» o «in parte superata da …», «precisata da …» (la decisione resta e un'altra la completa), «esaurita» (compiuta
+o scaduta), «da rivedere»; «dedotta, da confermare» dove nessuna riga lo dice e la prova è nel censimento. «punto n» è il punto della
+riga che supera, come nel [registro del Set Base](set-base-decisioni.md). Chi supera una decisione ne aggiorna lo Stato nello stesso
+commit.
 
-| # | Decisione |
-|---|---|
-| D1 | Il deploy, e con lui questa roadmap, parte dopo la fine del client (C5), «per non avere troppa carne al fuoco e non interferire con lo svolgimento dei piani in corso». Le prove umane dei piani in corso le fa il proprietario; ritorni arrivati dopo si correggono dopo. |
-| D2 | Per ora solo il proprietario e amici su invito; l'apertura al pubblico più avanti. |
-| D3 | Costo zero se possibile, anche con un indirizzo provvisorio senza dominio. |
-| D4 | Classifica solo per il duello; la FFA è per divertimento e verrà usata ampiamente nella carriera. |
-| D5 | Il PvP si sblocca a circa un terzo della campagna principale, non necessariamente insieme agli starter avanzati. |
-| D6 | La carriera deve essere avvincente e soddisfacente, giocabile anche senza mai fare PvP, e abbastanza difficile da chiedere grind o acquisti di valuta forte per il 100%. |
-| D7 | Prevedere più storie e più carriere, scritte via via. |
-| D8 | Jolly sì; da decidere come e dove si ottengono, anche se con la valuta forte. |
-| D9 | Soldi veri fuori dall'implementazione; la valuta forte sarà l'unica cosa comprabile con soldi veri che incide sul gioco (buste e forse jolly). Cosmetici molto più avanti. |
-| D10 | Due valute, una scarsa guadagnabile giocando e una forte comprabile o vincibile in modi più ostici, con nomi a tema (esempi: tappi di bottiglia, denti rotti). |
-| D11 | Varianti narrative nella FFA della carriera, come «ce l'hanno tutti con te»; per il 100% un superboss finale che può anche barare. |
-| D12 | Nella FFA in verticale gli avversari scorrono. |
-| D13 | Le carriere hanno una storia che fa da filo conduttore, con liti fra personaggi in chiave comica come tutto il tono del gioco: tutorial, carriera principale del Set Base e una carriera secondaria sbloccabile con un obiettivo secondario della principale. Le storie le inventa il proprietario («sono un vulcano di idee bislacche»). |
-| D14 | Il giocatore è sé stesso, non uno dei personaggi, e non parla mai direttamente. La gente del bar prende di volta in volta le sue parti, e chi lo fa è il personaggio che gioca, con la scelta di un suo mazzo salvato per quel personaggio. Esempio del proprietario: qualcuno attacca briga col giocatore, Spazienzio dice «oh, non preoccuparti, so esattamente cosa fare con quelli come lui», poi scelta del mazzo e duello. |
-| D15 | Più testo, senza esagerare coi dialoghi, in uno stile da visual novel; dialoghi sempre saltabili, importante quando si ritenta. |
-| D16 | Il giocatore sceglie con chi andare e il percorso si ramifica, come una mappa a rami: alcune scelte ne precludono altre, per esplorare tutti i rami si rigioca la carriera, e boss segreti e superboss si raggiungono prendendo determinati percorsi. Sblocco del PvP e starter avanzati su ogni percorso. Ogni tanto una sconfitta apre un altro ramo. Ricompense piene alla prima vittoria di un incontro e ridotte dopo; un nuovo giro azzera solo la storia. |
-| D17 | Carriere previste: tutorial (lineare), principale del Set Base e due secondarie, una di Sergio e una di Duccio. Nella principale si fanno «annusare»; la loro mini-carriera si sblocca trovandoli nelle buste, come incentivo a comprarle. Supera, per le secondarie, lo sblocco con un obiettivo secondario della principale detto in D13. |
-| D18 | Lo starter avanzato di un personaggio arriva come ricompensa la prima volta che prende le parti del giocatore; Sergio e Duccio, solo da booster, nella principale non si giocano. |
-| D19 | Un sistema di achievement fa sapere al giocatore quali rami della carriera gli mancano da scoprire e gli dà indizi su come arrivarci. |
-| D20 | Direzione per trovare Sergio e Duccio in un tempo ragionevole (esempio del proprietario, da dettagliare in EC-0): buste speciali in cui la rara è sicuramente un personaggio non ancora in collezione, che non vengono più offerte quando non restano personaggi di quel set da trovare. |
-| D21 | Le battute delle carriere che si rivolgono al giocatore o parlano di lui sono neutre rispetto al genere. |
-| D22 | (11 novembre 2026) Il lavoro sulle carriere che non tocca il client né i piani in corso procede in anticipo, in parallelo a C5 e al Set Base: storie, identikit, materiale visivo e ora il prototipo («potremmo cominciare a fare il prototipo che si diceva per le carriere?»). La roadmap tiene traccia di questi lavori («utilizziamola per segnarci quello che facciamo»). |
-| D23 | (16 novembre 2026) «Sì, aggiungi QI alla roadmap dopo C, SB, CA, VE e DE, con gli obiettivi e i criteri di chiusura che abbiamo discusso. Occhio al lavoro in corso su SB-17, non interferire». 1. QI è previsto dopo la chiusura delle tappe di questi filoni; ricognizione completa e bonifiche si svolgono allora. 2. Obiettivi e chiusura sono nella sezione QI: intera codebase, test orientati ai comportamenti, bonifiche prioritarie e rinvii motivati. 3. Restano le responsabilità ordinarie dei blocchi e le verifiche preventive di DE; nessun intervento sul lavoro SB-17. |
-| D24 | (4 dicembre 2026) «Sì, avvia QI-1», alla proposta della regia di usare Fable per la sola ricognizione. 1. QI-1 parte ora, senza correzioni al codice né verifiche esclusive, sulle aree chiuse (client fino a C5, Set Base e partita viva, carriere di CA-0, strumenti, script e documentazione); economia e deploy come censimento parziale. 2. QI-2 e QI-3 restano dopo la chiusura dei filoni, come D23. 3. Il rapporto di QI-1 riporta per ogni rilievo evidenza, conseguenza, priorità e intervento proposto, più il piano di dettaglio di QI-2 e QI-3. |
-| D25 | (4 dicembre 2026) Risposte alle domande della revisione di QI-1. Sulla carta dei riflessi (QI-R41): «segnamocelo come cosa da fare, non aprirei un blocco per farlo ora». Sulla sicurezza del filo (QI-R20, QI-R21, QI-R22): «sì questa cosa va corretta». 1. QI-R41 resta un lavoro da fare dell'area Set Base, senza blocco ora: la verifica (dedotta, non provata) si apre su istruzione del proprietario. 2. Il blocco **QI-3a** (sicurezza del filo) è anticipato rispetto a D23, prima che DE esponga il servizio. Per decisione della regia comprende i test di QI-2c: un blocco solo, test prima (rossi sul codice di partenza dove il difetto è vero), poi la correzione (domanda 17 del rapporto). 3. La domanda 1 (QI-R40, lettura di R01 2.5) resta aperta. Le domande 3–18 aspettano l'apertura di QI-2 e QI-3. |
-| D26 | (5 dicembre 2026) «Accetto», sulla consegna di QI-3a e la revisione della regia ([rapporto](reports/qi/qi-3a.md#decisione-del-proprietario)). 1. QI-3a è accettato: chiusi QI-R20 (verificato vero: un frame `MESSAGE` scritto a mano mostrava la mano dell'avversario), QI-R21 e QI-R22, ciascuno provato da un test rosso prima della correzione. 2. Le due domande dell'esecutore restano come le ha decise la regia (rifiuto silenzioso di `ffa/join/com` e `ffa/start` da chi non è in coda). 3. Il resto di QI-2 e QI-3 resta dopo la chiusura dei filoni (D23). |
-| D27 | (5 dicembre 2026) Sulla documentazione: «credi che sia il caso di rivedere un po' tutte le decisioni segnate in tutti i quintali di documentazione e snellirle un po'? Togliere eventuali doppioni o cose contrastanti? Senza perdere niente di significativo, ovviamente»; poi, avviato il censimento QI-D: «Quando ha fatto lancia direttamente anche la pulizia vera, così chiudiamo». 1. QI-D censisce in sola lettura ([rapporto](reports/qi/qi-d.md)); la pulizia (QI-Dp) parte senza un altro via. 2. Nessuna riga dei registri si cancella: le superate prendono lo stato «superata da …», e ogni registro ha in testa le decisioni in vigore. 3. I contrasti che chiedono il proprietario (domande 1, 2, 3 e 5 di QI-D) restano a lui. |
-| D28 | (5 dicembre 2026) Domande 2, 3 e 5 di [QI-D](reports/qi/qi-d.md#domande) (la domanda 1 è [DC42](ca-plan.md#decisioni)). 1. **Costo e host:** «Tutto da rivedere, siamo ancora in alto mare per l'host»: il costo zero di D3 e l'host Oracle di DP1 (1) sono da rivedere con la scelta dell'host (DP8). 2. **Filoni attivi:** «togliamolo, basta che la regia sappia sempre cosa è attivo e come continuarlo»: il limite di due filoni attivi insieme è tolto; valgono la tabella «Filoni attivi» di `docs/README.md` e la «Ripartenza» di ogni piano, tenute aggiornate dalla regia. 3. **Nomi degli starter:** «ha ancora senso che gli starter abbiano nomi? In caso, pazienza finita mi piace»: se gli starter hanno un nome, quello di Spazienzio è «Pazienza finita» (D39 del Set Base); se debbano averne uno resta da decidere, come lavoro da fare del Set Base. |
+| # | Decisione | Stato |
+|---|---|---|
+| D1 | Il deploy, e con lui questa roadmap, parte dopo la fine del client (C5), «per non avere troppa carne al fuoco e non interferire con lo svolgimento dei piani in corso». Le prove umane dei piani in corso le fa il proprietario; ritorni arrivati dopo si correggono dopo. | esaurita: C5 chiusa il 30 novembre 2026; eccezione D22 |
+| D2 | Per ora solo il proprietario e amici su invito; l'apertura al pubblico più avanti. | in vigore |
+| D3 | Costo zero se possibile, anche con un indirizzo provvisorio senza dominio. | da rivedere con la scelta dell'host (D28 (1)) |
+| D4 | Classifica solo per il duello; la FFA è per divertimento e verrà usata ampiamente nella carriera. | in vigore |
+| D5 | Il PvP si sblocca a circa un terzo della campagna principale, non necessariamente insieme agli starter avanzati. | in vigore |
+| D6 | La carriera deve essere avvincente e soddisfacente, giocabile anche senza mai fare PvP, e abbastanza difficile da chiedere grind o acquisti di valuta forte per il 100%. | in vigore |
+| D7 | Prevedere più storie e più carriere, scritte via via. | in vigore |
+| D8 | Jolly sì; da decidere come e dove si ottengono, anche se con la valuta forte. | precisata da E5 ed E10 ([modello 1.0](economia/modello.md), §2) |
+| D9 | Soldi veri fuori dall'implementazione; la valuta forte sarà l'unica cosa comprabile con soldi veri che incide sul gioco (buste e forse jolly). Cosmetici molto più avanti. | in parte superata da E11 (2): i jolly non si comprano |
+| D10 | Due valute, una scarsa guadagnabile giocando e una forte comprabile o vincibile in modi più ostici, con nomi a tema (esempi: tappi di bottiglia, denti rotti). | precisata da E2 (tappi e denti) |
+| D11 | Varianti narrative nella FFA della carriera, come «ce l'hanno tutti con te»; per il 100% un superboss finale che può anche barare. | in vigore |
+| D12 | Nella FFA in verticale gli avversari scorrono. | in vigore |
+| D13 | Le carriere hanno una storia che fa da filo conduttore, con liti fra personaggi in chiave comica come tutto il tono del gioco: tutorial, carriera principale del Set Base e una carriera secondaria sbloccabile con un obiettivo secondario della principale. Le storie le inventa il proprietario («sono un vulcano di idee bislacche»). | in parte superata da D17 (sblocco delle secondarie) |
+| D14 | Il giocatore è sé stesso, non uno dei personaggi, e non parla mai direttamente. La gente del bar prende di volta in volta le sue parti, e chi lo fa è il personaggio che gioca, con la scelta di un suo mazzo salvato per quel personaggio. Esempio del proprietario: qualcuno attacca briga col giocatore, Spazienzio dice «oh, non preoccuparti, so esattamente cosa fare con quelli come lui», poi scelta del mazzo e duello. | in vigore |
+| D15 | Più testo, senza esagerare coi dialoghi, in uno stile da visual novel; dialoghi sempre saltabili, importante quando si ritenta. | in vigore |
+| D16 | Il giocatore sceglie con chi andare e il percorso si ramifica, come una mappa a rami: alcune scelte ne precludono altre, per esplorare tutti i rami si rigioca la carriera, e boss segreti e superboss si raggiungono prendendo determinati percorsi. Sblocco del PvP e starter avanzati su ogni percorso. Ogni tanto una sconfitta apre un altro ramo. Ricompense piene alla prima vittoria di un incontro e ridotte dopo; un nuovo giro azzera solo la storia. | in vigore |
+| D17 | Carriere previste: tutorial (lineare), principale del Set Base e due secondarie, una di Sergio e una di Duccio. Nella principale si fanno «annusare»; la loro mini-carriera si sblocca trovandoli nelle buste, come incentivo a comprarle. Supera, per le secondarie, lo sblocco con un obiettivo secondario della principale detto in D13. | in vigore |
+| D18 | Lo starter avanzato di un personaggio arriva come ricompensa la prima volta che prende le parti del giocatore; Sergio e Duccio, solo da booster, nella principale non si giocano. | in vigore |
+| D19 | Un sistema di achievement fa sapere al giocatore quali rami della carriera gli mancano da scoprire e gli dà indizi su come arrivarci. | in vigore |
+| D20 | Direzione per trovare Sergio e Duccio in un tempo ragionevole (esempio del proprietario, da dettagliare in EC-0): buste speciali in cui la rara è sicuramente un personaggio non ancora in collezione, che non vengono più offerte quando non restano personaggi di quel set da trovare. | precisata da E7, E9 ed E10 |
+| D21 | Le battute delle carriere che si rivolgono al giocatore o parlano di lui sono neutre rispetto al genere. | in vigore |
+| D22 | (11 novembre 2026) Il lavoro sulle carriere che non tocca il client né i piani in corso procede in anticipo, in parallelo a C5 e al Set Base: storie, identikit, materiale visivo e ora il prototipo («potremmo cominciare a fare il prototipo che si diceva per le carriere?»). La roadmap tiene traccia di questi lavori («utilizziamola per segnarci quello che facciamo»). | in vigore |
+| D23 | (16 novembre 2026) «Sì, aggiungi QI alla roadmap dopo C, SB, CA, VE e DE, con gli obiettivi e i criteri di chiusura che abbiamo discusso. Occhio al lavoro in corso su SB-17, non interferire». 1. QI è previsto dopo la chiusura delle tappe di questi filoni; ricognizione completa e bonifiche si svolgono allora. 2. Obiettivi e chiusura sono nella sezione QI: intera codebase, test orientati ai comportamenti, bonifiche prioritarie e rinvii motivati. 3. Restano le responsabilità ordinarie dei blocchi e le verifiche preventive di DE; nessun intervento sul lavoro SB-17. | punto 1 in parte superato da D25 (2): QI-3a anticipato |
+| D24 | (4 dicembre 2026) «Sì, avvia QI-1», alla proposta della regia di usare Fable per la sola ricognizione. 1. QI-1 parte ora, senza correzioni al codice né verifiche esclusive, sulle aree chiuse (client fino a C5, Set Base e partita viva, carriere di CA-0, strumenti, script e documentazione); economia e deploy come censimento parziale. 2. QI-2 e QI-3 restano dopo la chiusura dei filoni, come D23. 3. Il rapporto di QI-1 riporta per ogni rilievo evidenza, conseguenza, priorità e intervento proposto, più il piano di dettaglio di QI-2 e QI-3. | punto 2 in parte superato da D25 (2): QI-3a anticipato |
+| D25 | (4 dicembre 2026) Risposte alle domande della revisione di QI-1. Sulla carta dei riflessi (QI-R41): «segnamocelo come cosa da fare, non aprirei un blocco per farlo ora». Sulla sicurezza del filo (QI-R20, QI-R21, QI-R22): «sì questa cosa va corretta». 1. QI-R41 resta un lavoro da fare dell'area Set Base, senza blocco ora: la verifica (dedotta, non provata) si apre su istruzione del proprietario. 2. Il blocco **QI-3a** (sicurezza del filo) è anticipato rispetto a D23, prima che DE esponga il servizio. Per decisione della regia comprende i test di QI-2c: un blocco solo, test prima (rossi sul codice di partenza dove il difetto è vero), poi la correzione (domanda 17 del rapporto). 3. La domanda 1 (QI-R40, lettura di R01 2.5) resta aperta. Le domande 3–18 aspettano l'apertura di QI-2 e QI-3. | punto 3 superato da DC39 del piano carriere (dedotta, da confermare) |
+| D26 | (5 dicembre 2026) «Accetto», sulla consegna di QI-3a e la revisione della regia ([rapporto](reports/qi/qi-3a.md#decisione-del-proprietario)). 1. QI-3a è accettato: chiusi QI-R20 (verificato vero: un frame `MESSAGE` scritto a mano mostrava la mano dell'avversario), QI-R21 e QI-R22, ciascuno provato da un test rosso prima della correzione. 2. Le due domande dell'esecutore restano come le ha decise la regia (rifiuto silenzioso di `ffa/join/com` e `ffa/start` da chi non è in coda). 3. Il resto di QI-2 e QI-3 resta dopo la chiusura dei filoni (D23). | in vigore |
+| D27 | (5 dicembre 2026) Sulla documentazione: «credi che sia il caso di rivedere un po' tutte le decisioni segnate in tutti i quintali di documentazione e snellirle un po'? Togliere eventuali doppioni o cose contrastanti? Senza perdere niente di significativo, ovviamente»; poi, avviato il censimento QI-D: «Quando ha fatto lancia direttamente anche la pulizia vera, così chiudiamo». 1. QI-D censisce in sola lettura ([rapporto](reports/qi/qi-d.md)); la pulizia (QI-Dp) parte senza un altro via. 2. Nessuna riga dei registri si cancella: le superate prendono lo stato «superata da …», e ogni registro ha in testa le decisioni in vigore. 3. I contrasti che chiedono il proprietario (domande 1, 2, 3 e 5 di QI-D) restano a lui. | in vigore |
+| D28 | (5 dicembre 2026) Domande 2, 3 e 5 di [QI-D](reports/qi/qi-d.md#domande) (la domanda 1 è [DC42](ca-plan.md#decisioni)). 1. **Costo e host:** «Tutto da rivedere, siamo ancora in alto mare per l'host»: il costo zero di D3 e l'host Oracle di DP1 (1) sono da rivedere con la scelta dell'host (DP8). 2. **Filoni attivi:** «togliamolo, basta che la regia sappia sempre cosa è attivo e come continuarlo»: il limite di due filoni attivi insieme è tolto; valgono la tabella «Filoni attivi» di `docs/README.md` e la «Ripartenza» di ogni piano, tenute aggiornate dalla regia. 3. **Nomi degli starter:** «ha ancora senso che gli starter abbiano nomi? In caso, pazienza finita mi piace»: se gli starter hanno un nome, quello di Spazienzio è «Pazienza finita» (D39 del Set Base); se debbano averne uno resta da decidere, come lavoro da fare del Set Base. | in vigore |
 
 ## Domande aperte
 
