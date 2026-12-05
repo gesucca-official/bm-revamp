@@ -1,6 +1,6 @@
 # EC-1b2 — Rosso di client-web lasciato da EC-1b
 
-**Esito: consegnato il 5 dicembre 2026, in attesa di revisione ([E16](../../ec-plan.md#decisioni)).** `client-web` `Test` torna verde
+**Esito: accettato il 5 dicembre 2026 ([decisione](#decisione-del-proprietario), E17; blocco di [E16](../../ec-plan.md#decisioni)).** `client-web` `Test` torna verde
 (505 su 505) con R06a nell'indice atteso del regolamento, e la tabella delle aree protette chiede quel `Test` quando cambiano
 regolamento o documenti di set. Passo diretto.
 
@@ -28,3 +28,13 @@ regolamento o documenti di set. Passo diretto.
 ## Perimetro
 
 Rispettato: `client-web/src`, regolamento e documenti di set non toccati; nessuna altra attesa cambiata; nessun push.
+
+## Revisione della regia
+
+5 dicembre 2026, sul commit `25ac4228`. **Da accettare.** Rosso confermato sulla base `bb1fa58b` (504 su 505, sola prova delle sezioni);
+la correzione aggiunge solo `R06a` all'elenco atteso, con la decisione che la autorizza; la riga nuova della tabella è quella di E16.
+Perimetro rispettato.
+
+## Decisione del proprietario
+
+5 dicembre 2026: «Sì, accetto» ([E17](../../ec-plan.md#decisioni)). **EC-1b2 accettato.** Nessun push.
