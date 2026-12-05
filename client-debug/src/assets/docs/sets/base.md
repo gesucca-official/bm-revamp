@@ -1,6 +1,6 @@
 # Botte Micidiali — Set Base
 
-Versione **1.0.6 — 3 dicembre 2026**. Documento del set `base`, con le schede normative delle sue carte (regolamento, R00 e R07). Richiede il regolamento 2.5.
+Versione **1.0.7 — 5 dicembre 2026**. Documento del set `base`, con le schede normative delle sue carte (regolamento, R00 e R07). Richiede il regolamento 2.6.
 
 Questo documento è generato da `tools/set-catalog/set_catalog.py --vivo` dal file del set `server/src/main/resources/sets/base.json`, che lo stesso comando ricava dalla bozza `server/src/test/resources/set-base/bozza.json` (versione 1.7 del file) togliendo i mazzi di prova: non si modifica a mano, si cambia la bozza e si rigenera (decisioni D175 e D183 del piano Set Base; il formato del file è descritto in `docs/formato-file-set.md`). Il regolamento governa il sistema, le schede governano le carte: una scheda deroga a una regola solo se lo dice esplicitamente. La scheda normativa di ogni carta è il suo **testo completo**; il testo breve stampato sulla carta è nell'allegato ed è descrittivo: in caso di dubbio prevale la scheda. Ruoli, guadagni e danno nominale sono descrittivi (R07a).
 
@@ -1627,7 +1627,9 @@ Campi descrittivi definiti in R07a, generati dagli stessi dati delle schede; in 
 
 ## Revisioni
 
-- **1.0.6 — 3 dicembre 2026, CA-0f F3 (DC12):** il set richiede il regolamento 2.5, che dice quali starter giocano e a che livello nelle partite di carriera (R01, R03). Nessuna scheda cambia. **Richiede il regolamento 2.5.**
+- **1.0.7 — 5 dicembre 2026, EC-1b (E12):** il set richiede il regolamento 2.6, che dice quando le partite e le carriere danno premi (R06, R06a) e che copie, valute e diritti di un account non limitano i mazzi (R08). Nessuna scheda cambia. **Richiede il regolamento 2.6.**
+
+- **1.0.6 — 3 dicembre 2026, CA-0f F3 (DC12):** il set richiede il regolamento 2.5, che dice quali starter giocano e a che livello nelle partite di carriera (R01, R03). Nessuna scheda cambia. **Richiedeva il regolamento 2.5.**
 
 - **1.0.5 — 1 dicembre 2026, SB-30b V1 (D232):** il set richiede il regolamento 2.4, che offre i livelli Difficile e Maestro del computer (R01, R03). Nessuna scheda cambia. **Richiedeva il regolamento 2.4.**
 

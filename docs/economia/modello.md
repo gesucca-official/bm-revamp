@@ -2,7 +2,8 @@
 
 Versione **1.0 — 1 dicembre 2026**, chiusura di EC-0d secondo [E2–E10](../ec-plan.md#decisioni).
 **Non è una regola attiva del gioco** (R00 del [regolamento](../game-rules.md)): EC-1 ed EC-2 dovranno portarla nei documenti normativi
-prima dell'attuazione. Le decisioni restano nel piano; qui se ne fissano i requisiti. [Consegne](consegne.md) ·
+prima dell'attuazione. Dal regolamento 2.6 (EC-1b, [E12](../ec-plan.md#decisioni)) R06a dice quando un premio spetta e cita questo modello
+per gli **importi** dei §5 e §6 (scala, ripetizione, tetto di 950, missioni, tappe, set completo): un loro ritocco cambia il modello, non il regolamento. Le decisioni restano nel piano; qui se ne fissano i requisiti. [Consegne](consegne.md) ·
 [Rapporto di chiusura](../reports/ec/ec-0d.md).
 
 ## 1. Che cosa si possiede
@@ -107,7 +108,7 @@ non assegnazioni definitive delle rarità dei nodi alle carriere.
 
 **Achievement:** una sola attribuzione per account; completare ogni set è un achievement (E5.1), con **50 denti e un titolo**
 (dato della bozza mantenuto da E10.1 e usato nella misura). La misura intende completamento come almeno una copia di ogni identità del set,
-compresi i P. Gli indizi sui rami restano gratuiti come nella bozza.
+compresi i P; il server di EC-1b usa la stessa definizione sulle 124 identità vive del Base, base e ultima risorsa comprese (scelta di EC-1b, E11 (5), E14 (3)). Gli indizi sui rami restano gratuiti come nella bozza.
 **Aperti:** ricompense degli altri achievement; gli intervalli 50–200 tappi e 5–20 denti della bozza non sono un tariffario della 1.0.
 I cosmetici, compresa la forma concreta del titolo, restano da progettare.
 
@@ -128,7 +129,9 @@ Il server dovrà farli rispettare (CA-0f, EC-1); il simulatore ne misura l'effet
 - Il tetto di vendita del mercato è **30 denti per settimana e account**, comune ai set.
 
 La bozza non specifica come combinare i 10 tappi del nodo ripetuto con il premio della partita né l'istante di rinnovo dei periodi:
-sono dettagli aperti da risolvere nella proposta CA-0f/EC-1, rispettando le scale e i massimi decisi. La misura dopo il primo finale
+li ha risolti la proposta EC-1p ([E12](../ec-plan.md#decisioni)), in R06a dal regolamento 2.6. La partita del nodo ripetuto conta nella scala
+come le altre e i 10 tappi si aggiungono; vittorie e ripetizioni insieme non superano 950 tappi al giorno. Giorno e settimana cominciano a
+mezzanotte e il lunedì, ora di Roma, e conta la fine della partita. Una partita valida chiude una sola giornaliera, la più vecchia aperta. La misura dopo il primo finale
 usa partite ordinarie, non una serie di nodi ripetuti; non prova quella combinazione.
 
 ## 7. Obiettivo free to play e misure
@@ -184,6 +187,9 @@ ripetuti e rinnovo dei periodi (§6), prezzi in euro e politica di risparmio. Le
 
 ## Revisioni
 
+- **1.0, revisione del 5 dicembre 2026, EC-1b:** R06a del regolamento 2.6 cita questo modello per gli importi ([E12](../ec-plan.md#decisioni) (2));
+  il §6 registra le combinazioni decise con EC-1p (ripetizione dentro il tetto di 950, periodi di Roma, una giornaliera per partita) e il §5
+  la definizione operativa del set completo. Nessun importo, prezzo o tetto cambia.
 - **1.0 — 1 dicembre 2026, EC-0d B:** strada a decisa da E10; D unico ogni 10 aperture, P per set (E9), prezzi e premi della bozza
   confermati, obiettivo in due parti, consegne e limiti espliciti. R resta storico; nessuna regola attiva modificata.
 - **0.1 (bozza) — 30 novembre 2026:** prima stesura della regia, coi due scenari D e R.

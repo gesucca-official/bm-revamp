@@ -74,7 +74,7 @@ class SetBaseDecksMigrationTest {
         var logBefore = legacy.queryForList("SELECT * FROM LOG002_WEB_CLIENT");
 
         JdbcTemplate migrated = new JdbcTemplate(ApplicationDatabase.open(file));
-        assertEquals(8, migrated.queryForObject("SELECT COUNT(*) FROM BM_SCHEMA_VERSION", Integer.class)); // EC-1a: V008, E13 (V007 in CA-0f F5, DC28 (3); V006 in F3, V005 in F2, DC17 (3))
+        assertEquals(9, migrated.queryForObject("SELECT COUNT(*) FROM BM_SCHEMA_VERSION", Integer.class)); // EC-1b: V009, E12 (V008 in EC-1a, E13; V007 in CA-0f F5, DC28 (3); V006 in F3, V005 in F2, DC17 (3))
         assertEquals(List.of("kept-01", "kept-new-classes", "kept-other-character", "kept-unreadable"),
                 migrated.queryForList("SELECT C_DECK_ID FROM USR002_DECKS ORDER BY C_DECK_ID", String.class));
         assertEquals(KEPT_01, migrated.queryForObject("SELECT J_DECK FROM USR002_DECKS WHERE C_DECK_ID='kept-01'", String.class));
@@ -84,6 +84,6 @@ class SetBaseDecksMigrationTest {
         // Reopening applies nothing again.
         JdbcTemplate reopened = new JdbcTemplate(ApplicationDatabase.open(file));
         assertEquals(4, reopened.queryForObject("SELECT COUNT(*) FROM USR002_DECKS", Integer.class));
-        assertEquals(8, reopened.queryForObject("SELECT COUNT(*) FROM BM_SCHEMA_VERSION", Integer.class)); // EC-1a: V008, E13 (V007 in CA-0f F5, DC28 (3); V006 in F3, V005 in F2, DC17 (3))
+        assertEquals(9, reopened.queryForObject("SELECT COUNT(*) FROM BM_SCHEMA_VERSION", Integer.class)); // EC-1b: V009, E12 (V008 in EC-1a, E13; V007 in CA-0f F5, DC28 (3); V006 in F3, V005 in F2, DC17 (3))
     }
 }

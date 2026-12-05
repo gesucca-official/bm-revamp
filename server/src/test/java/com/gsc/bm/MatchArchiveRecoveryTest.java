@@ -60,7 +60,7 @@ class MatchArchiveRecoveryTest {
         for(String table:List.of("USR001_CREDENTIALS","USR002_DECKS","LOG001_GAMES","LOG002_WEB_CLIENT","LOG003_MATCH_EVENTS"))
             assertEquals(old.queryForList("SELECT * FROM "+table),upgraded.queryForList("SELECT * FROM "+table));
         assertEquals(old.queryForList("SELECT * FROM BM_SCHEMA_VERSION"),upgraded.queryForList("SELECT * FROM BM_SCHEMA_VERSION WHERE version<=2"));
-        assertEquals(8,upgraded.queryForObject("SELECT COUNT(*) FROM BM_SCHEMA_VERSION",Integer.class)); // EC-1a: V008, E13 (V007 in CA-0f F5, DC28 (3); V006 in F3, V005 in F2, DC17 (3))
+        assertEquals(9,upgraded.queryForObject("SELECT COUNT(*) FROM BM_SCHEMA_VERSION",Integer.class)); // EC-1b: V009, E12 (V008 in EC-1a, E13; V007 in CA-0f F5, DC28 (3); V006 in F3, V005 in F2, DC17 (3))
         assertTrue(new MatchEventRepository(upgraded).activeMatchIds().isEmpty()); // no invented historical activity
         assertEquals(event.getHash(),new MatchEventRepository(jdbc(copy)).read("historical").get(0).getHash());
         assertEquals("ok",upgraded.queryForObject("PRAGMA integrity_check",String.class));

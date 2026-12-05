@@ -43,10 +43,10 @@ DEFAULT_SET = "server/src/test/resources/set-base/bozza.json"
 DEFAULT_TEXTS = "docs/design/set-base/testi/testi-completi.json"
 DEFAULT_SLOT = "docs/design/set-base/testi/slot.json"
 DEFAULT_OUT = None  # SB-28: the SB-26 candidate folder became the live catalog (--vivo)
-DEFAULT_VERSIONS = {"base": "1.0.6"}
+DEFAULT_VERSIONS = {"base": "1.0.7"}
 # SB-28: the live catalog. The set document says the date and the regulation it requires; every output has its live place.
-LIVE_DATE = "3 dicembre 2026"  # CA-0f F3: date of the live version 1.0.6; the earlier revisions keep their own dates
-LIVE_RULES = "2.5"  # CA-0f F3 (DC12): the live set requires regulation 2.5 (2.4 since SB-30b V1, D232; 2.3 since CA-0e, DC7)
+LIVE_DATE = "5 dicembre 2026"  # EC-1b: date of the live version 1.0.7; the earlier revisions keep their own dates
+LIVE_RULES = "2.6"  # EC-1b (E12): the live set requires regulation 2.6 (2.5 since CA-0f F3, DC12; 2.4 since SB-30b V1, D232; 2.3 since CA-0e, DC7)
 LIVE_SET_FILE = "server/src/main/resources/sets/base.json"
 LIVE_TEST_DECKS = "server/src/test/resources/set-base/mazzi-prova.json"
 LIVE_MANIFEST = "docs/sets/manifest.json"
@@ -559,9 +559,13 @@ def set_document(cat, s):
         note = (" Il generatore dei testi di SB-25 non conosce " + ", ".join(f"`{b}`" for b in from_file)
                 + ": per queste carte testo breve, guadagni, danno nominale e scheda sono il testo del file.")
     if cat.live:
-        out.append(f"- **1.0.6 — {LIVE_DATE}, CA-0f F3 (DC12):** il set richiede il regolamento {LIVE_RULES}, che dice quali starter "
+        out.append(f"- **1.0.7 — {LIVE_DATE}, EC-1b (E12):** il set richiede il regolamento {LIVE_RULES}, che dice quando le partite "
+                   "e le carriere danno premi (R06, R06a) e che copie, valute e diritti di un account non limitano i mazzi (R08). "
+                   f"Nessuna scheda cambia. **Richiede il regolamento {LIVE_RULES}.**")
+        out.append("")
+        out.append("- **1.0.6 — 3 dicembre 2026, CA-0f F3 (DC12):** il set richiede il regolamento 2.5, che dice quali starter "
                    "giocano e a che livello nelle partite di carriera (R01, R03). Nessuna scheda cambia. "
-                   f"**Richiede il regolamento {LIVE_RULES}.**")
+                   "**Richiedeva il regolamento 2.5.**")
         out.append("")
         out.append("- **1.0.5 — 1 dicembre 2026, SB-30b V1 (D232):** il set richiede il regolamento 2.4, che offre i livelli "
                    "Difficile e Maestro del computer (R01, R03). Nessuna scheda cambia. "

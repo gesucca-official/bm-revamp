@@ -107,8 +107,9 @@ class EconomyLedgerTest {
         DataSource source = ApplicationDatabase.open(file);
         JdbcTemplate migrated = new JdbcTemplate(source);
         assertEquals(before, rows(migrated));
-        assertEquals(8, migrated.queryForObject("SELECT COUNT(*) FROM BM_SCHEMA_VERSION", Integer.class));
-        for (String table : ECONOMY) assertEquals(0, count(migrated, table), table);
+        assertEquals(9, migrated.queryForObject("SELECT COUNT(*) FROM BM_SCHEMA_VERSION", Integer.class)); // EC-1b: V009, E12
+        // EC-1b (E12, EC-1p §3): V009 writes the switch «premi»; its match is not concluded, so nothing is marked. The rest stays empty.
+        for (String table : ECONOMY) assertEquals(table.equals("ECO005_SWITCHES") ? 1 : 0, count(migrated, table), table);
         assertEquals("ok", migrated.queryForObject("PRAGMA integrity_check", String.class));
         assertEquals(List.of(), migrated.queryForList("PRAGMA foreign_key_check"));
 
@@ -120,7 +121,7 @@ class EconomyLedgerTest {
         assertEquals(2, count(migrated, "ECO001_OPERATIONS"));
         JdbcTemplate reopened = new JdbcTemplate(ApplicationDatabase.open(file));
         assertEquals(before, rows(reopened));
-        assertEquals(8, reopened.queryForObject("SELECT COUNT(*) FROM BM_SCHEMA_VERSION", Integer.class));
+        assertEquals(9, reopened.queryForObject("SELECT COUNT(*) FROM BM_SCHEMA_VERSION", Integer.class)); // EC-1b: V009, E12
         assertEquals(2, count(reopened, "ECO001_OPERATIONS"));
     }
 
@@ -193,7 +194,7 @@ class EconomyLedgerTest {
         jdbc.update("INSERT INTO LOG004_MATCH_REGISTRY VALUES ('g','quick1vCom','[\"alice\"]','hash',NULL,NULL)");
         jdbc.update("INSERT INTO ECO003_NODE_OFFERS VALUES ('alice','fatto:vittoria:c:n','base','RARE','[\"a\",\"b\",\"c\"]')");
         jdbc.update("INSERT INTO ECO004_SETTLED_MATCHES VALUES ('g','senza-premio','prova','t')");
-        jdbc.update("INSERT INTO ECO005_SWITCHES VALUES ('premi','t')");
+        // EC-1b: the row «premi» of ECO005 is written by V009.
         Map<String, String> updates = Map.of("ECO003_NODE_OFFERS", "T_RARITY='COMMON'", "ECO004_SETTLED_MATCHES", "T_REASON='x'",
                 "ECO005_SWITCHES", "T_AT='x'");
         Map<String, String> replaces = Map.of(

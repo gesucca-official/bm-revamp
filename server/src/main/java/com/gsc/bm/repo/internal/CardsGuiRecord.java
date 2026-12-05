@@ -53,4 +53,8 @@ public class CardsGuiRecord implements Serializable {
     @Column(name = "C_EXCLUSIVE_TO")
     private String exclusiveTo;
 
+    // EC-1b (EC-1p §4): COMMON, UNCOMMON or RARE, the rarity of the live set file; the economy draws the cards of a node from it.
+    @Column(name = "C_RARITY")
+    private String rarity;
+
 }

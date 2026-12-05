@@ -54,5 +54,7 @@ class EconomyBozzaContextTest extends SqliteContextSupport {
         draftOnly.removeAll(live.set().deckIds());
         assertFalse(draftOnly.isEmpty(), "the draft has decks that are not in the live set");
         assertEquals(List.of("starter-mara", "starter-spazienzio"), economy.starters("ec1aBozza"));
+        // EC-1b: the draft gives no rewards; the settlement is not even a bean of the profile.
+        assertEquals(0, context.getBeanNamesForType(EconomyRewards.class).length, "no rewards with the draft profile");
     }
 }

@@ -7,6 +7,8 @@ import com.gsc.bm.service.catalog.LiveSet;
 import com.gsc.bm.sim.DraftSource;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.ObjectProvider;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.context.event.ApplicationReadyEvent;
 import org.springframework.context.event.EventListener;
@@ -34,6 +36,9 @@ import java.util.TreeMap;
  * The compositions come from {@link LiveSet}, the set of the live game, in every profile: the draft of the profile {@code bozza} never
  * enters the ledger. Copies add up: two starters with the same card give two copies (EC-0, the third copy is already a surplus).
  * The visible collection and the decks do not read this yet (EC-1c, EC-1d).
+ * <p>
+ * EC-1b: every read first settles the rewards still due ({@link EconomyRewards}, absent in the profile {@code bozza}), so a read never
+ * shows a balance without a match already concluded.
  */
 @Service
 public class EconomyService {
@@ -49,15 +54,28 @@ public class EconomyService {
     private final TransactionTemplate transactions;
     private final Clock clock;
     private final Map<String, List<Movement>> endowments;
+    /** EC-1b: the movements of every starter of the live set, base and advanced, for the unlocks of the careers. */
+    private final Map<String, List<Movement>> starters;
+    private final ObjectProvider<EconomyRewards> rewards;
 
+    public EconomyService(EconomyLedger ledger, LiveSet live, PlatformTransactionManager transactions, Clock clock) {
+        this(ledger, live, transactions, clock, null);
+    }
+
+    @Autowired
     public EconomyService(EconomyLedger ledger, LiveSet live,
-                          @Qualifier("externalDbTransactionManager") PlatformTransactionManager transactions, Clock clock) {
+                          @Qualifier("externalDbTransactionManager") PlatformTransactionManager transactions, Clock clock,
+                          ObjectProvider<EconomyRewards> rewards) {
         this.ledger = ledger;
         this.transactions = new TransactionTemplate(transactions);
         this.clock = clock;
+        this.rewards = rewards;
         Map<String, List<Movement>> out = new LinkedHashMap<>();
         for (String starter : BASE_STARTERS) out.put(starter, composition(live.set(), starter));
         this.endowments = Collections.unmodifiableMap(out);
+        Map<String, List<Movement>> all = new LinkedHashMap<>();
+        for (String starter : live.set().starters()) all.put(starter, starterMovements(live.set(), starter));
+        this.starters = Collections.unmodifiableMap(all);
     }
 
     /** The set of the live set file, where its cards and starters belong. */
@@ -70,6 +88,12 @@ public class EconomyService {
     static List<Movement> composition(DraftSource set, String starter) {
         if (!set.starters().contains(starter) || !"base".equals(set.deckCategory(starter)))
             throw new IllegalStateException("Not a base starter of the live set: " + starter);
+        return starterMovements(set, starter);
+    }
+
+    /** EC-1b: the movements of any starter of the live set, base or advanced, composed as {@link #composition}. */
+    static List<Movement> starterMovements(DraftSource set, String starter) {
+        if (!set.starters().contains(starter)) throw new IllegalStateException("Not a starter of the live set: " + starter);
         String id = setOf(set);
         List<String> cards = new ArrayList<>();
         cards.add(set.characterOf(starter));
@@ -90,6 +114,15 @@ public class EconomyService {
 
     /** The movements of each base starter, by starter. */
     public Map<String, List<Movement>> endowments() { return endowments; }
+
+    /** EC-1b: the movements of a starter of the live set (the starter and its copies), or null if the live set has no such starter. */
+    public List<Movement> starter(String starter) { return starters.get(starter); }
+
+    /** EC-1b: the rewards still due are settled before a read; never inside {@link #ensure}, which the settlement calls. */
+    private void settle() {
+        EconomyRewards r = rewards == null ? null : rewards.getIfAvailable();
+        if (r != null) r.settleAll();
+    }
 
     /**
      * Gives the account the base starters it does not have yet, one transaction per starter; the number written (0 when it had them, or
@@ -127,6 +160,7 @@ public class EconomyService {
 
     /** What the account holds, after its endowment: sums of the movements. */
     public List<Holding> holdings(String username) {
+        settle();
         ensure(username);
         return ledger.holdings(username);
     }
@@ -147,6 +181,7 @@ public class EconomyService {
 
     /** The balance of an asset, after the endowment: a sum of the movements. */
     public long balance(String username, Asset asset) {
+        settle();
         ensure(username);
         return ledger.balance(username, asset);
     }

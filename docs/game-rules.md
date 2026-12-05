@@ -1,6 +1,6 @@
 # Botte Micidiali — Regolamento ufficiale
 
-Versione **2.5 — 3 dicembre 2026**. Fonte normativa del gioco, insieme ai documenti di set (R00).
+Versione **2.6 — 5 dicembre 2026**. Fonte normativa del gioco, insieme ai documenti di set (R00).
 
 ## R00 — Autorità
 
@@ -160,7 +160,7 @@ Per ogni personaggio vivo all'inizio della propria fase, nell'ordine:
 
 Dopo le fasi di tutti i personaggi si tolgono le carte mostrate che non valgono più (Annuncia, R07b).
 
-La fase iniziata prosegue anche se il veleno uccide. Chi era già morto prima della fase non esegue effetti periodici, timer o scadenze. HEALTH a 0 significa morto: per il pavimento di R01 la HEALTH non scende sotto. Un solo superstite vince; zero superstiti significa patta. **Nessuno spareggio (2.0):** senza superstiti la patta resta, qualunque sia la HEALTH di inizio turno o il modo in cui si è caduti. Nessun premio o aggiornamento Elo. L'uscita dalla sessione è distinta dall'esito.
+La fase iniziata prosegue anche se il veleno uccide. Chi era già morto prima della fase non esegue effetti periodici, timer o scadenze. HEALTH a 0 significa morto: per il pavimento di R01 la HEALTH non scende sotto. Un solo superstite vince; zero superstiti significa patta. **Nessuno spareggio (2.0):** senza superstiti la patta resta, qualunque sia la HEALTH di inizio turno o il modo in cui si è caduti. I premi sono in R06a. Nessun aggiornamento Elo. L'uscita dalla sessione è distinta dall'esito.
 
 A fine partita, e per un giocatore eliminato o in forfait, si tolgono i suoi gettoni e le sue carte mostrate (R07b).
 
@@ -176,7 +176,11 @@ Una disconnessione di trasporto, distinta da logout/leave, apre una finestra di 
 
 Al riavvio tutte le partite ancora attive nel registro persistente terminano in **draw**, sia dopo un arresto pulito sia dopo un crash. L'esito è finalizzato una sola volta con motivo **«riavvio server»**, consultabile dal partecipante autenticato anche senza una partita in memoria. I match già conclusi e tutti i dati precedenti rimangono invariati. Una finalizzazione interrotta viene completata al successivo avvio senza duplicare esiti. Il server completa questa chiusura prima di accettare nuove partite; un errore di persistenza ne impedisce l'avvio operativo.
 
-Non si ripristinano partite giocabili, mosse o clock; gli ultimi dati osservati restano dati di analisi, non uno stato eseguibile. Il draw tecnico non dipende da HEALTH, forfait o mosse pendenti e non modifica quei dati storici. Nessun premio o aggiornamento Elo. Il recupero delle scritture già durevoli precede la chiusura: un esito già registrato nel journal locale viene conservato, non sostituito da un draw.
+Non si ripristinano partite giocabili, mosse o clock; gli ultimi dati osservati restano dati di analisi, non uno stato eseguibile. Il draw tecnico non dipende da HEALTH, forfait o mosse pendenti e non modifica quei dati storici. Nessun premio, nessun effetto su scale e missioni di R06a e nessun aggiornamento Elo. Il recupero delle scritture già durevoli precede la chiusura: un esito già registrato nel journal locale viene conservato, non sostituito da un draw.
+
+## R06a — Premi (2.6)
+
+Danno premi le partite quick e open contro computer e quelle di carriera, salvo le carriere di prova. La partita è valida se il computer gioca a livello Normale o superiore e il giocatore ha presentato una mossa in almeno 3 turni risolti. Ogni giorno le vittorie valide danno tappi dalla prima alla decima, a scalare per le prime tre e poi uguali dalla quarta alla decima; le prime dieci sconfitte valide danno tappi ciascuna. Pareggio e forfait contano come sconfitta; il pareggio da riavvio non conta. Rivincere un nodo già premiato aggiunge tappi; vittorie e ripetizioni non superano un tetto di tappi al giorno. Ogni giorno porta una missione, completata da una partita valida, vinta o persa; al più tre aperte, e una partita ne completa una sola, la più vecchia. Sette vittorie valide nella settimana danno una volta il premio settimanale. Giorno e settimana cominciano a mezzanotte e il lunedì, ora di Roma; conta la fine della partita. Tappe, carte dei nodi e set completo si riscuotono una volta per account. Gli importi di ogni premio e il tetto giornaliero sono nel modello dell'economia, `docs/economia/modello.md`, che questa regola cita: un loro ritocco non cambia la regola.
 
 ## R07 — Carte e documenti di set
 
@@ -299,7 +303,7 @@ L'immunità a una risorsa blocca il suo effetto periodico di fine turno (R06): n
 
 ## R08 — Informazioni e confini
 
-Le viste di gioco mostrano la mano solo al proprietario, risorse e oggetti a tutti, salvo i modificatori di incontro (R08a); non mostrano l'ordine del mazzo. Sono pubbliche anche le carte mostrate e i gettoni (R07b), l'esito di ogni ricerca (nomi annunciati, nome scelto, trovato o no), l'anticipo e il contatore di Rincara. Questo non certifica sicurezza di API debug e log. La collezione espone l'intero catalogo a tutti, senza economia o proprietà individuale. Il computer decide dalla stessa vista (R03).
+Le viste di gioco mostrano la mano solo al proprietario, risorse e oggetti a tutti, salvo i modificatori di incontro (R08a); non mostrano l'ordine del mazzo. Sono pubbliche anche le carte mostrate e i gettoni (R07b), l'esito di ogni ricerca (nomi annunciati, nome scelto, trovato o no), l'anticipo e il contatore di Rincara. Questo non certifica sicurezza di API debug e log. La collezione espone l'intero catalogo a tutti; copie, valute e diritti di un account li vede solo lui e non limitano i mazzi. Il computer decide dalla stessa vista (R03).
 
 Nel servizio partite, invio e risoluzione sono una transazione locale in memoria: se una risoluzione fallisce si ripristina lo stato precedente all'ultimo comando, incluse mosse gia in attesa, mani, mazzi, risorse, stati e timer. Non si pubblicano viste o report di turni parziali; il mittente riceve un errore e puo ritentare. La lettura delle viste usa snapshot coerenti. Logging e notifiche dopo commit non annullano il round; un crash non e coperto da questo rollback.
 
@@ -328,6 +332,8 @@ Fonti iniziali: Game, Move, Player, ComPlayer, Character, Status, tutte le class
 Mappa test e risultati: `docs/rules-conformance.md`. Verifica dal workspace: `./scripts/build.ps1 -Task Test -Offline` e `python scripts/check-rules.py`. La copertura è dichiarata per casi, non come prova esaustiva di tutte le combinazioni.
 
 ## Revisioni
+
+- **2.6 — 5 dicembre 2026, EC-1b (premi):** R06a, nuova: quali partite danno premi (quick e open contro computer e carriera, salvo le carriere di prova), quando una partita è valida (computer a Normale o superiore, almeno 3 turni risolti con una mossa del giocatore), come contano esiti, scala giornaliera, ripetizioni dei nodi, tetto giornaliero, missione giornaliera (al più tre aperte, una partita chiude la più vecchia), premio settimanale, giorno e settimana di Roma, premi una tantum per account; gli importi restano nel modello dell'economia (`docs/economia/modello.md`), che R06a cita. R06: a fine partita i premi sono in R06a; il draw da riavvio non dà premi né conta per scale e missioni. R08: copie, valute e diritti di un account li vede solo lui e non limitano i mazzi. Decisioni del proprietario E11 (2 dicembre 2026, premi per ora solo a quick e open contro computer e carriera; set completo), E12 (2 dicembre 2026, «Sì, approvo» alla proposta EC-1p: una partita valida chiude una sola missione, la più vecchia; R06a senza importi, che restano nel modello perché un ritocco non alzi le versioni di regolamento e set; R06, R06a e R08 in EC-1b; dei fatti di carriera precedenti ai premi solo gli una tantum) ed E14 del piano dell'economia. Motivazione: le partite e le carriere cominciano ad accreditare i premi del modello 1.0 nel registro dell'economia; il regolamento dice quando un premio spetta e come si contano giorni e limiti. **Nessuna partita cambia:** effetti, costi, risoluzione, carte, livelli e mazzi restano come nella 2.5, la collezione e i mazzi non dipendono ancora dalle copie possedute (EC-1d) e le partite archiviate restano valide. La versione è minore perché nessuna partita che oggi si gioca cambia.
 
 - **2.5 — 3 dicembre 2026, CA-0f F3 (partite di carriera):** R01, le partite di carriera: l'alleato gioca il suo starter, anche non ancora ottenuto, oppure un mazzo salvato dell'account per quel personaggio conforme a R02; i computer della carriera giocano lo starter del proprio personaggio; il livello lo fissa la carriera, Normale; una carriera con un personaggio senza starter, o con modificatori non ancora applicati, non si gioca. R03, nella scelta del livello le partite di carriera sono a Normale fisso. Decisione del proprietario DC12 del piano CA-0 (1 dicembre 2026, «Come raccomandi tu»: partite di carriera a Normale fisso col regolamento 2.5, alleato con lo starter o un mazzo salvato conforme a R02). Motivazione: le partite delle carriere diventano partite vere sul server; il regolamento dice chi sceglie livello e mazzi, che la storia scrive e il giocatore non cambia. **Nessuna partita quick, open o PvP cambia:** effetti, costi, risoluzione, carte e livelli delle altre modalità restano come nella 2.4 e le partite archiviate restano valide. La versione è minore perché nessuna partita che oggi si gioca cambia.
 

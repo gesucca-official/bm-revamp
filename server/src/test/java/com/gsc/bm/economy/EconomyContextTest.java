@@ -4,6 +4,7 @@ import com.gsc.bm.SqliteContextSupport;
 import com.gsc.bm.conf.db.ApplicationDatabase;
 import com.gsc.bm.repo.external.UserCredentialsRecord;
 import com.gsc.bm.repo.external.UserCredentialsRepository;
+import com.gsc.bm.repo.external.MatchEventRepository;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -12,10 +13,12 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * EC-1a on the whole Spring context (profile test): an account already in the database when the server starts has its endowment at
@@ -41,6 +44,8 @@ class EconomyContextTest extends SqliteContextSupport {
     @Autowired EconomyLedger ledger;
     @Autowired EconomyService economy;
     @Autowired UserCredentialsRepository users;
+    @Autowired MatchEventRepository events;
+    @Autowired org.springframework.context.ApplicationContext context;
 
     private List<String> origins(String user) {
         List<String> out = new ArrayList<>();
@@ -62,5 +67,21 @@ class EconomyContextTest extends SqliteContextSupport {
         assertEquals(List.of("starter-mara", "starter-spazienzio"), economy.starters("ec1aLate"));
         assertEquals(EconomyServiceTest.liveStarterCopies(), economy.copies("ec1aLate"));
         assertEquals(BOTH, origins("ec1aLate"));
+    }
+
+    /** EC-1b: the switch of V009 is on and a valid match ended after it is settled by the sweep of every second, without any read. */
+    @Test
+    void aValidMatchIsSettledByTheSweep() throws Exception {
+        seed("ec1bSweep");
+        assertEquals(1, context.getBeanNamesForType(EconomyRewards.class).length);
+        JdbcTemplate jdbc = new JdbcTemplate(ApplicationDatabase.open(DATABASE));
+        assertEquals(1, jdbc.queryForObject("SELECT COUNT(*) FROM ECO005_SWITCHES WHERE T_NAME='premi'", Integer.class));
+        new EconomyRewardsFixture.MatchWriter(events).match("ec1b-sweep", "quick1vCom", "ec1bSweep", List.of("NORMALE"), 3, "vittoria",
+                Instant.now());
+        long deadline = System.currentTimeMillis() + 15_000;
+        while (System.currentTimeMillis() < deadline && !origins("ec1bSweep").contains("partita:ec1b-sweep")) Thread.sleep(100);
+        assertTrue(origins("ec1bSweep").contains("partita:ec1b-sweep"), "settled by the sweep");
+        assertEquals("accreditata", jdbc.queryForObject("SELECT T_RESULT FROM ECO004_SETTLED_MATCHES WHERE C_GAME_ID='ec1b-sweep'",
+                String.class));
     }
 }

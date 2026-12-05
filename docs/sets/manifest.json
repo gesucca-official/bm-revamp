@@ -37,7 +37,7 @@
   "uscite": [
     {
       "file": "client-debug/src/assets/docs/sets/base.md",
-      "sha256": "14b8b22ddcdf26a8de6d6ca8029efaa5bb12e447bed39f8836b2e7f1f7867865"
+      "sha256": "cd5a6eda729cb88fae36f2818c3dfc920d9803cf2cb94499bf50bdab4d1993f4"
     },
     {
       "file": "server/src/main/resources/sets/base.json",
@@ -45,11 +45,11 @@
     },
     {
       "file": "docs/rules-catalog.json",
-      "sha256": "f75fe854c8aca7cf2f1e30805be33dc71c9eec217e6acb838705427e613ec5a5"
+      "sha256": "3820f81e089a3009180c6617fab59580315aa8f96301d7e51db8f87241165fdd"
     },
     {
       "file": "docs/sets/base.md",
-      "sha256": "14b8b22ddcdf26a8de6d6ca8029efaa5bb12e447bed39f8836b2e7f1f7867865"
+      "sha256": "cd5a6eda729cb88fae36f2818c3dfc920d9803cf2cb94499bf50bdab4d1993f4"
     },
     {
       "file": "server/src/test/resources/set-base/mazzi-prova.json",
