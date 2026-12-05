@@ -906,17 +906,9 @@ all'avvio. Decisioni di C4 su cornici e grafica vanno rispettate. Il segnaposto 
 
 ## Decisioni del proprietario
 
-Le decisioni D1–D150 del proprietario sono nel [registro delle decisioni](set-base-decisioni.md#decisioni-del-proprietario): spostate dal piano parola per parola nel consolidamento D96 (14 novembre 2026), con una colonna «Stato» (in vigore, superata o da verificare). Le citazioni «Dn» di questo piano rimandano là.
+Le decisioni D1–D241 del proprietario sono nel [registro delle decisioni](set-base-decisioni.md#decisioni-del-proprietario): le D1–D96 spostate dal piano parola per parola nel consolidamento D96 (14 novembre 2026), con una colonna «Stato» (in vigore, superata o da verificare). Le citazioni «Dn» di questo piano rimandano là.
 
-**Decisioni in vigore per tema** (solo numeri; il testo e lo stato di ciascuna sono nel [registro](set-base-decisioni.md#decisioni-del-proprietario), dove le decisioni «superate» non si seguono):
-
-- **Bilanciamento e criteri:** D16 criteri riferiti agli starter; D33 e D36 tetto delle bound (4 unità, 3 HIT di danno); D38 delega dei numeri; D51 patte al massimo 10%; D93 criteri sui soli bot euristici; D95 soglia minima fino a SB-18, criteri completi in SB-20 e SB-21; D90 e D92 correzione 1.5; D101 bozza di riferimento 1.6b; D102 e D103 passo del client.
-- **Formato e composizione:** D1 e D94 20 carte e 2 copie; D2–D5 bound, basic, last resort, nessun giocatore senza mosse; D7 sette personaggi; D60–D62 e D79 120 carte, liste da 20 e schema delle coppie.
-- **Annuncia e caricamenti:** D52 ritmo caricare-colpire-parare; D63 risorse sufficienti; D64 e D66 gettone ×1,5 e cumulo; D69, D71, D72 gettone legato al nome, uscita, ripiego; D75 meccanica approvata; D78 parole chiave ragionevoli; D94 e D95 «Annuncia» a due nomi, modificatore di velocità, last resort che cresce; D97 scelta del giocatore fra i due nomi, mazzo mischiato dopo ogni ricerca, «Gioca d'anticipo», «Rincara».
-- **Regole del playground:** D12 solo nel playground fino a SB-28; D48 salvataggio in extremis; D50 regole d50; D54 e D70 ricerca; D73 «Ultimo colpo». Testo unico: [regole-playground.md](design/set-base/regole-playground.md).
-- **Bot:** D18 un solo bot per simulatore e partita; D76 e D77 consapevole del colpo letale; D85 quattro livelli; D91 progetto di SB-30b.
-- **Budget di calcolo:** D68, D83 e D90 esauriti; D91 B5 al massimo 1.800 s e B6 al massimo 18.000 s; D95 SB-16i un giro e una correzione numerica; D98 e D99 Fase B2 al massimo 2.100 s nel residuo D97 (2.285 s).
-- **Documentazione e metodo:** D11 regolamento e documenti di set; D45 funzionamenti e composizioni li approva il proprietario; D8 perimetro creativo (parole chiave riviste da D78); D96 consolidamento della documentazione.
+**Decisioni in vigore per tema:** [set-base-in-vigore.md](set-base-in-vigore.md), una riga per punto con l'id, rifatta dalla pulizia QI-Dp il 5 dicembre 2026 al posto dell'elenco che stava qui (fermo a D150, [QI-D-C8](reports/qi/qi-d.md#documenti-in-contrasto-con-decisioni-in-vigore)). Lo stato di ciascuna decisione è nel registro, dove le «superate» non si seguono.
 
 ## Decisioni ancora aperte
 
