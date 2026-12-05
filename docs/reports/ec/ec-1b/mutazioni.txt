@@ -1,0 +1,49 @@
+== Mutazione 1 turni: soglia 3 -> 2: UCCISA
+   server/src/main/java/com/gsc/bm/economy/MatchValidity.java: if (turns < VALID_TURNS) -> if (turns < VALID_TURNS - 1)
+   [ERROR] Tests run: 32, Failures: 1, Errors: 0, Skipped: 0
+   [ERROR]   EconomyRewardsTest.onlyValidMatchesOfTheRewardedModesGiveSomething:91 q-2turni ==> expected: <null> but was: <[TAPPI//=50]>
+== Mutazione 2 livello: Facile ammesso: UCCISA
+   server/src/main/java/com/gsc/bm/economy/MatchValidity.java: Set.of(ComLevel.NORMALE, ComLevel.DIFFICILE -> Set.of(ComLevel.FACILE, ComLevel.NORMALE, ComLevel.DIFFICILE
+   [ERROR] Tests run: 32, Failures: 3, Errors: 0, Skipped: 0
+   [ERROR]   EconomyRealMatchTest.aRealQuickMatchAtNormaleGivesTheModelRewardsAndAtFacileNothing:125 expected: <null> but was: <[TAPPI//=200]>
+   [ERROR]   EconomyRewardsTest.onlyValidMatchesOfTheRewardedModesGiveSomething:91 q-facile ==> expected: <null> but was: <[TAPPI//=50]>
+   [ERROR]   EconomyRewardsTest.theDailyMissionsAndTheirArrears:246 expected: <[giornaliera:2026-12-08<m1, giornaliera:2026-12-09<m2, giornaliera:2026-12-10<m3]> but was: <[giornaliera:2026-12-08<bad, giornaliera:2026-12-09<m1, giornaliera:2026-12-10<m2]>
+== Mutazione 3 draw da riavvio premiato (rapida/aperta): UCCISA
+   server/src/main/java/com/gsc/bm/economy/EconomyRewards.java: else if (MatchValidity.RESTART.equals( -> else if (false && MatchValidity.RESTART.equals(
+   [ERROR] Tests run: 32, Failures: 2, Errors: 0, Skipped: 0
+   [ERROR]   EconomyFactsTest.theSwitchMarksTheConcludedMatchesAndOnlyLaterOnesPay:258 expected: <senza-premio/draw da riavvio> but was: <accreditata/valida>
+   [ERROR]   EconomyRewardsTest.onlyValidMatchesOfTheRewardedModesGiveSomething:91 q-riavvio ==> expected: <null> but was: <[TAPPI//=25]>
+== Mutazione 4 tetto 950 tolto: UCCISA
+   server/src/main/java/com/gsc/bm/economy/EconomyRewards.java: tappi = Math.max(0, Math.min(RewardAmounts.win(n), RewardAmounts.DAILY_WIN_CAP - winTappi(user, day))); -> tappi = Math.max(0, Math.min(RewardAmounts.win(n), RewardAmounts.DAILY_WIN_CAP + 1000 - winTappi(user, day)));
+   [ERROR] Tests run: 32, Failures: 1, Errors: 0, Skipped: 0
+   [ERROR]   EconomyRewardsTest.winsAndRepeatedNodesStayWithinTheDailyCap:169 expected: <[300, 10, 200, 10, 100, 10, 50, 10, 50, 10, 50, 10, 50, 10, 50, 10, 20, 0, 0, 0, 0, 0, 0, 0]> but was: <[300, 10, 200, 10, 100, 10, 50, 10, 50, 10, 50, 10, 50, 10, 50, 10, 50, 0, 50, 0, 0, 0, 0, 0]>
+== Mutazione 5 settimana dal martedi: SOPRAVVISSUTA
+   server/src/main/java/com/gsc/bm/economy/EconomyRewards.java: week = RomeCalendar.week(p.end).toString(); -> week = RomeCalendar.week(p.end.minusSeconds(86400)).toString();
+   [INFO] Tests run: 32, Failures: 0, Errors: 0, Skipped: 0
+== Mutazione 6 missione piu recente invece della piu vecchia: UCCISA
+   server/src/main/java/com/gsc/bm/economy/EconomyRewards.java: for (LocalDate d = from; !d.isAfter(today); d = d.plusDays(1)) -> for (LocalDate d = today; !d.isBefore(from); d = d.minusDays(1))
+   [ERROR] Tests run: 32, Failures: 1, Errors: 0, Skipped: 0
+   [ERROR]   EconomyRewardsTest.theDailyMissionsAndTheirArrears:246 expected: <[giornaliera:2026-12-08<m1, giornaliera:2026-12-09<m2, giornaliera:2026-12-10<m3]> but was: <[giornaliera:2026-12-10<m1, giornaliera:2026-12-09<m2, giornaliera:2026-12-08<m3]>
+== Mutazione 7 istante = liquidazione invece di fine partita: UCCISA
+   server/src/main/java/com/gsc/bm/economy/EconomyRewards.java: String day = RomeCalendar.day(p.end).toString(), week = RomeCalendar.week(p.end).toString(); -> String day = RomeCalendar.day(clock.instant()).toString(), week = RomeCalendar.week(clock.instant()).toString();
+   [ERROR] Tests run: 32, Failures: 7, Errors: 0, Skipped: 0
+   [ERROR]   EconomyRewardsTest.aCareerMatchWaitsForItsRowAndSoDoTheLaterMatchesOfItsPlayer:143 expected: <200> but was: <300>
+   [ERROR]   EconomyRewardsTest.aRepeatedSettlementOrARestartNeitherDoublesNorLoses:292 expected: <200> but was: <300>
+   [ERROR]   EconomyRewardsTest.onlyValidMatchesOfTheRewardedModesGiveSomething:87 expected: <200> but was: <300>
+   [ERROR]   EconomyRewardsTest.theDailyLadderOfWinsAndDefeats:53 expected: <[300, 200, 100, 50, 50, 50, 50, 50, 50, 50, 0]> but was: <[300, 300, 300, 300, 300, 300, 300, 300, 300, 300, 300]>
+   [ERROR]   EconomyRewardsTest.theDayAndTheWeekOfRomeAcrossTheChangeToSummerTime:198 expected: <[300, 200, 100, 300]> but was: <[300, 300, 300, 300]>
+   [ERROR]   EconomyRewardsTest.theWeeklyMissionAtTheSeventhWinOfTheWeek:225 expected: <[BUSTA//ordinaria=1, DENTI_GUADAGNATI//=10]> but was: <null>
+   [ERROR]   EconomyRewardsTest.winsAndRepeatedNodesStayWithinTheDailyCap:169 expected: <[300, 10, 200, 10, 100, 10, 50, 10, 50, 10, 50, 10, 50, 10, 50, 10, 20, 0, 0, 0, 0, 0, 0, 0]> but was: <[300, 10, 300, 10, 300, 10, 300, 0, 300, 0, 300, 0, 300, 0, 300, 0, 300, 0, 300, 0, 300, 0, 300, 0]>
+== Mutazione 8 riga ECO004 non scritta: UCCISA
+   server/src/main/java/com/gsc/bm/economy/EconomyRewards.java: jdbc.update("INSERT INTO ECO004_SETTLED_MATCHES VALUES (?,?,?,?)", p.gameId, -> if (false) jdbc.update("INSERT INTO ECO004_SETTLED_MATCHES VALUES (?,?,?,?)", p.gameId,
+   [ERROR] Tests run: 32, Failures: 6, Errors: 0, Skipped: 0
+   [ERROR]   EconomyFactsTest.theSwitchMarksTheConcludedMatchesAndOnlyLaterOnesPay:258 expected: <senza-premio/draw da riavvio> but was: <null>
+   [ERROR]   EconomyRealMatchTest.aRealQuickMatchAtNormaleGivesTheModelRewardsAndAtFacileNothing:118 expected: <accreditata/valida> but was: <null>
+   [ERROR]   EconomyRewardsTest.aRepeatedSettlementOrARestartNeitherDoublesNorLoses:282 expected: <0> but was: <1>
+   [ERROR]   EconomyRewardsTest.careerMatchesFollowTheirRowAndTheTrialCareerGivesNothing:120 expected: <senza-premio/carriera senza premi> but was: <null>
+   [ERROR]   EconomyRewardsTest.onlyValidMatchesOfTheRewardedModesGiveSomething:92 expected: <senza-premio/livello sotto Normale> but was: <null>
+   [ERROR]   EconomyRewardsTest.theDailyLadderOfWinsAndDefeats:65 expected: <accreditata/valida> but was: <null>
+== Mutazione 5 settimana dal martedi: UCCISA
+   server/src/main/java/com/gsc/bm/economy/EconomyRewards.java: week = RomeCalendar.week(p.end).toString(); -> week = RomeCalendar.week(p.end.minusSeconds(86400)).toString();
+   [ERROR] Tests run: 32, Failures: 1, Errors: 0, Skipped: 0
+   [ERROR]   EconomyRewardsTest.theWeeklyMissionAtTheSeventhWinOfTheWeek:233 expected: <[BUSTA//ordinaria=1, DENTI_GUADAGNATI//=10]> but was: <null>

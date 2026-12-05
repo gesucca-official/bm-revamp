@@ -9,7 +9,7 @@ dalla [tabella delle aree](aree-protette.md).
 >
 > - **In vigore:** EC-0 **chiuso** il 1 dicembre 2026 ([modello 1.0](economia/modello.md), strada a di [E10](#decisioni), [consegne](economia/consegne.md), [rapporto](reports/ec/ec-0d.md); rivisto dalla regia il 2 dicembre senza rilievi bloccanti): solo progetto e simulatore (E3), nessuna regola attiva. [Piano EC-1](#ec-1--collezione-e-registro) ([E11](#decisioni)) e [proposta EC-1p](reports/ec/ec-1.md#decisione-del-proprietario) ([E12](#decisioni)) decisi.
 > - **Accettato:** EC-1a il 4 dicembre 2026 ([E14](#decisioni), [rapporto](reports/ec/ec-1a.md)): V008, registro append-only e collezione, Spazienzio e Mara una volta a ogni account; nessun premio, nessuna vista.
-> - **In attesa:** il proprietario, per l'avvio di EC-1b. Push solo su comando.
+> - **In attesa:** revisione di EC-1b ([rapporto](reports/ec/ec-1b.md), consegnato il 5 dicembre 2026). Push solo su comando.
 > - **Prossimo:** EC-1b (fatti delle partite fuori carriera, accrediti, missioni, tappe, buste, set completo; R06, R06a, R08), poi EC-1c ed EC-1d con EC-2. EC-1b scrive codice del server: non insieme ad altri blocchi che rifanno il jar nello stesso checkout.
 > - **Decisioni da leggere:** E5, E7, E9–E14; requisiti vigenti e punti aperti nel modello 1.0.
 
@@ -126,9 +126,15 @@ ripetere la richiesta o riavviare il server non li duplica né li perde; saldi e
 |---|---|---|---|---|
 | EC-1p | Proposta tecnica sul codice vero: schema, punto di accredito, API, testi del regolamento, perimetri | dopo F2 accettata | con proposta, soli documenti | decisa il 2 dicembre 2026 (E12) · [rapporto](reports/ec/ec-1.md) |
 | EC-1a | Registro, collezione, dotazioni iniziali e degli account esistenti; nessun premio | dopo CA-0f F5 e SB-33 | diretto, dalla proposta decisa | **accettato** il 4 dicembre 2026 (E14) · [rapporto](reports/ec/ec-1a.md) |
-| EC-1b | Fatti delle partite fuori carriera, accrediti, missioni, tappe, buste da aprire, set completo; regolamento (R06, R06a, R08) | dopo EC-1a | diretto | — |
+| EC-1b | Fatti delle partite fuori carriera, accrediti, missioni, tappe, buste da aprire, set completo; regolamento (R06, R06a, R08) | dopo EC-1a | diretto | **consegnato** il 5 dicembre 2026, in revisione · [rapporto](reports/ec/ec-1b.md) |
 | EC-1c | Saldi, collezione, movimenti e scelta della carta del nodo nel client | dopo EC-1b, col turno della regia carriere | con proposta | — |
 | EC-1d | Mazzi con le sole carte possedute: regolamento (R02, R08), mazzi salvati | insieme a EC-2 | con proposta | — |
+
+**EC-1b, consegnato il 5 dicembre 2026** ([rapporto](reports/ec/ec-1b.md)). Regolamento 2.6 (R06, R06a senza cifre, R08) e Set Base 1.0.7;
+V009 accende i premi (riga `premi` di `ECO005`, partite già chiuse segnate senza premio); `EconomyRewards` liquida partite, fatti di
+carriera e missioni con gli importi del modello 1.0, una transazione per partita. Set completo sulle 124 identità vive, base e ultima
+risorsa comprese; DC42 si innesta in `CareerOutcome.nonValida` (CA-1m), da cui l'economia legge la validità delle partite di carriera.
+Allargamento di perimetro autorizzato dal proprietario: la sola riga di V009 in `ApplicationDatabase.MIGRATIONS`.
 
 ### Che cosa dice il codice di oggi
 
