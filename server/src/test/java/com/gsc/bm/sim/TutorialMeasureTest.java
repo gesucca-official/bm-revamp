@@ -126,6 +126,8 @@ class TutorialMeasureTest {
         final String[] decks; // seat order; seat 0 is the human seat
         final String humanLevel;
         String oppLevel = "N";
+        /** CA-1m: the draft of each seat, when the seats differ (a {@code Mazzo} list per seat); null, every seat from {@link #draft}. */
+        Draft[] seatDrafts;
 
         Config opp(String level) { oppLevel = level; return this; }
 
@@ -159,7 +161,7 @@ class TutorialMeasureTest {
         Random source = new Random(seed);
         List<Player> players = new ArrayList<>();
         for (int i = 0; i < c.decks.length; i++)
-            players.add(c.draft.player(c.decks[i], "seat-" + (i + 1), new Random(source.nextLong()),
+            players.add((c.seatDrafts == null ? c.draft : c.seatDrafts[i]).player(c.decks[i], "seat-" + (i + 1), new Random(source.nextLong()),
                     policy(c.draft, i == 0 ? c.humanLevel : c.oppLevel, c.decks[i])));
         Game game = new Game(players, "ca-1m0", false);
         game.useRuleset(Ruleset.LIVE);
