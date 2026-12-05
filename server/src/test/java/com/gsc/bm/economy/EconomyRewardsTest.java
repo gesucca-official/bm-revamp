@@ -125,6 +125,36 @@ class EconomyRewardsTest {
                 .data.contains("\"forfait\""));
     }
 
+    /**
+     * CA-1m (DC43 (6), R06a 2.7): a valid tutorial victory gives only the facts of its first victory: no ladder (the next career win is still
+     * the first of the day), no daily mission, no weekly win; its defeats and short victories are not valid.
+     */
+    @Test
+    void aValidTutorialVictoryGivesOnlyItsFirstVictoryFacts() throws Exception {
+        EconomyRewardsFixture f = withAlice();
+        Instant t = f.rome(2, "09:00:00");
+        f.tutorial("t-win", ALICE, "vittoria", 4, t);
+        f.fact(ALICE, "vittoria:tutorial:n", "t-win", t, "{\"rarita\":\"COMMON\",\"set\":\"base\",\"partite\":[\"t-win\"]}");
+        f.tutorial("t-lost", ALICE, "sconfitta", 5, t.plusSeconds(60));
+        f.tutorial("t-short", ALICE, "vittoria", 2, t.plusSeconds(120));
+        for (int i = 0; i < 7; i++) f.tutorial("t-" + i, ALICE, "vittoria", 3, t.plusSeconds(180 + i));
+        f.rewards.settleAll();
+        assertEquals("senza-premio/tutorial: solo i fatti di prima vittoria", f.settlement("t-win"));
+        assertNull(f.of(ALICE, "partita:t-win"));
+        assertEquals(List.of(), f.of(ALICE, "fatto:vittoria:tutorial:n"));
+        assertEquals(3, f.rewards.offer(ALICE, "vittoria:tutorial:n").size());
+        assertEquals("senza-premio/livello sotto Normale", f.settlement("t-lost"));
+        assertEquals("senza-premio/meno di 3 turni del giocatore", f.settlement("t-short"));
+        assertEquals("senza-premio/tutorial: solo i fatti di prima vittoria", f.settlement("t-6"));
+        assertTrue(f.ledger.operations(ALICE).stream().noneMatch(o -> List.of("partita", "giornaliera", "settimanale").contains(o.kind)),
+                "eight valid tutorial wins: no ladder, no mission, no weekly win");
+        // The next career win is the first of the day: 300 tappi, and it closes the first daily mission.
+        f.career("c-win", ALICE, true, "vittoria", 3, true, t.plusSeconds(600), true);
+        f.rewards.settleAll();
+        assertEquals(300, f.tappi(ALICE, "partita:c-win"));
+        assertEquals(1, f.ledger.operations(ALICE).stream().filter(o -> o.kind.equals("giornaliera")).count());
+    }
+
     @Test
     void aCareerMatchWaitsForItsRowAndSoDoTheLaterMatchesOfItsPlayer() throws Exception {
         EconomyRewardsFixture f = withAlice();

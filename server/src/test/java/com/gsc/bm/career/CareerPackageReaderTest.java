@@ -95,6 +95,28 @@ class CareerPackageReaderTest {
         assertMessaggio("JSON non leggibile", "[".getBytes(StandardCharsets.UTF_8));
     }
 
+    /** CA-1m (R08a 2.7): the shape of a Mazzo is read with the package; one that breaks it makes the package not offered. */
+    @Test
+    void theShapeOfAMazzoIsReadWithThePackage() throws Exception {
+        CareerPackageReader.leggi(bytes(CareerTestSupport.tutorialConMazzo()));
+        assertMessaggio("$.modificatori.m1.liste.starter-spazienzio: 5 carte, fuori dai limiti (da 6 a 19)", conMazzo(m ->
+                ((ObjectNode) m.get("m1").get("liste")).set("starter-spazienzio",
+                        json("{'bruiser.Glare':2,'bruiser.SuperImpact':2,'bruiser.SeagullFly':1}"))));
+        assertMessaggio("$.modificatori.m3.liste.starter-mara: 20 carte, fuori dai limiti (da 6 a 19)", conMazzo(m ->
+                ((ObjectNode) m.get("m3").get("liste").get("starter-mara")).put("base.mara.Slalom", 10)));
+        assertMessaggio("$.modificatori.m2.liste.starter-pino.base.com.Spintone: copie, almeno 1", conMazzo(m ->
+                ((ObjectNode) m.get("m2").get("liste").get("starter-pino")).put("base.com.Spintone", 0)));
+        assertMessaggio("$.modificatori.m1.parametri.chi: serve almeno un posto", conMazzo(m ->
+                ((ObjectNode) m.get("m1").get("parametri")).putArray("chi")));
+        assertMessaggio("$.modificatori.m1.liste: serve almeno una lista", conMazzo(m -> ((ObjectNode) m.get("m1")).remove("liste")));
+    }
+
+    private static byte[] conMazzo(Consumer<ObjectNode> cambio) {
+        ObjectNode p = CareerTestSupport.tutorialConMazzo();
+        cambio.accept((ObjectNode) p.get("modificatori"));
+        return bytes(p);
+    }
+
     private static void assertMessaggio(String atteso, byte[] pacchetto) {
         CareerPackageReader.PacchettoNonValido e = assertThrows(CareerPackageReader.PacchettoNonValido.class, () -> CareerPackageReader.leggi(pacchetto));
         assertTrue(e.getMessage().contains(atteso), e.getMessage());

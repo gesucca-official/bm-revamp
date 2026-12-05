@@ -3,6 +3,8 @@ package com.gsc.bm.career;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.gsc.bm.career.engine.Motore;
+import com.gsc.bm.career.model.Nodo;
+import com.gsc.bm.career.model.Carriera;
 import com.gsc.bm.career.engine.Vista;
 import com.gsc.bm.conf.db.ApplicationDatabase;
 import com.gsc.bm.model.Resource;
@@ -95,8 +97,13 @@ class CareerMatchesTest {
         final CareerService careers;
         final CareerFacts facts;
         final CareerMatches matches;
+        final CareerPackages packages;
 
-        Server() {
+        Server() { this(new CareerPackages()); }
+
+        /** CA-1m: a server offering {@code packages} (a package with {@code Mazzo}, for instance). */
+        Server(CareerPackages packages) {
+            this.packages = packages;
             archive.finalizeInterruptedMatches();
             sessions = new GameSessionServiceImpl(mock(ConnectionsService.class),
                     new GameLoggingServiceImpl(mock(Environment.class), mock(GameLogRepository.class), archive), mock(ViewExtractorService.class));
@@ -109,7 +116,6 @@ class CareerMatchesTest {
             sessions.computers(players);
             GameFactoryServiceImpl games = new GameFactoryServiceImpl(new MockEnvironment(), players,
                     new StaticListableBeanFactory().getBeanProvider(BozzaDraft.class));
-            CareerPackages packages = new CareerPackages();
             CareerProgressRepository progress = new CareerProgressRepository(jdbc, mapper);
             facts = new CareerFacts(new CareerFactRepository(jdbc), rows, CareerTestSupport.cast(), mapper);
             careers = new CareerService(packages, progress, rows, CareerTestSupport.cast(), facts, true);
@@ -386,6 +392,91 @@ class CareerMatchesTest {
                 () -> s.matches.play("bob", "prova", 1, json("{'tipo':'gioca'}"))).codice);
         s.sessions.leaveGame(gameId(started), ALICE);
         assertEquals("forfait", s.settled(gameId(started)).outcome);
+    }
+
+    /** From a new run of {@code career} to its first match screen, entering the first node the map accepts. */
+    private int toMatch(Server s, String career) {
+        int revision = s.careers.open(ALICE, career).revision;
+        Carriera c = s.packages.get(career).orElseThrow().carriera;
+        for (int i = 0; i < 200; i++) {
+            Vista v = Motore.vista(c, s.careers.open(ALICE, career).stato);
+            if ("partita".equals(v.tipo)) return revision;
+            String action = "scelta".equals(v.tipo) ? "{'tipo':'scegli','indice':0}" : "{'tipo':'avanti'}";
+            if ("mappa".equals(v.tipo)) {
+                for (Nodo n : c.nodi)
+                    try {
+                        revision = s.careers.act(ALICE, career, revision, json("{'tipo':'entra','nodo':'" + n.id + "'}")).revision;
+                        break;
+                    } catch (CareerException refused) { /* not reachable now */ }
+                continue;
+            }
+            revision = s.careers.act(ALICE, career, revision, json(action)).revision;
+        }
+        throw new AssertionError("no match screen in " + career);
+    }
+
+    /** CA-1m (R01 and R03 2.7, DC41 (3)): in the tutorial the computers are Facili, fixed, and the ally plays only the starter. */
+    @Test
+    void theTutorialPlaysItsComputersAtFacileAndRefusesASavedDeck() throws Exception {
+        Server s = new Server();
+        int revision = toMatch(s, "tutorial");
+        for (String starter : live.starters()) save(s, "mia-" + starter, starter);
+        for (String starter : live.starters()) {
+            CareerException refused = assertThrows(CareerException.class,
+                    () -> s.matches.play(ALICE, "tutorial", revision, json("{'tipo':'gioca','mazzo':'mia-" + starter + "'}")));
+            assertEquals(CareerException.Codice.RIFIUTATA, refused.codice);
+            assertTrue(refused.getMessage().contains("nel tutorial l'alleato gioca solo lo starter (R01)"), refused.getMessage());
+        }
+        assertEquals(0, s.jdbc.queryForObject("SELECT COUNT(*) FROM CAR002_MATCHES", Integer.class));
+        assertEquals(revision, s.careers.open(ALICE, "tutorial").revision);
+
+        CareerMatch m = s.matches.play(ALICE, "tutorial", revision, json("{'tipo':'gioca'}")).partita;
+        assertEquals(List.of(CareerTestSupport.cast().starters().get(m.alleato), "FACILE"), List.of(m.mazzo, m.livello));
+        assertEquals("FACILE", s.rows.find(m.gameId).orElseThrow().level);
+        Game game = s.sessions.getGame(m.gameId);
+        for (Player seat : game.getPlayers().values())
+            if (!ALICE.equals(seat.getPlayerId())) assertEquals(ComLevel.FACILE, ((BotPlayer) seat).level());
+        JsonNode computers = events(s, m.gameId).get(0).path("data").path("configuration").path("computers");
+        assertTrue(computers.size() >= 1);
+        for (JsonNode com : computers) assertEquals("FACILE", com.path("level").asText());
+        // A tutorial match that is not a victory is not valid (R06a 2.7): the exception is the victory alone.
+        s.sessions.leaveGame(m.gameId, ALICE);
+        CareerMatchRepository.Row row = s.settled(m.gameId);
+        assertEquals(List.of("forfait", false, "livello sotto Normale"), List.of(row.outcome, row.valid, row.validityReason));
+    }
+
+    /**
+     * CA-1m (R08a 2.7): «gioca» on a match with {@code Mazzo} gives the seat it names its starter cut to the list (basic, bound and last
+     * resort of the starter), the other seats their whole starter; with {@code Mazzo} on the player, a saved deck is refused.
+     */
+    @Test
+    void aMazzoGivesItsSeatTheListAndTheOthersTheirStarter() throws Exception {
+        Server s = new Server(CareerPackages.da(Map.of("tutorial.json", CareerTestSupport.bytes(CareerTestSupport.tutorialConMazzo()))));
+        int revision = toMatch(s, "tutorial");
+        CareerMatch m = s.matches.play(ALICE, "tutorial", revision, json("{'tipo':'gioca'}")).partita;
+        assertEquals(List.of("mara", "starter-mara", "FACILE"), List.of(m.alleato, m.mazzo, m.livello));
+        List<Player> seats = new ArrayList<>(s.sessions.getGame(m.gameId).getPlayers().values());
+        // partita-1: «Il kebab prima di tutto», chi spazienzio: Spazienzio has the 10 cards of m1, Mara her whole starter.
+        Player mara = seats.get(0), spazienzio = seats.get(1);
+        List<String> kebab = new ArrayList<>();
+        s.packages.get("tutorial").orElseThrow().modificatori.get("m1").path("liste").path("starter-spazienzio").fields()
+                .forEachRemaining(e -> { for (int i = 0; i < e.getValue().intValue(); i++) kebab.add(e.getKey()); });
+        assertEquals(10, kebab.size());
+        assertEquals(sorted(kebab), sorted(spazienzio.getInitialDeckDrawOrder()));
+        assertEquals(live.set().lastResortOf("starter-spazienzio"), spazienzio.getLastResortCard().getBindingName());
+        List<String> special = new ArrayList<>(List.of(live.set().basicOf("starter-spazienzio")));
+        special.addAll(live.set().boundOf("starter-spazienzio"));
+        assertEquals(special, spazienzio.getInitialSpecialCards());
+        assertEquals(ComLevel.FACILE, ((BotPlayer) spazienzio).level());
+        assertEquals(sorted(live.set().regularOf("starter-mara")), sorted(mara.getInitialDeckDrawOrder()));
+        s.sessions.leaveGame(m.gameId, ALICE);
+        s.settled(m.gameId);
+    }
+
+    private static List<String> sorted(List<String> l) {
+        List<String> out = new ArrayList<>(l);
+        java.util.Collections.sort(out);
+        return out;
     }
 
     /** QI-3a (QI-R22): «gioca» takes the player out of the quick queues, as the 1vCom do; otherwise the next full queue fails. */

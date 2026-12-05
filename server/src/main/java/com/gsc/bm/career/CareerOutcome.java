@@ -9,8 +9,11 @@ import java.util.Set;
 /**
  * CA-0f, F3 (DC12, E12): what a career match gave, read from the events of its archive (docs/match-archive.md). Pure functions: the same
  * events give the same answer, also after a stop.
+ * <p>
+ * CA-1m (E15 (3)): {@link #turni} is the one function that counts the player turns, public because the economy uses it too for quick and
+ * open (MatchValidity). DC42 and DC43 (6): the one exception to the validity, a tutorial victory at Facile ({@link #nonValida}).
  */
-final class CareerOutcome {
+public final class CareerOutcome {
 
     static final String VITTORIA = "vittoria", SCONFITTA = "sconfitta", PAREGGIO = "pareggio", FORFAIT = "forfait", RIAVVIO = "riavvio";
     /** The outcome reason of the technical draw at restart (R06, MatchEventRepository.finalizeInterrupted). */
@@ -42,7 +45,7 @@ final class CareerOutcome {
      * E12: the player turns, a pure function of the events: a MOVE_ACCEPTED of {@code human} followed by a ROUND_COMMITTED counts one,
      * also if the move was then voided by a card. A move with no round after it (the match ended by a leave first) does not count.
      */
-    static int turni(List<JsonNode> events, String human) {
+    public static int turni(List<JsonNode> events, String human) {
         int turni = 0;
         boolean mossa = false;
         for (JsonNode e : events) {
@@ -57,8 +60,16 @@ final class CareerOutcome {
     }
 
     /** E12: null if valid; otherwise why not. The level comes first: a match below Normale is never valid. */
-    static String nonValida(int turni, ComLevel livello) {
-        if (!LIVELLI_VALIDI.contains(livello)) return "livello sotto Normale";
+    static String nonValida(int turni, ComLevel livello) { return nonValida(turni, livello, false, null); }
+
+    /**
+     * R06a 2.7 (DC42, DC43 (6)): as {@link #nonValida(int, ComLevel)}, with the one exception of the tutorial, where the computers are
+     * Facili (R01): a victory of the tutorial at Facile is valid with the same minimum of turns (the economy gives it only the first-victory
+     * facts). Its defeats, draws and forfeits stay not valid, for the level.
+     */
+    static String nonValida(int turni, ComLevel livello, boolean tutorial, String esito) {
+        boolean eccezione = tutorial && livello == ComLevel.FACILE && VITTORIA.equals(esito);
+        if (!eccezione && !LIVELLI_VALIDI.contains(livello)) return "livello sotto Normale";
         if (turni < TURNI_VALIDI) return "meno di " + TURNI_VALIDI + " turni del giocatore";
         return null;
     }

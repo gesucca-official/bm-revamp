@@ -210,9 +210,31 @@ public class PlayerFactoryServiceImpl implements PlayerFactoryService {
     }
 
     @Override
+    public Player craftCareerAlly(String username, String deck, String deckId, List<String> regular) {
+        if (deckId != null) throw new IllegalArgumentException("Con il modificatore Mazzo l'alleato gioca lo starter (R08a)");
+        Starter s = new Starter(starter(deck), mazzo(regular));
+        return new Player(username, s.character, s.basic, s.bound, s.lastResort, s.regular);
+    }
+
+    @Override
     public Player craftCareerComputer(String deck, ComLevel level) {
+        return careerComputer(deck, level, null);
+    }
+
+    @Override
+    public Player craftCareerComputer(String deck, ComLevel level, List<String> regular) {
+        return careerComputer(deck, level, mazzo(regular));
+    }
+
+    /** CA-1m: a regular deck of a {@code Mazzo}, never null nor empty (the career checked it against the starter, R08a 2.7). */
+    private static List<String> mazzo(List<String> regular) {
+        if (regular == null || regular.isEmpty()) throw new IllegalArgumentException("Mazzo senza carte");
+        return List.copyOf(regular);
+    }
+
+    private Player careerComputer(String deck, ComLevel level, List<String> regular) {
         if (!level.offered()) throw new ComLevel.UnknownLevelException(level.name());
-        Starter s = new Starter(starter(deck));
+        Starter s = new Starter(starter(deck), regular);
         return new BotPlayer("ComPlayer_" + random.nextInt(10000), s.character, s.basic, s.bound, s.lastResort, s.regular,
                 new Random(random.nextLong()), policies.policyFor(level, s.character.getBindingName()), level);
     }
@@ -251,12 +273,15 @@ public class PlayerFactoryServiceImpl implements PlayerFactoryService {
         final Card basic, lastResort;
         final List<Card> bound, regular;
 
-        Starter(String deck) {
+        Starter(String deck) { this(deck, null); }
+
+        /** CA-1m (R08a 2.7): with {@code list} (a {@code Mazzo}) the regular deck is that list; null, the starter's, as always. */
+        Starter(String deck, List<String> list) {
             character = characterFactoryService.craftCharacter(set.characterOf(deck));
             basic = cards.craftCard(set.basicOf(deck));
             bound = set.boundOf(deck).stream().map(cards::craftCard).collect(Collectors.toList());
             lastResort = cards.craftCard(set.lastResortOf(deck));
-            regular = set.regularOf(deck).stream().map(cards::craftCard).collect(Collectors.toList());
+            regular = (list == null ? set.regularOf(deck) : list).stream().map(cards::craftCard).collect(Collectors.toList());
         }
     }
 }

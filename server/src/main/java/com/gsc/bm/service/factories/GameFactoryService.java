@@ -30,4 +30,14 @@ public interface GameFactoryService {
         throw new UnsupportedOperationException("Career matches are not available with this profile");
     }
 
+    /**
+     * CA-1m (R08a 2.7): as {@link #craftCareerGame(String, String, String, List, ComLevel)}, with the regular deck of the seats a
+     * {@code Mazzo} names ({@code regular}: seat 0 the human, then the computers in order; a seat absent plays its whole starter). An empty
+     * {@code regular} is the match of today. Only career matches come here: quick, open and PvP never do.
+     */
+    default Game craftCareerGame(String username, String allyDeck, String deckId, List<String> computerDecks, ComLevel level,
+                                 java.util.Map<Integer, List<String>> regular) {
+        throw new UnsupportedOperationException("Career matches are not available with this profile");
+    }
+
 }

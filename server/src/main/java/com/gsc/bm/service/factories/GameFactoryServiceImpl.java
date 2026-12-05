@@ -59,16 +59,30 @@ public class GameFactoryServiceImpl implements GameFactoryService {
 
     @Override
     public Game craftCareerGame(String username, String allyDeck, String deckId, List<String> computerDecks, ComLevel level) {
+        return craftCareerGame(username, allyDeck, deckId, computerDecks, level, java.util.Map.of());
+    }
+
+    /** CA-1m (R08a 2.7): a seat with an entry in {@code regular} plays its starter with that regular deck; the others as before. */
+    @Override
+    public Game craftCareerGame(String username, String allyDeck, String deckId, List<String> computerDecks, ComLevel level,
+                                java.util.Map<Integer, List<String>> regular) {
         if (computerDecks.isEmpty()) throw new IllegalArgumentException("A career match needs at least one computer");
+        for (Integer seat : regular.keySet())
+            if (seat < 0 || seat > computerDecks.size()) throw new IllegalArgumentException("No seat " + seat + " in this match");
         List<Player> players = new ArrayList<>(computerDecks.size() + 1);
-        players.add(playerFactoryService.craftCareerAlly(username, allyDeck, deckId));
+        players.add(regular.containsKey(0) ? playerFactoryService.craftCareerAlly(username, allyDeck, deckId, regular.get(0))
+                : playerFactoryService.craftCareerAlly(username, allyDeck, deckId));
         java.util.Set<String> ids = new java.util.HashSet<>(java.util.List.of(username));
-        for (String deck : computerDecks) {
-            Player computer = playerFactoryService.craftCareerComputer(deck, level);
+        for (int k = 0; k < computerDecks.size(); k++) {
+            String deck = computerDecks.get(k);
+            List<String> list = regular.get(k + 1);
+            Player computer = list == null ? playerFactoryService.craftCareerComputer(deck, level)
+                    : playerFactoryService.craftCareerComputer(deck, level, list);
             // The ids are drawn: two computers of one match never share one.
             for (int i = 0; !ids.add(computer.getPlayerId()); i++) {
                 if (i == 100) throw new IllegalStateException("No distinct computer id");
-                computer = playerFactoryService.craftCareerComputer(deck, level);
+                computer = list == null ? playerFactoryService.craftCareerComputer(deck, level)
+                        : playerFactoryService.craftCareerComputer(deck, level, list);
             }
             players.add(computer);
         }

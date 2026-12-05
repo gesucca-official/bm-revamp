@@ -120,7 +120,11 @@ Classifica, ulteriori achievement e acquisto con euro restano a fasi successive.
 Fonti: [E5.2–3, E7.3 e 7, E10.1](../ec-plan.md#decisioni), mantenendo i tetti della bozza.
 Il server dovrà farli rispettare (CA-0f, EC-1); il simulatore ne misura l'effetto.
 
-- Una partita valida dura almeno **3 turni del giocatore**; contro computer richiede livello **Normale o superiore**.
+- Una partita valida dura almeno **3 turni del giocatore**; contro computer richiede livello **Normale o superiore**. Unica eccezione,
+  il tutorial (R06a del regolamento 2.7, [DC42](../ca-plan.md#decisioni), [DC43](../ca-plan.md#decisioni) (6)): i suoi computer sono Facili
+  e la sua vittoria con almeno 3 turni è valida ma dà **solo i fatti di prima vittoria** del nodo; non matura la scala del §5, non chiude
+  giornaliere, non conta per le settimanali e non dà il premio di nodo ripetuto, perché il tutorial si rigioca contro Facili e mazzi
+  indeboliti. Sconfitte e pareggi del tutorial non sono validi.
 - Le scale del §5 sono giornaliere e per account: dopo la decima vittoria e la decima sconfitta non maturano altri premi partita.
 - Nodi alla prima vittoria, tappe e achievement si accreditano una volta per account; ricominciare una carriera non li azzera.
 - **Massimo partite e giornaliera:** 1.500 tappi/giorno (950 dalle vittorie, 250 dalle sconfitte, 300 dalla missione),
@@ -186,6 +190,10 @@ Restano aperti premi degli achievement oltre al completamento, «altro» al merc
 ripetuti e rinnovo dei periodi (§6), prezzi in euro e politica di risparmio. Le dotazioni dei futuri P si definiscono col loro set.
 
 ## Revisioni
+
+- **1.0, revisione del 5 dicembre 2026, CA-1m:** il §6 registra l'eccezione del tutorial della R06a del regolamento 2.7
+  ([DC42](../ca-plan.md#decisioni) (3), [DC43](../ca-plan.md#decisioni) (6)): vittorie valide a Facile con i soli fatti di prima vittoria,
+  senza scala, giornaliere, settimanali né ripetizione. Nessun importo, prezzo o tetto cambia.
 
 - **1.0, revisione del 5 dicembre 2026, EC-1b:** R06a del regolamento 2.6 cita questo modello per gli importi ([E12](../ec-plan.md#decisioni) (2));
   il §6 registra le combinazioni decise con EC-1p (ripetizione dentro il tetto di 950, periodi di Roma, una giornaliera per partita) e il §5

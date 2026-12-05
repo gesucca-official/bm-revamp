@@ -129,6 +129,25 @@ class CareerServiceTest {
         return factory.getObject();
     }
 
+    /** CA-1m (R01 2.7, DC39, DC43 (4)): a career that cannot be played is listed with its reason, but not opened and not advanced. */
+    @Test
+    void aCareerThatCannotBePlayedIsNeitherOpenedNorAdvanced() {
+        CareerService s = service();
+        CareerService.Voce principale = s.list().stream().filter(v -> v.id.equals("principale")).findFirst().orElseThrow();
+        assertFalse(principale.giocabile);
+        CareerException opened = assertThrows(CareerException.class, () -> s.open("alice", "principale"));
+        assertEquals(CareerException.Codice.RIFIUTATA, opened.codice);
+        assertEquals("carriera non giocabile: " + principale.motivo, opened.getMessage());
+        assertEquals(List.of(), rows(), "nothing saved");
+        // A run saved before (by an older server): it does not advance, and nothing changes.
+        Pacchetto p = new CareerPackages().get("principale").orElseThrow();
+        assertTrue(repository().create(CareerService.record("alice", p, 1, Motore.nuovoGiro(p.carriera, Account.nuovo(), null))));
+        refused(CareerException.Codice.RIFIUTATA, () -> s.act("alice", "principale", 1, azione("{'tipo':'avanti'}")));
+        refused(CareerException.Codice.RIFIUTATA, () -> s.open("alice", "principale"));
+        // The playable careers open as before.
+        assertEquals(1, s.open("alice", "tutorial").revision);
+    }
+
     @Test
     void openCreatesTheRunOnceAndEveryAccountAndCareerHasItsOwn() {
         CareerState first = service().open("alice", "prova");

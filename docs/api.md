@@ -191,7 +191,7 @@ per il client: l'esito di una partita lo registra il server.
 **`gioca` (F3, DC12, R01 2.5).** `{"tipo": "gioca", "mazzo"?: "id"}` sulla schermata di una partita (o di un duello di una catena, scelto chi
 gioca) crea una partita vera: `career1vCom` con un avversario, `careerFfa` con due o più. L'umano gioca il personaggio che il motore risolve,
 con il suo starter (prestato anche se l'account non lo ha ancora) o, con `mazzo`, un mazzo salvato dell'account per quel personaggio conforme a
-R02; ogni avversario è un computer con il proprio starter, a livello Normale, fisso. La risposta è lo stato a `revision` + 1 con `partita`
+R02; ogni avversario è un computer con il proprio starter, a livello fisso: Normale, Facile nel tutorial (CA-1m, R01 e R03 2.7). La risposta è lo stato a `revision` + 1 con `partita`
 in corso; la partita si gioca poi come le altre, con `partita.gameId` (sottoscrizioni e mosse come in quick, ripresa con `resume`).
 Finché la partita è in corso ogni azione della carriera, `gioca` compreso, è `in-partita`; per giocare la successiva il client esce prima
 dalla partita finita (`leave`), come dopo una quick.
@@ -199,7 +199,8 @@ dalla partita finita (`leave`), come dopo una quick.
 **Esito.** Il client non lo dice mai. Quando l'OUTCOME della partita è nell'archivio, il server lo legge: vince se il giocatore è il vincitore;
 sconfitta, pareggio, uscita e tempo scaduto (`forfait`) sono «perdi». Scrive una volta in `CAR002_MATCHES` esito, fine, turni del giocatore
 (una propria mossa accettata seguita da un turno risolto) e validità (almeno 3 turni e livello almeno Normale: una partita non valida fa
-comunque avanzare la storia) e, nella stessa transazione, muove il giro e alza `revision`; poi manda il nuovo stato su
+comunque avanzare la storia; nel tutorial, coi computer Facili, è valida la sola vittoria con almeno 3 turni, che dà solo i fatti di prima
+vittoria, mentre sconfitte e pareggi non sono validi, R06a 2.7) e, nella stessa transazione, muove il giro e alza `revision`; poi manda il nuovo stato su
 `/user/queue/career/state`. Ogni partita è un tentativo: un ritento o il duello successivo di una catena è una partita nuova. Una partita
 chiusa da un riavvio del server (R06) non ha esito: la riga è chiusa come `riavvio`, il giro resta alla partita e il tentativo non si conta.
 In `CAR002_MATCHES.T_DECK` c'è l'id dello starter o `salvato:` seguito dall'id del mazzo.

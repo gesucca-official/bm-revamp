@@ -43,4 +43,17 @@ public interface PlayerFactoryService {
     default Player craftCareerComputer(String deck, ComLevel level) {
         throw new UnsupportedOperationException("Career matches are not available with this profile");
     }
+
+    /**
+     * CA-1m (R08a 2.7): the human of a career match with a {@code Mazzo}: the starter {@code deck} whose regular deck is {@code regular}
+     * (basic, bound and last resort of the starter), never a saved deck ({@code deckId} must be null).
+     */
+    default Player craftCareerAlly(String username, String deck, String deckId, java.util.List<String> regular) {
+        throw new UnsupportedOperationException("Career matches are not available with this profile");
+    }
+
+    /** CA-1m (R08a 2.7): a computer of a career match with a {@code Mazzo}: its starter {@code deck} with the regular deck {@code regular}. */
+    default Player craftCareerComputer(String deck, ComLevel level, java.util.List<String> regular) {
+        throw new UnsupportedOperationException("Career matches are not available with this profile");
+    }
 }

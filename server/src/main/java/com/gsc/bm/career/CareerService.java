@@ -33,6 +33,8 @@ public class CareerService {
 
     /** DC12, DC17: the trial career. Hidden and refused unless {@code app.careers.prova-visible} is on. */
     static final String PROVA = "prova";
+    /** CA-1m (R01 2.7, DC41 (3), DC42): the tutorial, recognized by its id like the trial career: computers at Facile, the ally on its starter. */
+    public static final String TUTORIAL = "tutorial";
     /** The achievements the interface declares, not the story (DC12); they are never rewarded. */
     private static final Set<String> ACHIEVEMENT_INTERFACCIA = Set.of("al-suo-posto");
     private static final Logger LOG = LoggerFactory.getLogger(CareerService.class);
@@ -76,8 +78,19 @@ public class CareerService {
         return packages.all().values().stream().filter(p -> visible(p.id)).map(p -> new Voce(p, motivo(p))).collect(Collectors.toList());
     }
 
-    /** F3: null if the career can be played (R01 2.5), otherwise why not. */
-    String motivo(Pacchetto p) { return CareerPlayability.motivo(p.carriera, cast.starters()); }
+    /** F3: null if the career can be played (R01 2.5), otherwise why not; CA-1m: {@code Mazzo} checked against the live starters. */
+    String motivo(Pacchetto p) { return CareerPlayability.motivo(p, cast.starters(), cast.regular()); }
+
+    /** CA-1m (R01 2.7, DC39, DC43 (4)): a career that cannot be played is not opened, does not advance and starts no match. */
+    Pacchetto playable(String id) {
+        Pacchetto p = offered(id);
+        String motivo = motivo(p);
+        if (motivo != null) throw new CareerException(CareerException.Codice.RIFIUTATA, "carriera non giocabile: " + motivo);
+        return p;
+    }
+
+    /** CA-1m: whether the career is the tutorial (R01 2.7). */
+    static boolean tutorial(String id) { return TUTORIAL.equals(id); }
 
     /** F3: the live starter of a character of the cast, if it has one. */
     java.util.Optional<String> starter(String character) { return cast.starter(character); }
@@ -87,7 +100,7 @@ public class CareerService {
 
     /** The saved run; the first time a new one, and one saved with another version of the package is carried to this one. */
     public CareerState open(String username, String id) {
-        Pacchetto p = offered(id);
+        Pacchetto p = playable(id);
         Optional<CareerProgressRecord> saved = progress.find(username, id);
         if (saved.isEmpty()) {
             progress.create(record(username, p, 1, Motore.nuovoGiro(p.carriera, Account.nuovo(), null)));
@@ -120,7 +133,7 @@ public class CareerService {
 
     private CareerState move(String username, String id, int revision, BiFunction<Carriera, Stato, Motore.Risultato> mossa,
                              String interfaccia) {
-        Pacchetto p = offered(id);
+        Pacchetto p = playable(id);
         CareerProgressRecord r = progress.find(username, id)
                 .orElseThrow(() -> new CareerException(CareerException.Codice.NON_APERTA, "apri prima la carriera"));
         // A run of another version is carried over by open alone: whoever acts has not seen it.

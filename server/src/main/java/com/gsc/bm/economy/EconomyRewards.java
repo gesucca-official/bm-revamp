@@ -54,6 +54,9 @@ import java.util.Set;
  * {@code fatto:vittoria:…} (the node offer of three cards), {@code fatto:tappa:<id>} (the milestone), {@code sblocco:starter-…} → the
  * operation {@code starter:<starter>}, nothing if the account already owns it. Facts written before the switch: only the one-off ones (E12).
  * After every copy written the complete set is checked. The trial career and the profile {@code bozza} give nothing.
+ * <p>
+ * CA-1m (DC43 (6), R06a 2.7): a valid row of the tutorial writes no {@code partita:} (no ladder, mission or weekly win): its ECO004 row says
+ * {@value #TUTORIAL_FACTS}, and only the facts of the match are applied (the career writes no repetition for the tutorial).
  */
 @Service
 @Profile("!bozza")
@@ -64,8 +67,10 @@ public class EconomyRewards {
     static final String SWITCH = "premi";
     static final String CREDITED = "accreditata", NO_REWARD = "senza-premio";
     static final String BEFORE = "prima dell'accensione", MODE = "modalità senza premi", RESTART = "draw da riavvio",
-            TRIAL = "carriera senza premi", NO_ACCOUNT = "account inesistente", NO_ROW = "partita di carriera senza riga",
+            TRIAL = "carriera senza premi", TUTORIAL_FACTS = "tutorial: solo i fatti di prima vittoria", NO_ACCOUNT = "account inesistente", NO_ROW = "partita di carriera senza riga",
             NOT_ONE_HUMAN = "non un solo giocatore", VALID = "valida";
+    /** CA-1m (DC43 (6), R06a 2.7): the career whose valid victories give only the facts of the first victory of the node. */
+    static final String TUTORIAL = com.gsc.bm.career.CareerService.TUTORIAL;
     /** The fact kinds that can give a reward; {@code achievement} and {@code interfaccia} never do (modello 1.0 §5, open). */
     private static final List<String> REWARDED_FACTS = List.of("vittoria", "tappa", "sblocco", "ripetizione");
 
@@ -229,7 +234,7 @@ public class EconomyRewards {
         else if (human == null) reason = NOT_ONE_HUMAN;
         else if (MatchValidity.RESTART.equals(data.path("outcomeReason").asText(null))) reason = RESTART;
         else if (MatchValidity.career(p.mode)) {
-            List<Map<String, Object>> rows = jdbc.queryForList("SELECT C_USERNAME, N_REWARDS, T_OUTCOME, N_PLAYER_TURNS, N_VALID, " +
+            List<Map<String, Object>> rows = jdbc.queryForList("SELECT C_USERNAME, C_CAREER, N_REWARDS, T_OUTCOME, N_PLAYER_TURNS, N_VALID, " +
                     "T_VALIDITY_REASON FROM CAR002_MATCHES WHERE C_GAME_ID=?", p.gameId);
             if (rows.isEmpty()) reason = NO_ROW;
             else {
@@ -241,6 +246,7 @@ public class EconomyRewards {
                 if (((Number) row.get("N_REWARDS")).intValue() != 1) reason = TRIAL;
                 else if (MatchValidity.RIAVVIO.equals(outcome)) reason = RESTART;
                 else if (((Number) row.get("N_VALID")).intValue() != 1) reason = (String) row.get("T_VALIDITY_REASON");
+                else if (TUTORIAL.equals(row.get("C_CAREER"))) reason = TUTORIAL_FACTS;
             }
         } else {
             List<JsonNode> read = new ArrayList<>();

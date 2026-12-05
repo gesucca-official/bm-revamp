@@ -86,4 +86,20 @@ class CareerOutcomeTest {
         assertFalse(CareerService.premi("prova"));
         assertTrue(CareerService.premi("principale"));
     }
+
+    /** CA-1m (R06a 2.7, DC42, DC43 (6)): the one exception, a tutorial victory at Facile with at least 3 turns. */
+    @Test
+    void theTutorialVictoryAtFacileIsTheOneException() {
+        assertNull(CareerOutcome.nonValida(3, ComLevel.FACILE, true, "vittoria"));
+        assertEquals("meno di 3 turni del giocatore", CareerOutcome.nonValida(2, ComLevel.FACILE, true, "vittoria"));
+        for (String esito : List.of("sconfitta", "pareggio", "forfait"))
+            assertEquals("livello sotto Normale", CareerOutcome.nonValida(5, ComLevel.FACILE, true, esito), esito);
+        assertEquals("livello sotto Normale", CareerOutcome.nonValida(5, ComLevel.FACILE, false, "vittoria"));
+        assertNull(CareerOutcome.nonValida(3, ComLevel.NORMALE, true, "sconfitta"), "the general rule holds in the tutorial too");
+        assertTrue(CareerService.tutorial("tutorial"));
+        assertFalse(CareerService.tutorial("principale"));
+        assertEquals(ComLevel.FACILE, CareerMatches.livello("tutorial"));
+        assertEquals(ComLevel.NORMALE, CareerMatches.livello("principale"));
+        assertEquals(ComLevel.NORMALE, CareerMatches.livello("prova"));
+    }
 }

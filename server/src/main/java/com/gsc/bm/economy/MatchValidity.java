@@ -1,6 +1,7 @@
 package com.gsc.bm.economy;
 
 import com.fasterxml.jackson.databind.JsonNode;
+import com.gsc.bm.career.CareerOutcome;
 import com.gsc.bm.model.game.bot.ComLevel;
 
 import java.util.ArrayList;
@@ -14,8 +15,9 @@ import java.util.Set;
  * <b>Validity, in one place for the economy.</b> A quick or open match against the computer is valid with at least {@link #VALID_TURNS}
  * player turns and every computer at Normale or above ({@link #notValid}). A career match is not judged here: the career already wrote its
  * validity on CAR002 with the same rule (CareerOutcome, R06a), and its facts follow that row, so the economy reads {@code N_VALID} and the
- * ladder never disagrees with the facts. The tutorial exception of DC42 (wins against Facile valid) is a career rule: CA-1m adds it where
- * the career judges its rows, and this class needs no change, because quick and open have no tutorial.
+ * ladder never disagrees with the facts. The tutorial exception of DC42 (wins against Facile valid) is a career rule (CareerOutcome, CA-1m),
+ * and quick and open have no tutorial. CA-1m (E15 (3)): the player turns are counted by the career's one function,
+ * {@link CareerOutcome#turni}; the copy that lived here is gone.
  */
 final class MatchValidity {
 
@@ -52,23 +54,8 @@ final class MatchValidity {
         return SCONFITTA;
     }
 
-    /**
-     * The player turns: a MOVE_ACCEPTED of {@code human} followed by a ROUND_COMMITTED counts one, also if the move was then voided by a
-     * card. A move with no round after it (the match ended by a leave first) does not count.
-     */
-    static int turns(List<JsonNode> events, String human) {
-        int turns = 0;
-        boolean move = false;
-        for (JsonNode e : events) {
-            String kind = e.path("kind").asText();
-            if ("MOVE_ACCEPTED".equals(kind) && human.equals(e.path("data").path("playerId").asText(null))) move = true;
-            else if ("ROUND_COMMITTED".equals(kind) && move) {
-                turns++;
-                move = false;
-            }
-        }
-        return turns;
-    }
+    /** The player turns (R06a): the career's one function (E15 (3)), the same for quick, open and career matches. */
+    static int turns(List<JsonNode> events, String human) { return CareerOutcome.turni(events, human); }
 
     /** The level of every computer, from {@code configuration.computers} of the INITIAL (null outside the live game). */
     static List<String> levels(JsonNode initial) {

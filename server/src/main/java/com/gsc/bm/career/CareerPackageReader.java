@@ -88,6 +88,9 @@ public final class CareerPackageReader {
         if (versione < 1) throw new Errore("$.versione", "deve essere almeno 1");
         JsonNode modificatori = root.get("modificatori");
         if (modificatori != null && !modificatori.isObject()) throw new Errore("$.modificatori", "deve essere un oggetto");
+        // CA-1m (R08a 2.7): the shape of every Mazzo; its conformity to the live starters is the playability's (CareerPlayability).
+        String mazzo = CareerDecks.forma(modificatori);
+        if (mazzo != null) throw new Errore(mazzo.substring(0, mazzo.indexOf(": ")), mazzo.substring(mazzo.indexOf(": ") + 2));
         Carriera c = carriera(oggetto(root.get("carriera"), "$.carriera"), "$.carriera");
         if (!c.id.equals(id)) throw new Errore("$.carriera.id", "«" + c.id + "» diverso dall'id del pacchetto «" + id + "»");
         return new Pacchetto(forma, formato, id, versione, impronta, modificatori, c);

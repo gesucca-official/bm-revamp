@@ -41,7 +41,9 @@ import java.util.concurrent.Executors;
  * <p>
  * <b>Start.</b> «Gioca» on the {@code partita} screen (or a duel of a chain) of the saved run creates a match: the player plays the
  * character the engine resolves, with its starter or a saved deck of the account for that character (R01 2.5); every opponent is a
- * computer with its own starter, at Normale (DC12 q3). One transaction raises the revision and writes the CAR002 row, before the match
+ * computer with its own starter, at Normale (DC12 q3). CA-1m (R01 2.7, R08a 2.7): in the tutorial the computers are at Facile and the ally
+ * plays its starter only; a seat named by a {@code Mazzo} modifier plays the regular deck of its list ({@link CareerDecks}). One
+ * transaction raises the revision and writes the CAR002 row, before the match
  * writes its first event; from then on no action moves the run until the match ends.
  * <p>
  * <b>End.</b> When the OUTCOME of the match is in SQLite the archive tells this service, which reads the events of the match and writes,
@@ -53,8 +55,8 @@ import java.util.concurrent.Executors;
 public class CareerMatches {
 
     private static final Logger LOG = LoggerFactory.getLogger(CareerMatches.class);
-    /** DC12 q3: the level of every career match, until a story asks for another. */
-    static final ComLevel LIVELLO = ComLevel.NORMALE;
+    /** DC12 q3, DC41 (3): the level of every career match, Facile in the tutorial (R01 2.7). */
+    static ComLevel livello(String career) { return CareerService.tutorial(career) ? ComLevel.FACILE : ComLevel.NORMALE; }
     /** T_DECK of a match played with a saved deck: this prefix and the deck id; otherwise the id of the starter. */
     static final String MAZZO_SALVATO = "salvato:";
 
@@ -147,23 +149,33 @@ public class CareerMatches {
      * match is then played on the channels of the matches (docs/api.md).
      */
     public CareerState play(String username, String id, int revision, JsonNode azione) {
-        Pacchetto p = careers.offered(id);
-        String motivo = careers.motivo(p);
-        if (motivo != null) throw rifiutata("carriera non giocabile: " + motivo);
+        Pacchetto p = careers.playable(id);
         JsonNode mazzo = azione == null ? null : azione.get("mazzo");
         if (mazzo != null && !mazzo.isNull() && !(mazzo.isTextual() && !mazzo.textValue().isBlank()))
             throw new CareerException(CareerException.Codice.RICHIESTA, "«mazzo» è l'id di un mazzo salvato");
         String deckId = mazzo == null || mazzo.isNull() ? null : mazzo.textValue();
+        if (deckId != null && CareerService.tutorial(id)) throw rifiutata("nel tutorial l'alleato gioca solo lo starter (R01)");
         CareerProgressRecord r = progress.find(username, id)
                 .orElseThrow(() -> new CareerException(CareerException.Codice.NON_APERTA, "apri prima la carriera"));
         if (matches.open(username, id).isPresent()) throw inPartita();
         if (r.getRevision() != revision || !CareerService.current(p, r)) throw CareerService.conflict();
         Stato s = CareerService.stato(r);
         Incontro i = incontro(Motore.vista(p.carriera, s));
-        if (!i.modificatori.isEmpty()) throw rifiutata("modificatori di incontro non ancora applicati: " + String.join(", ", i.modificatori));
+        List<String> nonApplicati = new ArrayList<>();
+        for (String m : i.modificatori) if (!CareerDecks.MAZZO.equals(CareerDecks.primitiva(p, m))) nonApplicati.add(m);
+        if (!nonApplicati.isEmpty()) throw rifiutata("modificatori di incontro non ancora applicati: " + String.join(", ", nonApplicati));
         String allyDeck = starter(i.alleato);
         List<String> decks = new ArrayList<>();
         for (String a : i.avversari) decks.add(starter(a));
+        Map<Integer, List<String>> regular;
+        try {
+            regular = CareerDecks.mazzi(p, i.modificatori, i.alleato, i.avversari, this::starter);
+        } catch (IllegalStateException e) {
+            throw rifiutata("Mazzo non applicabile: " + e.getMessage());
+        }
+        // R08a 2.7: a seat with a Mazzo plays the starter so shortened, never a saved deck.
+        if (deckId != null && regular.containsKey(0)) throw rifiutata("con il modificatore Mazzo l'alleato gioca lo starter (R08a)");
+        ComLevel livello = livello(id);
         try {
             sessions.checkAvailable(username);
         } catch (IllegalArgumentException e) {
@@ -171,7 +183,7 @@ public class CareerMatches {
         }
         Game game;
         try {
-            game = games.craftCareerGame(username, allyDeck, deckId, decks, LIVELLO);
+            game = games.craftCareerGame(username, allyDeck, deckId, decks, livello, regular);
         } catch (InvalidDeckException e) {
             throw rifiutata("mazzo non conforme a R02: " + e.getMessage());
         } catch (ValueNotFoundException e) {
@@ -191,7 +203,7 @@ public class CareerMatches {
         String deck = deckId == null ? allyDeck : MAZZO_SALVATO + deckId;
         int attempt = matches.attempts(username, id, s.giro.numero, s.giro.nodo, s.giro.passo) + 1;
         CareerMatchRepository.Row row = CareerMatchRepository.Row.open(game.getGameId(), username, id, p.versione, s.giro.numero, s.giro.nodo,
-                s.giro.passo, attempt, i.alleato, deck, CareerMatchRepository.json(mapper, avversari), game.getType(), LIVELLO.name(),
+                s.giro.passo, attempt, i.alleato, deck, CareerMatchRepository.json(mapper, avversari), game.getType(), livello.name(),
                 CareerMatchRepository.json(mapper, i.modificatori), Instant.now().toString(), CareerService.premi(id));
         try {
             matches.inTransaction(() -> {
@@ -215,7 +227,7 @@ public class CareerMatches {
         context.put("alleato", i.alleato);
         context.put("mazzo", deck);
         context.put("avversari", avversari);
-        context.put("livello", LIVELLO.name());
+        context.put("livello", livello.name());
         context.put("modificatori", i.modificatori);
         context.put("premi", row.rewards);
         archive.careerContext(game.getGameId(), context);
@@ -255,7 +267,7 @@ public class CareerMatches {
             String fine = terminal ? last.path("recordedAt").asText() : Instant.now().toString();
             int turni = CareerOutcome.turni(read, row.username);
             String nonValida = CareerOutcome.RIAVVIO.equals(esito) ? CareerOutcome.RIAVVIO_SERVER
-                    : CareerOutcome.nonValida(turni, ComLevel.valueOf(row.level));
+                    : CareerOutcome.nonValida(turni, ComLevel.valueOf(row.level), CareerService.tutorial(row.career), esito);
             CareerState now = matches.inTransaction(() -> {
                 if (!matches.close(gameId, fine, esito, turni, nonValida == null, nonValida == null ? CareerOutcome.VALIDA : nonValida)) return null;
                 Boolean vinta = CareerOutcome.vinta(esito);

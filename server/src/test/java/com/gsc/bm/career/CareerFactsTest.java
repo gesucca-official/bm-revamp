@@ -80,8 +80,9 @@ class CareerFactsTest {
         files.put("catena.json", bytes(json(CATENA)));
         files.put("fatti.json", bytes(fatti("fatti")));
         files.put("prova.json", Files.readAllBytes(PROVA));
+        files.put("tutorial.json", bytes(fatti("tutorial")));
         packages = CareerPackages.da(files);
-        assertEquals(List.of("bis", "catena", "fatti", "prova"), new ArrayList<>(packages.all().keySet()));
+        assertEquals(List.of("bis", "catena", "fatti", "prova", "tutorial"), new ArrayList<>(packages.all().keySet()));
         rows = new CareerMatchRepository(jdbc);
         factRows = new CareerFactRepository(jdbc);
         facts = new CareerFacts(factRows, rows, CareerTestSupport.cast(), JSON);
@@ -155,13 +156,16 @@ class CareerFactsTest {
      * Plays the match on screen as the server would see it: the CAR002 row (as «Gioca» writes it), then the archive events of the match
      * ({@code turni} player turns, then the OUTCOME at {@code fine}; {@code esito} null: no OUTCOME, a restart), then the real settling.
      */
-    private String gioca(String career, String esito, int turni, Instant fine) {
+    private String gioca(String career, String esito, int turni, Instant fine) { return gioca(career, esito, turni, fine, "NORMALE"); }
+
+    /** As {@link #gioca(String, String, int, Instant)}, with the computers at {@code livello} (the tutorial's: FACILE, R01 2.7). */
+    private String gioca(String career, String esito, int turni, Instant fine, String livello) {
         Vista v = toMatch(career);
         Stato s = open(career).stato;
         String gameId = "g" + (++games);
         String ally = "partita".equals(v.tipo) ? v.giocatore : v.scelto;
         rows.insert(CareerMatchRepository.Row.open(gameId, ALICE, career, p(career).versione, s.giro.numero, s.giro.nodo, s.giro.passo,
-                games, ally, "starter-mara", "[]", "career1vCom", "NORMALE", "[]", fine.minusSeconds(1200).toString(), CareerService.premi(career)));
+                games, ally, "starter-mara", "[]", "career1vCom", livello, "[]", fine.minusSeconds(1200).toString(), CareerService.premi(career)));
         List<String> json = new ArrayList<>();
         json.add("{\"kind\":\"INITIAL\",\"recordedAt\":\"" + fine.minusSeconds(1200) + "\",\"data\":{}}");
         for (int t = 0; t < turni; t++) {
@@ -236,6 +240,37 @@ class CareerFactsTest {
                 "vittoria:fatti:nodo-b", "ripetizione:" + d2, "ripetizione:" + b3), keys());
         // Other accounts are untouched.
         assertEquals(List.of(), factRows.all("bob"));
+    }
+
+    /**
+     * CA-1m (R06a 2.7, DC42, DC43 (6)): in the tutorial, at Facile, a victory with at least 3 player turns is valid and gives the first
+     * victory of the node, never a repetition; its defeats and its victories under 3 turns are not valid. Facile anywhere else is not valid.
+     */
+    @Test
+    void theTutorialAtFacileGivesTheFirstVictoryOnlyAndNeverARepetition() throws Exception {
+        // Run 1, node B: lost (not valid, for the level), then won in 2 turns (not valid): no fact; node D won in 3 turns: valid.
+        String lost = gioca("tutorial", "sconfitta", 5, T, "FACILE");
+        assertEquals(List.of(false, "livello sotto Normale"), List.of(rows.find(lost).orElseThrow().valid, rows.find(lost).orElseThrow().validityReason));
+        String corta = gioca("tutorial", "vittoria", 2, T.plusSeconds(3600), "FACILE");
+        assertEquals(List.of(false, "meno di 3 turni del giocatore"),
+                List.of(rows.find(corta).orElseThrow().valid, rows.find(corta).orElseThrow().validityReason));
+        assertEquals(List.of(), keys());
+        String d1 = gioca("tutorial", "vittoria", 3, T.plusSeconds(7200), "FACILE");
+        assertEquals(List.of(true, "valida"), List.of(rows.find(d1).orElseThrow().valid, rows.find(d1).orElseThrow().validityReason));
+        assertEquals(List.of("vittoria:tutorial:nodo-d", "sblocco:starter-piera", "tappa:superboss"), keys());
+        assertEquals(json("{'rarita':'COMMON','set':'base','partite':['" + d1 + "']}"), JSON.readTree(fact("vittoria:tutorial:nodo-d").data));
+        // Run 2: node B won, valid: its first victory; node D won again, valid: no repetition (DC43 (6)).
+        newRun("tutorial");
+        gioca("tutorial", "vittoria", 3, T.plusSeconds(86_400), "FACILE");
+        assertTrue(keys().contains("vittoria:tutorial:nodo-b"), keys().toString());
+        String d2 = gioca("tutorial", "vittoria", 4, T.plusSeconds(90_000), "FACILE");
+        assertTrue(rows.find(d2).orElseThrow().valid);
+        assertTrue(keys().stream().noneMatch(k -> k.startsWith("ripetizione:")), keys().toString());
+        // Another career at Facile: never valid, the exception is the tutorial's only.
+        String facile = gioca("fatti", "vittoria", 3, T, "FACILE");
+        assertEquals(List.of(false, "livello sotto Normale"),
+                List.of(rows.find(facile).orElseThrow().valid, rows.find(facile).orElseThrow().validityReason));
+        assertTrue(keys().stream().noneMatch(k -> k.startsWith("vittoria:fatti:")), keys().toString());
     }
 
     @Test

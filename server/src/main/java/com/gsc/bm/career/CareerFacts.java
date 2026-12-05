@@ -28,6 +28,7 @@ import java.util.Map;
  * Events: {@code sblocco} → {@code sblocco:<id>} (and {@code tappa:pvp} for the unlock {@code pvp}); {@code tappa} → {@code tappa:<id>};
  * {@code achievement} → {@code achievement:<carriera>:<id>}, or {@code interfaccia:<id>} for the one the client declared. Unlocks,
  * milestones and achievements do not look at validity (DC27 (2)). A career without rewards (the trial career) writes no fact (DC28 (2)).
+ * CA-1m (DC43 (6), R06a 2.7): a valid tutorial victory gives only the first-victory fact; a repeated tutorial node writes no repetition.
  */
 @Component
 public class CareerFacts {
@@ -101,7 +102,7 @@ public class CareerFacts {
         return true;
     }
 
-    /** The first valid win of the node, or a repetition if the account already has it. */
+    /** The first valid win of the node, or a repetition if the account already has it (never in the tutorial: DC43 (6)). */
     private void vittoria(CareerMatchRepository.Row row, Pacchetto p, Passo passo, List<CareerMatchRepository.Row> duelli, Instant at) {
         List<String> partite = new ArrayList<>();
         for (int i = duelli.size() - 1; i >= 0; i--) partite.add(duelli.get(i).gameId);
@@ -112,6 +113,7 @@ public class CareerFacts {
         prima.put("partite", partite);
         if (facts.insert(Fact.of(row.username, Tipo.VITTORIA, Tipo.VITTORIA.chiave(p.id, row.node), p.id, row.version, row.node, row.gameId,
                 at, json(prima)))) return;
+        if (CareerService.tutorial(p.id)) return;
         facts.insert(Fact.of(row.username, Tipo.RIPETIZIONE, Tipo.RIPETIZIONE.chiave(row.gameId), p.id, row.version, row.node, row.gameId, at,
                 json(Map.of("partite", partite))));
     }

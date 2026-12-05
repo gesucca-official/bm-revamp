@@ -48,13 +48,71 @@ final class CareerTestSupport {
     /** F3: the five live starters of the Set Base 1.0 (sets/base.json). */
     static final List<String> STARTERS = List.of("starter-spazienzio", "starter-mara", "starter-tossico", "starter-pino", "starter-gigi");
 
-    /** F3: the cast of the careers as the jar carries it (career-cast/cast.json), against the live starters. */
+    /** F3: the cast of the careers as the jar carries it (career-cast/cast.json), against the live starters (CA-1m: with their cards). */
     static CareerCast cast() {
         try (InputStream in = new org.springframework.core.io.ClassPathResource(CareerCast.RESOURCE).getInputStream()) {
-            return CareerCast.of(in.readAllBytes(), STARTERS);
+            return CareerCast.of(in.readAllBytes(), STARTERS, live().set()::regularOf);
         } catch (IOException e) {
             throw new IllegalStateException(e);
         }
+    }
+
+    private static com.gsc.bm.service.catalog.LiveSet live;
+
+    /** CA-1m: the live set (sets/base.json), read once. */
+    static synchronized com.gsc.bm.service.catalog.LiveSet live() {
+        if (live == null) {
+            try {
+                live = new com.gsc.bm.service.catalog.LiveSet();
+            } catch (Exception e) {
+                throw new IllegalStateException(e);
+            }
+        }
+        return live;
+    }
+
+    /**
+     * CA-1m (R08a 2.7): the committed tutorial with a {@code Mazzo} on each of its three matches, as the career tool would resolve it:
+     * partita-1 for Spazienzio, partita-2 for the player and Piera, partita-3 for every computer (a list per starter that can sit there).
+     * The lists are those of the proposal (docs/reports/ca/ca-1m/liste.json): what the tests need is a conforming package, not the
+     * measured numbers.
+     */
+    static ObjectNode tutorialConMazzo() {
+        try {
+            ObjectNode p = (ObjectNode) JSON.readTree(java.nio.file.Files.readAllBytes(
+                    java.nio.file.Path.of("..", "tools", "carriere", "pacchetti", "tutorial.json")));
+            ObjectNode m = (ObjectNode) p.get("modificatori");
+            m.set("m1", mazzo("['spazienzio']", "{'starter-spazienzio':{'bruiser.SuperImpact':1,'bruiser.SeagullFly':1,'bruiser.Glare':2," +
+                    "'base.bruiser.TiFaccioSpazio':1,'base.com.TartarugaSulMarciapiede':2,'base.com.DentiStretti':1,'com.items.CocktailOnTheGround':2}}"));
+            m.set("m2", mazzo("['giocatore','piera']", "{'starter-spazienzio':{'bruiser.SuperImpact':2,'bruiser.SeagullFly':2," +
+                    "'base.com.MattoneDelCantiere':1,'bruiser.YouStop':1,'bruiser.Glare':1,'base.com.DentiStretti':1}," +
+                    "'starter-pino':{'base.pino.GoingBerserk':1,'base.pino.IlBanconeRegge':2,'base.com.Spintone':2," +
+                    "'base.com.FasciaturaColFazzolettaccio':1,'base.pino.OffroIo':1,'base.com.DueDitaInGola':1}}"));
+            m.set("m3", mazzo("['computer']", "{'starter-pino':{'base.pino.GoingBerserk':1,'base.pino.IlBanconeRegge':2,'base.pino.OffroIo':2," +
+                    "'base.com.Spintone':2,'base.com.FasciaturaColFazzolettaccio':1,'base.pino.PrimaIlBrindisi':1,'base.com.DueDitaInGola':1," +
+                    "'com.items.RottenBeer':1,'com.Grab':1},'starter-spazienzio':{'bruiser.SuperImpact':1,'bruiser.SeagullFly':1,'bruiser.Glare':2," +
+                    "'base.bruiser.TiFaccioSpazio':1,'base.com.TartarugaSulMarciapiede':2,'base.com.DentiStretti':1,'com.items.CocktailOnTheGround':2," +
+                    "'bruiser.ExtremelyViolentBlow':1,'bruiser.MadeOfStone':1},'starter-mara':{'base.mara.SorpassoInCurva':2,'base.mara.TraDueParaurti':2," +
+                    "'base.mara.Slalom':2,'base.mara.TiStringoLaCurva':1,'base.mara.Sgommata':1,'base.com.Spintone':1," +
+                    "'base.com.TartarugaSulMarciapiede':1,'base.items.EspressoDelDistributore':2}}"));
+            int k = 0;
+            for (JsonNode n : p.get("carriera").get("nodi"))
+                for (JsonNode s : n.get("passi"))
+                    if ("partita".equals(s.path("tipo").asText())) ((ObjectNode) s).putArray("modificatori").add("m" + (++k));
+            if (k != 3) throw new IllegalStateException("the tutorial has " + k + " matches");
+            return p;
+        } catch (IOException e) {
+            throw new IllegalStateException(e);
+        }
+    }
+
+    /** A resolved {@code Mazzo} modifier (R08a 2.7) for these seats and lists. */
+    static ObjectNode mazzo(String chi, String liste) {
+        ObjectNode m = JSON.createObjectNode();
+        m.put("id", "m").put("nome", "Mazzo di prova").put("testo", "Un mazzo corto.").put("primitiva", "Mazzo");
+        m.putObject("parametri").set("chi", json(chi));
+        m.set("liste", json(liste));
+        return m;
     }
 
     /** Classpath resources by file name, sorted by name. */

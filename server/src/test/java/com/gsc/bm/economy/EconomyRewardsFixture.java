@@ -205,6 +205,21 @@ final class EconomyRewardsFixture {
         if (close) closeCareer(gameId, outcome, turns, valid, end);
     }
 
+    /**
+     * CA-1m: a match of the tutorial as the career writes it (R01 2.7): computer at Facile, rewards on, closed with the career's validity
+     * (DC42, DC43 (6): a victory with at least 3 turns is valid, the rest is not, for the level).
+     */
+    void tutorial(String gameId, String user, String outcome, int turns, Instant end) {
+        boolean valid = "vittoria".equals(outcome) && turns >= 3;
+        jdbc.update("INSERT INTO CAR002_MATCHES(C_GAME_ID,C_USERNAME,C_CAREER,N_VERSION,N_RUN,C_NODE,N_STEP,N_ATTEMPT,C_ALLY,T_DECK," +
+                "J_OPPONENTS,T_MODE,T_LEVEL,J_MODIFIERS,T_STARTED_AT,N_REWARDS) VALUES (?,?,'tutorial',1,1,'n',0,1,'a','starter-mara','[]'," +
+                "'career1vCom','FACILE','[]',?,1)", gameId, user, end.minusSeconds(600).toString());
+        match(gameId, "career1vCom", user, List.of("FACILE"), turns, outcome, end);
+        jdbc.update("UPDATE CAR002_MATCHES SET T_ENDED_AT=?, T_OUTCOME=?, N_PLAYER_TURNS=?, N_VALID=?, T_VALIDITY_REASON=? WHERE C_GAME_ID=?",
+                end.toString(), outcome, turns, valid ? 1 : 0, valid ? "valida" : "vittoria".equals(outcome) ? "meno di 3 turni del giocatore"
+                        : "livello sotto Normale", gameId);
+    }
+
     void closeCareer(String gameId, String outcome, int turns, boolean valid, Instant end) {
         jdbc.update("UPDATE CAR002_MATCHES SET T_ENDED_AT=?, T_OUTCOME=?, N_PLAYER_TURNS=?, N_VALID=?, T_VALIDITY_REASON=? WHERE C_GAME_ID=?",
                 end.toString(), outcome, turns, valid ? 1 : 0, valid ? "valida" : "meno di 3 turni del giocatore", gameId);
