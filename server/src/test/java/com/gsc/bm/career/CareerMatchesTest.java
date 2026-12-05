@@ -473,6 +473,38 @@ class CareerMatchesTest {
         s.settled(m.gameId);
     }
 
+    /**
+     * CA-1m2 (R08a, DC44 (1)): «gioca» on a tutorial FFA with {@code Bersagli} gives the computers of {@code chi} the wrapped policy, still at
+     * Facile, and the archive records it; the player is never wrapped. (The first tutorial match is turned into an FFA for the test.)
+     */
+    @Test
+    void bersagliInTheTutorialFfaWrapsItsComputers() throws Exception {
+        com.fasterxml.jackson.databind.node.ObjectNode t = CareerBersagliTest.tutorial("tutorial",
+                CareerBersagliTest.bersagli("['computer']", "['computer']"), "partita-1");
+        for (JsonNode n : t.get("carriera").get("nodi"))
+            for (JsonNode st : n.get("passi"))
+                if ("partita-1".equals(st.path("id").asText())) {
+                    ((com.fasterxml.jackson.databind.node.ObjectNode) st).put("modo", "ffa");
+                    ((com.fasterxml.jackson.databind.node.ArrayNode) st.get("avversari")).add(json("{'personaggio':'piera'}"));
+                }
+        Server s = new Server(CareerPackages.da(Map.of("tutorial.json", CareerTestSupport.bytes(t))));
+        int revision = toMatch(s, "tutorial");
+        CareerMatch m = s.matches.play(ALICE, "tutorial", revision, json("{'tipo':'gioca'}")).partita;
+        Game game = s.sessions.getGame(m.gameId);
+        assertEquals("careerFfa", game.getType());
+        List<Player> seats = new ArrayList<>(game.getPlayers().values());
+        assertFalse(seats.get(0) instanceof BotPlayer);
+        for (Player com : seats.subList(1, 3)) {
+            assertEquals("BersagliPolicy", ((BotPlayer) com).policyName());
+            assertEquals(ComLevel.FACILE, ((BotPlayer) com).level());
+        }
+        JsonNode initial = events(s, m.gameId).get(0).path("data");
+        for (JsonNode com : initial.path("configuration").path("computers"))
+            assertEquals(List.of("FACILE", "BersagliPolicy"), List.of(com.path("level").asText(), com.path("policy").asText()));
+        s.sessions.leaveGame(m.gameId, ALICE);
+        s.settled(m.gameId);
+    }
+
     private static List<String> sorted(List<String> l) {
         List<String> out = new ArrayList<>(l);
         java.util.Collections.sort(out);

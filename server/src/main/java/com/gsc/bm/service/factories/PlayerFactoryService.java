@@ -56,4 +56,13 @@ public interface PlayerFactoryService {
     default Player craftCareerComputer(String deck, ComLevel level, java.util.List<String> regular) {
         throw new UnsupportedOperationException("Career matches are not available with this profile");
     }
+
+    /**
+     * CA-1m2 (R08a, DC44 (1)): a computer of a career match under {@code Bersagli}: its starter {@code deck}, with the regular deck
+     * {@code regular} of a {@code Mazzo} or, if null, the whole starter, and the policy of {@code level} wrapped by {@code bersagli}.
+     */
+    default Player craftCareerComputer(String deck, ComLevel level, java.util.List<String> regular,
+                                       java.util.function.UnaryOperator<com.gsc.bm.model.game.bot.BotPolicy> bersagli) {
+        throw new UnsupportedOperationException("Career matches are not available with this profile");
+    }
 }

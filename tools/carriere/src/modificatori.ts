@@ -240,17 +240,30 @@ const risolvi = (r: Rif, segni: Record<string, string>): string[] =>
 
 /**
  * Il controllo che dipende dal percorso (F12), dal grafo: con i segni di questo stato, ogni avversario nominato da un modificatore
- * siede al tavolo come avversario, per ogni personaggio che può prendere le parti del giocatore.
+ * siede al tavolo come avversario, per ogni personaggio che può prendere le parti del giocatore. Per Bersagli (catalogo 0.3, DC45 (2))
+ * un avversario nominato può mancare da un tavolo, se su quel tavolo siedono almeno un posto di `chi` e uno di `verso`: il computer
+ * lasciato in scena dipende dal percorso. Altrimenti l'errore nomina gli avversari di quel parametro.
  */
 export function assentiDalTavolo(p: Partita | Catena, segni: Record<string, string>, cat: Catalogo): {modificatore: string; posto: string}[] {
-  const chiesti = nominati(p.modificatori ?? [], cat);
-  if (!chiesti.length) return [];
+  const ids = p.modificatori ?? [];
+  const bersagli = ids.filter(id => cat.voci[id]?.primitiva === 'Bersagli');
+  const chiesti = nominati(ids.filter(id => !bersagli.includes(id)), cat);
+  if (!chiesti.length && !bersagli.length) return [];
   const tavoli: {giocatore: string; avversari: string[]}[] = p.tipo === 'catena'
     ? p.giocatori.map(g => ({giocatore: g.personaggio, avversari: risolvi(p.avversario, segni)}))
     : risolvi(p.giocatore, segni).map(g => ({giocatore: g,
       avversari: Array.isArray(p.avversari) ? p.avversari.flatMap(r => risolvi(r, segni)) : p.avversari.altriFra.filter(x => x !== g)}));
   // Chi gioca non è mai fra gli avversari risolti («gli altri fra» lo toglie): nominarlo è un errore come nominare un assente.
-  return chiesti.filter(({posto}) => tavoli.some(t => !t.avversari.includes(posto)));
+  const assenti = chiesti.filter(({posto}) => tavoli.some(t => !t.avversari.includes(posto)));
+  // Bersagli: su ogni tavolo almeno un posto di chi (un avversario) e uno di verso (anche il giocatore); un nominato che non siede non conta.
+  const siede = (posti: string[], t: {avversari: string[]}, giocatore: boolean) => (giocatore && posti.includes(GIOCATORE))
+    || (posti.includes(COMPUTER) && t.avversari.length > 0) || posti.some(x => t.avversari.includes(x));
+  for (const id of bersagli) for (const [k, giocatore] of [['chi', false], ['verso', true]] as const) {
+    const posti = cat.voci[id].parametri[k] ?? [];
+    if (tavoli.some(t => !siede(posti, t, giocatore)))
+      assenti.push({modificatore: id, posto: posti.filter(x => x !== GIOCATORE && x !== COMPUTER).join(', ') || posti.join(', ')});
+  }
+  return assenti;
 }
 
 /** I modificatori del catalogo che la carriera usa, per id in ordine: vanno nel pacchetto con la loro impronta (F13). */

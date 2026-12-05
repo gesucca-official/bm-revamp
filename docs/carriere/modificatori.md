@@ -1,6 +1,6 @@
 # Botte Micidiali — Catalogo dei modificatori di incontro
 
-Versione **0.2 — 5 dicembre 2026**. Documento normativo dei modificatori di incontro concreti che le carriere nominano: per ciascuno il
+Versione **0.3 — 5 dicembre 2026**. Documento normativo dei modificatori di incontro concreti che le carriere nominano: per ciascuno il
 nome, il testo che si mostra a chi gioca, la primitiva e i parametri.
 
 Il catalogo è subordinato al [regolamento](../game-rules.md) come un documento di set (R00): il regolamento definisce il sistema dei
@@ -37,7 +37,8 @@ avversario nel cast (`tools/carriere/cast.json`), per esempio `sergio`.
 | Mazzo | `chi`: uno o più posti; `liste`: gli id delle liste di M4, una per ogni starter che può sedere in `chi` | N da 6 a 19, carte regolari dello starter con al più le sue copie (R08a, 2.7) |
 
 Ogni avversario nominato deve sedere al tavolo come avversario della partita su ogni percorso che ci arriva; `giocatore` e `computer`
-ci sono sempre. Il **punto** a cui un modificatore deroga, per R08a (6), è la sua primitiva per il posto `chi` (per Vista, per la coppia
+ci sono sempre. Per Bersagli basta che su ogni percorso siedano almeno un posto di `chi` e uno di `verso` (0.3, DC45 (2)): un avversario
+nominato che su quel percorso non siede come avversario, perché prende le parti del giocatore o non c'è, non conta. Il **punto** a cui un modificatore deroga, per R08a (6), è la sua primitiva per il posto `chi` (per Vista, per la coppia
 `chi` e `di`); `computer` comprende ogni avversario. Due modificatori della stessa partita sullo stesso punto rendono la carriera non
 valida. Per Mazzo, su ogni percorso, ogni starter che può sedere in `chi` (il personaggio che prende le parti del giocatore, ogni
 avversario possibile con `computer`, l'avversario nominato) ha la sua lista; se ne manca una la carriera non è valida (R08a).
@@ -49,9 +50,12 @@ ogni 3 turni con l'ultima carta regolare scartata.
 
 I tre del tutorial (CA-1m, [DC40](../ca-plan.md#decisioni), [DC41](../ca-plan.md#decisioni), [DC43](../ca-plan.md#decisioni)), con nomi
 e testi provvisori come quelli di CA-0e: il mazzo dell'avversario indebolito nelle tre partite, e quello del giocatore corto nella
-partita 2 per la last resort. Le liste della partita 2 sono quelle misurate da CA-1m, che passano le soglie di DC43 (1); quelle delle
-partite 1 e 3 restano le liste della proposta, sotto soglia e in attesa di decisione (STOP 4, [rapporto](../reports/ca/ca-1m-attuazione.md)). Il pacchetto del
-tutorial le nominerà con CA-1b.
+partita 2 per la last resort. Le liste della partita 2 sono quelle misurate da CA-1m, che passano le soglie di DC43 (1); quella della
+partita 1 è la V5 misurata da CA-1m e confermata da CA-1m2, dentro le soglie col tetto dei pareggi dell'ingenuo al 12% ([DC44](../ca-plan.md#decisioni) (2),
+[rapporto](../reports/ca/ca-1m2.md)); quelle della partita 3 restano le liste della proposta, sotto soglia anche con `Bersagli` sui
+computer (STOP 4 di CA-1m2). Il colpo annunciato per avversario di [DC45](../ca-plan.md#decisioni) (1) non entra: misurato da CA-1m2,
+porta sopra il tetto i pareggi dell'ingenuo in entrambe le partite, e così la V5 senza gli Annuncia a vuoto. Il pacchetto del tutorial
+le nominerà con CA-1b.
 
 | Id | Nome | Testo | Primitiva | Parametri |
 |---|---|---|---|---|
@@ -73,7 +77,7 @@ starter ne ha; N è la somma delle copie. Basic, bound e last resort restano que
 
 | Lista | Starter | N | Carte |
 |---|---|---|---|
-| `kebab-spazienzio` | `starter-spazienzio` | 10 | `bruiser.SuperImpact: 1, bruiser.SeagullFly: 1, bruiser.Glare: 2, base.bruiser.TiFaccioSpazio: 1, base.com.TartarugaSulMarciapiede: 2, base.com.DentiStretti: 1, com.items.CocktailOnTheGround: 2` |
+| `kebab-spazienzio` | `starter-spazienzio` | 12 | `bruiser.Glare: 2, base.bruiser.TiFaccioSpazio: 1, bruiser.YouStop: 2, base.com.TartarugaSulMarciapiede: 2, base.com.DentiStretti: 1, bruiser.MadeOfStone: 2, com.items.CocktailOnTheGround: 2` |
 | `grappino-spazienzio` | `starter-spazienzio` | 8 | `bruiser.SuperImpact: 2, bruiser.SeagullFly: 2, bruiser.YouStop: 2, bruiser.Glare: 1, base.com.DentiStretti: 1` |
 | `grappino-piera` | `starter-pino` | 12 | `base.pino.IlBanconeRegge: 2, base.pino.OffroIo: 2, base.com.FasciaturaColFazzolettaccio: 1, base.pino.PrimaIlBrindisi: 1, base.com.DueDitaInGola: 1, com.Grab: 1, base.com.Spintone: 2, com.items.RottenBeer: 2` |
 | `cotti-piera` | `starter-pino` | 12 | `base.pino.GoingBerserk: 1, base.pino.IlBanconeRegge: 2, base.pino.OffroIo: 2, base.com.Spintone: 2, base.com.FasciaturaColFazzolettaccio: 1, base.pino.PrimaIlBrindisi: 1, base.com.DueDitaInGola: 1, com.items.RottenBeer: 1, com.Grab: 1` |
@@ -88,6 +92,19 @@ modificatori nei pacchetti delle carriere che lo usano, e la loro versione si al
 nuova non entra qui: chiede una revisione del regolamento.
 
 ## Revisioni
+
+- **0.3 — 5 dicembre 2026, CA-1m2:** in M4 la lista `kebab-spazienzio` della partita 1 del tutorial diventa la V5 di CA-1m (N 12, senza
+  carte di danno: esce anche il GARGANTUESCO), confermata da CA-1m2 su semi nuovi; M3 lo dice. Decisione del proprietario DC44 (2) del
+  [piano delle carriere](../ca-plan.md#decisioni) («va bene come raccomandi»: partita 1 con la lista V5, tetto dei pareggi dell'ingenuo
+  al 12% per la sola partita 1). Motivazione: con la lista della proposta il giocatore ingenuo vinceva il 59% e il guidato non arrivava
+  al 95%; con V5 entrambi passano. Le liste della FFA non cambiano: con `Bersagli` sui computer restano sotto soglia (STOP 4), e la riga
+  `Bersagli` della FFA entra con le liste che la passeranno. Nessun pacchetto cambia: nessuna carriera usa ancora questi modificatori.
+  In M2, per Bersagli, un avversario nominato può non sedere al tavolo su qualche percorso, se su ogni percorso siedono almeno un posto di
+  `chi` e uno di `verso`; lo strumento lo controlla così. Decisione DC45 (2) («Come raccomandi»: in FFA `verso` per computer, chi è stato
+  lasciato in scena 3 ce l'ha col giocatore, Piera con l'altro computer). Motivazione: nella FFA del tutorial il computer lasciato
+  dipende dal percorso, e la regola di prima obbligava a nominare chi su quel percorso prende le parti del giocatore. Il colpo annunciato
+  per avversario di DC45 (1) e la FFA con `verso` per computer sono stati misurati e non passano (rapporto di CA-1m2): nessuna lista
+  cambia per DC45.
 
 - **0.2 — 5 dicembre 2026, CA-1m:** col regolamento 2.7, la sesta primitiva Mazzo (R08a): M1 e M2 dicono sei primitive, M2 i parametri
   di Mazzo (`chi`, `liste`) e i limiti di N (da 6 a 19), una lista per ogni starter che può sedere in `chi`; M4, nuova, le liste; in M3

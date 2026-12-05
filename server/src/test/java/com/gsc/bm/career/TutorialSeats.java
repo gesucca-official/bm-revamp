@@ -42,6 +42,36 @@ public final class TutorialSeats {
         return CareerDecks.mazzi(read, List.of("m" + partita), giocatore, avversari, cast.starters()::get);
     }
 
+    /**
+     * CA-1m2 (DC44 (1), DC45 (2)): the wrappers of the computers of the tutorial FFA under one or more {@code Bersagli} (each a pair
+     * {@code chi}, {@code verso} as JSON lists in single quotes; DC45 wants one per computer), by seat, as {@code CareerMatches.play} builds
+     * them: the package with the three {@code Mazzo} and the {@code Bersagli} b0, b1, ... on partita-3, read, checked by
+     * {@link CareerPlayability} and resolved by {@link CareerBersagli#politiche}.
+     */
+    public static Map<Integer, java.util.function.UnaryOperator<com.gsc.bm.model.game.bot.BotPolicy>> bersagli(
+            Map<String, Map<String, Map<String, Integer>>> lists, List<List<String>> chiVerso, String giocatore, List<String> avversari)
+            throws Exception {
+        ObjectNode p = CareerTestSupport.tutorialConMazzo();
+        ObjectNode m = (ObjectNode) p.get("modificatori");
+        for (String k : List.of("1", "2", "3"))
+            m.set("m" + k, CareerTestSupport.mazzo(CHI.get(k), CareerTestSupport.JSON.writeValueAsString(lists.get(k)).replace('"', '\'')));
+        List<String> ids = new java.util.ArrayList<>(List.of("m3"));
+        for (int i = 0; i < chiVerso.size(); i++) {
+            String id = "b" + i;
+            m.set(id, CareerBersagliTest.bersagli(chiVerso.get(i).get(0), chiVerso.get(i).get(1)).put("id", id));
+            ids.add(id);
+        }
+        for (com.fasterxml.jackson.databind.JsonNode n : p.get("carriera").get("nodi"))
+            for (com.fasterxml.jackson.databind.JsonNode s : n.get("passi"))
+                if ("partita-3".equals(s.path("id").asText()))
+                    for (String id : ids.subList(1, ids.size())) ((com.fasterxml.jackson.databind.node.ArrayNode) s.get("modificatori")).add(id);
+        Pacchetto read = CareerPackageReader.leggi(CareerTestSupport.bytes(p));
+        CareerCast cast = CareerTestSupport.cast();
+        String motivo = CareerPlayability.motivo(read, cast.starters(), cast.regular());
+        if (motivo != null) throw new IllegalArgumentException("tutorial not playable: " + motivo);
+        return CareerBersagli.politiche(read, ids, giocatore, avversari);
+    }
+
     /** The lists of a JSON object {"1": {...}, "2": {...}, "3": {...}}. */
     @SuppressWarnings("unchecked")
     public static Map<String, Map<String, Map<String, Integer>>> lists(JsonNode node) {

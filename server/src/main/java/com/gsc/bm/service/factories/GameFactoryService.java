@@ -40,4 +40,15 @@ public interface GameFactoryService {
         throw new UnsupportedOperationException("Career matches are not available with this profile");
     }
 
+    /**
+     * CA-1m2 (R08a, DC44 (1)): as {@link #craftCareerGame(String, String, String, List, ComLevel, java.util.Map)}, with the wrapper of the
+     * policy of the computers a {@code Bersagli} names ({@code bersagli}, by seat: 1 the first computer). An empty {@code bersagli} is the
+     * match of CA-1m. Only the tutorial comes here with an entry: quick, open, PvP and the other careers never do.
+     */
+    default Game craftCareerGame(String username, String allyDeck, String deckId, List<String> computerDecks, ComLevel level,
+                                 java.util.Map<Integer, List<String>> regular,
+                                 java.util.Map<Integer, java.util.function.UnaryOperator<com.gsc.bm.model.game.bot.BotPolicy>> bersagli) {
+        throw new UnsupportedOperationException("Career matches are not available with this profile");
+    }
+
 }

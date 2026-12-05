@@ -30,6 +30,10 @@ import java.util.concurrent.Future;
  * {@code {"sets": {"<set>": {"matches": ["1","2","3M","3S"], "1": {starter: {binding: copies}}, "2": {...}, "3": {...}}}}}; game k of a
  * configuration uses seed first + k, the same seeds in every configuration. Each configuration is judged against the thresholds of
  * DC43 (1): win shares on the lower Wilson bound, draw shares (maxima) on the upper one.
+ * <p>
+ * CA-1m2 (DC44): a set may carry {@code "bersagli": {"chi": "['computer']", "verso": "['computer']"}}, or a list of such pairs (DC45 (2):
+ * {@code verso} per computer): in the FFA the computers then play with the {@code Bersagli} wrappers the server gives them
+ * ({@code TutorialSeats.bersagli}); in match 1 the naive draw cap is 12% (DC44 (2)).
  */
 class TutorialMazzoMeasureTest {
 
@@ -100,7 +104,8 @@ class TutorialMazzoMeasureTest {
             j.check("draws.hi", hi(s.get("drawsOrLimit")), "<=", 0.02);
         } else {
             j.check("humanWins.lo", lo(s.get("humanWins")), ">=", ffa ? 0.60 : 0.70);
-            j.check("draws.hi", hi(s.get("drawsOrLimit")), "<=", 0.05);
+            // CA-1m2 (DC44 (2)): in match 1 alone the draw cap of the naive player rises to 12%.
+            j.check("draws.hi", hi(s.get("drawsOrLimit")), "<=", match.equals("1") ? 0.12 : 0.05);
         }
         j.check("winsWithThreeTurns.lo", lo(s.get("winsWithThreeTurns")), ">=", 0.99);
         double median = (Double) ((Map<String, Object>) s.get("turns")).get("median");
@@ -163,6 +168,13 @@ class TutorialMazzoMeasureTest {
                         String id = set.getKey() + "-" + match + "-" + level;
                         TutorialMeasureTest.Config c = new TutorialMeasureTest.Config(id, live, level.equals("G") ? "N" : "F", decks).opp("F");
                         c.seatDrafts = drafts;
+                        // CA-1m2 (DC44 (1)): in the FFA, the computers' policies wrapped by Bersagli as the server wraps them.
+                        JsonNode b = set.getValue().get("bersagli");
+                        List<List<String>> chiVerso = new ArrayList<>();
+                        if (b != null) for (JsonNode x : b.isArray() ? b : JSON.createArrayNode().add(b))
+                            chiVerso.add(List.of(x.path("chi").asText(), x.path("verso").asText()));
+                        if (!chiVerso.isEmpty() && match.startsWith("3"))
+                            c.seatWrappers = TutorialSeats.bersagli(lists, chiVerso, cast.get(0), cast.subList(1, cast.size()));
                         long t0 = System.nanoTime();
                         List<Future<TutorialMeasureTest.GameObs>> futures = new ArrayList<>();
                         for (long seed = first; seed < first + games; seed++) {
@@ -176,6 +188,8 @@ class TutorialMazzoMeasureTest {
                         Map<String, Object> seatLists = new LinkedHashMap<>();
                         for (int i = 0; i < decks.length; i++) seatLists.put(decks[i], seats.containsKey(i) ? seats.get(i).size() : "starter");
                         s.put("seatDecks", seatLists);
+                        s.put("bersagli", c.seatWrappers == null ? null : Map.of("seats", new TreeSet<>(c.seatWrappers.keySet()),
+                                "chiVerso", chiVerso));
                         s.put("seconds", TutorialMeasureTest.round((System.nanoTime() - t0) / 1e9));
                         Files.writeString(out.resolve(id + ".json"), JSON.writeValueAsString(s));
                         all.put(id, s);

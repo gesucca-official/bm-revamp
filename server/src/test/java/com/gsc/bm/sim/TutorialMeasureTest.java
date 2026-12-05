@@ -128,6 +128,8 @@ class TutorialMeasureTest {
         String oppLevel = "N";
         /** CA-1m: the draft of each seat, when the seats differ (a {@code Mazzo} list per seat); null, every seat from {@link #draft}. */
         Draft[] seatDrafts;
+        /** CA-1m2: the wrapper of the policy of each seat under {@code Bersagli} (CareerBersagli), by seat; null or absent, none. */
+        java.util.Map<Integer, java.util.function.UnaryOperator<BotPolicy>> seatWrappers;
 
         Config opp(String level) { oppLevel = level; return this; }
 
@@ -160,9 +162,11 @@ class TutorialMeasureTest {
     static GameObs play(Config c, long seed) {
         Random source = new Random(seed);
         List<Player> players = new ArrayList<>();
-        for (int i = 0; i < c.decks.length; i++)
-            players.add((c.seatDrafts == null ? c.draft : c.seatDrafts[i]).player(c.decks[i], "seat-" + (i + 1), new Random(source.nextLong()),
-                    policy(c.draft, i == 0 ? c.humanLevel : c.oppLevel, c.decks[i])));
+        for (int i = 0; i < c.decks.length; i++) {
+            BotPolicy p = policy(c.draft, i == 0 ? c.humanLevel : c.oppLevel, c.decks[i]);
+            if (c.seatWrappers != null && c.seatWrappers.containsKey(i)) p = c.seatWrappers.get(i).apply(p);
+            players.add((c.seatDrafts == null ? c.draft : c.seatDrafts[i]).player(c.decks[i], "seat-" + (i + 1), new Random(source.nextLong()), p));
+        }
         Game game = new Game(players, "ca-1m0", false);
         game.useRuleset(Ruleset.LIVE);
         GameObs o = new GameObs();

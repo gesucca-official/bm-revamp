@@ -8,6 +8,7 @@ import com.gsc.bm.career.engine.Vista;
 import com.gsc.bm.career.model.Pacchetto;
 import com.gsc.bm.model.game.Game;
 import com.gsc.bm.model.game.Player;
+import com.gsc.bm.model.game.bot.BotPolicy;
 import com.gsc.bm.model.game.bot.ComLevel;
 import com.gsc.bm.repo.external.CareerProgressRecord;
 import com.gsc.bm.repo.external.CareerProgressRepository;
@@ -35,6 +36,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.function.UnaryOperator;
 
 /**
  * CA-0f, F3 (DC12, E12): the real matches of the careers.
@@ -162,7 +164,11 @@ public class CareerMatches {
         Stato s = CareerService.stato(r);
         Incontro i = incontro(Motore.vista(p.carriera, s));
         List<String> nonApplicati = new ArrayList<>();
-        for (String m : i.modificatori) if (!CareerDecks.MAZZO.equals(CareerDecks.primitiva(p, m))) nonApplicati.add(m);
+        for (String m : i.modificatori) {
+            String primitiva = CareerDecks.primitiva(p, m);
+            // CA-1m2 (DC44 (1)): Bersagli only for the tutorial computers; elsewhere, as every primitive but Mazzo, not applied.
+            if (!CareerDecks.MAZZO.equals(primitiva) && !(CareerBersagli.BERSAGLI.equals(primitiva) && CareerService.tutorial(id))) nonApplicati.add(m);
+        }
         if (!nonApplicati.isEmpty()) throw rifiutata("modificatori di incontro non ancora applicati: " + String.join(", ", nonApplicati));
         String allyDeck = starter(i.alleato);
         List<String> decks = new ArrayList<>();
@@ -172,6 +178,12 @@ public class CareerMatches {
             regular = CareerDecks.mazzi(p, i.modificatori, i.alleato, i.avversari, this::starter);
         } catch (IllegalStateException e) {
             throw rifiutata("Mazzo non applicabile: " + e.getMessage());
+        }
+        Map<Integer, UnaryOperator<BotPolicy>> bersagli;
+        try {
+            bersagli = CareerBersagli.politiche(p, i.modificatori, i.alleato, i.avversari);
+        } catch (IllegalStateException e) {
+            throw rifiutata("Bersagli non applicabile: " + e.getMessage());
         }
         // R08a 2.7: a seat with a Mazzo plays the starter so shortened, never a saved deck.
         if (deckId != null && regular.containsKey(0)) throw rifiutata("con il modificatore Mazzo l'alleato gioca lo starter (R08a)");
@@ -183,7 +195,7 @@ public class CareerMatches {
         }
         Game game;
         try {
-            game = games.craftCareerGame(username, allyDeck, deckId, decks, livello, regular);
+            game = games.craftCareerGame(username, allyDeck, deckId, decks, livello, regular, bersagli);
         } catch (InvalidDeckException e) {
             throw rifiutata("mazzo non conforme a R02: " + e.getMessage());
         } catch (ValueNotFoundException e) {

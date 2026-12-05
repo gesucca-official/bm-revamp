@@ -2,7 +2,7 @@
 // nuovi del formato 0.2 (F12) e i modificatori nei pacchetti (F13). Tutto in memoria, salvo il catalogo e le storie vere.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {mazzi, carriera, cast, catalogo, mdCatalogo, mdPrincipale, mdProva} from './aiuto.ts';
+import {mazzi, carriera, cast, catalogo, mdCatalogo, mdPrincipale, mdProva, mdTutorial} from './aiuto.ts';
 import {converti} from '../src/converti.ts';
 import {controllaGrafo} from '../src/grafo.ts';
 import {controllaModificatori, leggiCatalogo, modificatoriUsati, PRIMITIVE, type Catalogo} from '../src/modificatori.ts';
@@ -29,7 +29,7 @@ const delGrafo = (md: string, cat: Catalogo) => controllaGrafo(carriera(md), und
 test('il catalogo vero ha i sei modificatori della principale e i tre Mazzo del tutorial, con le primitive di R08a e senza errori', () => {
   const r = leggiCatalogo(mdCatalogo, cast, mazzi);
   assert.deepEqual(r.errori, []);
-  assert.equal(r.catalogo.versione, '0.2');
+  assert.equal(r.catalogo.versione, '0.3');  // CA-1m2: lista V5 della partita 1 (DC44 (2))
   assert.deepEqual(Object.keys(r.catalogo.voci), ['ce-l-hanno-tutti-con-te', 'il-cane-difende-le-sue-cose', 'la-cantina-e-buia',
     'ha-letto-i-tuoi-messaggi', 'ha-comprato-il-mazzo', 'societa-apri-e-chiudi', 'il-kebab-prima-di-tutto',
     'grappino-s-e-mangiato-mezzo-mazzo', 'sono-tutti-cotti']);
@@ -118,6 +118,24 @@ test('un avversario nominato da un modificatore che non siede al tavolo su qualc
   assert.ok(delGrafo(conModificatori(1, 'cuccia di piera'), cat).some(e => /nodo-b: il modificatore cuccia-di-piera nomina piera/.test(e)));
   assert.deepEqual(delGrafo(conModificatori(1, 'occhio'), cat), [], 'Spazienzio è l\'avversario di Mara');
   assert.deepEqual(controllaGrafo(carriera(conModificatori(3, 'cuccia di mara'))).errori, [], 'senza catalogo il grafo non guarda i modificatori');
+});
+
+test('Bersagli: un avversario nominato può mancare da un tavolo se ne siedono uno di chi e uno di verso (catalogo 0.3, DC45 (2))', () => {
+  const cat = leggi(riga('lasciato', 'Lasciato', 'Bersagli', 'chi: mara, spazienzio; verso: giocatore'),
+    riga('piera-sugli-altri', 'Piera sugli altri', 'Bersagli', 'chi: piera; verso: mara, spazienzio'),
+    riga('solo-mara', 'Solo Mara', 'Bersagli', 'chi: mara; verso: giocatore'),
+    riga('verso-mara', 'Verso Mara', 'Bersagli', 'chi: piera; verso: mara'),
+    riga('cuccia-di-mara', 'Cuccia di Mara', 'Protezione', 'chi: mara')).catalogo;
+  // Partita 3 del tutorial: {tutorial_con} (Mara o Spazienzio) contro gli altri fra Mara, Spazienzio e Piera.
+  const riga3 = '→ Partita 3: {tutorial_con} (giocatore) contro gli altri fra Mara, Spazienzio e Piera\n';
+  assert.ok(mdTutorial.includes(riga3));
+  const conMod = (nomi: string) => mdTutorial.replace(riga3, `${riga3}\n[Modificatori: ${nomi}]\n`);
+  const ffa = (nomi: string) => delGrafo(conMod(nomi), cat);
+  assert.deepEqual(ffa('lasciato, piera sugli altri'), [], 'su ogni percorso siede il computer lasciato e il bersaglio di Piera');
+  assert.ok(ffa('solo mara').some(e => /il modificatore solo-mara nomina mara, che non siede al tavolo/.test(e)), 'chi vuoto quando Mara gioca');
+  assert.ok(ffa('verso mara').some(e => /il modificatore verso-mara nomina mara, che non siede al tavolo/.test(e)), 'verso vuoto quando Mara gioca');
+  assert.ok(ffa('cuccia di mara').some(e => /cuccia-di-mara nomina mara/.test(e)), 'le altre primitive come prima');
+  assert.deepEqual(statici(conMod('lasciato, piera sugli altri'), cat), [], 'chi diversi: punti diversi');
 });
 
 test('il pacchetto porta i modificatori risolti e la loro impronta; cambiarne uno usato chiede di alzare la versione', () => {

@@ -66,9 +66,19 @@ public class GameFactoryServiceImpl implements GameFactoryService {
     @Override
     public Game craftCareerGame(String username, String allyDeck, String deckId, List<String> computerDecks, ComLevel level,
                                 java.util.Map<Integer, List<String>> regular) {
+        return craftCareerGame(username, allyDeck, deckId, computerDecks, level, regular, java.util.Map.of());
+    }
+
+    /** CA-1m2 (R08a, DC44 (1)): a computer with an entry in {@code bersagli} plays with its policy so wrapped; the others as before. */
+    @Override
+    public Game craftCareerGame(String username, String allyDeck, String deckId, List<String> computerDecks, ComLevel level,
+                                java.util.Map<Integer, List<String>> regular,
+                                java.util.Map<Integer, java.util.function.UnaryOperator<com.gsc.bm.model.game.bot.BotPolicy>> bersagli) {
         if (computerDecks.isEmpty()) throw new IllegalArgumentException("A career match needs at least one computer");
         for (Integer seat : regular.keySet())
             if (seat < 0 || seat > computerDecks.size()) throw new IllegalArgumentException("No seat " + seat + " in this match");
+        for (Integer seat : bersagli.keySet())
+            if (seat < 1 || seat > computerDecks.size()) throw new IllegalArgumentException("No computer at seat " + seat + " in this match");
         List<Player> players = new ArrayList<>(computerDecks.size() + 1);
         players.add(regular.containsKey(0) ? playerFactoryService.craftCareerAlly(username, allyDeck, deckId, regular.get(0))
                 : playerFactoryService.craftCareerAlly(username, allyDeck, deckId));
@@ -76,18 +86,24 @@ public class GameFactoryServiceImpl implements GameFactoryService {
         for (int k = 0; k < computerDecks.size(); k++) {
             String deck = computerDecks.get(k);
             List<String> list = regular.get(k + 1);
-            Player computer = list == null ? playerFactoryService.craftCareerComputer(deck, level)
-                    : playerFactoryService.craftCareerComputer(deck, level, list);
+            var wrap = bersagli.get(k + 1);
+            Player computer = careerComputer(deck, level, list, wrap);
             // The ids are drawn: two computers of one match never share one.
             for (int i = 0; !ids.add(computer.getPlayerId()); i++) {
                 if (i == 100) throw new IllegalStateException("No distinct computer id");
-                computer = list == null ? playerFactoryService.craftCareerComputer(deck, level)
-                        : playerFactoryService.craftCareerComputer(deck, level, list);
+                computer = careerComputer(deck, level, list, wrap);
             }
             players.add(computer);
         }
         String mode = computerDecks.size() == 1 ? CAREER_1V_COM : CAREER_FFA;
         return withRules(new Game(players, mode, Objects.equals(env.getProperty("log.db"), "N")));
+    }
+
+    /** A computer of a career match: CA-0f without list, CA-1m with a {@code Mazzo} list, CA-1m2 with a {@code Bersagli} wrapper. */
+    private Player careerComputer(String deck, ComLevel level, List<String> list,
+                                  java.util.function.UnaryOperator<com.gsc.bm.model.game.bot.BotPolicy> wrap) {
+        if (wrap != null) return playerFactoryService.craftCareerComputer(deck, level, list, wrap);
+        return list == null ? playerFactoryService.craftCareerComputer(deck, level) : playerFactoryService.craftCareerComputer(deck, level, list);
     }
 
     @Override

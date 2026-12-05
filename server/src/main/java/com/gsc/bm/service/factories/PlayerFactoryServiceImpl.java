@@ -8,6 +8,7 @@ import com.gsc.bm.model.game.ComPlayer;
 import com.gsc.bm.model.game.Game;
 import com.gsc.bm.model.game.Player;
 import com.gsc.bm.model.game.bot.BotPlayer;
+import com.gsc.bm.model.game.bot.BotPolicy;
 import com.gsc.bm.model.game.bot.BotView;
 import com.gsc.bm.model.game.bot.ComLevel;
 import com.gsc.bm.model.game.bot.ComPolicies;
@@ -28,8 +29,10 @@ import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Random;
 import java.util.Set;
+import java.util.function.UnaryOperator;
 import java.util.stream.Collectors;
 
 /**
@@ -218,12 +221,18 @@ public class PlayerFactoryServiceImpl implements PlayerFactoryService {
 
     @Override
     public Player craftCareerComputer(String deck, ComLevel level) {
-        return careerComputer(deck, level, null);
+        return careerComputer(deck, level, null, UnaryOperator.identity());
     }
 
     @Override
     public Player craftCareerComputer(String deck, ComLevel level, List<String> regular) {
-        return careerComputer(deck, level, mazzo(regular));
+        return careerComputer(deck, level, mazzo(regular), UnaryOperator.identity());
+    }
+
+    @Override
+    public Player craftCareerComputer(String deck, ComLevel level, List<String> regular, UnaryOperator<BotPolicy> bersagli) {
+        Objects.requireNonNull(bersagli, "bersagli");
+        return careerComputer(deck, level, regular == null ? null : mazzo(regular), bersagli);
     }
 
     /** CA-1m: a regular deck of a {@code Mazzo}, never null nor empty (the career checked it against the starter, R08a 2.7). */
@@ -232,11 +241,11 @@ public class PlayerFactoryServiceImpl implements PlayerFactoryService {
         return List.copyOf(regular);
     }
 
-    private Player careerComputer(String deck, ComLevel level, List<String> regular) {
+    private Player careerComputer(String deck, ComLevel level, List<String> regular, UnaryOperator<BotPolicy> wrap) {
         if (!level.offered()) throw new ComLevel.UnknownLevelException(level.name());
         Starter s = new Starter(starter(deck), regular);
         return new BotPlayer("ComPlayer_" + random.nextInt(10000), s.character, s.basic, s.bound, s.lastResort, s.regular,
-                new Random(random.nextLong()), policies.policyFor(level, s.character.getBindingName()), level);
+                new Random(random.nextLong()), wrap.apply(policies.policyFor(level, s.character.getBindingName())), level);
     }
 
     /** CA-0f, F3: a starter of the live set, or an {@link IllegalArgumentException}. */

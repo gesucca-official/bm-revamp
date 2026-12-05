@@ -57,13 +57,14 @@ class CareerPlayabilityTest {
     void mazzoIsAppliedAndChecked() throws Exception {
         Map<String, String> starters = CareerTestSupport.cast().starters();
         assertNull(motivo(conMazzo(m -> { }), starters), "the tutorial with its three Mazzo can be played");
-        // Mixed: a Bersagli on partita-3 makes the career not playable, and only it is named.
-        assertEquals("modificatori di incontro non ancora applicati: bersagli", motivo(conMazzo(m -> {
+        // Mixed: a Vista on partita-3 makes the career not playable, and only it is named (CA-1m2, DC44 (1): Bersagli, the example of
+        // CA-1m, is now applied in the tutorial; CareerBersagliTest).
+        assertEquals("modificatori di incontro non ancora applicati: vista", motivo(conMazzo(m -> {
             ObjectNode b = CareerTestSupport.mazzo("['computer']", "{}");
-            b.put("primitiva", "Bersagli");
+            b.put("primitiva", "Vista");
             b.remove("liste");
-            m.set("bersagli", b);
-        }, "bersagli"), starters));
+            m.set("vista", b);
+        }, "vista"), starters));
         // A card that is not a regular card of the starter, more copies than the starter has, a list of no live starter.
         assertEquals("Mazzo non conforme a R08a, m1: bruiser.SuperImpact ha 3 copie, starter-spazienzio ne ha 2; "
                 + "base.mara.Slalom non è una carta regolare di starter-spazienzio; lista di uno starter che non è nel set, starter-sergio",

@@ -23,6 +23,9 @@ import java.util.TreeSet;
  * CA-1m (R08a 2.7, DC40): {@code Mazzo} is the only modifier applied. A career whose {@code Mazzo} breaks R08a against the live set (a card
  * that is not a regular card of the starter, too many copies, a list missing for a starter that can sit in {@code chi}) is not valid, so it
  * cannot be played either ({@link CareerDecks#conformita}). Any other primitive still makes the career not playable.
+ * <p>
+ * CA-1m2 (DC44 (1)): {@code Bersagli} is applied in the tutorial only, for its computers; there it must have the shape of R08a and stand in
+ * a match of all against all ({@link CareerBersagli#forma}), elsewhere it still makes the career not playable.
  */
 final class CareerPlayability {
 
@@ -31,16 +34,18 @@ final class CareerPlayability {
     /** Null if the career can be played; otherwise the reason, in Italian, for the player. */
     static String motivo(Pacchetto pk, Map<String, String> starters, Map<String, List<String>> regular) {
         Carriera c = pk.carriera;
-        Set<String> nonApplicati = new TreeSet<>(), personaggi = new TreeSet<>();
+        Set<String> nonApplicati = new TreeSet<>(), personaggi = new TreeSet<>(), bersagli = new TreeSet<>();
         Map<String, Set<String>> possibili = new TreeMap<>();
         Map<String, Set<String>> valori = valoriDeiSegni(c);
         for (Nodo n : c.nodi) {
             for (Passo p : n.passi) {
                 Set<String> giocatori = new TreeSet<>(), avversari = new TreeSet<>();
                 List<String> modificatori;
+                boolean ffa = false;
                 if (p instanceof Passo.Partita) {
                     Passo.Partita pa = (Passo.Partita) p;
                     modificatori = pa.modificatori;
+                    ffa = "ffa".equals(pa.modo);
                     personaggi(pa.giocatore, valori, giocatori);
                     if (pa.avversari != null) for (Rif r : pa.avversari) personaggi(r, valori, avversari);
                     if (pa.altriFra != null) avversari.addAll(pa.altriFra);
@@ -53,7 +58,14 @@ final class CareerPlayability {
                 personaggi.addAll(giocatori);
                 personaggi.addAll(avversari);
                 if (modificatori != null) for (String id : modificatori) {
-                    if (!CareerDecks.MAZZO.equals(CareerDecks.primitiva(pk, id))) { nonApplicati.add(id); continue; }
+                    String primitiva = CareerDecks.primitiva(pk, id);
+                    if (CareerBersagli.BERSAGLI.equals(primitiva) && CareerService.tutorial(pk.id)) {
+                        // CA-1m2 (DC44 (1)): Bersagli is applied for the tutorial computers only, in a match of all against all.
+                        String r = CareerBersagli.forma(pk, id, ffa);
+                        if (r != null) bersagli.add(r);
+                        continue;
+                    }
+                    if (!CareerDecks.MAZZO.equals(primitiva)) { nonApplicati.add(id); continue; }
                     // The starters that can sit in chi at this match: a list each (R08a 2.7).
                     Set<String> qui = possibili.computeIfAbsent(id, k -> new TreeSet<>());
                     JsonNode chi = pk.modificatori.get(id).path("parametri").path("chi");
@@ -64,6 +76,7 @@ final class CareerPlayability {
         }
         List<String> motivi = new ArrayList<>();
         if (!nonApplicati.isEmpty()) motivi.add("modificatori di incontro non ancora applicati: " + String.join(", ", nonApplicati));
+        for (String r : bersagli) motivi.add("Bersagli non conforme a R08a, " + r);
         for (Map.Entry<String, Set<String>> m : possibili.entrySet()) {
             String r = CareerDecks.conformita(pk, m.getKey(), m.getValue(), regular.keySet(), s -> regular.getOrDefault(s, List.of()));
             if (r != null) motivi.add("Mazzo non conforme a R08a, " + r);
