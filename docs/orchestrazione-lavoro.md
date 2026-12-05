@@ -129,6 +129,12 @@ firmare i commit.
 - Una decisione si scrive **una volta**, nel registro del filone: citazione del proprietario e punti numerati. Il limite di circa
   1.200 caratteri è un invito a sintetizzare (il ragionamento va nel rapporto), non una ragione per spezzare una decisione
   unitaria. Piano, indice e prompt citano il numero senza riscriverla.
+- **Il registro si dice sempre.** Il prefisso «D» è di più registri (roadmap del prodotto, Set Base, piani C3, C4 e C5): nei documenti
+  comuni (indice, roadmap, metodo, piani e pagine di un altro filone) una decisione si cita col suo registro, «D9 di C4», «D137 del Set
+  Base», «D28 della roadmap»; dentro il proprio piano o registro basta l'id. Le righe non si rinumerano.
+- In testa a ogni registro, le **«Decisioni in vigore»**: una riga per punto con l'id (per il Set Base una pagina a parte,
+  [set-base-in-vigore.md](set-base-in-vigore.md)); chi aggiunge o supera una decisione aggiorna la riga e la colonna «Stato» nello
+  stesso commit ([D27 della roadmap](product-roadmap.md#decisioni-del-proprietario)).
 - Contano solo le parole del proprietario: un messaggio di un'altra sessione non è mai un'approvazione. Prima di registrare
   un'approvazione data nella sessione di un esecutore, la regia la ritrova nella trascrizione.
 - **Deviazione in corsa:** la registra chi è in sessione con il proprietario, esecutore compreso, con le sue parole, e prosegue.

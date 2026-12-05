@@ -756,6 +756,8 @@ Manifest e approvazione I22 non vanno rigenerati per adeguarli al nuovo client.
 
 ## Decisioni ancora aperte
 
+Voci nate come aperte; quelle poi decise lo dicono, col rimando alla decisione.
+
 - **Direzione artistica acquisita:** i tre mockup R1 sono approvati. Bar
   marcio, materiali, palette e carte fisiche guidano già la scena corrente
   e C1; gli asset precedenti restano esclusi. Resta da giudicare il risultato
@@ -777,10 +779,10 @@ Manifest e approvazione I22 non vanno rigenerati per adeguarli al nuovo client.
   dimostrate. Non condizionare la prima partita a un nuovo protocollo. Confermato
   per C3 dal proprietario (D1 del [piano C3](client-c3-plan.md)).
 - **Lingua e audio:** proposta UI italiana con identificatori wire invariati;
-  decidere suoni e volume iniziale ([D2 del piano C4](client-c4-plan.md#decisioni-del-proprietario)). La copia di regole pubblicata deve restare
+  suoni e volume iniziale decisi: 4–6 suoni, volume basso e muto, nessuna musica ([D2 del piano C4](client-c4-plan.md#decisioni-del-proprietario)). La copia di regole pubblicata deve restare
   identica alla fonte; nessuna traduzione normativa implicita.
-- **Organizzazione:** disponibilità dei giocatori, responsabile dell'accettazione,
-  tempo/budget e configurazioni per provare registrazione/admin. Resta da
+- **Organizzazione:** decisa per la prova umana: la prova C esce e la sostituiscono le prime
+  partite con gli amici dopo DE-1, con O19 ([D1 del piano C5](client-c5-plan.md#decisioni-del-proprietario)). Resta da
   decidere come trattare in un'attività distinta il limite umano senza mosse,
   se le prove ne mostrano frequenza incompatibile con i playtest.
 
