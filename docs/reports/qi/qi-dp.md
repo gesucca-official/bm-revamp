@@ -100,3 +100,15 @@ piano C4. Le righe senza rilievo hanno «in vigore», come nel registro del Set 
 - La testata della roadmap dice versione 10; l'indice («Stato corrente», aggiornato al 4 dicembre) non è stato toccato oltre le righe
   di QI-R81 e QI-D-C6, C11.
 - `aree-protette.md` cambia solo nel testo di esempio della regola 4, nessuna protezione.
+
+## Revisione della regia
+
+Letta il 5 dicembre 2026 sui commit `6b51c659`…`c36be15a`. **Consegna accettata.**
+
+- **Perimetro:** solo documenti; fuori da `docs/`, il solo `CONTRIBUTING.md` per nominare il registro di D16 del piano C4 (QI-D-T2).
+- **Nessuna riga persa:** le righe dei registri sono le stesse prima e dopo (roadmap 28, DC 42, E 14, DP 8, Set Base 241). Ho controllato
+  a campione che cambi solo la cella «Stato» (DC32: «punto 4 superato da DC33»).
+- **Controlli:** `git diff --check` pulito, 575 file e 0 link rotti.
+- **Convenzione «punto n»:** la scelta dell'esecutore è giusta. Il punto citato è quello della riga che supera, come già fanno gli stati
+  esistenti; QI-D aveva proposto il contrario per una svista.
+- **Resta fuori, come previsto:** QI-R35, R72 e R93 vanno a QI-3e; i dedotti senza prova restano nel rapporto di QI-D.
