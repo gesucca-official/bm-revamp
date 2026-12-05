@@ -1,6 +1,6 @@
 # EC-1b — Premi: partite, fatti di carriera, missioni
 
-**Esito: consegnato il 5 dicembre 2026, in attesa della revisione della regia.** Passo diretto dalla proposta decisa ([EC-1p](ec-1.md),
+**Esito: accettato il 5 dicembre 2026 ([decisione](#decisione-del-proprietario), E15).** Passo diretto dalla proposta decisa ([EC-1p](ec-1.md),
 [E12](../../ec-plan.md#decisioni)), dopo EC-1a ([E14](../../ec-plan.md#decisioni)). Regolamento **2.6** con R06a senza cifre e Set Base
 **1.0.7**; V009 accende i premi; `EconomyRewards` liquida ogni partita valida di quick, open e carriera contro computer, i fatti di
 carriera e le missioni con gli importi del [modello 1.0](../../economia/modello.md), una transazione per partita, all'avvio, ogni secondo
@@ -206,3 +206,24 @@ domande sotto.
 3. **Turni contati in due posti.** **Raccomando:** quando CA-1m apre `career/**`, rendere pubblica la funzione della carriera e farla usare
    all'economia.
 
+## Revisione della regia
+
+5 dicembre 2026, sui commit `a512e877`, `68623bdc` e `bfa40a6f`. **Da accettare**, con le domande 1–3 come raccomandato.
+
+- **Perimetro.** Dentro il prompt, più la voce di V009 in `ApplicationDatabase` autorizzata dal proprietario. I file fuori dal glob del
+  prompt (`set_catalog.py`, `test_generator.py`, i tre `scripts/cli-*-test.cjs`, `docs/setup.md`, `docs/sets/manifest.json`, i PDF di stampa
+  e i loro manifest) sono la catena di versione di F3, che il prompt ammetteva: cambiano solo date e numeri di versione.
+- **Attesi.** Solo migrazioni +1 e versioni, autorizzati da E12; in `EconomyLedgerTest` la riga `premi` passa dall'inserimento a mano a
+  V009, che la scrive davvero: l'asserzione controlla di più, non di meno.
+- **Regolamento.** R06, R06a e R08 come EC-1p §6 corretto da E12 (2): nessuna cifra in R06a. La frase di E12 (1) è una decisione del
+  proprietario (domanda 2).
+- **Verifiche.** `Test`, `TestServerContext` (R36 non incontrato) e manifest verdi sulla base `132e69cf`, un commit di soli documenti;
+  contesto dell'economia 36 su 36; 8 mutazioni su 8, M5 dopo una prova aggiunta, non dopo un atteso allentato.
+- **Per CA-1m.** Una riga `CAR002` con `N_REWARDS` diverso da 1 è scartata per intero (`TRIAL`): per [DC43](../../ca-plan.md#decisioni) (6)
+  le vittorie del tutorial devono dare i fatti di prima vittoria ma non scala, missioni né ripetizioni, quindi CA-1m tocca anche
+  `economy/**`, insieme alla funzione unica dei turni (domanda 3).
+- **Indice.** `docs/README.md` porta ora regolamento 2.6 e Set Base 1.0.7 (lo aggiorna la regia con questa decisione).
+
+## Decisione del proprietario
+
+5 dicembre 2026: «Sì, come raccomandi» ([E15](../../ec-plan.md#decisioni)). **EC-1b accettato**, con le domande 1–3 come raccomandato. Nessun push.
