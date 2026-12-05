@@ -1,6 +1,6 @@
 # Roadmap del prodotto — dopo C5 e il Set Base
 
-Scritta il 10 novembre 2026 (versione 9 del 4 dicembre 2026: QI-3a anticipato, D25), a partire dalle idee del proprietario raccolte e riordinate con la regia lo stesso giorno.
+Scritta il 10 novembre 2026 (versione 10 del 5 dicembre 2026: QI-3a e CA-0 chiuse, D26–D28), a partire dalle idee del proprietario raccolte e riordinate con la regia lo stesso giorno.
 **Solo roadmap:** come ogni roadmap (R00 del [regolamento](game-rules.md)), non introduce regole attive; le tappe che cambiano il
 gioco aggiornano prima il regolamento o il documento interessato. Lo stato del progetto resta nell'[indice](README.md#stato-corrente);
 qui ci sono l'ordine delle tappe, le decisioni prese e i punti critici. I piani di dettaglio, con blocchi e verifiche, si scrivono
@@ -41,7 +41,9 @@ un picco più alto, ma non può essere una comune migliore allo stesso costo.
 | [PvP](#pv--pvp-e-classifica) | PV-1, PV-2 | EC-1, CA-2 | Mazzi costruiti contro persone, poi classifica del solo duello |
 | [Apertura al pubblico](#pu--apertura-al-pubblico) | PU | decisione del proprietario | Registrazione aperta, parere legale e fiscale, acquisti con soldi veri, cosmetici, store |
 
-**Ordine proposto.** Al massimo due filoni attivi insieme, come oggi, con file separati.
+**Ordine proposto.** Nessun limite al numero di filoni attivi insieme ([D28](#decisioni-del-proprietario) (2)): la regia tiene aggiornate la tabella
+«Filoni attivi» dell'[indice](README.md#filoni-attivi) e la «Ripartenza» di ogni piano, perché si sappia sempre che cosa è attivo e come
+continuarlo; filoni che girano insieme lavorano su file separati.
 
 1. **Subito dopo C5:** ST-1 e DE-1.
 2. **Poi:** AP-1, DE-2 e DE-3, VE-1 → VE-2 → VE-3; in parallelo, come soli documenti, EC-0 e CA-0.
@@ -113,7 +115,9 @@ amministrazione e log.
 - **Dichiarazione sulle immagini generate e relative stringhe** nel client, rimandate in [C4-9](client-c4-plan.md#c4-9--consolidamento-e-giudizio-del-proprietario)
   («Rimanda (b)»).
 
-Hosting, da riverificare all'avvio perché le offerte gratuite cambiano:
+Hosting: **host da scegliere** dopo la [misura del server](reports/de/de-misura.md), con costo e spesa da rivedere ([DP8](de-plan.md#decisioni),
+[D28](#decisioni-del-proprietario) (1)); la proposta aggiornata è in [de-host.md](reports/de/de-host.md). Le strade valutate all'inizio, da riverificare perché le
+offerte gratuite cambiano:
 
 - **Strada principale:** una VM gratuita sempre accesa (per esempio Oracle Cloud «Always Free», ARM), con un sottodominio gratuito
   (DuckDNS, nip.io o sslip.io) e Caddy per il certificato. Limiti: carta di credito chiesta per la sola verifica; le macchine gratuite
@@ -171,8 +175,8 @@ partita in corso ridispone il tavolo senza perdere la selezione.
 
 **Decisioni prese:** due valute ([D10](#decisioni-del-proprietario)), una «scarsa» che si guadagna anche solo giocando, così il gioco resta free to
 play, e una «forte» che si compra con soldi veri o si vince in modi più ostici. Nomi a tema da trovare: esempi del proprietario sono
-tappi di bottiglia e denti rotti. La valuta forte è l'unica cosa comprabile che incide sul gioco: buste e forse jolly ([D9](#decisioni-del-proprietario)).
-I soldi veri restano fuori dall'implementazione fino all'apertura al pubblico. Jolly sì, fonti da decidere ([D8](#decisioni-del-proprietario)).
+tappi di bottiglia e denti rotti. La valuta forte è l'unica cosa comprabile che incide sul gioco: buste, non jolly né starter avanzati ([D9](#decisioni-del-proprietario), [E11](ec-plan.md#decisioni) (2)).
+I soldi veri restano fuori dall'implementazione fino all'apertura al pubblico. Jolly sì, unico ogni 10 buste e dalle tappe, mai personaggi ([D8](#decisioni-del-proprietario), [E10](ec-plan.md#decisioni) (1), [modello 1.0, §2](economia/modello.md#2-sistema-scelto-d)).
 Cosmetici molto più avanti.
 
 **EC-0 Progetto dell'economia: chiuso il 1 dicembre 2026**, con [modello 1.0](economia/modello.md), [consegne a CA-0f ed EC-1](economia/consegne.md) e [misure di chiusura](reports/ec/ec-0d.md) secondo [E10](ec-plan.md#decisioni); i punti seguenti descrivono il mandato iniziale, precisato e superato dove indicato dal modello:
@@ -253,7 +257,7 @@ un'attività con aspetti fiscali e legali (sotto, [PU](#pu--apertura-al-pubblico
 - **Ordine di grandezza di partenza,** da correggere scrivendo le storie: principale con 15–20 incontri per giro e 30–40 nodi in tutto;
   secondarie con 8–12 nodi.
 
-**CA-0 Motore e formato delle carriere** ([piano](ca-plan.md), avviato il 20 novembre 2026 per D22: formato, strumento e pacchetti chiusi il 21 novembre 2026; modificatori dopo SB-28, chiuso il 24 novembre 2026; motore dopo SB-30 ed EC-0; client avviato dopo C5, il 30 novembre 2026, in fasi G0–G7). Ogni carriera è un pacchetto di dati con un documento e una versione, come
+**CA-0 Motore e formato delle carriere** ([piano](ca-plan.md), avviato il 20 novembre 2026 per D22: formato, strumento e pacchetti chiusi il 21 novembre 2026; modificatori dopo SB-28, chiuso il 24 novembre 2026; motore dopo SB-30 ed EC-0; client avviato dopo C5, il 30 novembre 2026, in fasi G0–G7; **CA-0 chiusa** il 4 dicembre 2026, [DC38](ca-plan.md#decisioni)). Ogni carriera è un pacchetto di dati con un documento e una versione, come
 [`docs/sets/base.md`](sets/base.md) per le carte. È un grafo: incontri come nodi (alleato e avversario, personaggi e mazzi, duello o FFA,
 modificatori, testi e dialoghi, ricompense), scelte come archi, segni lasciati dalle scelte e condizioni sui nodi (rami presi, segni,
 obiettivi secondari come «vinci con Mara in meno di N round»), più gli achievement con i loro indizi. Niente linguaggio di scripting: bastano
@@ -264,7 +268,7 @@ documento della carriera elenca quelli concreti, con la stessa precedenza fra re
 regole con cui i bot della FFA scelgono i bersagli. Di norma non si accaniscono tutti sul giocatore né si ignorano fra loro; «ce l'hanno
 tutti con te» è una variante dichiarata.
 
-**CA-1 Tutorial** ([piano](ca-plan.md#ca-1--tutorial), DC40: cancello per i nuovi account, indizi detti dall'alleato, computer Normali senza copione, last resort nella partita 2 col mazzo corto; la scaletta qui sotto è quella di partenza): tre partite guidate: duello con Mara contro Spazienzio, duello con Spazienzio contro
+**CA-1 Tutorial** ([piano](ca-plan.md#ca-1--tutorial), DC40 e DC41: cancello per i nuovi account, indizi detti dall'alleato, computer Facili in tutte e tre le partite, partite costruite perché il giocatore non perda né pareggi quasi mai (mazzo dell'avversario composto, a copione dove la lista non basta), last resort nella partita 2 col mazzo corto; vittorie valide coi fatti di prima vittoria (DC42); la scaletta qui sotto è quella di partenza): tre partite guidate: duello con Mara contro Spazienzio, duello con Spazienzio contro
 Piera, FFA a tre col personaggio scelto in silenzio fra i due. Insegnano costi e precedenza, bound, V e annullamento, FFA e last resort, e
 sbloccano i due starter base; il tutorial si chiude con la risposta del giocatore ai messaggi della combriccola, che lo completa o lo fa
 fallire. Scaletta e dialoghi in [carriere/tutorial.md](design/carriere/tutorial.md), dentro il
@@ -288,8 +292,8 @@ sempre più forti. Ricompense con i tetti di EC-0.
 **CA-5 Carriere secondarie di Sergio e Duccio** ([D17](#decisioni-del-proprietario)). Nella principale i due personaggi da booster si fanno
 «annusare», come avversari o comparse, ma non si giocano. Chi trova il personaggio in una busta sblocca la sua mini-carriera: è anche
 l'incentivo a comprare buste. Dipende da EC-2 (buste) e da CA-0. Per trovarli in un tempo ragionevole, buste speciali con un personaggio
-non ancora posseduto come rara, offerte finché ne restano ([D20](#decisioni-del-proprietario)). Da decidere in EC-0: che cosa si ottiene col personaggio per avere subito un mazzo conforme a R02 (basic e bound, mazzo iniziale della
-mini-carriera).
+non ancora posseduto come rara, offerte finché ne restano ([D20](#decisioni-del-proprietario)). Al primo personaggio il giocatore riceve il mazzo di prova completo, conforme a R02 ([modello 1.0, §3](economia/modello.md#3-buste-e-personaggi);
+E7, E9, E10).
 
 **Punti critici.** Tutta la carriera dipende dalla qualità dei bot, quindi da SB-30 e probabilmente da più livelli di difficoltà. Il costo vero
 è il contenuto: scrittura, illustrazioni degli avversari, bilanciamento degli incontri. La CLI permette di giocare in automatico, quindi le
@@ -446,14 +450,15 @@ commit.
 
 ## Domande aperte
 
-1. **Linee guida delle buste prima di SB-24?** Contenuto delle buste per rarità e modo di ottenere i due personaggi da booster, per non
-   dover toccare le rarità dopo il congelamento del set. È l'unico punto di questa roadmap che toccherebbe un piano in corso.
+1. **Linee guida delle buste prima di SB-24:** chiusa. SB-24 è fatto e le rarità sono quelle del set; contenuto delle buste e modo di
+   ottenere i due personaggi da booster sono nel [modello 1.0, §3](economia/modello.md#3-buste-e-personaggi) (E7, E9, E10).
 2. **Jolly:** deciso nel [modello 1.0, §2](economia/modello.md#2-sistema-scelto-d): unico ogni 10 aperture e dalle tappe, mai personaggi; nessun acquisto diretto di jolly previsto (E5, E10).
 3. **Durata della campagna principale** e del percorso fino allo sblocco del PvP.
 4. **Nomi delle due valute:** decisa il 30 novembre 2026, tappi e denti ([E2 del piano EC-0](ec-plan.md#decisioni)).
 5. **Superboss:** bara apertamente, come raccomanda la regia, o in modo nascosto?
 6. **Soglia di giocatori** per aprire la classifica (PV-2).
-7. **Hosting di DE-1:** Oracle Cloud «Always Free» ([DP1](de-plan.md#decisioni)); il resto è nella [proposta](reports/de/de-1.md).
+7. **Hosting di DE-1:** host da scegliere e costo da rivedere ([D28](#decisioni-del-proprietario) (1), [DP8](de-plan.md#decisioni)); l'account Oracle di
+   [DP1](de-plan.md#decisioni) (1) non è più la strada fissata. Proposta in [de-host.md](reports/de/de-host.md), dopo la [misura del server](reports/de/de-misura.md).
 8. **Sergio e Duccio nelle buste:** deciso nel [modello 1.0, §3](economia/modello.md#3-buste-e-personaggi): garantita per set a 3.000 tappi o 300 denti finché manca un P; al primo personaggio il mazzo di prova completo per CA-5 (E7, E9, E10).
 9. **Achievement:** [modello 1.0, §5](economia/modello.md#5-entrate): completamento di ogni set, 50 denti e titolo, una volta per account; indizi gratuiti. Il completamento è una copia di ogni carta, personaggi compresi e token escluso ([E11](ec-plan.md#decisioni)). Restano aperti premi degli altri achievement e forma dei cosmetici.
 
@@ -476,3 +481,7 @@ commit.
   chiusura dei filoni.
 - **Versione 9 — 4 dicembre 2026:** QI-1 consegnata; QI-3a, la sicurezza del filo con i suoi test, anticipato prima
   dell'esposizione di DE; la verifica della carta dei riflessi (QI-R41) segnata come lavoro da fare del Set Base (D25).
+- **Versione 10 — 5 dicembre 2026:** QI-3a chiuso (D26); CA-0 chiusa il 4 dicembre (DC38 del piano carriere) e CA-1 descritta con
+  DC41 e DC42; censimento delle decisioni QI-D e pulizia QI-Dp (D27): colonna «Stato» e «Decisioni in vigore» in testa al registro;
+  host e costo da rivedere, limite dei due filoni attivi tolto, nomi degli starter (D28); economia allineata al modello 1.0 (jolly,
+  buste personaggio).
