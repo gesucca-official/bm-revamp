@@ -9,7 +9,7 @@ modifica a registri, piani, regole, documenti di set, codice o altri documenti.
 - **Fatto:** registri D (roadmap del prodotto), DC (carriere), E (economia), DP (deploy), registri del client (C5, C4, C3, roadmap
   del client); primo confronto dei documenti del punto 4 (indice, roadmap, Ripartenze, metodo, aree, `api.md`, normativi per le
   parti toccate dalle decisioni).
-- **In corso:** registro del Set Base (D1–D241), in tre parti.
+- **In corso:** registro del Set Base: D161–D241 fatto; D1–D80 e D81–D160 in lettura.
 - **Resta:** decisioni in vigore del Set Base, piano di bonifica completo, domande definitive.
 
 ## In breve
@@ -120,6 +120,36 @@ nessun duplicato. E2, E3, E6, E7, E12, E13 in vigore o esaurite senza rilievi.
 | DP1 (2), DP3 (2) | deroga al limite di due filoni attivi «della roadmap» (`product-roadmap.md:44`) per DE-1 | — | certa | vedi QI-D-C4 e **Domanda 4** |
 
 DP4–DP7: accettazioni, esaurite.
+
+## Set Base (D1–D241)
+
+Il registro ha la colonna «Stato» e la sua regola (`set-base-decisioni.md:5`): superata solo se una decisione successiva lo dice
+(«rivede», «sostituisce») o è incompatibile in modo evidente. Gli stati sono curati fino a D161 circa; dopo, l'unico stato diverso da
+«in vigore» è D178. Righe come `set-base-decisioni.md:RIGA`; «p.» è il punto numerato della riga.
+
+### D161–D241
+
+| Riga superata | Riga che la supera | Le due posizioni | Confidenza | Stato proposto |
+|---|---|---|---|---|
+| D167 p.2 `:179` | D174 p.2 `:186` | impronta della bozza 1.7 `65bc46cf…`; D174: nuova impronta `a8930ede…` («quella di D167… cambia solo per i testi») | certa | «in parte superata da D174 (punto 2: impronta)» |
+| D174 p.2 `:186`, D175 p.1 `:187` | D178 `:190`, D181 p.2 `:193` | impronta `a8930ede…`; D181: «valgono le correzioni di D178, D179 e D180 e la bozza `325926e3…`» | dedotta | «impronta superata da D178–D181 (`325926e3…`)» |
+| D184 p.1 e p.5 `:196` | D185 p.1, p.2 `:197` | le fixture a `Ruleset.LIVE`, `poison > 0` allineato alla scheda; D185: «restano su `Ruleset.LEGACY`… lo scostamento dalla lettera di D184 (1) è accettato», il controllo «resta» | certa (p.1), dedotta (p.5) | «in parte superata da D185 (punti 1 e 2)» |
+| D182 p.1 `:194` | D188 p.1 `:200` (poi D190, D195) | quick «a caso fra i cinque starter»; D188: si sceglie la categoria, base o avanzata, poi lo starter a caso al suo interno | dedotta | «in parte superata da D188 (punto 1)» |
+| D189 p.2 `:201` | D196 nota `:208`, D202 `:214` | i lotti di SB-32 aspettano «Q12 e SB-33»; D196: «possono partire dopo F2»; D202: «Si passa ai lotti di SB-32» | dedotta | «in parte superata da D196 e D202 (lotti)» |
+| D161 p.2 `:173` | D163 p.2 `:175` | nessuno scontro fra costruiti sopra il 70%; D163: «il criterio dei costruiti di D161 (2) non blocca» | certa | «in parte superata da D163 (punto 2)» |
+| D231 p.4 `:243` | D236 p.3 `:248` | da rileggere «con la prova alla cieca di V4»; D236: «non si prova se i livelli si distinguono alla cieca» | certa | «in parte superata da D236 (punto 3)» |
+| D220 p.2 `:232` | D231 p.3 `:243` | «Posto Fisso» si riprende in B6; D231: resta com'è, si riprende solo con un blocco nuovo (D237 `:249`) | dedotta | «in parte superata da D231 (punto 3)» |
+| D198 p.20 `:210` | D200 p.28 `:212` | «R13 resta aperto e si indaga in F5»; D200: «R13 non si biseca» | certa | «in parte superata da D200 (punto 28)» |
+| D191 p.3 `:203` | D192 `:204` | le O9 da conservare si decidono dopo il campione; D192: «nessuna O9 conservata» | certa | «in parte superata da D192» |
+| D105 p.1 `:117` | D238 p.2 `:250` | Q12 «prima di SB-22»; D238: «Q12 va con le partite con gli amici dopo DE-1 e non è una condizione» | certa | «in parte superata da D238 (punto 2)» |
+| D1 `:13` | D165 `:177` | «25 con 3 da valutare in seguito (SB-23)»; D165 chiude la valutazione (formato definitivo, Q7) | certa | «in vigore; valutazione chiusa da D165» |
+
+Duplicati: nessuno. Le ripetizioni sono richiami espliciti (D240 p.6 e D241 p.4, prova su un telefono vero; D190, D203, D207 sul
+livello Facile predefinito; D229 p.3 e D232 p.5 sul Maestro). Anomalia: D199 e D200 hanno entrambe un punto «(27)», da lasciare.
+
+Contraddizioni: nessuna certa. D169 p.2 (`:181`, «arrotondato per difetto» non si scrive più sulle carte) e D199 p.27 (`:211`, testo
+dello stato del gettone che dice «arrotondando per difetto») riguardano ambiti diversi (carte e stati del generatore): non è una
+contraddizione, ma lo Stato di D199 può dirlo.
 
 ## Client (C5, C4, C3, roadmap del client)
 
