@@ -5,8 +5,9 @@ debug, CLI, strumenti e documentazione condividono questo repository.
 La base locale I22 è approvata dal 26 ottobre 2026; la roadmap è conclusa
 nel suo perimetro. La pubblicazione dei sorgenti non costituisce un deploy.
 La fonte normativa è il [regolamento](docs/game-rules.md) insieme ai documenti
-di set ([Set Base](docs/sets/base.md)); versioni correnti nell'indice;
-le decisioni sono in [docs/open-questions.md](docs/open-questions.md).
+di set ([Set Base](docs/sets/base.md)); versioni correnti nell'indice.
+Le decisioni del proprietario sono nei registri dei filoni, con le «Decisioni in vigore» in testa a
+ciascuno (piani elencati in [«Filoni attivi»](docs/README.md#filoni-attivi)); [docs/open-questions.md](docs/open-questions.md) tiene quelle storiche della base.
 Stato corrente e indice dei documenti: [docs/README.md](docs/README.md).
 
 | Cartella | Contenuto |
@@ -18,6 +19,11 @@ Stato corrente e indice dei documenti: [docs/README.md](docs/README.md).
 | `scripts/` | Toolchain fissata, build, CLI e verifiche applicative |
 | `docs/` | Regolamento, contratti, roadmap e report |
 | `tools/print-cards/` | Generatore e verificatore delle carte stampabili già esistenti |
+| `tools/set-catalog/` | Catalogo del set generato dal file del set: documento, allegato, `cards.sqlite`, copie client |
+| `tools/carriere/` | Strumento delle carriere in TypeScript: pacchetti, controlli e tracce |
+| `tools/economia/` | Simulatore indipendente dell'economia |
+| `prototipi/carriere/` | Prototipo delle carriere, utilizzatore dello strumento |
+| `deploy/` | Istanza privata per gli amici (DE-1): immagini, Caddy, script di rilascio e prove |
 | `output/pdf/` | PDF e manifest stampabili già prodotti, conservati |
 
 ## Preparazione e avvio
@@ -35,7 +41,9 @@ python scripts/bootstrap.py
 ./scripts/dev.ps1 -Task Client
 ```
 
-Aprire `http://localhost:4200/hub`. Il provisioning è locale e facoltativo;
+Il secondo comando avvia il client di debug: aprire `http://localhost:4200/hub`. Per giocare si usa il
+**client web** su `http://127.0.0.1:4320`, con lo stesso server: avvio in
+[client-web/README.md](client-web/README.md#avvio-locale). Il provisioning è locale e facoltativo;
 account sintetici: `devAlice/local-alice`, `devBob/local-bob`, `devCarol/local-carol`,
 `devDave/local-dave`, `devErin/local-erin` (cinque umani per le prove FFA).
 Il primo download richiede rete; `-Offline` richiede le cache Maven/npm già popolate.
@@ -83,6 +91,6 @@ nuovi permessi di utilizzo con questa pulizia.
 La roadmap della base è [archiviata come completata](docs/roadmap.md).
 La [roadmap del client web animato](docs/client-roadmap.md) pianifica la parità
 funzionale con il debug, dalla prima partita completa alla rifinitura visiva,
-come base per futuri client desktop e mobile. C0, C1, C2 e C3 sono chiuse; la
-prossima tappa è C4. Stato corrente e classificazione dei documenti:
+come base per futuri client desktop e mobile. Le tappe C0–C5 sono chiuse (C5 il
+30 novembre 2026); il seguito è la [roadmap del prodotto](docs/product-roadmap.md). Stato corrente e classificazione dei documenti:
 [indice della documentazione](docs/README.md#stato-corrente).

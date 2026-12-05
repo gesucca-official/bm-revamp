@@ -12,7 +12,8 @@ regole già in vigore in metodo, AGENTS, CONTRIBUTING e piani; verificata sul co
    l'esito della terza colonna; altrimenti è lo STOP 2 del metodo.
 3. Una **deroga** esenta solo dagli obblighi che nomina e solo alle sue condizioni. Se una condizione non è provata, vale la riga
    intera.
-4. **Area non classificata** (per esempio `prototipi/`, `tools/`, `client-c0/`): la regia scrive nel prompt impatto e verifica prima
+4. **Area non classificata** (un percorso che nessuna riga sotto nomina, per esempio `client-c0/`; `tools/` e `prototipi/` hanno
+   righe proprie per le loro parti): la regia scrive nel prompt impatto e verifica prima
    della modifica.
 5. Una protezione cambia solo con una riga di decisione del proprietario. Chi crea o allarga un'area aggiunge qui la riga nel
    commit che la chiude; al pull le righe aggiunte da due macchine si tengono entrambe, due prescrizioni diverse sulla stessa
